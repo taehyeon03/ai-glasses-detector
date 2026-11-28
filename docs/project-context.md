@@ -45,9 +45,11 @@ flowchart TD
 | YOLOE 안경 영역 제로샷 | 739 | 11 | 576 | 174 | 60.87% |
 | 전체 사진 1회 파인튜닝 | 750 | 0 | 8 | 742 | 99.47% |
 
-YOLOE는 일반 안경 687/750장과 카메라 안경 718/750장의 영역을 검출했다. 나머지 95장은 전체 사진으로 평가했다. 검출이 성공한 동일한 1,405장에서는 ROC-AUC가 전체 사진 0.769에서 안경 영역 0.916으로 올랐다.
+두 모델을 연결한 실험에서는 YOLOE가 위치를 찾고 MobileCLIP이 잘라낸 사진을 분류했다. YOLOE는 일반 안경 687/750장과 카메라 안경 718/750장에서 상자를 반환했다. 나머지 95장은 전체 사진으로 평가했다. 상자가 나온 동일한 1,405장에서는 ROC-AUC가 전체 사진 0.769에서 안경 영역 0.916으로 올랐다. 상자 위치의 정확도는 정답 좌표와 대조하는 평가가 남아 있다.
 
-파인튜닝은 전체 사진 7,000장을 한 번 처리해 MobileCLIP 이미지 인코더를 갱신했다. 텍스트 인코더를 고정해 같은 설명을 유지했다. 점수 기준 0.50에서 카메라 안경 탐지율은 98.93%였다. 노트북에서 학습과 검증 반복에 112.31초가 걸렸다. PyTorch에서 GPU 메모리 최대 할당은 2,449.12 MiB, 최대 예약은 2,966 MiB였다.
+파인튜닝은 전체 사진 7,000장을 한 번 처리해 MobileCLIP 이미지 인코더를 갱신했다. 텍스트 인코더를 고정해 같은 설명을 유지했다. 점수 기준 0.50에서 카메라 안경 탐지율은 98.93%였다. YOLOE와 파인튜닝 모델을 연결한 성능은 검증 대기 중이다. 노트북에서 학습과 검증 반복에 112.31초가 걸렸다. PyTorch에서 GPU 메모리 최대 할당은 2,449.12 MiB, 최대 예약은 2,966 MiB였다.
+
+[팀 공유용 시각 요약](experiments/results/mobileclip-20261128/team-brief.png) · [검증 집계 JSON](experiments/results/mobileclip-20261128/validation-summary.json)
 
 | 실험 | ROC-AUC | 검증 오탐률 5% 이하에서 일반 안경 오탐 | 같은 기준에서 카메라 안경 탐지 |
 | --- | ---: | ---: | ---: |
@@ -87,4 +89,4 @@ W&B 프로젝트는 `abscbn11112-chosun-university/camera-glasses`다. 첫 제�
 - `eval/yoloe-mobileclip-crops`의 `3e454ae`에 안경 영역 비교 결과가 있다.
 - `train/mobileclip-s0-pilot`의 `bb438bf`에 파인튜닝 검증 결과가 있다.
 - `origin`은 개인 저장소이고 `upstream`은 팀 저장소다.
-- 팀 GitHub에서 확인한 브랜치는 `main`과 기존 `codex/*` 실험 브랜치다. 이번 안경 영역 비교와 파인튜닝 브랜치는 로컬에 있다. [팀 GitHub 저장소](https://github.com/taehyeon03/ai-glasses-detector)
+- `share/mobileclip-results-20261128`에서 팀 `main`과 이번 평가·학습·환경 준비 브랜치를 한 번에 볼 수 있다. [팀 GitHub 저장소](https://github.com/taehyeon03/ai-glasses-detector)
