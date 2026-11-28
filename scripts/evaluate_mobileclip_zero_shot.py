@@ -85,6 +85,11 @@ def evaluate(root, run, config, tracker):
     rows = prepared["rows"]["validation"]
     if len(rows) != 1500:
         raise ValueError("Expected 1,500 validation samples.")
+    inputs, crops = rows, None
+    if config["roi_manifest"]:
+        from pipeline.roi_inputs import crop_inputs
+
+        inputs, crops = crop_inputs(rows, config["roi_manifest"], config)
     write_json(run / "data-audit.json", prepared["audit"])
     write_json(run / "runtime.json", {"torch": torch.__version__,
               "cuda": torch.version.cuda, "gpu": torch.cuda.get_device_name()})
@@ -92,7 +97,7 @@ def evaluate(root, run, config, tracker):
     torch.manual_seed(config["seed"])
     model, _, transform = mobileclip.create_model_and_transforms(
         "mobileclip_s0", pretrained=str(checkpoint), device="cuda")
-    loader = DataLoader(Images(rows, transform), batch_size=config["batch_size"])
+    loader = DataLoader(Images(inputs, transform), batch_size=config["batch_size"])
     logits, labels, probabilities, predictions = [], [], [], []
     confusion = torch.zeros(4, dtype=torch.long)
     started = time.monotonic()
@@ -132,12 +137,24 @@ def evaluate(root, run, config, tracker):
         append_jsonl(run / "validation-predictions.jsonl", {
             "sample_id": row["sample_id"], "actual": row["label"],
             "predicted": prediction, "camera_score": score,
+            **({"roi_found": crops[row["sample_id"]]["found"]} if crops is not None else {}),
         })
     plot_confusion(result, run / "validation-confusion.png")
     diagnostics = write_diagnostics(run, labels.tolist(), probabilities.tolist(), config["threshold"])
     write_json(run / "summary.json", result)
     if tracker is not None:
         log_validation_result(tracker, result, diagnostics, run)
+    if crops is not None:
+        from pipeline.roi_inputs import compare_paired_scores
+
+        comparison = compare_paired_scores(rows, probabilities.tolist(), crops,
+                                           config["whole_baseline"], config)
+        write_json(run / "validation-roi-comparison.json", comparison)
+        if tracker is not None:
+            tracker.log({"validation/roi_coverage": comparison["matched_n"] / len(rows), **{
+                f"validation/{key}": comparison[key]
+                for key in ("matched_whole_auc", "matched_crop_auc") if comparison[key] is not None
+            }})
     print(json.dumps(result, indent=2), flush=True)
 
 
@@ -147,14 +164,23 @@ def main():
     options = parser.add_mutually_exclusive_group()
     options.add_argument("--wandb-offline", action="store_true")
     options.add_argument("--wandb-project", type=wandb_destination, metavar="ENTITY/PROJECT")
+    parser.add_argument("--roi-manifest", type=Path)
+    parser.add_argument("--whole-baseline", type=Path)
     args = parser.parse_args()
+    if bool(args.roi_manifest) != bool(args.whole_baseline):
+        parser.error("--roi-manifest and --whole-baseline must be supplied together.")
+    manifest_sha256 = sha256(args.roi_manifest) if args.roi_manifest else None
     root = args.root.resolve()
-    run = root / "runs" / ("mobileclip-zero-shot-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
+    prefix = "mobileclip-zero-shot-roi-" if args.roi_manifest else "mobileclip-zero-shot-"
+    run = root / "runs" / (prefix + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
     run.mkdir(parents=True)
     config = dict(dataset_id=DATASET, dataset_revision=REVISION, seed=42, split="validation",
                   model="MobileCLIP-S0", prompts=PROMPTS, threshold=.5, batch_size=16,
                   checkpoint_sha256=WEIGHTS, method="zero_shot", wandb_offline=args.wandb_offline,
-                  wandb_project=args.wandb_project)
+                  wandb_project=args.wandb_project,
+                  roi_manifest=str(args.roi_manifest.resolve()) if args.roi_manifest else None,
+                  roi_manifest_sha256=manifest_sha256,
+                  whole_baseline=str(args.whole_baseline.resolve()) if args.whole_baseline else None)
     started = datetime.now(timezone.utc).isoformat()
     write_json(run / "status.json", {"state": "running", "started_at": started})
     print(f"Results: {run}", flush=True)

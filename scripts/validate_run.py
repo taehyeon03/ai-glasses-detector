@@ -36,6 +36,11 @@ def validate(root):
         for name in ("pip-freeze.txt", "validation-confusion.png", "data-audit.json"):
             if not (root / name).is_file():
                 raise ValueError(f"Missing artifact: {name}")
+        if config.get("roi_manifest"):
+            comparison = json.loads((root / "validation-roi-comparison.json").read_text())
+            found = sum(json.loads(line)["roi_found"] for line in predictions)
+            if comparison["matched_n"] != found:
+                raise ValueError("ROI comparison coverage disagrees with the prediction records")
         return dict(valid=True, validation_samples=summary["n"])
     rows = [json.loads(v) for v in (root / "metrics.jsonl").read_text().splitlines()]
     for row in rows:
