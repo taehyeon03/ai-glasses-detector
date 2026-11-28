@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>안경 분류 실험</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { max-width: 46rem; margin: 2.5rem auto; padding: 0 1rem; }
+    h1, h2 { margin: 0 0 .7rem; }
+    h1 { font-size: 1.65rem; }
+    h2 { font-size: 1.2rem; }
+    section { margin-top: 1.7rem; }
+    label, select { display: block; }
+    select { width: 100%; margin-top: .35rem; padding: .55rem; font: inherit; }
+    .status { display: flex; justify-content: space-between; gap: .7rem; }
+    progress { width: 100%; height: 1rem; accent-color: #297b89; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { border-bottom: 1px solid color-mix(in srgb, currentColor 24%, transparent); padding: .75rem .45rem; text-align: center; }
+    th:first-child { text-align: left; }
+    td { font-weight: 650; }
+    td[data-match="true"] { background: color-mix(in srgb, #299c9c 19%, transparent); }
+    td[data-match="false"] { background: color-mix(in srgb, #c37428 18%, transparent); }
+    #metrics, #connection { font-size: .9rem; }
+    #connection:empty { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>MobileCLIP-S0 안경 분류</h1>
+    <label for="run">실행 기록</label>
+    <select id="run"><option value="">최신 실행 따라가기</option></select>
+    <p id="connection" role="status"></p>
+
+    <section aria-labelledby="progress-title">
+      <h2 id="progress-title">평가 진행률</h2>
+      <div class="status"><span id="state">연결 중</span><span id="count">—</span></div>
+      <progress id="progress" value="0" max="100" aria-labelledby="progress-title"></progress>
+    </section>
+
+    <section aria-labelledby="matrix-title">
+      <h2 id="matrix-title">누적 혼동 행렬</h2>
+      <table aria-labelledby="matrix-title">
+        <thead><tr><th scope="col">실제 ↓ / 예측 →</th><th scope="col">일반 안경</th><th scope="col">카메라 안경</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">일반 안경</th><td data-match="true">—</td><td data-match="false">—</td></tr>
+          <tr><th scope="row">카메라 안경</th><td data-match="false">—</td><td data-match="true">—</td></tr>
+        </tbody>
+      </table>
+      <p id="metrics"></p>
+    </section>
+  </main>
+  <script>
+    const runSelect = document.querySelector('#run');
+    const state = document.querySelector('#state');
+    const count = document.querySelector('#count');
+    const progress = document.querySelector('#progress');
+    const cells = document.querySelectorAll('td[data-match]');
+    const metrics = document.querySelector('#metrics');
+    const connection = document.querySelector('#connection');
+    const format = new Intl.NumberFormat('ko-KR');
+    const date = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'medium' });
+    const states = { running: '진행 중', completed: '완료', failed: '실패' };
+    let runs = [];
+
+    function rate(part, total) {
+      return total ? `${(100 * part / total).toFixed(2)}%` : '—';
+    }
+
+    function render() {
+      const run = runs.find(entry => entry.id === runSelect.value) ?? runs[0];
+      const values = run?.confusion_matrix?.flat();
+      const processed = run?.processed ?? 0;
+      state.textContent = run ? (run.state === 'running' && !processed ? '준비 중' : states[run.state]) : '실행 기록 없음';
+      count.textContent = run ? `${format.format(processed)} / ${format.format(run.total)}장 · ${rate(processed, run.total)}` : '—';
+      progress.max = run?.total ?? 100;
+      progress.value = processed;
+      cells.forEach((cell, i) => cell.textContent = values ? format.format(values[i]) : '—');
+      const [tn, fp, fn, tp] = values ?? [];
+      metrics.textContent = values ? `카메라 안경 탐지율 ${rate(tp, fn + tp)} · 일반 안경 오탐률 ${rate(fp, tn + fp)}` : '';
+    }
+
+    async function refresh() {
+      try {
+        const response = await fetch('/api/runs', { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const updated = await response.json();
+        if (JSON.stringify(updated.map(item => [item.id, item.state])) !== JSON.stringify(runs.map(item => [item.id, item.state]))) {
+          const selected = runSelect.value;
+          runSelect.replaceChildren(new Option('최신 실행 따라가기', ''));
+          for (const item of updated) runSelect.add(new Option(`${date.format(new Date(item.started_at))} · ${states[item.state]}`, item.id));
+          runSelect.value = updated.some(item => item.id === selected) ? selected : '';
+        }
+        runs = updated;
+        render();
+        connection.textContent = '';
+      } catch {
+        connection.textContent = '연결이 끊겼습니다. 마지막으로 읽은 수치를 표시하고 다시 연결합니다.';
+      }
+      window.setTimeout(refresh, 1000);
+    }
+
+    runSelect.addEventListener('change', render);
+    refresh();
+  </script>
+</body>
+</html>
