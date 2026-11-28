@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from pipeline.records import CLASSES, append_jsonl, metrics, provenance, sha256, write_json
+from scripts.analyze_mobileclip_scores import write_diagnostics
 from scripts.validate_run import validate
 
 DATASET = "KTH03/camera-glasses-research-20261127"
@@ -40,7 +41,7 @@ def tracking(offline, destination, run):
                       mode="offline" if offline else "online", save_code=False, settings=settings)
 
 
-def log_confusion_result(tracker, result):
+def log_validation_result(tracker, result, diagnostics, run):
     import wandb
 
     table = wandb.Table(columns=["실제 안경", "예측 안경", "건수"], data=[
@@ -48,7 +49,18 @@ def log_confusion_result(tracker, result):
         for i, actual in enumerate(CLASSES)
         for j, predicted in enumerate(CLASSES)
     ])
-    tracker.log({"validation/confusion_matrix": table, **{
+    points = wandb.Table(columns=["rule", "threshold", "false_alarms", "detected", "missed",
+                                  "ordinary_total", "camera_total", "false_alarm_pct", "recall_pct"], data=[
+        ["current" if point["false_alarm_limit"] is None else f"FPR <= {point['false_alarm_limit']:.0%}",
+         point["threshold"], point["false_positives"], point["true_positives"], point["false_negatives"],
+         point["ordinary_total"], point["camera_total"], 100 * point["false_positive_rate"],
+         100 * point["camera_recall"]]
+        for point in diagnostics["operating_points"]
+    ])
+    tracker.log({"validation/confusion_matrix": table, "validation/operating_points": points,
+                 "validation/score_diagnostics": wandb.Image(str(run / "validation-score-diagnostics.png")),
+                 "validation/roc_auc": diagnostics["roc_auc"],
+                 "validation/average_precision": diagnostics["average_precision"], **{
         key: result[key] for key in
         ("loss", "accuracy", "macro_f1", "false_positive_rate", "camera_recall")
     }})
@@ -122,9 +134,10 @@ def evaluate(root, run, config, tracker):
             "predicted": prediction, "camera_score": score,
         })
     plot_confusion(result, run / "validation-confusion.png")
+    diagnostics = write_diagnostics(run, labels.tolist(), probabilities.tolist(), config["threshold"])
     write_json(run / "summary.json", result)
     if tracker is not None:
-        log_confusion_result(tracker, result)
+        log_validation_result(tracker, result, diagnostics, run)
     print(json.dumps(result, indent=2), flush=True)
 
 

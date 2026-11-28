@@ -7,7 +7,7 @@
 ```powershell
 Set-Location C:\workspace\ai-glasses-zero-shot
 $py = 'C:\workspace\ai-glasses-assets\envs\mobileclip-cu128\Scripts\python.exe'
-& $py -m pip install 'git+https://github.com/apple-aiml-research/ml-mobileclip.git@48faa0fea4b08d74188b3841771aca6ff2c92852' 'matplotlib>=3.8' wandb
+& $py -m pip install 'git+https://github.com/apple-aiml-research/ml-mobileclip.git@48faa0fea4b08d74188b3841771aca6ff2c92852' 'matplotlib>=3.8' 'scikit-learn>=1.4' wandb
 & $py -m scripts.evaluate_mobileclip_zero_shot --root 'C:\workspace\ai-glasses-assets' --wandb-offline
 ```
 
@@ -23,4 +23,8 @@ $py = 'C:\workspace\ai-glasses-assets\envs\mobileclip-cu128\Scripts\python.exe'
 & $py -m scripts.serve_eval_dashboard --root 'C:\workspace\ai-glasses-assets'
 ```
 
-W&B를 쓸 경우 `--wandb-offline`은 로컬에 기록한다. W&B에 로그인한 뒤 준비된 비공개 프로젝트를 대상으로 `--wandb-project ENTITY/PROJECT`를 넣으면 진행률, 혼동 행렬 각 칸의 누적 건수, 최종 지표와 혼동 행렬 표를 전송한다. 이미지, 개별 예측, 가중치는 로컬에 둔다.
+W&B를 쓸 경우 `--wandb-offline`은 로컬에 기록한다. W&B에 로그인한 뒤 준비된 비공개 프로젝트를 대상으로 `--wandb-project ENTITY/PROJECT`를 넣으면 진행률, 혼동 행렬 각 칸의 누적 건수, 최종 지표와 혼동 행렬 표를 전송한다. 원본 이미지, 개별 예측, 가중치는 로컬에 둔다.
+
+## 판정 점수 진단
+
+`validation/score_diagnostics`에서 클래스별 점수 분포와 오탐률에 따른 카메라 안경 탐지율을 본다. `validation/operating_points`에는 현재 판정 기준과 검증 오탐률 상한 1%, 5%, 10%에서의 탐지 건수를 기록한다. 대안 기준은 같은 검증 세트에서 고른 참고용 수치다. 기존 실행의 저장된 예측으로 진단 그림과 JSON만 생성하려면 `& $py -m scripts.analyze_mobileclip_scores RUN_DIRECTORY`를 실행한다.
