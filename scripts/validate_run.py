@@ -61,6 +61,23 @@ def validate(root):
         if {v["epoch"] for v in items} != expected or len(items) != len(expected):
             raise ValueError(f"Missing or repeated epochs: {split}")
     tests = [v for v in rows if v["split"] == "test"]
+    if config.get("method") == "finetune_pilot":
+        if tests or not summary["encoder_updated"]:
+            raise ValueError("A pilot requires an updated encoder and no test evaluation.")
+        by_split = {row["split"]: row["n"] for row in rows if row["epoch"] == 1}
+        if by_split != {"train": 7000, "validation": 1500}:
+            raise ValueError("Pilot did not process the full train and validation splits.")
+        if hashlib.sha256((root / "checkpoint.pt").read_bytes()).hexdigest() != summary["checkpoint_sha256"]:
+            raise ValueError("Checkpoint digest mismatch.")
+        for name in ["pip-freeze.txt", "learning_curves.png", "data-audit.json",
+                     "validation-confusion.png", "validation-score-diagnostics.json"]:
+            if not (root / name).is_file():
+                raise ValueError(f"Missing artifact: {name}")
+        predictions = [json.loads(line) for line in (root / "validation-predictions.jsonl").read_text().splitlines()]
+        if len(predictions) != 1500 or len({row["sample_id"] for row in predictions}) != 1500:
+            raise ValueError("Validation predictions are incomplete or duplicated.")
+        return dict(valid=True, epochs=len(expected), validation_samples=1500, test_evaluations=0,
+                    jetson_validation=summary["jetson_validation"])
     if len(tests) != 1 or tests[0]["epoch"] != summary["best_epoch"]:
         raise ValueError("Expected one test evaluation for selected checkpoint")
     digest = hashlib.sha256((root / "checkpoint.pt").read_bytes()).hexdigest()
