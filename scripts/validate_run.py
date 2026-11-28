@@ -18,6 +18,25 @@ def validate(root):
     for key in ["dataset_id", "dataset_revision", "seed"]:
         if key not in provenance["config"]:
             raise ValueError(f"Missing data/config identity: {key}")
+    config = provenance["config"]
+    if config.get("method") == "zero_shot" and config.get("split") == "validation":
+        if summary["class_order"] != ["ordinary_glasses", "camera_glasses"]:
+            raise ValueError("Class order changed")
+        cm = summary["confusion_matrix"]
+        if len(cm) != 2 or any(len(row) != 2 for row in cm) or sum(map(sum, cm)) != 1500:
+            raise ValueError("Expected a 2x2 confusion matrix covering 1,500 samples")
+        if summary["n"] != 1500:
+            raise ValueError("Expected 1,500 validation labels")
+        for name in ("false_positive_rate", "camera_recall", "accuracy", "macro_f1"):
+            if not 0 <= summary[name] <= 1:
+                raise ValueError(f"Invalid metric: {name}")
+        predictions = (root / "validation-predictions.jsonl").read_text().splitlines()
+        if len(predictions) != summary["n"]:
+            raise ValueError("Validation predictions are incomplete")
+        for name in ("pip-freeze.txt", "validation-confusion.png", "data-audit.json"):
+            if not (root / name).is_file():
+                raise ValueError(f"Missing artifact: {name}")
+        return dict(valid=True, validation_samples=summary["n"])
     rows = [json.loads(v) for v in (root / "metrics.jsonl").read_text().splitlines()]
     for row in rows:
         for key in ["loss", "accuracy", "macro_f1", "confusion_matrix", "class_order",
