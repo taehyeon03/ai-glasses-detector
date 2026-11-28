@@ -10,7 +10,7 @@ from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 
-from pipeline.records import append_jsonl, metrics, provenance, sha256, write_json
+from pipeline.records import CLASSES, append_jsonl, metrics, provenance, sha256, write_json
 from scripts.validate_run import validate
 
 DATASET = "KTH03/camera-glasses-research-20261127"
@@ -21,13 +21,37 @@ PROMPTS = ["a photo of a person wearing ordinary glasses without a built-in came
            "a photo of a person wearing glasses with a built-in camera"]
 
 
-def tracking(enabled, run):
-    if not enabled:
+def wandb_destination(value):
+    parts = value.split("/")
+    if len(parts) != 2 or any(not part or part != part.strip() for part in parts):
+        raise argparse.ArgumentTypeError("Use ENTITY/PROJECT for the W&B destination.")
+    return tuple(parts)
+
+
+def tracking(offline, destination, run):
+    if not offline and destination is None:
         return nullcontext()
     import wandb
 
-    return wandb.init(project="camera-glasses", name=run.name, dir=str(run),
-                      mode="offline", save_code=False)
+    entity, project = destination or (None, "camera-glasses")
+    settings = wandb.Settings(disable_git=True, console="off", x_disable_meta=True,
+                              x_disable_stats=True)
+    return wandb.init(entity=entity, project=project, name=run.name, dir=str(run),
+                      mode="offline" if offline else "online", save_code=False, settings=settings)
+
+
+def log_confusion_result(tracker, result):
+    import wandb
+
+    table = wandb.Table(columns=["실제 안경", "예측 안경", "건수"], data=[
+        [actual, predicted, result["confusion_matrix"][i][j]]
+        for i, actual in enumerate(CLASSES)
+        for j, predicted in enumerate(CLASSES)
+    ])
+    tracker.log({"validation/confusion_matrix": table, **{
+        key: result[key] for key in
+        ("loss", "accuracy", "macro_f1", "false_positive_rate", "camera_recall")
+    }})
 
 
 def evaluate(root, run, config, tracker):
@@ -57,7 +81,8 @@ def evaluate(root, run, config, tracker):
     model, _, transform = mobileclip.create_model_and_transforms(
         "mobileclip_s0", pretrained=str(checkpoint), device="cuda")
     loader = DataLoader(Images(rows, transform), batch_size=config["batch_size"])
-    logits, labels = [], []
+    logits, labels, probabilities, predictions = [], [], [], []
+    confusion = torch.zeros(4, dtype=torch.long)
     started = time.monotonic()
     processed = 0
     with torch.inference_mode():
@@ -66,20 +91,30 @@ def evaluate(root, run, config, tracker):
         scale = model.logit_scale.exp().clamp(max=100)
         for images, targets in loader:
             features = model.encode_image(images.cuda(), normalize=True)
-            logits.append((scale * (features @ text.T)).cpu())
+            batch_logits = (scale * (features @ text.T)).cpu()
+            batch_scores = batch_logits.softmax(dim=1)[:, 1]
+            batch_predictions = (batch_scores >= config["threshold"]).long()
+            logits.append(batch_logits)
             labels.append(targets)
+            probabilities.append(batch_scores)
+            predictions.append(batch_predictions)
+            confusion += torch.bincount(2 * targets + batch_predictions, minlength=4)
             processed += len(targets)
             progress = {"processed": processed, "total": len(rows),
                         "percent": round(100 * processed / len(rows), 2),
                         "elapsed_seconds": round(time.monotonic() - started, 2)}
-            append_jsonl(run / "progress.jsonl", progress)
+            append_jsonl(run / "progress.jsonl", {
+                **progress, "confusion_matrix": confusion.reshape(2, 2).tolist(),
+            })
             print(f"{processed}/{len(rows)} ({progress['percent']:.1f}%)", flush=True)
             if tracker is not None:
-                tracker.log(progress)
+                tn, fp, fn, tp = confusion.tolist()
+                tracker.log({**progress, "confusion/true_negative": tn,
+                             "confusion/false_positive": fp, "confusion/false_negative": fn,
+                             "confusion/true_positive": tp})
 
     logits, labels = torch.cat(logits), torch.cat(labels)
-    probabilities = logits.softmax(dim=1)[:, 1]
-    predictions = (probabilities >= config["threshold"]).long()
+    probabilities, predictions = torch.cat(probabilities), torch.cat(predictions)
     result = metrics(labels.tolist(), predictions.tolist(), F.cross_entropy(logits, labels).item())
     for row, score, prediction in zip(rows, probabilities.tolist(), predictions.tolist()):
         append_jsonl(run / "validation-predictions.jsonl", {
@@ -89,22 +124,24 @@ def evaluate(root, run, config, tracker):
     plot_confusion(result, run / "validation-confusion.png")
     write_json(run / "summary.json", result)
     if tracker is not None:
-        tracker.log({key: result[key] for key in
-                     ("loss", "accuracy", "macro_f1", "false_positive_rate", "camera_recall")})
+        log_confusion_result(tracker, result)
     print(json.dumps(result, indent=2), flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path)
-    parser.add_argument("--wandb-offline", action="store_true")
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--wandb-offline", action="store_true")
+    options.add_argument("--wandb-project", type=wandb_destination, metavar="ENTITY/PROJECT")
     args = parser.parse_args()
     root = args.root.resolve()
     run = root / "runs" / ("mobileclip-zero-shot-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
     run.mkdir(parents=True)
     config = dict(dataset_id=DATASET, dataset_revision=REVISION, seed=42, split="validation",
                   model="MobileCLIP-S0", prompts=PROMPTS, threshold=.5, batch_size=16,
-                  checkpoint_sha256=WEIGHTS, method="zero_shot", wandb_offline=args.wandb_offline)
+                  checkpoint_sha256=WEIGHTS, method="zero_shot", wandb_offline=args.wandb_offline,
+                  wandb_project=args.wandb_project)
     started = datetime.now(timezone.utc).isoformat()
     write_json(run / "status.json", {"state": "running", "started_at": started})
     print(f"Results: {run}", flush=True)
@@ -112,7 +149,7 @@ def main():
         write_json(run / "provenance.json", provenance(config))
         with (run / "pip-freeze.txt").open("wb") as stream:
             subprocess.run([sys.executable, "-m", "pip", "freeze"], stdout=stream, check=True)
-        with tracking(args.wandb_offline, run) as tracker:
+        with tracking(args.wandb_offline, args.wandb_project, run) as tracker:
             evaluate(root, run, config, tracker)
         write_json(run / "status.json", {"state": "completed", "started_at": started,
                    "ended_at": datetime.now(timezone.utc).isoformat()})
