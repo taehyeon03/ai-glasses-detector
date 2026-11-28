@@ -13,4 +13,14 @@ $py = 'C:\workspace\ai-glasses-assets\envs\mobileclip-cu128\Scripts\python.exe'
 
 명령은 처리 이미지 수와 전체 수를 표시한다. 실행 폴더는 자산 폴더 아래 `runs`에 생성된다. `progress.jsonl`에는 배치별 처리 건수와 소요 시간이 남는다. `summary.json`에는 정확도, macro-F1, 일반 안경 오탐률, 카메라 안경 재현율과 혼동행렬이 저장된다. `validation-confusion.png`에서는 행이 실제 분류이고 열이 모델 판정이다.
 
-`--wandb-offline`은 W&B 기록을 실행 폴더에 저장한다. 추후 온라인 대시보드가 필요하면 프로젝트와 공개 범위를 정한 뒤 해당 실행을 동기화할 수 있다.
+## 진행률 보기
+
+평가와 별도의 PowerShell에서 다음 명령을 실행하고 `http://127.0.0.1:8765/`를 연다. 화면은 처리한 이미지 수와 누적 혼동 행렬을 1초마다 불러온다. 실행 목록에서 이전 결과도 열 수 있다.
+
+```powershell
+Set-Location C:\workspace\ai-glasses-zero-shot
+$py = 'C:\workspace\ai-glasses-assets\envs\mobileclip-cu128\Scripts\python.exe'
+& $py -m scripts.serve_eval_dashboard --root 'C:\workspace\ai-glasses-assets'
+```
+
+W&B를 쓸 경우 `--wandb-offline`은 로컬에 기록한다. W&B에 로그인한 뒤 준비된 비공개 프로젝트를 대상으로 `--wandb-project ENTITY/PROJECT`를 넣으면 진행률, 혼동 행렬 각 칸의 누적 건수, 최종 지표와 혼동 행렬 표를 전송한다. 이미지, 개별 예측, 가중치는 로컬에 둔다.
