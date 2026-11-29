@@ -2,8 +2,12 @@
 import argparse
 import json
 import math
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+
+import cv2
 
 from pipeline.onnx_runtime import Runtime
 from pipeline.records import metrics, sha256, write_json
@@ -12,8 +16,9 @@ from scripts.youtube_testset import load_set, timeline
 
 
 class ComparedRuntime:
-    def __init__(self, bundles):
-        self.models = {Path(p).name: Runtime(p) for p in bundles}
+    def __init__(self, bundles, policies=("stretch",)):
+        self.models = {(Path(p).name if len(policies)==1 and policies[0]=="stretch" else f"{Path(p).name}__{policy}"):
+                       Runtime(p,geometry_policy=policy) for p in bundles for policy in policies}
         self.first = next(iter(self.models))
         self.metadata = self.models[self.first].metadata
         detectors = {sha256(Path(p)/"face_detection_yunet_2023mar.onnx") for p in bundles}
@@ -89,12 +94,19 @@ def main():
     parser.add_argument("--output",required=True)
     parser.add_argument("--limit",type=int)
     parser.add_argument("--resume",action="store_true")
+    parser.add_argument("--geometry-policies",nargs="+",choices=["stretch","letterbox"],default=["stretch"])
+    parser.add_argument("--workers",type=int,choices=[1,2],default=1)
+    parser.add_argument("--opencv-threads",type=int,choices=[1,2,4])
     args=parser.parse_args()
     root=Path(args.output)
     root.mkdir(parents=True,exist_ok=args.resume)
     data=load_set(args.set)
-    runtime=ComparedRuntime(args.bundles)
+    if args.opencv_threads is not None:
+        cv2.setNumThreads(args.opencv_threads)
+    runtime=ComparedRuntime(args.bundles,args.geometry_policies)
     identity=dict(set_sha256=sha256(args.set),fps=data["defaults"]["fps"],limit=args.limit,
+                  geometry_policies=args.geometry_policies,
+                  workers=args.workers,opencv_threads=cv2.getNumThreads(),
                   models={name:network.metadata for name,network in runtime.models.items()},**git_state())
     if (root/"config.json").exists():
         previous=json.loads((root/"config.json").read_text())
@@ -105,28 +117,42 @@ def main():
     selected=data["cases"][:args.limit] if args.limit else data["cases"]
     completed=[]
     failed=[]
-    for case in selected:
+    local=threading.local()
+    def execute(case):
         saved=root/(case["id"]+".json")
         if saved.exists():
-            completed.append(json.loads(saved.read_text()));continue
+            return json.loads(saved.read_text()),None
+        if args.workers==1:
+            network=runtime
+        else:
+            if not hasattr(local,"runtime"):
+                local.runtime=ComparedRuntime(args.bundles,args.geometry_policies)
+            network=local.runtime
         record=run_test(args.bundles[0],case["url"],", ".join(timeline(case)),fps=identity["fps"],
-                        runtime=runtime,output_root=root/"runs",save_frames=False,
+                        runtime=network,output_root=root/"runs",save_frames=False,
                         note="paired comparison; identical decoded frames; threshold frozen")
         if record["status"]!="completed":
-            failed.append(dict(case=case["id"],error=record["error"]));continue
+            return None,dict(case=case["id"],error=record["error"])
         rows=[json.loads(line) for line in (root/"runs"/record["run_id"]/"frame-predictions.jsonl").read_text().splitlines()]
-        models={name:[] for name in runtime.models}
+        models={name:[] for name in network.models}
         for segment, meta in zip(record["segments"],case["segments"]):
             for name in models:
                 frames=[row["compared_models"][name] for row in rows if row["segment_index"]==segment["index"]]
-                result=summarize_segment(segment,frames,runtime.models[name].metadata["threshold"])
+                result=summarize_segment(segment,frames,network.models[name].metadata["threshold"])
                 result.update(case_id=case["id"],review=case["review"]["status"],
                               training_overlap=case["training_overlap"],view=meta.get("view","mixed"))
                 models[name].append(result)
         item=dict(case_id=case["id"],run_id=record["run_id"],video=record["video"],models=models)
-        write_json(saved,item);completed.append(item)
-        report(root,completed,list(runtime.models))
-        print(f"Completed {len(completed)}/{len(selected)} videos",flush=True)
+        write_json(saved,item)
+        return item,None
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        for item,error in executor.map(execute,selected):
+            if error:
+                failed.append(error)
+            else:
+                completed.append(item)
+                report(root,completed,list(runtime.models))
+                print(f"Completed {len(completed)}/{len(selected)} videos",flush=True)
     result=report(root,completed,list(runtime.models))
     write_json(root/"status.json",dict(state="completed" if not failed else "completed_with_failures",
         n_completed=len(completed),n_expected=len(selected),failed=failed,finished_at=datetime.now(timezone.utc).isoformat()))
