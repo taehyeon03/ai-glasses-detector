@@ -16,9 +16,9 @@ from scripts.youtube_testset import load_set, timeline
 
 
 class ComparedRuntime:
-    def __init__(self, bundles, policies=("stretch",)):
+    def __init__(self, bundles, policies=("stretch",),ort_threads=4):
         self.models = {(Path(p).name if len(policies)==1 and policies[0]=="stretch" else f"{Path(p).name}__{policy}"):
-                       Runtime(p,geometry_policy=policy) for p in bundles for policy in policies}
+                       Runtime(p,geometry_policy=policy,ort_threads=ort_threads) for p in bundles for policy in policies}
         self.first = next(iter(self.models))
         self.metadata = self.models[self.first].metadata
         detectors = {sha256(Path(p)/"face_detection_yunet_2023mar.onnx") for p in bundles}
@@ -97,16 +97,18 @@ def main():
     parser.add_argument("--geometry-policies",nargs="+",choices=["stretch","letterbox"],default=["stretch"])
     parser.add_argument("--workers",type=int,choices=[1,2],default=1)
     parser.add_argument("--opencv-threads",type=int,choices=[1,2,4])
+    parser.add_argument("--ort-threads",type=int,choices=[1,2,4],default=4)
     args=parser.parse_args()
     root=Path(args.output)
     root.mkdir(parents=True,exist_ok=args.resume)
     data=load_set(args.set)
     if args.opencv_threads is not None:
         cv2.setNumThreads(args.opencv_threads)
-    runtime=ComparedRuntime(args.bundles,args.geometry_policies)
+    runtime=ComparedRuntime(args.bundles,args.geometry_policies,args.ort_threads)
     identity=dict(set_sha256=sha256(args.set),fps=data["defaults"]["fps"],limit=args.limit,
                   geometry_policies=args.geometry_policies,
-                  workers=args.workers,opencv_threads=cv2.getNumThreads(),
+                  workers=args.workers,opencv_threads=cv2.getNumThreads(),ort_threads=args.ort_threads,
+                  ort_spinning=False,
                   models={name:network.metadata for name,network in runtime.models.items()},**git_state())
     if (root/"config.json").exists():
         previous=json.loads((root/"config.json").read_text())
@@ -126,7 +128,7 @@ def main():
             network=runtime
         else:
             if not hasattr(local,"runtime"):
-                local.runtime=ComparedRuntime(args.bundles,args.geometry_policies)
+                local.runtime=ComparedRuntime(args.bundles,args.geometry_policies,args.ort_threads)
             network=local.runtime
         record=run_test(args.bundles[0],case["url"],", ".join(timeline(case)),fps=identity["fps"],
                         runtime=network,output_root=root/"runs",save_frames=False,

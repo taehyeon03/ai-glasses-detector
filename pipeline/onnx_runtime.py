@@ -14,14 +14,16 @@ from pipeline.aspect_views import letterbox,views as aspect_views
 
 
 class Runtime:
-    def __init__(self,bundle,geometry_policy="stretch"):
+    def __init__(self,bundle,geometry_policy="stretch",ort_threads=4):
         self.root=Path(bundle)
         self.metadata=json.loads((self.root/"manifest.json").read_text())
         if geometry_policy not in {"stretch","letterbox"}:
             raise ValueError("Unknown geometry policy")
         self.geometry_policy=geometry_policy
-        self.metadata=dict(self.metadata,geometry_policy=geometry_policy)
-        options=ort.SessionOptions();options.intra_op_num_threads=4
+        self.metadata=dict(self.metadata,geometry_policy=geometry_policy,ort_threads=ort_threads)
+        options=ort.SessionOptions();options.intra_op_num_threads=ort_threads
+        options.add_session_config_entry("session.intra_op.allow_spinning","0")
+        options.add_session_config_entry("session.inter_op.allow_spinning","0")
         if sha256(self.root/"model.onnx") != self.metadata["model_sha256"]:
             raise ValueError("Model checksum does not match the bundle manifest")
         self.session=ort.InferenceSession(str(self.root/"model.onnx"),sess_options=options,
