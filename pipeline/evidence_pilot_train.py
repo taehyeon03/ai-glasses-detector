@@ -8,6 +8,7 @@ import sys
 import time
 import traceback
 from pathlib import Path
+from datetime import datetime,timezone
 
 import numpy as np
 import torch
@@ -199,19 +200,24 @@ def main():
         ('global',config['view_cache'],'roi_crop.npy'),('parts',config['part_cache'],'parts.npy'),('valid',config['part_cache'],'valid.npy')]}
     labels=torch.tensor([r['label'] for r in metadata['rows']],device='cuda')
     splits={name:torch.tensor([i for i,r in enumerate(metadata['rows']) if r['split']==name],device='cuda') for name in ['train','validation','test']}
-    write_json(root/'phase-status.json',dict(state='running',stage='teacher_features'))
+    started=time.time()
+    write_json(root/'phase-status.json',dict(state='running',stage='teacher_features',started_at=datetime.now(timezone.utc).isoformat()))
     teacher,identity,parameters=teacher_cache(config,inputs)
+    write_json(root/'teacher-cache.json',dict(identity=identity,parameters=parameters,shape=list(teacher.shape)))
     for condition in config['conditions']:
         run=root/f'{condition}-s{config["seed"]}'
         if run.exists():validate(run);continue
-        run.mkdir();write_json(run/'status.json',dict(state='running'))
+        run.mkdir();run_started=time.time()
+        write_json(root/'phase-status.json',dict(state='running',stage=condition))
+        write_json(run/'status.json',dict(state='running',started_at=datetime.now(timezone.utc).isoformat()))
         try:
             settings=dict(config,condition=condition,mode='pilot_teacher_mil' if condition=='dinov2_frozen_mil' else 'pilot_student_mil')
             train_condition(settings,run,inputs,labels,splits,metadata,teacher,identity,parameters)
-            write_json(run/'status.json',dict(state='completed'));write_json(run/'record-validation.json',validate(run))
+            write_json(run/'status.json',dict(state='completed',elapsed_seconds=time.time()-run_started,finished_at=datetime.now(timezone.utc).isoformat()))
+            write_json(run/'record-validation.json',validate(run))
         except BaseException:
-            write_json(run/'status.json',dict(state='failed',traceback=traceback.format_exc()));raise
-    write_json(root/'phase-status.json',dict(state='completed',conditions=len(config['conditions'])))
+            write_json(run/'status.json',dict(state='failed',finished_at=datetime.now(timezone.utc).isoformat(),traceback=traceback.format_exc()));raise
+    write_json(root/'phase-status.json',dict(state='completed',conditions=len(config['conditions']),elapsed_seconds=time.time()-started,finished_at=datetime.now(timezone.utc).isoformat()))
 
 
 if __name__=='__main__':
