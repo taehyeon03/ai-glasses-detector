@@ -85,6 +85,9 @@ class MobileCLIPClassifier(nn.Module):
 
 def create(config,pretrained=True):
     mode=config["mode"]
+    if mode=="pilot_student_mil":
+        from pipeline.evidence_pilot_model import EvidenceStudent
+        return EvidenceStudent(pretrained)
     if mode in ["mobileclip_linear","mobileclip_finetune"]:
         return MobileCLIPClassifier(config,frozen=mode=="mobileclip_linear")
     return PartEvidenceNet(mode,pretrained)
