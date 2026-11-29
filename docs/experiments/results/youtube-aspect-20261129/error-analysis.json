@@ -1,0 +1,3818 @@
+{
+  "mobilenet-crop-s44__stretch": {
+    "by_view": {
+      "frontal": {
+        "n_segments": 75,
+        "n_binary": 59,
+        "n_decided": 59,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": 0.2,
+        "coverage": 1.0,
+        "macro_f1": 0.4824561403508772,
+        "accuracy": 0.5254237288135594,
+        "loss": 1.2670504409848908,
+        "confusion_matrix": [
+          [
+            24,
+            0
+          ],
+          [
+            28,
+            7
+          ]
+        ]
+      },
+      "mixed": {
+        "n_segments": 9,
+        "n_binary": 9,
+        "n_decided": 9,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            9,
+            0
+          ]
+        ]
+      },
+      "three_quarter": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      }
+    },
+    "by_channel": {
+      "6 Months Later": {
+        "n_segments": 10,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Anastasia Rine": {
+        "n_segments": 5,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Andrew Ethan Zeng": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.25,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "Antoine RJ Wright": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "Ashkins Curls": {
+        "n_segments": 5,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "DC Rainmaker": {
+        "n_segments": 4,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Dr. EyeGuy": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.8333333333333334,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "Iam Breanna": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "James Lee Shin": {
+        "n_segments": 2,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Karrim Omer": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 3,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "Kelly's Life": {
+        "n_segments": 4,
+        "n_binary": 2,
+        "n_decided": 2,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Lee Does Tech": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 3,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "Nathie": {
+        "n_segments": 8,
+        "n_binary": 8,
+        "n_decided": 8,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ]
+      },
+      "Naysy": {
+        "n_segments": 5,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Phones And Drones": {
+        "n_segments": 7,
+        "n_binary": 7,
+        "n_decided": 7,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.14285714285714285,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      "Raymond Strazdas": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Still GlamorUs": {
+        "n_segments": 6,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "WelpItsKharissa": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "frame_geometry_reasons": {
+      "scored": 3172,
+      "geometry_missing": 93,
+      "multiple_faces": 293
+    },
+    "n_scored_frames": 3172,
+    "mean_estimated_roi_width_px": 296.97068095838586,
+    "small_roi_frames_below_80px": 0,
+    "note": "ROI widths describe estimated crops; they are not camera-aperture annotations"
+  },
+  "mobilenet-crop-s44__letterbox": {
+    "by_view": {
+      "frontal": {
+        "n_segments": 75,
+        "n_binary": 59,
+        "n_decided": 59,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": 0.37142857142857144,
+        "coverage": 1.0,
+        "macro_f1": 0.6136904761904761,
+        "accuracy": 0.6271186440677966,
+        "loss": 1.2405642432994066,
+        "confusion_matrix": [
+          [
+            24,
+            0
+          ],
+          [
+            22,
+            13
+          ]
+        ]
+      },
+      "mixed": {
+        "n_segments": 9,
+        "n_binary": 9,
+        "n_decided": 7,
+        "n_held": 2,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 0.7777777777777778,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      "three_quarter": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.16666666666666666,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      }
+    },
+    "by_channel": {
+      "6 Months Later": {
+        "n_segments": 10,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Anastasia Rine": {
+        "n_segments": 5,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Andrew Ethan Zeng": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 3,
+        "n_held": 1,
+        "false_positive_rate": null,
+        "camera_recall": 0.6666666666666666,
+        "coverage": 0.75,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "Antoine RJ Wright": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "Ashkins Curls": {
+        "n_segments": 5,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "DC Rainmaker": {
+        "n_segments": 4,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Dr. EyeGuy": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.3333333333333333,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "Iam Breanna": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "James Lee Shin": {
+        "n_segments": 2,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 1.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "Karrim Omer": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 2,
+        "n_held": 1,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 0.6666666666666666,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "Kelly's Life": {
+        "n_segments": 4,
+        "n_binary": 2,
+        "n_decided": 2,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Lee Does Tech": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 3,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "Nathie": {
+        "n_segments": 8,
+        "n_binary": 8,
+        "n_decided": 8,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.25,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            2
+          ]
+        ]
+      },
+      "Naysy": {
+        "n_segments": 5,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Phones And Drones": {
+        "n_segments": 7,
+        "n_binary": 7,
+        "n_decided": 7,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 1.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      "Raymond Strazdas": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Still GlamorUs": {
+        "n_segments": 6,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "WelpItsKharissa": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "frame_geometry_reasons": {
+      "multiple_faces": 37,
+      "scored": 3382,
+      "geometry_missing": 139
+    },
+    "n_scored_frames": 3382,
+    "mean_estimated_roi_width_px": 261.1617386162034,
+    "small_roi_frames_below_80px": 0,
+    "note": "ROI widths describe estimated crops; they are not camera-aperture annotations"
+  },
+  "mobileclip-finetune-s42__stretch": {
+    "by_view": {
+      "frontal": {
+        "n_segments": 75,
+        "n_binary": 59,
+        "n_decided": 59,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": 0.2571428571428571,
+        "coverage": 1.0,
+        "macro_f1": 0.5288697788697789,
+        "accuracy": 0.559322033898305,
+        "loss": 1.3676647713998744,
+        "confusion_matrix": [
+          [
+            24,
+            0
+          ],
+          [
+            26,
+            9
+          ]
+        ]
+      },
+      "mixed": {
+        "n_segments": 9,
+        "n_binary": 9,
+        "n_decided": 9,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            9,
+            0
+          ]
+        ]
+      },
+      "three_quarter": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      }
+    },
+    "by_channel": {
+      "6 Months Later": {
+        "n_segments": 10,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Anastasia Rine": {
+        "n_segments": 5,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Andrew Ethan Zeng": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.25,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "Antoine RJ Wright": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "Ashkins Curls": {
+        "n_segments": 5,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "DC Rainmaker": {
+        "n_segments": 4,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Dr. EyeGuy": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 1.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "Iam Breanna": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "James Lee Shin": {
+        "n_segments": 2,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Karrim Omer": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 3,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "Kelly's Life": {
+        "n_segments": 4,
+        "n_binary": 2,
+        "n_decided": 2,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Lee Does Tech": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 3,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "Nathie": {
+        "n_segments": 8,
+        "n_binary": 8,
+        "n_decided": 8,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.125,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      },
+      "Naysy": {
+        "n_segments": 5,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Phones And Drones": {
+        "n_segments": 7,
+        "n_binary": 7,
+        "n_decided": 7,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.14285714285714285,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      "Raymond Strazdas": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Still GlamorUs": {
+        "n_segments": 6,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "WelpItsKharissa": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "frame_geometry_reasons": {
+      "scored": 3172,
+      "geometry_missing": 93,
+      "multiple_faces": 293
+    },
+    "n_scored_frames": 3172,
+    "mean_estimated_roi_width_px": 296.97068095838586,
+    "small_roi_frames_below_80px": 0,
+    "note": "ROI widths describe estimated crops; they are not camera-aperture annotations"
+  },
+  "mobileclip-finetune-s42__letterbox": {
+    "by_view": {
+      "frontal": {
+        "n_segments": 75,
+        "n_binary": 59,
+        "n_decided": 59,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": 0.37142857142857144,
+        "coverage": 1.0,
+        "macro_f1": 0.6136904761904761,
+        "accuracy": 0.6271186440677966,
+        "loss": 0.9282808646838387,
+        "confusion_matrix": [
+          [
+            24,
+            0
+          ],
+          [
+            22,
+            13
+          ]
+        ]
+      },
+      "mixed": {
+        "n_segments": 9,
+        "n_binary": 9,
+        "n_decided": 7,
+        "n_held": 2,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 0.7777777777777778,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      "three_quarter": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.16666666666666666,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      }
+    },
+    "by_channel": {
+      "6 Months Later": {
+        "n_segments": 10,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Anastasia Rine": {
+        "n_segments": 5,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Andrew Ethan Zeng": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 3,
+        "n_held": 1,
+        "false_positive_rate": null,
+        "camera_recall": 0.6666666666666666,
+        "coverage": 0.75,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "Antoine RJ Wright": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "Ashkins Curls": {
+        "n_segments": 5,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "DC Rainmaker": {
+        "n_segments": 4,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Dr. EyeGuy": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 1.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "Iam Breanna": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "James Lee Shin": {
+        "n_segments": 2,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 1.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "Karrim Omer": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 2,
+        "n_held": 1,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 0.6666666666666666,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "Kelly's Life": {
+        "n_segments": 4,
+        "n_binary": 2,
+        "n_decided": 2,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Lee Does Tech": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 3,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "Nathie": {
+        "n_segments": 8,
+        "n_binary": 8,
+        "n_decided": 8,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.5,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "Naysy": {
+        "n_segments": 5,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Phones And Drones": {
+        "n_segments": 7,
+        "n_binary": 7,
+        "n_decided": 7,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.14285714285714285,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      "Raymond Strazdas": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Still GlamorUs": {
+        "n_segments": 6,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "WelpItsKharissa": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "frame_geometry_reasons": {
+      "multiple_faces": 37,
+      "scored": 3382,
+      "geometry_missing": 139
+    },
+    "n_scored_frames": 3382,
+    "mean_estimated_roi_width_px": 261.1617386162034,
+    "small_roi_frames_below_80px": 0,
+    "note": "ROI widths describe estimated crops; they are not camera-aperture annotations"
+  },
+  "matched-global-s44__stretch": {
+    "by_view": {
+      "frontal": {
+        "n_segments": 75,
+        "n_binary": 59,
+        "n_decided": 59,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": 0.11428571428571428,
+        "coverage": 1.0,
+        "macro_f1": 0.406361570918533,
+        "accuracy": 0.4745762711864407,
+        "loss": 1.5514402500113373,
+        "confusion_matrix": [
+          [
+            24,
+            0
+          ],
+          [
+            31,
+            4
+          ]
+        ]
+      },
+      "mixed": {
+        "n_segments": 9,
+        "n_binary": 9,
+        "n_decided": 9,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            9,
+            0
+          ]
+        ]
+      },
+      "three_quarter": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      }
+    },
+    "by_channel": {
+      "6 Months Later": {
+        "n_segments": 10,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Anastasia Rine": {
+        "n_segments": 5,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Andrew Ethan Zeng": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "Antoine RJ Wright": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "Ashkins Curls": {
+        "n_segments": 5,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "DC Rainmaker": {
+        "n_segments": 4,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Dr. EyeGuy": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Iam Breanna": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "James Lee Shin": {
+        "n_segments": 2,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Karrim Omer": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 3,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "Kelly's Life": {
+        "n_segments": 4,
+        "n_binary": 2,
+        "n_decided": 2,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Lee Does Tech": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 3,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "Nathie": {
+        "n_segments": 8,
+        "n_binary": 8,
+        "n_decided": 8,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.5,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "Naysy": {
+        "n_segments": 5,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Phones And Drones": {
+        "n_segments": 7,
+        "n_binary": 7,
+        "n_decided": 7,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      "Raymond Strazdas": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Still GlamorUs": {
+        "n_segments": 6,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "WelpItsKharissa": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "frame_geometry_reasons": {
+      "scored": 3172,
+      "geometry_missing": 93,
+      "multiple_faces": 293
+    },
+    "n_scored_frames": 3172,
+    "mean_estimated_roi_width_px": 296.97068095838586,
+    "small_roi_frames_below_80px": 0,
+    "note": "ROI widths describe estimated crops; they are not camera-aperture annotations"
+  },
+  "matched-global-s44__letterbox": {
+    "by_view": {
+      "frontal": {
+        "n_segments": 75,
+        "n_binary": 59,
+        "n_decided": 59,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": 0.14285714285714285,
+        "coverage": 1.0,
+        "macro_f1": 0.43269230769230765,
+        "accuracy": 0.4915254237288136,
+        "loss": 1.7304214289475532,
+        "confusion_matrix": [
+          [
+            24,
+            0
+          ],
+          [
+            30,
+            5
+          ]
+        ]
+      },
+      "mixed": {
+        "n_segments": 9,
+        "n_binary": 9,
+        "n_decided": 7,
+        "n_held": 2,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 0.7777777777777778,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      "three_quarter": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      }
+    },
+    "by_channel": {
+      "6 Months Later": {
+        "n_segments": 10,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Anastasia Rine": {
+        "n_segments": 5,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Andrew Ethan Zeng": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 3,
+        "n_held": 1,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 0.75,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "Antoine RJ Wright": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "Ashkins Curls": {
+        "n_segments": 5,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "DC Rainmaker": {
+        "n_segments": 4,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Dr. EyeGuy": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.16666666666666666,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      },
+      "Iam Breanna": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "James Lee Shin": {
+        "n_segments": 2,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Karrim Omer": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 2,
+        "n_held": 1,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 0.6666666666666666,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "Kelly's Life": {
+        "n_segments": 4,
+        "n_binary": 2,
+        "n_decided": 2,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Lee Does Tech": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 3,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "Nathie": {
+        "n_segments": 8,
+        "n_binary": 8,
+        "n_decided": 8,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.375,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      },
+      "Naysy": {
+        "n_segments": 5,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Phones And Drones": {
+        "n_segments": 7,
+        "n_binary": 7,
+        "n_decided": 7,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.14285714285714285,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      "Raymond Strazdas": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Still GlamorUs": {
+        "n_segments": 6,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "WelpItsKharissa": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "frame_geometry_reasons": {
+      "multiple_faces": 37,
+      "scored": 3382,
+      "geometry_missing": 139
+    },
+    "n_scored_frames": 3382,
+    "mean_estimated_roi_width_px": 261.1617386162034,
+    "small_roi_frames_below_80px": 0,
+    "note": "ROI widths describe estimated crops; they are not camera-aperture annotations"
+  },
+  "parts-gate-s44__stretch": {
+    "by_view": {
+      "frontal": {
+        "n_segments": 75,
+        "n_binary": 59,
+        "n_decided": 59,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": 0.2,
+        "coverage": 1.0,
+        "macro_f1": 0.4824561403508772,
+        "accuracy": 0.5254237288135594,
+        "loss": 2.189051186192092,
+        "confusion_matrix": [
+          [
+            24,
+            0
+          ],
+          [
+            28,
+            7
+          ]
+        ]
+      },
+      "mixed": {
+        "n_segments": 9,
+        "n_binary": 9,
+        "n_decided": 9,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            9,
+            0
+          ]
+        ]
+      },
+      "three_quarter": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.16666666666666666,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      }
+    },
+    "by_channel": {
+      "6 Months Later": {
+        "n_segments": 10,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Anastasia Rine": {
+        "n_segments": 5,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Andrew Ethan Zeng": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "Antoine RJ Wright": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "Ashkins Curls": {
+        "n_segments": 5,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "DC Rainmaker": {
+        "n_segments": 4,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Dr. EyeGuy": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.8333333333333334,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "Iam Breanna": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "James Lee Shin": {
+        "n_segments": 2,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 1.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "Karrim Omer": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 3,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "Kelly's Life": {
+        "n_segments": 4,
+        "n_binary": 2,
+        "n_decided": 2,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Lee Does Tech": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 3,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "Nathie": {
+        "n_segments": 8,
+        "n_binary": 8,
+        "n_decided": 8,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.125,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      },
+      "Naysy": {
+        "n_segments": 5,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Phones And Drones": {
+        "n_segments": 7,
+        "n_binary": 7,
+        "n_decided": 7,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      "Raymond Strazdas": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.16666666666666666,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      },
+      "Still GlamorUs": {
+        "n_segments": 6,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "WelpItsKharissa": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "frame_geometry_reasons": {
+      "scored": 3172,
+      "geometry_missing": 93,
+      "multiple_faces": 293
+    },
+    "n_scored_frames": 3172,
+    "mean_estimated_roi_width_px": 296.97068095838586,
+    "small_roi_frames_below_80px": 0,
+    "note": "ROI widths describe estimated crops; they are not camera-aperture annotations"
+  },
+  "parts-gate-s44__letterbox": {
+    "by_view": {
+      "frontal": {
+        "n_segments": 75,
+        "n_binary": 59,
+        "n_decided": 59,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": 0.34285714285714286,
+        "coverage": 1.0,
+        "macro_f1": 0.5933473179502546,
+        "accuracy": 0.6101694915254238,
+        "loss": 2.407685152473539,
+        "confusion_matrix": [
+          [
+            24,
+            0
+          ],
+          [
+            23,
+            12
+          ]
+        ]
+      },
+      "mixed": {
+        "n_segments": 9,
+        "n_binary": 9,
+        "n_decided": 7,
+        "n_held": 2,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 0.7777777777777778,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      "three_quarter": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      }
+    },
+    "by_channel": {
+      "6 Months Later": {
+        "n_segments": 10,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Anastasia Rine": {
+        "n_segments": 5,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Andrew Ethan Zeng": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 3,
+        "n_held": 1,
+        "false_positive_rate": null,
+        "camera_recall": 0.3333333333333333,
+        "coverage": 0.75,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "Antoine RJ Wright": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "Ashkins Curls": {
+        "n_segments": 5,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "DC Rainmaker": {
+        "n_segments": 4,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Dr. EyeGuy": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 1.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "Iam Breanna": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "James Lee Shin": {
+        "n_segments": 2,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 1.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "Karrim Omer": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 2,
+        "n_held": 1,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 0.6666666666666666,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "Kelly's Life": {
+        "n_segments": 4,
+        "n_binary": 2,
+        "n_decided": 2,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "Lee Does Tech": {
+        "n_segments": 3,
+        "n_binary": 3,
+        "n_decided": 3,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "Nathie": {
+        "n_segments": 8,
+        "n_binary": 8,
+        "n_decided": 8,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.375,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      },
+      "Naysy": {
+        "n_segments": 5,
+        "n_binary": 1,
+        "n_decided": 1,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "Phones And Drones": {
+        "n_segments": 7,
+        "n_binary": 7,
+        "n_decided": 7,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.14285714285714285,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ]
+      },
+      "Raymond Strazdas": {
+        "n_segments": 6,
+        "n_binary": 6,
+        "n_decided": 6,
+        "n_held": 0,
+        "false_positive_rate": null,
+        "camera_recall": 0.0,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "Still GlamorUs": {
+        "n_segments": 6,
+        "n_binary": 5,
+        "n_decided": 5,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "WelpItsKharissa": {
+        "n_segments": 4,
+        "n_binary": 4,
+        "n_decided": 4,
+        "n_held": 0,
+        "false_positive_rate": 0.0,
+        "camera_recall": null,
+        "coverage": 1.0,
+        "macro_f1": null,
+        "accuracy": null,
+        "loss": null,
+        "confusion_matrix": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "frame_geometry_reasons": {
+      "multiple_faces": 37,
+      "scored": 3382,
+      "geometry_missing": 139
+    },
+    "n_scored_frames": 3382,
+    "mean_estimated_roi_width_px": 261.1617386162034,
+    "small_roi_frames_below_80px": 0,
+    "note": "ROI widths describe estimated crops; they are not camera-aperture annotations"
+  }
+}
