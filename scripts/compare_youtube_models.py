@@ -87,6 +87,35 @@ def report(root, cases, model_names):
     return result
 
 
+def verify_resume(root, previous, current):
+    """Allow reporting/orchestration updates only when scoring remains identical."""
+    import ast
+    import subprocess
+    settings=lambda value:{key:item for key,item in value.items() if not key.startswith("git_")}
+    if settings(previous)!=settings(current):
+        raise ValueError("Resume requires the identical evaluation settings and models")
+    repository=Path(__file__).resolve().parent.parent
+    checked=[]
+    files=["pipeline/onnx_runtime.py","pipeline/aspect_views.py","pipeline/image_views.py",
+           "pipeline/youtube_timeline.py","pipeline/records.py","scripts/youtube_testset.py"]
+    for name in files:
+        before=subprocess.check_output(["git","show",f"{previous['git_commit']}:{name}"],cwd=repository)
+        if before!=(repository/name).read_bytes():
+            raise ValueError(f"Scoring source changed: {name}")
+        checked.append(name)
+    name="scripts/compare_youtube_models.py"
+    before=subprocess.check_output(["git","show",f"{previous['git_commit']}:{name}"],cwd=repository,text=True)
+    def scoring_nodes(source):
+        tree=ast.parse(source)
+        return [ast.dump(node,include_attributes=False) for node in tree.body
+                if not (isinstance(node,ast.FunctionDef) and node.name in {"main","verify_resume"})]
+    if scoring_nodes(before)!=scoring_nodes(Path(__file__).read_text()):
+        raise ValueError("Comparison logic changed")
+    write_json(root/f"resume-{datetime.now(timezone.utc):%Y%m%dT%H%M%S%fZ}.json",
+        dict(previous_config=previous,current_execution=current,identical_scoring_files=checked,
+             comparison_scoring_ast_identical=True,previous_status=json.loads((root/"status.json").read_text())))
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--set",required=True)
@@ -113,8 +142,9 @@ def main():
     if (root/"config.json").exists():
         previous=json.loads((root/"config.json").read_text())
         if previous!=identity:
-            raise ValueError("Resume requires the identical test set, models and source")
-    write_json(root/"config.json",identity)
+            verify_resume(root,previous,identity)
+    else:
+        write_json(root/"config.json",identity)
     write_json(root/"status.json",dict(state="running",started_at=datetime.now(timezone.utc).isoformat()))
     selected=data["cases"][:args.limit] if args.limit else data["cases"]
     completed=[]
