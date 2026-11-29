@@ -4,7 +4,10 @@
 
 기존 작업 폴더에 있던 youtube-v1 세트를 복사했다.
 원래 작업 폴더의 파일은 변경하지 않았다.
-세트는 19개 영상의 82개 구간으로 구성된다.
+현재 초안은 19개 영상의 90개 구간으로 구성된다.
+이 초안은 기존 결과의 82개 구간과 시간이 다르다.
+이번 비교에는 comparison-20261129.json으로 고정한 사본을 사용한다.
+기존 결과와 새 비교의 구간 수를 합치지 않는다.
 모든 정답은 pending_human_review다.
 이 상태의 성능은 잠정값이다.
 사람이 확인한 구간만의 결과도 별도로 기록한다.
@@ -43,7 +46,7 @@ ONNX의 변환 전후 출력을 검증 사진 5장에서 확인한 모델만 사
 
 ```bash
 python -m scripts.compare_youtube_models \
-  --set youtube_test/v1.json \
+  --set youtube_test/comparison-20261129.json \
   --bundles ~/.local/share/ai-glasses-models/mobilenet-crop-s44 \
     ~/.local/share/ai-glasses-models/mobileclip-finetune-s42 \
     ~/.local/share/ai-glasses-models/matched-global-s44 \
