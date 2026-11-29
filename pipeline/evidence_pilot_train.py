@@ -40,7 +40,7 @@ def teacher_cache(config,inputs):
     identity=dict(metadata_sha256=sha256(Path(config['view_cache'])/'metadata.json'),
                   parts_metadata_sha256=sha256(Path(config['part_cache'])/'metadata.json'),
                   weights_sha256=sha256(Path(config['teacher_dir'])/'model.safetensors'),
-                  revision=config['teacher_revision'],input_sizes=[224,112],grid=4)
+                  revision=config['teacher_revision'],input_sizes=[224,112],grid=4,feature_dtype='float32')
     if path.exists():
         saved=torch.load(path,map_location='cpu',weights_only=True)
         if saved['identity']!=identity:raise ValueError('Teacher cache mismatch')
@@ -48,17 +48,16 @@ def teacher_cache(config,inputs):
     from transformers import AutoModel
     teacher=AutoModel.from_pretrained(config['teacher_dir'],local_files_only=True,attn_implementation='eager').cuda().eval()
     teacher.requires_grad_(False)
-    count=len(inputs['global']);tokens=torch.empty((count,4,16,384),dtype=torch.float16)
+    count=len(inputs['global']);tokens=torch.empty((count,4,16,384),dtype=torch.float32)
     def encode(images):
         sequence=teacher(normalize(images)).last_hidden_state[:,1:]
         side=int(sequence.shape[1]**.5)
         return F.adaptive_avg_pool2d(sequence.transpose(1,2).reshape(len(images),384,side,side),(4,4)).flatten(2).transpose(1,2)
     for begin in range(0,count,64):
         end=min(begin+64,count);n=end-begin
-        with torch.autocast('cuda',dtype=torch.float16):
-            first=encode(inputs['global'][begin:end])[:,None]
-            local=encode(inputs['parts'][begin:end].reshape(n*3,3,112,112)).reshape(n,3,16,384)
-        tokens[begin:end]=torch.cat([first,local],dim=1).cpu().half()
+        first=encode(inputs['global'][begin:end])[:,None]
+        local=encode(inputs['parts'][begin:end].reshape(n*3,3,112,112)).reshape(n,3,16,384)
+        tokens[begin:end]=torch.cat([first,local],dim=1).cpu().float()
         if begin%1024==0:print(f'teacher cache {end}/{count}',flush=True)
     parameters=sum(v.numel() for v in teacher.parameters())
     torch.save(dict(tokens=tokens,identity=identity,teacher_parameters=parameters),path)
@@ -69,11 +68,10 @@ def teacher_cache(config,inputs):
 @torch.no_grad()
 def student_cache(network,inputs,batch_size):
     network.eval()
-    result=torch.empty((len(inputs['global']),4,16,576),device='cuda',dtype=torch.float16)
+    result=torch.empty((len(inputs['global']),4,16,576),device='cuda',dtype=torch.float32)
     for begin in range(0,len(result),batch_size):
         ids=slice(begin,begin+batch_size)
-        with torch.autocast('cuda',dtype=torch.float16):
-            result[ids]=network.tokens(inputs['global'][ids],inputs['parts'][ids]).half()
+        result[ids]=network.tokens(inputs['global'][ids],inputs['parts'][ids]).float()
     return result
 
 
@@ -93,8 +91,7 @@ def batch_logits(network,inputs,ids,cached=None,training=False):
 def evaluate(network,inputs,labels,ids,cached,batch_size):
     network.eval();logits=[]
     for batch in ids.split(batch_size):
-        with torch.autocast('cuda',dtype=torch.float16,enabled=cached is None):
-            logits.append(batch_logits(network,inputs,batch,cached).float())
+        logits.append(batch_logits(network,inputs,batch,cached).float())
     logits=torch.cat(logits);prob=logits.softmax(1)[:,1];pred=(prob>=.5).long()
     return metrics(labels[ids].tolist(),pred.tolist(),F.cross_entropy(logits,labels[ids]).item()),prob.tolist(),pred.tolist()
 
