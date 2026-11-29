@@ -50,6 +50,7 @@ class Recorder:
         result = aggregate(self.records, self.manifest["threshold"])
         write_json(self.output / "summary.json", dict(domains=result,
             model_sha256=self.manifest["model_sha256"], model=self.manifest.get("display_name", self.manifest["mode"]),
+            geometry_policy=self.manifest.get("geometry_policy","stretch"),
             images_saved=False, jetson_validation="pending",
             timing_scope="read call plus preprocessing/inference; excludes sensor exposure and upstream buffers"))
         return result
