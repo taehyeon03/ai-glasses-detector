@@ -1,0 +1,7 @@
+{
+  "condition": "imagenet_frozen_mil",
+  "parameters": 1223459,
+  "trainable_parameters": 74883,
+  "teacher_inference_required": false,
+  "supervision": "image classes only; class-associated patch scores, not lens ground truth"
+}
