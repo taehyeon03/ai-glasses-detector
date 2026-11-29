@@ -1,36 +1,90 @@
-# AI Glasses Detector
+# 카메라 안경 구분 실험
 
-## 현재 실험 기준 (2026-11-27)
+일반 안경과 카메라가 있는 안경을 구분합니다.
+최종 실행 장치는 Jetson Nano 4GB입니다.
+카메라가 있다고 판단한 경우에는 **카메라 안경 의심**을 출력합니다.
 
-현재 과업은 카메라가 있는 안경과 일반 안경의 이진 분류다.
-데이터는 [Hugging Face](https://huggingface.co/datasets/KTH03/camera-glasses-research-20261127)에 있다.
-학습에는 7,000장을 사용한다.
-검증에는 1,500장을 사용한다.
-최종 테스트에는 1,500장을 사용한다.
-제품은 여러 분할에 등장한다.
-현재 데이터에는 안경을 쓰지 않은 클래스가 없다.
-현재 데이터에는 카메라가 없는 스마트 안경도 없다.
+## 먼저 볼 문서
 
-[AGENTS.md](AGENTS.md)는 모든 실험에 적용된다.
-[실험 규약](docs/experiment-protocol.md)은 공통 로그 형식을 설명한다.
-공통 파이프라인은 `python -m pipeline.probe --config CONFIG.json --run runs/UNIQUE_ID`로 실행한다.
-환경은 `requirements-research.txt`를 참고해서 PC에 마련한다.
-실험 설정과 해석은 각 실험 브랜치에 기록한다.
-이미지와 체크포인트는 Git에 포함하지 않는다.
-실제 Jetson Nano 4GB에서의 검증은 아직 필요하다.
-카메라 안경 실물 없이 공개 영상으로 시험하는 방법은 [YouTube 테스트 세트](youtube_test/README.md)에 있다.
+- [실험 목록](experiments/README.md)에서 비교 목적과 결과를 확인합니다.
+- [카메라 시험 안내](docs/guides/camera_testing.md)에 노트북에서 실행하는 방법이 있습니다.
+- [영상 시험 안내](data_manifests/video/README.md)에 유튜브 구간을 평가하는 방법이 있습니다.
+- [실험 규약](docs/guides/experiment_protocol.md)은 모든 실험에 적용됩니다.
+- [폴더와 이름을 정하는 기준](docs/guides/repository_structure.md)을 따라 새 코드를 추가합니다.
 
-아래 내용과 기존 요구계획서는 초기 계획을 보존한 기록이다.
-현재 실험의 클래스와 데이터 기준은 위 설명을 따른다.
+## 폴더 구조
 
-시험장 입구에서 Jetson Nano 4GB + CSI 카메라(IMX219)로 입실자의 안경 착용 상태를 실시간 분류하는 임베디드 비전 시스템.
+```text
+camera_glasses/        재사용하는 Python 코드
+  annotation/         사람이 확인한 위치를 기록하고 검사
+  data/               데이터를 읽고 입력 영역을 변환
+  evaluation/         부위의 중요도와 영상에서의 판정을 평가
+  experiments/        지표와 실행 조건을 기록
+  inference/          ONNX 모델로 추론
+  models/             전역 특징과 부위 특징을 결합하는 모델
+  training/           비교 조건에 따라 모델을 학습
+configs/experiments/  실험별 설정
+experiments/          실험 설명과 공개할 결과
+  mobilenet_inputs/   전체 사진과 안경 영역을 비교
+  global_local_features/ 전역 특징과 부위 특징을 비교
+  video_baselines/    기존 모델을 공개 영상에서 비교
+  aspect_ratio/       영상의 가로세로 비율을 보존하는 효과를 비교
+  teacher_student/   DINOv2 교사와 경량 학생을 비교
+  template.md         새 실험의 설명을 작성할 양식
+requirements/         용도별 Python 의존성
+data_manifests/      평가 자료의 출처와 구간 목록
+docs/               실행 안내와 연구 근거 및 과거 기록
+tools/              사람이 직접 실행하는 명령
+tests/              기존 동작을 검증하는 테스트
+```
 
-- 클래스: 없음 / 일반 안경 / AI(스마트) 안경
-- 추론: PC 학습 → ONNX → TensorRT FP16 (JetPack 4.6)
-- 출력: 개발 중 웹 스트림(SSH), 최종 USB 스피커 음성 안내
+## 실행
 
-요구계획서: [docs/requirements.md](docs/requirements.md)
+저장소의 최상위 폴더에서 명령을 실행합니다.
+노트북에서 카메라를 열려면 아래 명령을 사용합니다.
+기존 실행 환경과 모델 묶음이 설치되어 있어야 합니다.
+설치 방법은 [카메라 시험 안내](docs/guides/camera_testing.md)를 따릅니다.
 
-현재 학습 상태와 발표 반영 기준: [docs/training-status.md](docs/training-status.md)
+```bash
+bash tools/preview_camera.sh --geometry-policy letterbox
+bash tools/review_videos.sh
+```
 
-> 판정은 감독관 보조용이다. 크롤링 이미지·얼굴 데이터는 이 저장소에 올리지 않는다.
+PC에서 교사와 학생을 비교하려면 다음 명령을 사용합니다.
+설정에 있는 데이터와 교사 모델의 비공개 경로를 먼저 확인합니다.
+
+```bash
+python -m pip install -r requirements/teacher_student.txt
+python -m camera_glasses.training.teacher_student \
+  --config configs/experiments/teacher_student_comparison.json \
+  --runs /mnt/data/camera-glasses-runs/teacher-student-new-run
+python -m tools.experiments.validate_run /path/to/completed/run
+```
+
+각 실행은 새 폴더에 기록합니다.
+학습 환경은 Nano에 설치하지 않습니다.
+
+## 현재 확인한 범위
+
+학습 자료는 [Hugging Face 데이터셋](https://huggingface.co/datasets/KTH03/camera-glasses-research-20261127)입니다.
+학습에는 7,000장을 사용합니다.
+검증과 테스트에는 각각 1,500장을 사용합니다.
+이 분할에는 같은 제품이 함께 등장합니다.
+
+공개 영상에서 확인한 결과는 개발용 비교입니다.
+영상의 정답은 사람이 검수를 완료한 상태가 아닙니다.
+현재 가장 높은 macro-F1은 DINOv2를 사용한 부위 분류기의 91.11%입니다.
+이 수치는 모델들이 함께 판정한 이진 구간 72개에서 계산했습니다.
+자세한 비교와 한계는 [교사와 학생의 실험](experiments/teacher_student/README.md)에 있습니다.
+
+실제 카메라 안경을 착용한 시험은 아직 수행하지 않았습니다.
+Jetson Nano 4GB에서의 속도와 메모리도 아직 측정하지 않았습니다.
+
+## 기록을 보존하는 기준
+
+[AGENTS.md](AGENTS.md)에 공통 요구사항이 있습니다.
+실험마다 학습과 검증 및 테스트의 loss와 accuracy와 F1을 저장합니다.
+혼동행렬도 저장합니다.
+이미지와 체크포인트는 Git에 올리지 않습니다.
+기존 결과 파일의 실행 ID와 해시 및 당시 경로는 원래 값을 유지합니다.
+초기 계획은 [과거 요구사항](docs/archive/initial_requirements.md)에 보존합니다.

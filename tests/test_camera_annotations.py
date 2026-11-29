@@ -1,6 +1,6 @@
 import unittest
 
-from pipeline.camera_annotations import validate_annotation
+from camera_glasses.annotation.labels import validate_annotation
 
 
 class AnnotationTests(unittest.TestCase):

@@ -1,5 +1,5 @@
 import unittest
-from scripts.prepare_training_annotation_queue import select
+from tools.annotation.prepare_training_queue import select
 
 
 class QueueTests(unittest.TestCase):

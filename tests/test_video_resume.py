@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.compare_youtube_models import verify_resume
+from tools.evaluation.compare_video_models import verify_resume
 
 
 class ResumeTests(unittest.TestCase):
