@@ -9,6 +9,7 @@ from urllib.parse import parse_qs,urlparse
 from PIL import Image
 
 from pipeline.camera_annotations import latest,validate_annotation
+from pipeline.records import sha256
 
 HTML='''<!doctype html><meta charset="utf-8"><title>카메라 부위 확인</title>
 <style>body{font:16px system-ui;max-width:1300px;margin:24px auto;padding:0 16px}button,select,input{font:inherit;margin:4px;padding:6px}#view{overflow:auto;max-height:65vh;border:1px solid #aaa}canvas{touch-action:none}p{line-height:1.5}#status{white-space:pre-wrap}</style>
@@ -38,11 +39,17 @@ def main():
     parser.add_argument("--product-manifest",required=True)
     parser.add_argument("--output",required=True)
     parser.add_argument("--port",type=int,default=17882)
+    parser.add_argument("--split",choices=["train","validation"],default="validation")
     args=parser.parse_args()
     metadata=json.loads(Path(args.metadata).read_text())
-    candidates=[r for r in metadata["rows"] if r["split"]=="validation"]
-    selection=json.loads(Path(args.selection).read_text())["indices"]
+    candidates=[r for r in metadata["rows"] if r["split"]==args.split]
+    selected=json.loads(Path(args.selection).read_text())
+    if selected.get("split",args.split)!=args.split:raise ValueError("Annotation split mismatch")
+    if selected.get("metadata_sha256",sha256(args.metadata))!=sha256(args.metadata):raise ValueError("Metadata changed")
+    selection=selected["indices"]
     rows=[candidates[index] for index in selection]
+    if "sample_ids" in selected and selected["sample_ids"]!=[row["sample_id"] for row in rows]:
+        raise ValueError("Annotation queue identities changed")
     with Path(args.product_manifest).open() as stream:
         names={r["product_id"]:r["product_name"] for r in csv.DictReader(stream)}
     output=Path(args.output);output.parent.mkdir(parents=True,exist_ok=True)
@@ -62,7 +69,8 @@ def main():
                 if url.path=="/image":return self.reply(200,Path(row["path"]).read_bytes(),"image/png")
                 if url.path=="/api/item":
                     return self.reply(200,dict(total=len(rows),label=row["label"],sample_id=row["sample_id"],
-                        product_name=names[row["product_id"]],saved=latest(output).get(row["sample_id"])))
+                        product_name=args.split+" / "+names[row["product_id"]],split=args.split,
+                        saved=latest(output).get(row["sample_id"])))
             except (KeyError,ValueError,IndexError):pass
             self.reply(404,dict(error="Not found"))
         def do_POST(self):
