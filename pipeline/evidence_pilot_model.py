@@ -74,3 +74,25 @@ def feature_loss(student,teacher,valid):
     point=((1-(a*b).sum(-1))*mask).sum()/(mask.sum()*a.shape[2]).clamp_min(1)
     relations=((a@a.transpose(-1,-2)-b@b.transpose(-1,-2)).square().mean((-1,-2))*mask.squeeze(-1)).sum()/mask.sum().clamp_min(1)
     return point+.1*relations
+
+
+class TeacherForInference(nn.Module):
+    """The frozen teacher baseline is a PC comparator, not a Nano student."""
+    def __init__(self,config):
+        super().__init__()
+        from transformers import AutoModel
+        self.encoder=AutoModel.from_pretrained(config['teacher_dir'],local_files_only=True,attn_implementation='eager')
+        self.encoder.requires_grad_(False)
+        self.head=PartMIL(384)
+
+    def encode(self,images):
+        sequence=self.encoder(normalize(images)).last_hidden_state[:,1:]
+        side=int(sequence.shape[1]**.5)
+        grid=sequence.transpose(1,2).reshape(len(images),384,side,side)
+        return F.adaptive_avg_pool2d(grid,(4,4)).flatten(2).transpose(1,2)
+
+    def forward(self,global_image,parts,quality,valid):
+        batch=global_image.shape[0]
+        tokens=torch.cat([self.encode(global_image)[:,None],
+            self.encode(parts.reshape(batch*3,3,parts.shape[-2],parts.shape[-1])).reshape(batch,3,16,384)],dim=1)
+        return self.head(tokens,valid)

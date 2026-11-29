@@ -21,8 +21,13 @@ def main():
     run=Path(args.run);output=Path(args.output);output.mkdir(parents=True,exist_ok=False)
     saved=torch.load(run/"checkpoint.pt",map_location="cpu",weights_only=True)
     config=saved["config"]
-    network=create(config).eval()
-    network.load_state_dict(saved["model"])
+    if config["mode"]=="pilot_teacher_mil":
+        from pipeline.evidence_pilot_model import TeacherForInference
+        network=TeacherForInference(config).eval()
+        network.head.load_state_dict(saved["model"])
+    else:
+        network=create(config).eval()
+        network.load_state_dict(saved["model"])
     if config["mode"].startswith("mobileclip"):
         import mobileclip
         network.encoder=mobileclip.reparameterize_model(network.encoder.eval())
@@ -60,6 +65,9 @@ def main():
         class_order=["ordinary_glasses","camera_glasses"],source_checkpoint_sha256=sha256(run/"checkpoint.pt"),
         model_sha256=sha256(output/"model.onnx"),input_names=used,normalization="inside ONNX graph",
         geometry_policy="fixed YuNet estimates; missing geometry requires retry",opset=13,batch_size=1,
+        display_name=config.get("condition",config["mode"]),
+        annotation_supervision=config.get("annotation_supervision","see source run"),
+        teacher_baseline_only=config["mode"]=="pilot_teacher_mil",
         jetson_validation="pending"))
     write_json(output/"parity.json",dict(passed=True,cases=checks,scope="PC FP32; five validation cases; batch 1",
         jetson_validation="pending"))
