@@ -10,12 +10,17 @@ from PIL import Image
 
 from pipeline.image_views import geometry,local_views,matched_views
 from pipeline.records import sha256
+from pipeline.aspect_views import letterbox,views as aspect_views
 
 
 class Runtime:
-    def __init__(self,bundle):
+    def __init__(self,bundle,geometry_policy="stretch"):
         self.root=Path(bundle)
         self.metadata=json.loads((self.root/"manifest.json").read_text())
+        if geometry_policy not in {"stretch","letterbox"}:
+            raise ValueError("Unknown geometry policy")
+        self.geometry_policy=geometry_policy
+        self.metadata=dict(self.metadata,geometry_policy=geometry_policy)
         options=ort.SessionOptions();options.intra_op_num_threads=4
         if sha256(self.root/"model.onnx") != self.metadata["model_sha256"]:
             raise ValueError("Model checksum does not match the bundle manifest")
@@ -28,7 +33,10 @@ class Runtime:
         start=perf_counter()
         original=Image.fromarray(rgb)
         size=self.metadata["image_size"]
-        small=np.asarray(original.resize((size,size),Image.Resampling.BILINEAR))
+        if self.geometry_policy=="letterbox":
+            small,transform=letterbox(original,size)
+        else:
+            small=np.asarray(original.resize((size,size),Image.Resampling.BILINEAR))
         self.detector.setScoreThreshold(.6)
         _,faces=self.detector.detect(cv2.cvtColor(small,cv2.COLOR_RGB2BGR))
         if faces is None:
@@ -39,11 +47,18 @@ class Runtime:
         info=geometry(max(faces,key=lambda v:v[2]*v[3]),size) if faces is not None else None
         if info is None:
             return dict(camera_probability=None,reason="geometry_missing",pipeline_ms=(perf_counter()-start)*1000)
-        view=matched_views(original,info,size)["roi_crop"]
-        values=dict(global_image=view.transpose(2,0,1)[None].copy())
-        if any(item.name!="global_image" for item in self.session.get_inputs()):
-            parts,quality,valid,_=local_views(original,info,size,self.metadata["local_size"])
-            values.update(parts=parts[None],quality=quality[None],valid=valid[None])
+        need_parts=any(item.name!="global_image" for item in self.session.get_inputs())
+        if self.geometry_policy=="letterbox":
+            values,box=aspect_views(original,info,transform,size,self.metadata["local_size"],need_parts)
+            if values is None:
+                return dict(camera_probability=None,reason="geometry_missing",pipeline_ms=(perf_counter()-start)*1000)
+        else:
+            view=matched_views(original,info,size)["roi_crop"]
+            values=dict(global_image=view.transpose(2,0,1)[None].copy())
+            if need_parts:
+                parts,quality,valid,_=local_views(original,info,size,self.metadata["local_size"])
+                values.update(parts=parts[None],quality=quality[None],valid=valid[None])
+            box=[int(v*(rgb.shape[1] if i%2==0 else rgb.shape[0])/size) for i,v in enumerate(info["roi"])]
         feed={item.name:values[item.name] for item in self.session.get_inputs()}
         ready=perf_counter()
         logits=self.session.run(None,feed)[0][0].astype(np.float64)
@@ -51,5 +66,4 @@ class Runtime:
         return dict(camera_probability=float(scores[1]),reason="scored",
             preprocessing_ms=(ready-start)*1000,inference_ms=(perf_counter()-ready)*1000,
             pipeline_ms=(perf_counter()-start)*1000,geometry_confidence=info["confidence"],
-            estimated_glasses_box=[int(v*(rgb.shape[1] if i%2==0 else rgb.shape[0])/size)
-                                   for i,v in enumerate(info["roi"])])
+            estimated_glasses_box=box)
