@@ -51,10 +51,11 @@ def main():
     parser.add_argument("--bundle", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--camera", type=int, default=0)
+    parser.add_argument("--geometry-policy", choices=["stretch","letterbox"], default="stretch")
     parser.add_argument("--check-camera", action="store_true", help="Read one frame and infer; save no image")
     parser.add_argument("--image", help="Check a saved image without opening a camera")
     args = parser.parse_args()
-    runtime = Runtime(args.bundle)
+    runtime = Runtime(args.bundle,geometry_policy=args.geometry_policy)
     if args.image or args.check_camera:
         if args.image:
             rgb = np.asarray(Image.open(args.image).convert("RGB"))
@@ -86,6 +87,7 @@ def main():
     frame.pack(fill="both", expand=True)
     ttk.Label(frame, text="카메라 안경 의심 여부를 확인합니다", font=("Noto Sans CJK KR", 19, "bold")).pack(anchor="w")
     ttk.Label(frame, text=runtime.metadata.get("display_name", runtime.metadata["mode"])).pack(anchor="w")
+    ttk.Label(frame, text="비율을 보존하는 전처리" if args.geometry_policy=="letterbox" else "기존 전처리").pack(anchor="w")
     ttk.Label(frame, text="한 사람의 정면 얼굴을 비추세요. 카메라는 시작 버튼을 눌러야 켜집니다. 사진은 저장하지 않습니다.").pack(anchor="w", pady=(4, 10))
     controls = ttk.Frame(frame)
     controls.pack(fill="x")
