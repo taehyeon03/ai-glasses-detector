@@ -23,7 +23,7 @@
 설정과 seed와 Git commit과 변경 여부와 데이터 revision을 저장한다.
 실행 환경과 실제 명령과 시작 시각과 종료 상태를 저장한다.
 실패한 실행도 삭제하지 않는다.
-완료 후 `python scripts/validate_run.py RUN_DIRECTORY`로 필수 기록을 검사한다.
+완료 후 `python -m tools.experiments.validate_run RUN_DIRECTORY`로 필수 기록을 검사한다.
 공개 저장소에는 얼굴 이미지와 입력 데이터와 체크포인트를 올리지 않는다.
 공개할 결과에는 수치와 그림의 종류와 비공개 산출물의 위치를 기록한다.
 
@@ -67,3 +67,8 @@ TensorRT 엔진은 대상 Nano에서 빌드한다.
 문장에는 하나의 아이디어만 담는다.
 명사를 연속해서 나열하지 않는다.
 영어에서는 생략할 수 있는 관계대명사도 명시한다.
+
+파일과 브랜치의 이름은 도구가 아니라 실험의 목적을 표현한다.
+새 실험은 `experiments/template.md`를 복사해서 설명한다.
+폴더는 `docs/guides/repository_structure.md`의 기준을 따른다.
+과거 결과의 실행 ID와 해시 및 실제 명령을 바꾸지 않는다.

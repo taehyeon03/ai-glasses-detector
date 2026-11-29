@@ -1,6 +1,0 @@
--r requirements-mobile.txt
-transformers==5.18.0
-huggingface-hub==1.33.0
-safetensors==0.8.0
-onnx==1.23.2
-onnxruntime==1.32.0
