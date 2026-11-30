@@ -78,7 +78,7 @@ def student_cache(network,inputs,batch_size):
 
 def batch_logits(network,inputs,ids,cached=None,training=False):
     if cached is not None:
-        head=network if isinstance(network,PartMIL) else network.head
+        head=getattr(network,'head',network)
         return head(cached[ids].float(),inputs['valid'][ids])
     images=inputs['global'][ids];parts=inputs['parts'][ids]
     if training:
@@ -123,10 +123,10 @@ def distill(network,inputs,teacher,train_ids,config,run):
     return step
 
 
-def train_condition(config,run,inputs,labels,splits,metadata,teacher,teacher_identity,teacher_parameters):
+def train_condition(config,run,inputs,labels,splits,metadata,teacher,teacher_identity,teacher_parameters,network_factory=None):
     seed=config['seed'];random.seed(seed);np.random.seed(seed);torch.manual_seed(seed);torch.cuda.manual_seed_all(seed)
     condition=config['condition'];teacher_mode=condition=='dinov2_frozen_mil'
-    network=(PartMIL(384) if teacher_mode else EvidenceStudent()).cuda()
+    network=(network_factory() if network_factory is not None else PartMIL(384) if teacher_mode else EvidenceStudent()).cuda()
     if not teacher_mode:network.distill_projection.requires_grad_(False)
     meta=provenance(config);meta.update(torch=torch.__version__,cuda=torch.version.cuda,device=torch.cuda.get_device_name(),teacher=teacher_identity)
     write_json(run/'provenance.json',meta)
