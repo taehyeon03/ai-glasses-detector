@@ -162,16 +162,51 @@ def occlusion_report(root, config):
     write_json(root/'occlusion-summary.json', result)
 
 
+def verify_continuation(root, previous, current, limit):
+    """Permit only orchestration changes when resuming an interrupted evaluation."""
+    import ast
+    keys = lambda value: {key:item for key,item in value.items() if key!='command' and not key.startswith('git_')}
+    if keys(previous) != keys(current):
+        raise ValueError('The models, dataset, precision, or evaluation environment changed')
+    command = previous['command']
+    old_limit = int(command[command.index('--limit')+1]) if '--limit' in command else None
+    if limit != old_limit:
+        raise ValueError('The case selection changed')
+    repository = Path(__file__).resolve().parents[2]
+    scoring_files = ['camera_glasses/models/part_prototypes.py','camera_glasses/training/mobilenet.py',
+                     'camera_glasses/data/aspect_ratio.py','camera_glasses/data/image_transforms.py',
+                     'camera_glasses/evaluation/region_occlusion.py','camera_glasses/evaluation/video.py',
+                     'camera_glasses/experiments/records.py','tools/evaluation/video_dataset.py',
+                     'tools/evaluation/compare_video_models.py']
+    for file in scoring_files:
+        original = subprocess.check_output(['git','show',f"{previous['git_commit']}:{file}"],cwd=repository)
+        if original != (repository/file).read_bytes():
+            raise ValueError(f'Scoring source changed: {file}')
+    file = 'tools/evaluation/explain_dino.py'
+    original = subprocess.check_output(['git','show',f"{previous['git_commit']}:{file}"],cwd=repository,text=True)
+    def scoring_nodes(source):
+        return [ast.dump(node,include_attributes=False) for node in ast.parse(source).body
+                if isinstance(node,(ast.Import,ast.ImportFrom,ast.ClassDef)) or
+                isinstance(node,ast.FunctionDef) and node.name in {'camera_values','influential_cell','occlusion_report'}]
+    if scoring_nodes(original) != scoring_nodes(Path(__file__).read_text()):
+        raise ValueError('The runtime, perturbations, or summary changed')
+    stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    write_json(root/f'resume-{stamp}.json',dict(previous=previous,current=current,
+        previous_status=json.loads((root/'status.json').read_text()),same_scoring_sources=scoring_files,
+        same_runtime_ast=True))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--config', required=True)
     parser.add_argument('--runs', required=True)
     parser.add_argument('--output', required=True)
     parser.add_argument('--limit', type=int)
+    parser.add_argument('--resume', action='store_true')
     args = parser.parse_args()
     config = json.loads(Path(args.config).read_text())
     root = Path(args.output)
-    root.mkdir(parents=True, exist_ok=False)
+    root.mkdir(parents=True, exist_ok=args.resume)
     cv2.setNumThreads(2)
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
@@ -179,7 +214,7 @@ def main():
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cuda.matmul.allow_tf32 = False
     data = load_set(config['video_set'])
-    write_json(root/'config.json', dict(config=config, command=sys.argv, **git_state(),
+    identity = dict(config=config, command=sys.argv, **git_state(),
         set_sha256=sha256(config['video_set']), precision='FP32; TF32 disabled',
         shared_geometry=True, labels_used_for_selection=False, python=sys.version, platform=platform.platform(),
         teacher_weights_sha256=sha256(Path(config['teacher_dir'])/'model.safetensors'),
@@ -187,7 +222,13 @@ def main():
         original_teacher_sha256=sha256(Path(config['source_teacher_run'])/'checkpoint.pt'),
         original_cnn_sha256=sha256(Path(config['source_cnn_run'])/'checkpoint.pt'),
         detector_sha256=sha256(Path(config['view_cache'])/'face_detection_yunet_2023mar.onnx'),
-        gpu=torch.cuda.get_device_name(), torch=torch.__version__))
+        gpu=torch.cuda.get_device_name(), torch=torch.__version__)
+    if (root/'config.json').exists():
+        if not args.resume:
+            raise ValueError('The evaluation output already exists')
+        verify_continuation(root,json.loads((root/'config.json').read_text()),identity,args.limit)
+    else:
+        write_json(root/'config.json',identity)
     (root/'pip-freeze.txt').write_text(subprocess.check_output([sys.executable,'-m','pip','freeze'],text=True))
     write_json(root/'status.json', dict(state='running', started_at=datetime.now(timezone.utc).isoformat()))
     completed = []
@@ -203,7 +244,21 @@ def main():
                     if parse_time(segment['start']) <= timestamp < parse_time(segment['end'])), 'unknown')
                 yield timestamp, rgb
         video.stream_frames = keyed_frames
+        if args.resume and (root/'occlusion-frames.jsonl').exists():
+            rows_path=root/'occlusion-frames.jsonl'
+            old_rows=rows_path.read_text().splitlines()
+            completed_ids={case['id'] for case in data['cases'] if (root/f"{case['id']}.json").exists()}
+            stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+            rows_path.rename(root/f'occlusion-before-resume-{stamp}.jsonl')
+            with rows_path.open('w') as stream:
+                for line in old_rows:
+                    if json.loads(line)['case_id'] in completed_ids:
+                        stream.write(line+'\n')
         for case in data['cases'][:args.limit] if args.limit else data['cases']:
+            saved=root/f"{case['id']}.json"
+            if args.resume and saved.exists():
+                completed.append(json.loads(saved.read_text()))
+                continue
             runtime.current_case = case['id']
             runtime.current_segments = case['segments']
             record = run_test('shared-frozen-DINOv2', case['url'], ', '.join(timeline(case)),
