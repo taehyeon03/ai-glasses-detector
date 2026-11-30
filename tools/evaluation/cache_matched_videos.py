@@ -101,8 +101,9 @@ def main():
                         row.update(reason='scored',roi=roi,boxes=boxes,unique_areas=audit['unique_areas'])
                     for review_index,(segment_index,moment) in enumerate(selected):
                         if segment_index==index and review_index not in reviewed and timestamp>=moment:
-                            sample_id=hashlib.sha256(frame_key.encode()).hexdigest()[:24]
-                            path=root/'review'/f'{sample_id}.png';image.save(path)
+                            sample_id=hashlib.sha256((frame_key+row['rgb_sha256']).encode()).hexdigest()[:24]
+                            path=root/'review'/f'{sample_id}.png'
+                            if not path.exists():image.save(path)
                             case_reviews.append(dict(sample_id=sample_id,product_id=case['id'],split='validation',path=str(path),
                                 label=int(segment['label']=='camera_glasses'),source_url=case['url']+'&t='+str(int(timestamp)),
                                 time=timestamp,case_id=case['id'],segment_index=index,geometry=info,rgb_sha256=row['rgb_sha256']))
