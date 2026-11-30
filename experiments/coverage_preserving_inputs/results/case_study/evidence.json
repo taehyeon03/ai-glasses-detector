@@ -1,0 +1,719 @@
+{
+  "n_frames": 20,
+  "n_identical_inputs": 16,
+  "positive_and_identical_by_seed": {
+    "42": 15,
+    "43": 15,
+    "44": 15,
+    "45": 15,
+    "46": 15
+  },
+  "rows": [
+    {
+      "sample_id": "c53c45d860d6b789108188b7",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 94.5,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.6888533234596252,
+          "after": 0.6888533234596252,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.6833989024162292,
+          "after": 0.6833989024162292,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.6898104548454285,
+          "after": 0.6898104548454285,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.6861718893051147,
+          "after": 0.6861718893051147,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.6794266104698181,
+          "after": 0.6794266104698181,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "65793fa56f2e4553018d2578",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 209.5,
+      "bridge_input_identical": false,
+      "probabilities": {
+        "42": {
+          "before": 0.5851472020149231,
+          "after": 0.5669351816177368,
+          "absolute_difference": 0.01821202039718628
+        },
+        "43": {
+          "before": 0.5793256163597107,
+          "after": 0.5648190379142761,
+          "absolute_difference": 0.01450657844543457
+        },
+        "44": {
+          "before": 0.5816155672073364,
+          "after": 0.5613611340522766,
+          "absolute_difference": 0.020254433155059814
+        },
+        "45": {
+          "before": 0.5789756178855896,
+          "after": 0.5621582269668579,
+          "absolute_difference": 0.01681739091873169
+        },
+        "46": {
+          "before": 0.5784242153167725,
+          "after": 0.5613919496536255,
+          "absolute_difference": 0.017032265663146973
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "5ce6e42ebb19867f6c98b801",
+      "case_id": "oakley-meta-hstn-review",
+      "time": 29.5,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.5870959758758545,
+          "after": 0.5870959758758545,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.589058518409729,
+          "after": 0.589058518409729,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.5827555656433105,
+          "after": 0.5827555656433105,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.5874289870262146,
+          "after": 0.5874289870262146,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.5800490379333496,
+          "after": 0.5800490379333496,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "f402a2cd4c1bf3e5e23d0da1",
+      "case_id": "oakley-meta-hstn-review",
+      "time": 257.0,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.7368772029876709,
+          "after": 0.7368772029876709,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.7307372093200684,
+          "after": 0.7307372093200684,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.7279047966003418,
+          "after": 0.7279047966003418,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.730288028717041,
+          "after": 0.730288028717041,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.7184157371520996,
+          "after": 0.7184157371520996,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "e1655e584debaae3e6b9fbad",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 50.0,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.7629594802856445,
+          "after": 0.7629594802856445,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.7637851238250732,
+          "after": 0.7637851238250732,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.7582770586013794,
+          "after": 0.7582770586013794,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.7538313865661621,
+          "after": 0.7538313865661621,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.7480443716049194,
+          "after": 0.7480443716049194,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "0c4507a7a6da02e9ac44239c",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 230.0,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.5828946232795715,
+          "after": 0.5828946232795715,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.5755867958068848,
+          "after": 0.5755867958068848,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.5827924013137817,
+          "after": 0.5827924013137817,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.5663827657699585,
+          "after": 0.5663827657699585,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.5606467723846436,
+          "after": 0.5606467723846436,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "8c37d548c979b949d744e707",
+      "case_id": "rayban-meta-2yr",
+      "time": 80.0,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.9031140208244324,
+          "after": 0.9031140208244324,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.9011532664299011,
+          "after": 0.9011532664299011,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.9058224558830261,
+          "after": 0.9058224558830261,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.9011065363883972,
+          "after": 0.9011065363883972,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.9004256129264832,
+          "after": 0.9004256129264832,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "fbf454a97d877cce0d275ec3",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 58.0,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.7500370740890503,
+          "after": 0.7500370740890503,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.7507790327072144,
+          "after": 0.7507790327072144,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.7533833384513855,
+          "after": 0.7533833384513855,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.7444005608558655,
+          "after": 0.7444005608558655,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.7493463158607483,
+          "after": 0.7493463158607483,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "fe456a8a42dd0f061c7f31a9",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 266.5,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.7820830345153809,
+          "after": 0.7820830345153809,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.7810240983963013,
+          "after": 0.7810240983963013,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.7815391421318054,
+          "after": 0.7815391421318054,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.7719273567199707,
+          "after": 0.7719273567199707,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.7800727486610413,
+          "after": 0.7800727486610413,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "b18308320bd00583893ddb30",
+      "case_id": "rayban-meta-6mo",
+      "time": 147.0,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.6141417622566223,
+          "after": 0.6141417622566223,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.612440824508667,
+          "after": 0.612440824508667,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.6103124618530273,
+          "after": 0.6103124618530273,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.6061829924583435,
+          "after": 0.6061829924583435,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.602332592010498,
+          "after": 0.602332592010498,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "ae9f9e85de38a7b532802a1a",
+      "case_id": "rayban-meta-gen2-week",
+      "time": 86.0,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.8756218552589417,
+          "after": 0.8756218552589417,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.8701295852661133,
+          "after": 0.8701295852661133,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.8748824000358582,
+          "after": 0.8748824000358582,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.8685457706451416,
+          "after": 0.8685457706451416,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.8692060708999634,
+          "after": 0.8692060708999634,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "bc6f436321ca91f28e096fc5",
+      "case_id": "rayban-meta-gen2-week",
+      "time": 106.0,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.842284083366394,
+          "after": 0.842284083366394,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.8392641544342041,
+          "after": 0.8392641544342041,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.8451701402664185,
+          "after": 0.8451701402664185,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.8398148417472839,
+          "after": 0.8398148417472839,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.8367456793785095,
+          "after": 0.8367456793785095,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "11c3a459bc79fb96880e6336",
+      "case_id": "oakley-meta-vanguard",
+      "time": 239.5,
+      "bridge_input_identical": false,
+      "probabilities": {
+        "42": {
+          "before": 0.3123881220817566,
+          "after": 0.442116379737854,
+          "absolute_difference": 0.1297282576560974
+        },
+        "43": {
+          "before": 0.3314075171947479,
+          "after": 0.46003279089927673,
+          "absolute_difference": 0.1286252737045288
+        },
+        "44": {
+          "before": 0.315009742975235,
+          "after": 0.44243472814559937,
+          "absolute_difference": 0.12742498517036438
+        },
+        "45": {
+          "before": 0.31145837903022766,
+          "after": 0.438737690448761,
+          "absolute_difference": 0.12727931141853333
+        },
+        "46": {
+          "before": 0.3233591914176941,
+          "after": 0.44751042127609253,
+          "absolute_difference": 0.12415122985839844
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "df1b5e05b160f63e834a60c3",
+      "case_id": "oakley-meta-vanguard",
+      "time": 244.0,
+      "bridge_input_identical": false,
+      "probabilities": {
+        "42": {
+          "before": 0.728033721446991,
+          "after": 0.7253948450088501,
+          "absolute_difference": 0.002638876438140869
+        },
+        "43": {
+          "before": 0.7224518656730652,
+          "after": 0.7216711640357971,
+          "absolute_difference": 0.0007807016372680664
+        },
+        "44": {
+          "before": 0.7268200516700745,
+          "after": 0.7195401787757874,
+          "absolute_difference": 0.007279872894287109
+        },
+        "45": {
+          "before": 0.7251235842704773,
+          "after": 0.7221735715866089,
+          "absolute_difference": 0.002950012683868408
+        },
+        "46": {
+          "before": 0.7249236106872559,
+          "after": 0.7211158275604248,
+          "absolute_difference": 0.0038077831268310547
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "a0ee3653fda3081f46ab821b",
+      "case_id": "rayban-meta-gen2-6mo",
+      "time": 82.5,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.7487582564353943,
+          "after": 0.7487582564353943,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.7431694269180298,
+          "after": 0.7431694269180298,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.7408017516136169,
+          "after": 0.7408017516136169,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.7380802035331726,
+          "after": 0.7380802035331726,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.7387740015983582,
+          "after": 0.7387740015983582,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "5ccb3046fafb441786283196",
+      "case_id": "solos-airgo-vision",
+      "time": 73.0,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.18338623642921448,
+          "after": 0.18338623642921448,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.1883178949356079,
+          "after": 0.1883178949356079,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.18405836820602417,
+          "after": 0.18405836820602417,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.18370996415615082,
+          "after": 0.18370996415615082,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.18310391902923584,
+          "after": 0.18310391902923584,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "7ee93276c2abcfe5f1499030",
+      "case_id": "solos-airgo-vision",
+      "time": 239.5,
+      "bridge_input_identical": false,
+      "probabilities": {
+        "42": {
+          "before": 0.2842189073562622,
+          "after": 0.277915358543396,
+          "absolute_difference": 0.006303548812866211
+        },
+        "43": {
+          "before": 0.2776835262775421,
+          "after": 0.2774369418621063,
+          "absolute_difference": 0.000246584415435791
+        },
+        "44": {
+          "before": 0.28988564014434814,
+          "after": 0.2785825729370117,
+          "absolute_difference": 0.011303067207336426
+        },
+        "45": {
+          "before": 0.27091309428215027,
+          "after": 0.268488347530365,
+          "absolute_difference": 0.0024247467517852783
+        },
+        "46": {
+          "before": 0.25893455743789673,
+          "after": 0.2546634078025818,
+          "absolute_difference": 0.004271149635314941
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "e6e9fc14a9db0a1780044b6f",
+      "case_id": "rayban-meta-gen2-nyc",
+      "time": 72.5,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.7539459466934204,
+          "after": 0.7539459466934204,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.762145459651947,
+          "after": 0.762145459651947,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.7546790242195129,
+          "after": 0.7546790242195129,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.7505742311477661,
+          "after": 0.7505742311477661,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.7501364350318909,
+          "after": 0.7501364350318909,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "9d8962dd827322a51078a70f",
+      "case_id": "rayban-meta-gen2-nyc",
+      "time": 259.5,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.5949181914329529,
+          "after": 0.5949181914329529,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.6003686785697937,
+          "after": 0.6003686785697937,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.6039083003997803,
+          "after": 0.6039083003997803,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.5952247381210327,
+          "after": 0.5952247381210327,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.5779544115066528,
+          "after": 0.5779544115066528,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    },
+    {
+      "sample_id": "a6e45a13e061a7a3d7158654",
+      "case_id": "meta-rayban-display-6mo",
+      "time": 47.5,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.842677116394043,
+          "after": 0.842677116394043,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.8415173292160034,
+          "after": 0.8415173292160034,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.842607855796814,
+          "after": 0.842607855796814,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.8387123346328735,
+          "after": 0.8387123346328735,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.8417139649391174,
+          "after": 0.8417139649391174,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "all visible user-marked review frames"
+    }
+  ],
+  "no_annotations_modified": true,
+  "reference_confirmed_user_records": 0,
+  "scope": "Pixel equality and model scores under fixed detector geometry",
+  "git_commit": "ae0105994ade514ca839d399adf9a8309e417b1b",
+  "git_branch": "",
+  "git_dirty": false
+}

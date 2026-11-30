@@ -13,6 +13,8 @@
 | [dino_input_regions](dino_input_regions/README.md) | DINOv2가 높은 이유를 입력 영역과 가림 검사로 설명할 수 있는가? | [영역 비교](../configs/experiments/dino_input_regions.json) |
 
 | [region_proof_controls](region_proof_controls/README.md) | 부위 위치의 효과를 통제해도 유지되는가? 분류기의 편차를 줄일 수 있는가? | [위치 대조](../configs/experiments/region_proof_controls.json), [추가 실험](../configs/experiments/region_stable_heads.json) |
+| [coverage_preserving_inputs](coverage_preserving_inputs/README.md) | 전체 입력을 추가하면 빠진 부품을 보완하는가? 중앙을 제거한 영향은 무엇인가? | [첫 비교](../configs/experiments/coverage_preserving_inputs.json), [후속 대조](../configs/experiments/coverage_preserving_followup.json) |
+
 
 ## 결과를 읽는 방법
 
