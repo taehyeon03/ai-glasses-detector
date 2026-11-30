@@ -3,6 +3,8 @@ import argparse
 import hashlib
 import json
 import math
+import platform
+import sys
 from pathlib import Path
 
 import cv2
@@ -119,6 +121,8 @@ def main():
         if hashlib.sha256(np.asarray(image).tobytes()).hexdigest()!=meta['rgb_sha256']:raise ValueError('Reviewed image changed')
         _,transform=letterbox(image,224)
         layouts,valid,_,boxes=crop_layouts(image,meta['geometry'],transform,sid)
+        if not valid.sum():
+            skipped.append(dict(sample_id=sid,reason='no valid local input; global fallback excluded from this assay'));continue
         parts=layouts['anatomical'];valid_t=torch.from_numpy(valid[None]).cuda()
         base_local=teacher.encode(torch.from_numpy(parts).cuda()).reshape(1,3,16,384)
         base_tokens=torch.cat([torch.zeros((1,1,16,384),device='cuda'),base_local],1)
@@ -155,6 +159,10 @@ def main():
                     lower_effect=min(e['excess_drop'] for e in effects),upper_effect=max(e['excess_drop'] for e in effects)))
     write_json(output/'effects.json',dict(rows=rows,skipped=skipped,annotation_snapshot_sha256=hashlib.sha256(snapshot).hexdigest()))
     write_json(output/'summary.json',dict(conditional_bounds=summarize(rows,config['seeds']),
+        reference_urls=['https://www.ray-ban.com/global/c/frequently-asked-questions-ray-ban-meta-smart-glasses'],
+        protocol_role='post-hoc development analysis; no independent confirmatory test',
+        command=sys.argv,python=platform.python_version(),torch_version=torch.__version__,
+        config_sha256=sha256(args.config),
         n_user_records=len(annotations),n_reference_confirmed=sum(a['status']=='confirmed' for a in annotations.values()),
         no_annotations_relabelled=True,actual_lens_identity_verified=False,
         interpretation='Conditional partial identification; not verified camera ground truth.',**git_state()))
