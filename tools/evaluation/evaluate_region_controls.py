@@ -12,6 +12,7 @@ from camera_glasses.data.matched_regions import LAYOUTS
 from camera_glasses.evaluation.video import summarize_segment,parse_time,git_state
 from camera_glasses.experiments.records import sha256,write_json
 from camera_glasses.models.part_prototypes import PartMIL
+from camera_glasses.models.stable_region_heads import create_head
 from camera_glasses.training.input_regions import now
 from tools.evaluation.compare_video_models import report
 from tools.evaluation.video_dataset import load_set
@@ -56,9 +57,44 @@ def controlled_evidence(models,seeds,repeats=2000,minimum_effect=.03,required_po
         actual_lens_claim='not evaluated; independent confirmed aperture annotations required')
 
 
+def head_evidence(models,config):
+    from tools.reporting.input_regions import common_segments
+    seeds=config['seeds'];kinds=['max_prototype']+config['new_head_kinds']
+    names=[f'{layout}__{kind}-s{seed}' for layout in config['layouts'] for kind in kinds for seed in seeds]
+    matched=common_segments(models,names)
+    cases=sorted({s['case_id'] for s in matched[names[0]]});positions={case:i for i,case in enumerate(cases)}
+    matrices=np.zeros((len(names),len(cases),2,2),np.int64)
+    for m,name in enumerate(names):
+        for row in matched[name]:
+            matrices[m,positions[row['case_id']],int(row['label']=='camera_glasses'),int(row['prediction']=='camera_glasses')]+=1
+    observed=macro_f1(matrices.sum(1)).reshape(len(config['layouts']),len(kinds),len(seeds))
+    rng=np.random.default_rng(20261130);repeats=config['bootstrap_repeats']
+    counts=rng.multinomial(len(cases),np.full(len(cases),1/len(cases)),size=repeats)
+    boot=macro_f1(np.einsum('rv,mvij->rmij',counts,matrices)).reshape(repeats,len(config['layouts']),len(kinds),len(seeds))
+    draws=rng.integers(0,len(seeds),(repeats,len(seeds)))
+    crossed=np.take_along_axis(boot,np.broadcast_to(draws[:,None,None,:],boot.shape),axis=3).mean(3)
+    result=dict(conditions={},contrasts={},n_videos=len(cases),n_common_binary_segments=len(matched[names[0]]),
+                actual_lens_claim='not evaluated; confirmed aperture locations still required',
+                first_stage_evidence_sha256=config['first_stage_evidence_sha256'])
+    for i,layout in enumerate(config['layouts']):
+        result['conditions'][layout]={};result['contrasts'][layout]={}
+        for k,kind in enumerate(kinds):
+            values=observed[i,k]
+            result['conditions'][layout][kind]=dict(mean=float(values.mean()),std=float(values.std(ddof=1)),
+                by_seed={str(seed):float(value) for seed,value in zip(seeds,values)})
+            if k:
+                delta=crossed[:,i,k]-crossed[:,i,0]
+                result['contrasts'][layout][kind]=dict(mean_difference=float((values-observed[i,0]).mean()),
+                    video_and_seed_bootstrap_interval95=np.quantile(delta,[.025,.975]).tolist(),
+                    seed_std_difference=float(values.std(ddof=1)-observed[i,0].std(ddof=1)),
+                    n_positive_seeds=int(np.count_nonzero(values>observed[i,0])))
+    return result
+
+
 @torch.no_grad()
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--config',required=True);parser.add_argument('--runs',required=True);parser.add_argument('--output',required=True)
+    parser.add_argument('--head-comparison',action='store_true')
     args=parser.parse_args();config=json.loads(Path(args.config).read_text());root=Path(args.output);root.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(4);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
     cache=Path(config['matched_video_cache']);status=json.loads((cache/'status.json').read_text())
@@ -70,11 +106,16 @@ def main():
     write_json(root/'status.json',dict(state='running',started_at=now()))
     try:
         heads={};checksums={}
+        kinds=['max_prototype']+config['new_head_kinds'] if args.head_comparison else ['max_prototype']
         for layout in config['layouts']:
-            for seed in config['seeds']:
-                name=f'{layout}-s{seed}';path=Path(args.runs)/name/'checkpoint.pt'
-                saved=torch.load(path,map_location='cpu',weights_only=True)
-                head=PartMIL(384).cuda().eval().requires_grad_(False);head.load_state_dict(saved['model']);heads[name]=head;checksums[name]=sha256(path)
+            for kind in kinds:
+                for seed in config['seeds']:
+                    name=f'{layout}__{kind}-s{seed}' if args.head_comparison else f'{layout}-s{seed}'
+                    if args.head_comparison and kind=='max_prototype':path=Path(config['baseline_runs'])/f'{layout}-s{seed}'/'checkpoint.pt'
+                    else:path=Path(args.runs)/name/'checkpoint.pt'
+                    saved=torch.load(path,map_location='cpu',weights_only=True)
+                    head=create_head(kind).cuda().eval().requires_grad_(False)
+                    head.load_state_dict(saved['model']);heads[name]=head;checksums[name]=sha256(path)
         write_json(root/'config.json',dict(config=config,command=sys.argv,**git_state(),head_sha256=checksums,
             cache_config_sha256=sha256(cache/'config.json'),feature_precision='FP32',selection='source validation only'))
         cases=load_set(config['video_set'])['cases'];completed=[];frame_scores=[];frame_index=[]
@@ -87,7 +128,7 @@ def main():
             global_value=torch.from_numpy(np.load(folder/'global.npy')).cuda()[:,None]
             valid=torch.from_numpy(np.load(folder/'valid.npy')).cuda();predictions={}
             for name,head in heads.items():
-                layout=name.rsplit('-s',1)[0];tokens=torch.cat([global_value,local[:,LAYOUTS.index(layout)]],1)
+                layout=name.rsplit('-s',1)[0].split('__',1)[0];tokens=torch.cat([global_value,local[:,LAYOUTS.index(layout)]],1)
                 probabilities=[]
                 for ids in torch.arange(len(local),device='cuda').split(256):
                     logits=head(tokens[ids],valid[ids])
@@ -115,7 +156,8 @@ def main():
             for i,frame in enumerate(meta['frames']):
                 frame_index.append({key:frame[key] for key in ['case_id','segment_index','t','label','reason','rgb_sha256']})
                 frame_scores.append([predictions[name][i] if predictions[name][i] is not None else -1. for name in heads])
-        evidence=controlled_evidence(json.loads((root/'report.json').read_text())['models'],config['seeds'],config['bootstrap_repeats'],config['minimum_effect'],config['required_positive_seeds'])
+        models=json.loads((root/'report.json').read_text())['models']
+        evidence=head_evidence(models,config) if args.head_comparison else controlled_evidence(models,config['seeds'],config['bootstrap_repeats'],config['minimum_effect'],config['required_positive_seeds'])
         write_json(root/'evidence.json',evidence)
         write_json(root/'structural-checks.json',dict(permutation_max_absolute_error=permutation_error,
             duplicated_view_max_absolute_error=duplication_error,n_frame_model_pairs=invariance_frames,
