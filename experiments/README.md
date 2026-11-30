@@ -12,6 +12,8 @@
 | [teacher_student](teacher_student/README.md) | DINOv2의 특징을 경량 학생에게 옮길 수 있는가? | [교사와 학생 비교](../configs/experiments/teacher_student_comparison.json) |
 | [dino_input_regions](dino_input_regions/README.md) | DINOv2가 높은 이유를 입력 영역과 가림 검사로 설명할 수 있는가? | [영역 비교](../configs/experiments/dino_input_regions.json) |
 
+| [region_proof_controls](region_proof_controls/README.md) | 부위 위치의 효과를 통제해도 유지되는가? 분류기의 편차를 줄일 수 있는가? | [위치 대조](../configs/experiments/region_proof_controls.json), [추가 실험](../configs/experiments/region_stable_heads.json) |
+
 ## 결과를 읽는 방법
 
 합성 사진의 테스트와 공개 영상의 평가는 구분합니다.
