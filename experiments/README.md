@@ -10,6 +10,7 @@
 | [video_baselines](video_baselines/README.md) | 기존 모델은 공개 영상에서도 구분하는가? | 실행 명령을 README에 기록 |
 | [aspect_ratio](aspect_ratio/README.md) | 영상의 비율을 보존하면 오분류가 줄어드는가? | 실행 명령을 README에 기록 |
 | [teacher_student](teacher_student/README.md) | DINOv2의 특징을 경량 학생에게 옮길 수 있는가? | [교사와 학생 비교](../configs/experiments/teacher_student_comparison.json) |
+| [dino_input_regions](dino_input_regions/README.md) | DINOv2가 높은 이유를 입력 영역과 가림 검사로 설명할 수 있는가? | [영역 비교](../configs/experiments/dino_input_regions.json) |
 
 ## 결과를 읽는 방법
 

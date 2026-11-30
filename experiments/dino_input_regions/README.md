@@ -85,3 +85,38 @@ PPT 41쪽의 제품별 분할 계획이 현재 충족된 상태로 설명하지 
 원본 영상과 얼굴 이미지는 Git에 저장하지 않는다.
 실제 착용 시험은 pending이다.
 Nano에서의 실행은 pending이다.
+
+## 실행 방법
+
+GPU가 있는 학습 환경에서 실행한다.
+영상 디코딩에는 ffmpeg가 필요하다.
+동일한 이름의 기존 결과 폴더에 덮어쓰지 않는다.
+
+```bash
+python -m pip install -r requirements/region_analysis.txt
+CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m camera_glasses.training.input_regions \
+  --config configs/experiments/dino_input_regions.json \
+  --runs /mnt/data/ai-glasses-research/runs/dino-input-regions-20261130
+CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m tools.evaluation.explain_dino \
+  --config configs/experiments/dino_input_regions.json \
+  --runs /mnt/data/ai-glasses-research/runs/dino-input-regions-20261130 \
+  --output /mnt/data/ai-glasses-research/runs/dino-region-video-20261130
+python -m tools.reporting.input_regions \
+  --source experiments/dino_input_regions/results/source \
+  --video experiments/dino_input_regions/results/video \
+  --output experiments/dino_input_regions/results
+```
+
+영상에서 사진 전체를 입력할 때는 가로세로 비율을 보존하고 여백을 채운다.
+안경 전체와 각 부위는 추정한 영역을 자른 뒤 정해진 크기로 변환한다.
+따라서 입력 영역의 효과에는 확대 비율의 차이도 포함된다.
+임의 가림은 프레임마다 10개 대조군의 점수를 평균한다.
+이 평균 점수를 구간의 시간 평균에 사용한다.
+10개의 독립 실험에서 구한 F1의 평균으로 설명하지 않는다.
+
+학습은 a2a4855의 코드로 실행했다.
+영상 평가는 a30ffaf의 코드로 시작했다.
+원래 모델을 불러오는 경로는 각 설정에 기록했다.
+영상은 아직 사람이 검수한 평가셋이 아니다.
+
+기준 PPT의 SHA-256은 `4715087fccf7c0facca22d35a313d237ec86571df84384b548c76c07f817e167`다.
