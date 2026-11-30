@@ -18,7 +18,7 @@ from PIL import Image
 from camera_glasses.data.aspect_ratio import letterbox, views
 from camera_glasses.data.image_transforms import geometry
 from camera_glasses.evaluation.region_occlusion import alter_patch, control_cells, clustered_effect
-from camera_glasses.evaluation.video import run_test, summarize_segment, git_state
+from camera_glasses.evaluation.video import run_test, summarize_segment, git_state, parse_time
 from camera_glasses.experiments.records import append_jsonl, sha256, write_json
 from camera_glasses.models.part_prototypes import TeacherForInference, PartMIL, EvidenceStudent
 from tools.evaluation.compare_video_models import report
@@ -72,6 +72,8 @@ class ExplanationRuntime:
         self.metadata = self.models[names[0]].metadata
         self.frame_key = ''
         self.current_case = ''
+        self.current_label = 'unknown'
+        self.current_segments = []
 
     @torch.no_grad()
     def predict(self, rgb):
@@ -104,6 +106,11 @@ class ExplanationRuntime:
             predictions[name] = dict(camera_probability=probability[0], reason='scored')
         probability, _ = camera_values(self.student.head(student_tokens, inputs['valid']))
         predictions['original_cnn_parts'] = dict(camera_probability=probability[0], reason='scored')
+        if inputs['valid'].sum().item() == 0:
+            for name in self.models:
+                if name not in predictions:
+                    predictions[name] = dict(camera_probability=None, reason='no_valid_local_view')
+            return dict(**predictions['original_dino_parts'], compared_models=predictions)
         for model, head, base_tokens in [('dino', self.heads['original_dino_parts'], tokens),
                                          ('cnn', self.student.head, student_tokens)]:
             part, cell = influential_cell(head, base_tokens, inputs['valid'])
@@ -129,7 +136,7 @@ class ExplanationRuntime:
                 predictions[f'{model}_{replacement}_selected'] = dict(camera_probability=probabilities[0], reason='scored')
                 predictions[f'{model}_{replacement}_random'] = dict(camera_probability=random_probability, reason='scored')
                 append_jsonl(self.output/'occlusion-frames.jsonl', dict(case_id=self.current_case, frame=self.frame_key,
-                    model=model, replacement=replacement, part=part, cell=cell, random_cells=controls,
+                    model=model, label=self.current_label, replacement=replacement, part=part, cell=cell, random_cells=controls,
                     baseline_probability=base_probability[0], selected_probability=probabilities[0],
                     random_probability=random_probability, baseline_margin=base_margin[0],
                     selected_margin=margins[0], random_margin=random_margin,
@@ -149,6 +156,9 @@ def occlusion_report(root, config):
             result[f'{model}_{replacement}']['by_part'] = {
                 str(part):clustered_effect([row for row in selected if row['part']==part], 'excess_drop', config['bootstrap_repeats'])
                 for part in range(3)}
+            result[f'{model}_{replacement}']['by_label'] = {
+                label:clustered_effect([row for row in selected if row['label']==label], 'excess_drop', config['bootstrap_repeats'])
+                for label in ['ordinary_glasses','camera_glasses','no_glasses']}
     write_json(root/'occlusion-summary.json', result)
 
 
@@ -173,7 +183,12 @@ def main():
         set_sha256=sha256(config['video_set']), precision='FP32; TF32 disabled',
         shared_geometry=True, labels_used_for_selection=False, python=sys.version, platform=platform.platform(),
         teacher_weights_sha256=sha256(Path(config['teacher_dir'])/'model.safetensors'),
-        heads={str(path):sha256(path) for path in Path(args.runs).glob('*/checkpoint.pt')}))
+        heads={str(path):sha256(path) for path in Path(args.runs).glob('*/checkpoint.pt')},
+        original_teacher_sha256=sha256(Path(config['source_teacher_run'])/'checkpoint.pt'),
+        original_cnn_sha256=sha256(Path(config['source_cnn_run'])/'checkpoint.pt'),
+        detector_sha256=sha256(Path(config['view_cache'])/'face_detection_yunet_2023mar.onnx'),
+        gpu=torch.cuda.get_device_name(), torch=torch.__version__))
+    (root/'pip-freeze.txt').write_text(subprocess.check_output([sys.executable,'-m','pip','freeze'],text=True))
     write_json(root/'status.json', dict(state='running', started_at=datetime.now(timezone.utc).isoformat()))
     completed = []
     try:
@@ -184,10 +199,13 @@ def main():
         def keyed_frames(*values):
             for timestamp, rgb in original_frames(*values):
                 runtime.frame_key = str(timestamp)
+                runtime.current_label = next((segment['label'] for segment in runtime.current_segments
+                    if parse_time(segment['start']) <= timestamp < parse_time(segment['end'])), 'unknown')
                 yield timestamp, rgb
         video.stream_frames = keyed_frames
         for case in data['cases'][:args.limit] if args.limit else data['cases']:
             runtime.current_case = case['id']
+            runtime.current_segments = case['segments']
             record = run_test('shared-frozen-DINOv2', case['url'], ', '.join(timeline(case)),
                               fps=data['defaults']['fps'], runtime=runtime, output_root=root/'runs',
                               note='development analysis; shared geometry; paired perturbations; no saved images')
