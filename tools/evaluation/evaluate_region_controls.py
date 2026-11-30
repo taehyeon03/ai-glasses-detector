@@ -64,6 +64,9 @@ def main():
     cache=Path(config['matched_video_cache']);status=json.loads((cache/'status.json').read_text())
     if status['state']!='completed' or status['n_videos']!=19:raise ValueError('The video cache is incomplete')
     if json.loads((Path(args.runs)/'status.json').read_text())['state']!='completed':raise ValueError('The source runs are incomplete')
+    source_identity=json.loads((Path(args.runs)/'feature-audit.json').read_text())['identity']
+    cached_identity=json.loads((cache/'config.json').read_text())['identity']['source_identity']
+    if source_identity!=cached_identity:raise ValueError('Source and video use different encoders or crop definitions')
     write_json(root/'status.json',dict(state='running',started_at=now()))
     try:
         heads={};checksums={}
