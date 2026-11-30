@@ -75,6 +75,7 @@ def main():
         write_json(root/'config.json',dict(config=config,command=sys.argv,**git_state(),head_sha256=checksums,
             cache_config_sha256=sha256(cache/'config.json'),feature_precision='FP32',selection='source validation only'))
         cases=load_set(config['video_set'])['cases'];completed=[];frame_scores=[];frame_index=[]
+        permutation_error=0.;duplication_error=0.;invariance_frames=0
         for case in cases:
             folder=cache/'cases'/case['id'];meta=json.loads((folder/'metadata.json').read_text())
             for name in ['local','global','valid']:
@@ -87,6 +88,13 @@ def main():
                 probabilities=[]
                 for ids in torch.arange(len(local),device='cuda').split(256):
                     logits=head(tokens[ids],valid[ids])
+                    permuted=head(tokens[ids][:,[0,2,3,1]],valid[ids][:,[1,2,0]])
+                    permutation_error=max(permutation_error,float((logits-permuted).abs().max().item()))
+                    single=head(tokens[ids][:,:2],valid[ids][:,:1])
+                    copies=torch.cat([tokens[ids][:,:1],tokens[ids][:,1:2].expand(-1,3,-1,-1)],1)
+                    duplicate=head(copies,valid[ids][:,:1].expand(-1,3))
+                    duplication_error=max(duplication_error,float((single-duplicate).abs().max().item()))
+                    invariance_frames+=len(ids)
                     if not torch.isfinite(logits).all():raise ValueError('Non-finite scores')
                     probabilities.extend(logits.softmax(1)[:,1].cpu().tolist())
                 predictions[name]=[prob if frame['reason']=='scored' else None for prob,frame in zip(probabilities,meta['frames'])]
@@ -106,6 +114,11 @@ def main():
                 frame_scores.append([predictions[name][i] if predictions[name][i] is not None else -1. for name in heads])
         evidence=controlled_evidence(json.loads((root/'report.json').read_text())['models'],config['seeds'],config['bootstrap_repeats'],config['minimum_effect'],config['required_positive_seeds'])
         write_json(root/'evidence.json',evidence)
+        write_json(root/'structural-checks.json',dict(permutation_max_absolute_error=permutation_error,
+            duplicated_view_max_absolute_error=duplication_error,n_frame_model_pairs=invariance_frames,
+            statement='The classifier is invariant to local-view order. Repeating identical local tokens adds no information.',
+            anatomical_semantics_verified=False))
+        if permutation_error>2e-5 or duplication_error>2e-5:raise ValueError('Classifier invariance check failed')
         write_json(root/'frame-index.json',dict(models=list(heads),frames=frame_index))
         np.save(root/'frame-scores.npy',np.array(frame_scores,np.float32))
         write_json(root/'status.json',dict(state='completed',n_videos=len(completed),finished_at=now()))

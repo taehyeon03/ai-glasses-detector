@@ -62,6 +62,19 @@ class PilotTests(unittest.TestCase):
                         for name in ['full_image-s42','original_dino_parts']}
         self.assertEqual(runtime.metadata['display_name'],'original_dino_parts')
 
+    def test_region_order_does_not_change_the_bag_classifier(self):
+        model=PartMIL(8)
+        tokens=torch.randn(2,4,16,8)
+        valid=torch.tensor([[1.,0.,1.],[0.,0.,0.]])
+        torch.testing.assert_close(model(tokens,valid),model(tokens[:,[0,2,3,1]],valid[:,[1,2,0]]))
+
+    def test_repeating_identical_local_tokens_adds_no_evidence(self):
+        model=PartMIL(8)
+        tokens=torch.randn(2,2,16,8)
+        valid=torch.ones(2,1)
+        copies=torch.cat([tokens[:,:1],tokens[:,1:].expand(-1,3,-1,-1)],1)
+        torch.testing.assert_close(model(tokens,valid),model(copies,valid.expand(-1,3)))
+
     def test_distillation_ignores_invalid_regions(self):
         a=torch.randn(2,4,16,8,requires_grad=True);b=a.detach().clone()
         b[:,1:]*=-1
