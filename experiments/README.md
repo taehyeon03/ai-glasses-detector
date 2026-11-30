@@ -16,6 +16,8 @@
 | [coverage_preserving_inputs](coverage_preserving_inputs/README.md) | 전체 입력을 추가하면 빠진 부품을 보완하는가? 중앙을 제거한 영향은 무엇인가? | [첫 비교](../configs/experiments/coverage_preserving_inputs.json), [후속 대조](../configs/experiments/coverage_preserving_followup.json) |
 
 
+| [central_visual_cues](central_visual_cues/README.md) | 촬영 각도를 나누어 실제 부위 후보를 가리면 어떤 효과가 나타나는가? | [부위 비교](../configs/experiments/central_visual_cues.json), [입력 특성 비교](../configs/experiments/central_appearance_controls.json) |
+
 ## 결과를 읽는 방법
 
 합성 사진의 테스트와 공개 영상의 평가는 구분합니다.
