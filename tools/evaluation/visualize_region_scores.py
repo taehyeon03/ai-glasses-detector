@@ -85,7 +85,7 @@ def main():
                     y,x=divmod(cell,4)
                     axis.add_patch(Rectangle((x*28,y*28),28,28,fill=False,edgecolor='#00ffff',linewidth=3))
                 axis.axis('off')
-                axis.set_title(f'{name} / {part_name}',fontsize=10)
+                axis.set_title(f'{name} / {part_name} (score {probability:.3f})',fontsize=9)
             model_values[name]=dict(camera_score=probability,selected_part=selected,selected_cell=cell,
                                    prototype_similarity=scores.tolist())
         figure.suptitle('Class-associated prototype matches; cyan = model-selected patch',fontsize=12)

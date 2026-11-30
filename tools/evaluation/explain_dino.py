@@ -50,6 +50,12 @@ def influential_cell(head, tokens, valid):
 
 
 class ExplanationRuntime:
+    primary_model = 'original_dino_parts'
+
+    @property
+    def metadata(self):
+        return self.models[self.primary_model].metadata
+
     def __init__(self, config, source_runs, output):
         self.config, self.output = config, Path(output)
         self.teacher = TeacherForInference(config).cuda().eval().requires_grad_(False)
@@ -69,7 +75,6 @@ class ExplanationRuntime:
                   for replacement in ['mean', 'blur'] for kind in ['selected', 'random']]
         self.models = {name: SimpleNamespace(metadata=dict(threshold=.5, mode='frozen_input_comparison',
                                                           display_name=name)) for name in names}
-        self.metadata = self.models[names[0]].metadata
         self.frame_key = ''
         self.current_case = ''
         self.current_label = 'unknown'
@@ -110,7 +115,7 @@ class ExplanationRuntime:
             for name in self.models:
                 if name not in predictions:
                     predictions[name] = dict(camera_probability=None, reason='no_valid_local_view')
-            return dict(**predictions['original_dino_parts'], compared_models=predictions)
+            return dict(**predictions[self.primary_model], compared_models=predictions)
         for model, head, base_tokens in [('dino', self.heads['original_dino_parts'], tokens),
                                          ('cnn', self.student.head, student_tokens)]:
             part, cell = influential_cell(head, base_tokens, inputs['valid'])
@@ -142,7 +147,7 @@ class ExplanationRuntime:
                     selected_margin=margins[0], random_margin=random_margin,
                     selected_drop=base_margin[0]-margins[0], random_drop=base_margin[0]-random_margin,
                     excess_drop=random_margin-margins[0]))
-        return dict(**predictions['original_dino_parts'], compared_models=predictions)
+        return dict(**predictions[self.primary_model], compared_models=predictions)
 
 
 def occlusion_report(root, config):

@@ -54,6 +54,14 @@ class PilotTests(unittest.TestCase):
         tokens[:,2]*=-10000
         self.assertEqual(expected,influential_cell(model,tokens,valid))
 
+    def test_primary_record_names_the_model_that_supplies_its_score(self):
+        from types import SimpleNamespace
+        from tools.evaluation.explain_dino import ExplanationRuntime
+        runtime=ExplanationRuntime.__new__(ExplanationRuntime)
+        runtime.models={name:SimpleNamespace(metadata=dict(display_name=name))
+                        for name in ['full_image-s42','original_dino_parts']}
+        self.assertEqual(runtime.metadata['display_name'],'original_dino_parts')
+
     def test_distillation_ignores_invalid_regions(self):
         a=torch.randn(2,4,16,8,requires_grad=True);b=a.detach().clone()
         b[:,1:]*=-1
