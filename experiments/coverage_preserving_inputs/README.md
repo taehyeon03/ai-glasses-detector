@@ -94,3 +94,33 @@ python -m tools.evaluation.evaluate_context_regions --config configs/experiments
 - Jetson Nano 4GB: pending
 - Nano에서 측정한 지연과 최대 RAM: pending
 - 30분 동안 동작한 결과: pending
+
+
+## 첫 결과를 본 뒤 추가한 대조 조건
+
+첫 비교에서 context_edges의 F1은 75.90%였다.
+기존 local_all의 F1은 89.43%였다.
+차이는 −13.53 pp였다.
+영상과 seed를 반영한 95% 구간은 −27.00부터 −4.36 pp였다.
+이 실패 결과를 유지한다.
+
+이 비교에서는 전체 입력을 추가하면서 중앙의 세부 입력을 뺐다.
+따라서 낮아진 성능의 원인을 전체 입력의 추가만으로 설명할 수 없다.
+첫 결과를 본 뒤 아래 대조 조건을 추가했다.
+이 조건들은 첫 실험의 사전 계획에 포함되었던 것처럼 기록하지 않는다.
+설정은 [후속 대조 조건](../../configs/experiments/coverage_preserving_followup.json)에 고정했다.
+
+| 조건 | 포함하는 입력 | 유효 토큰 수 |
+| --- | --- | --- |
+| edges_only | 양쪽 세부 입력 | 32 |
+| bridge_only | 중앙 세부 입력 | 16 |
+| context_all | 전체 입력과 기존 세 부위 | 64 |
+
+context_edges와 edges_only를 비교하면 양쪽 세부 입력을 유지한 채 전체 입력을 추가한 효과를 볼 수 있다.
+context_all과 local_all을 비교하면 기존 세 부위를 유지한 채 전체 입력을 추가한 효과를 볼 수 있다.
+local_all과 edges_only를 비교하면 양쪽 세부 입력을 유지한 채 중앙 입력을 추가한 효과를 볼 수 있다.
+토큰 수는 표에 적은 것처럼 달라진다.
+세부 입력을 정하는 기하와 학습 일정은 바꾸지 않는다.
+결합 비율을 영상에 맞춰 탐색하지 않는다.
+중앙에서 추출한 특징에도 주변 문맥이 반영된다.
+따라서 중앙 조건이 높더라도 실제 카메라가 중앙에 있다는 뜻은 아니다.

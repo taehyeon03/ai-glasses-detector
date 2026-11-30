@@ -26,6 +26,9 @@ def main():
     torch.backends.cudnn.allow_tf32=False;torch.backends.cuda.matmul.allow_tf32=False
     write_json(root/'status.json',dict(state='running',started_at=now()))
     try:
+        if 'previous_evidence_file' in config:
+            if sha256(config['previous_evidence_file'])!=config['previous_evidence_sha256']:
+                raise ValueError('The recorded first result changed')
         metadata=json.loads((Path(config['view_cache'])/'metadata.json').read_text())
         if metadata['source_manifest_sha256']!=config['dataset_manifest_sha256']:
             raise ValueError('Dataset changed')
