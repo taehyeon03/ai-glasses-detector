@@ -21,6 +21,11 @@ def main():
     torch.backends.cudnn.benchmark=False;torch.backends.cudnn.allow_tf32=False;torch.backends.cuda.matmul.allow_tf32=False
     write_json(root/'status.json',dict(state='running',started_at=now()))
     try:
+        evidence_path=Path(config['first_stage_evidence_file'])
+        if sha256(evidence_path)!=config['first_stage_evidence_sha256']:raise ValueError('The first result changed')
+        evidence=json.loads(evidence_path.read_text())
+        if evidence['next_experiment']!='stable_head' or evidence['primary']['supported']:
+            raise ValueError('The first result does not call for this follow-up')
         metadata=json.loads((Path(config['view_cache'])/'metadata.json').read_text())
         if metadata['source_manifest_sha256']!=config['dataset_manifest_sha256']:raise ValueError('Dataset changed')
         audit=json.loads((Path(config['matched_source_cache'])/'metadata.json').read_text())
@@ -51,7 +56,7 @@ def main():
                     except BaseException:
                         write_json(run/'status.json',dict(state='failed',finished_at=now(),traceback=traceback.format_exc()));raise
             del tokens;torch.cuda.empty_cache()
-        write_json(root/'status.json',dict(state='completed',finished_at=now(),n_new_runs=20))
+        write_json(root/'status.json',dict(state='completed',finished_at=now(),n_new_runs=len(config['layouts'])*len(config['new_head_kinds'])*len(config['seeds'])))
     except BaseException:
         write_json(root/'status.json',dict(state='failed',finished_at=now(),traceback=traceback.format_exc()));raise
 

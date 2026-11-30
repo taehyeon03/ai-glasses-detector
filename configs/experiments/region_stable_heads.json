@@ -55,5 +55,6 @@
   ],
   "baseline_runs": "/mnt/data/ai-glasses-research/runs/region-proof-controls-20261130",
   "first_stage_evidence_sha256": "53ba0845a4e2281b8d245a8e19e2c6aa191a0cb0bf53d1246c463c7aa2db5d94",
-  "first_stage_result": "position claim not established; run the preregistered stable-head follow-up"
+  "first_stage_result": "position claim not established; run the preregistered stable-head follow-up",
+  "first_stage_evidence_file": "/mnt/data/ai-glasses-research/runs/region-proof-first-evaluation-20261130/evidence.json"
 }
