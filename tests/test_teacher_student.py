@@ -43,6 +43,17 @@ class PilotTests(unittest.TestCase):
         tokens[:,0]*=-1000
         torch.testing.assert_close(original,model(tokens,valid))
 
+    def test_explanation_cannot_select_global_or_invalid_local_tokens(self):
+        from tools.evaluation.explain_dino import influential_cell
+        model=PartMIL(8)
+        tokens=torch.randn(1,4,16,8)
+        valid=torch.tensor([[1.,0.,1.]])
+        expected=influential_cell(model,tokens,valid)
+        self.assertIn(expected[0],[0,2])
+        tokens[:,0]*=-10000
+        tokens[:,2]*=-10000
+        self.assertEqual(expected,influential_cell(model,tokens,valid))
+
     def test_distillation_ignores_invalid_regions(self):
         a=torch.randn(2,4,16,8,requires_grad=True);b=a.detach().clone()
         b[:,1:]*=-1

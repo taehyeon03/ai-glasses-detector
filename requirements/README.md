@@ -10,6 +10,7 @@
 | training.txt | PC에서 기본 분류기를 학습 |
 | mobilenet.txt | MobileNet과 전역·부위 모델을 PC에서 학습 |
 | teacher_student.txt | DINOv2 교사와 경량 학생을 PC에서 비교 |
+| region_analysis.txt | GPU에서 입력 영역과 영상의 가림 효과를 비교 |
 
 ```bash
 python -m pip install -r requirements/video.txt
