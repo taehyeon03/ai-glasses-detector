@@ -24,7 +24,15 @@ class ContextRegionTests(unittest.TestCase):
 
     def test_all_policies_handle_global_fallback_without_nan(self):
         tokens=torch.randn(2,4,16,8);valid=torch.zeros(2,3)
-        for policy in ['local_all','context_only','context_edges','context_random_29']:
+        for policy in ['local_all','context_only','context_edges','context_random_29','edges_only','bridge_only','context_all']:
             self.assertTrue(torch.isfinite(ContextMeanLinear(policy,8)(tokens,valid)).all())
         self.assertEqual(layout_for('context_random_29'),'random_29')
         with self.assertRaises(ValueError):layout_for('guess_camera')
+
+    def test_bridge_and_edges_masks_keep_the_requested_information(self):
+        valid=torch.ones(1,3)
+        torch.testing.assert_close(selected_mask(valid,'edges_only'),torch.tensor([[0.,1.,0.,1.]]))
+        torch.testing.assert_close(selected_mask(valid,'bridge_only'),torch.tensor([[0.,0.,1.,0.]]))
+        torch.testing.assert_close(selected_mask(valid,'context_all'),torch.ones(1,4))
+        # A missing selected view must use the overview instead of dividing by zero.
+        torch.testing.assert_close(selected_mask(torch.tensor([[1.,0.,1.]]),'bridge_only'),torch.tensor([[1.,0.,0.,0.]]))
