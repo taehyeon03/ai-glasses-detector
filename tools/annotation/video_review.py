@@ -46,6 +46,7 @@ def main():
             self.reply(404,dict(error='자료가 아직 준비되지 않았습니다.'))
         def do_POST(self):
             if self.path!='/api/save':return self.reply(404,dict(error='Not found'))
+            if self.headers.get('Content-Type')!='application/json':return self.reply(400,dict(error='Expected JSON'))
             try:
                 length=int(self.headers.get('Content-Length','0'))
                 if not 0<length<100000:raise ValueError('Invalid request size')
