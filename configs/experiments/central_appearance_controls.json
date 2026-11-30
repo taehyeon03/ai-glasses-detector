@@ -74,5 +74,7 @@
   ],
   "blur_kernel": 31,
   "blur_sigma": 6,
-  "comparison_family_size": 6
+  "comparison_family_size": 6,
+  "reencoding_batch_size": 15,
+  "numerical_check": "Use the original 15-image encoder batch shape, pad the last batch, and deterministic algorithms. Preserve the failed batch-128 run."
 }
