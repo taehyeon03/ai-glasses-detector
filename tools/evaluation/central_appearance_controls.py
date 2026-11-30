@@ -69,7 +69,7 @@ def main():
     write_json(root/'status.json',dict(state='running',started_at=now()))
     try:
         if sha256(config['previous_evidence_file'])!=config['previous_evidence_sha256']:raise ValueError('Small-region result changed')
-        torch.set_num_threads(4);cv2.setNumThreads(2);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+        torch.set_num_threads(4);cv2.setNumThreads(2);torch.use_deterministic_algorithms(True);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
         teacher=TeacherForInference(config).cuda().eval().requires_grad_(False);heads={};head_hashes={}
         for kind in ['local_all','bridge_only']:
             for seed in config['seeds']:
@@ -94,9 +94,12 @@ def main():
             predictions={};variants={}
             for condition in config['conditions']:
                 encoded=[]
-                for begin in range(0,len(pixels),128):
-                    images=np.stack([appearance(image,condition,config) for image in pixels[begin:begin+128]])
-                    encoded.append(teacher.encode(torch.from_numpy(images).cuda()))
+                batch_size=config['reencoding_batch_size']
+                for begin in range(0,len(pixels),batch_size):
+                    images=np.stack([appearance(image,condition,config) for image in pixels[begin:begin+batch_size]])
+                    n=len(images)
+                    if n<batch_size:images=np.concatenate([images,np.repeat(images[-1:],batch_size-n,axis=0)])
+                    encoded.append(teacher.encode(torch.from_numpy(images).cuda())[:n])
                 central=torch.cat(encoded)
                 if condition=='original':
                     scored=torch.tensor([f['reason']=='scored' for f in meta['frames']],device='cuda')
