@@ -82,6 +82,18 @@ def main():
             confusion_by_seed={str(seed):matrices(matched[f'{view}-s{seed}'],sorted({s['case_id'] for s in matched[f'{view}-s{seed}']})).sum(0).tolist() for seed in seeds})
     result['paired_differences'] = {f'{left}_minus_{right}':bootstrap_difference(matched,left,right,seeds)
                                   for left,right in [('glasses_crop','full_image'),('local_parts','glasses_crop')]}
+    result['transitions_seed42'] = {}
+    for before,after in [('full_image','glasses_crop'),('glasses_crop','local_parts')]:
+        changes=[]
+        for a,b in zip(matched[f'{before}-s42'],matched[f'{after}-s42']):
+            was_correct=a['prediction']==a['label']
+            is_correct=b['prediction']==b['label']
+            if was_correct != is_correct:
+                changes.append(dict(case_id=a['case_id'],segment_index=a['index'],label=a['label'],
+                                    before=a['prediction'],after=b['prediction'],corrected=is_correct))
+        result['transitions_seed42'][f'{before}_to_{after}'] = dict(
+            corrected=sum(item['corrected'] for item in changes),
+            regressed=sum(not item['corrected'] for item in changes),changes=changes)
     result['reference_models'] = {name:report['models'][name]['overall'] for name in ['original_dino_parts','original_cnn_parts']}
     result['occlusion'] = json.loads((Path(args.video)/'occlusion-summary.json').read_text())
     write_json(output/'comparison.json',result)
@@ -134,6 +146,7 @@ def main():
     figure.suptitle('Frozen DINOv2, identical classifier, three training seeds')
     figure.tight_layout()
     figure.savefig(output/'input-comparison.svg')
+    figure.savefig(output/'input-comparison.png',dpi=160)
     plt.close(figure)
     figure,axis=plt.subplots(figsize=(8,4.2))
     keys=list(result['occlusion'])
@@ -149,6 +162,7 @@ def main():
     axis.spines[['top','right']].set_visible(False)
     figure.tight_layout()
     figure.savefig(output/'occlusion-comparison.svg')
+    figure.savefig(output/'occlusion-comparison.png',dpi=160)
     plt.close(figure)
     print(json.dumps(result['conditions'],indent=2))
 
