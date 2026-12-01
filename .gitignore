@@ -16,3 +16,7 @@ __pycache__/
 *.parquet
 *.log
 cache/
+
+# Generated alert sounds (rebuild with scripts/make_alert_sounds.py)
+hw/sounds/*
+!hw/sounds/.gitkeep

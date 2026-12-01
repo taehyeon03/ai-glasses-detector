@@ -52,6 +52,8 @@ flowchart LR
 이미지와 체크포인트는 Git에 포함하지 않는다.
 실제 Jetson Nano 4GB에서의 검증은 아직 필요하다.
 카메라 안경 실물 없이 공개 영상으로 시험하는 방법은 [YouTube 테스트 세트](youtube_test/README.md)에 있다.
+Nano에서 실행할 하드웨어 코드는 [hw/](hw/README.md)에 있다.
+경고 스피커와 연속 프레임 판정은 `python3 -m hw.check_speaker --simulate`로 점검한다.
 
 ## 초기 설계 기록
 
