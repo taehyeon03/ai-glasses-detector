@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import sys
+import subprocess
 from pathlib import Path
 from datetime import datetime,timezone
 from PIL import Image
@@ -19,7 +20,7 @@ def plan_windows(data,all_windows=False):
             while start+offset<end:
                 begin=start+offset;finish=min(begin+2,end)
                 key=f"{case['id']}/s{index:02d}/w{offset//2:04d}"
-                result.append(dict(inspection_id=key,case_id=case['id'],url=case['url'],segment_index=index,
+                result.append(dict(inspection_id=key,case_id=case['id'],url=case.get('url','local://'+case['id']),segment_index=index,
                     start=begin,end=finish,label=segment['label'],view=segment.get('view','mixed'),
                     review_status=case['review']['status'],frames=[]))
                 if not all_windows:break
@@ -61,11 +62,55 @@ def export(data,root,all_windows=False,resolver=resolve_video,decoder=stream_fra
                 n_complete=sum(w.get('state')=='exported' for w in windows))
 
 
+
+def load_local_sources(path):
+    source=Path(path).resolve()
+    values=json.loads(source.read_text())
+    result={}
+    for case,entry in values.items():
+        entry=dict(entry)
+        location=Path(entry['path']).expanduser()
+        if not location.is_absolute():location=source.parent/location
+        result[case]=dict(entry,path=str(location.resolve()))
+    return result
+
+
+def validate_local_set(data):
+    seen=set()
+    for case in data.get('cases',[]):
+        if not case.get('id') or case['id'] in seen:raise ValueError('Local case IDs must be unique')
+        seen.add(case['id'])
+        case.setdefault('review',dict(status='pending_human_review'))
+        for segment in case['segments']:
+            if segment['label'] not in {'ordinary_glasses','camera_glasses','no_glasses','unknown'}:raise ValueError('Invalid local label')
+            if parse_time(segment['end'])<=parse_time(segment['start']):raise ValueError('Invalid segment interval')
+    if not seen:raise ValueError('No local video cases')
+    return data
+
+
+def local_resolver(data,sources):
+    entries={case.get('url','local://'+case['id']):sources.get(case['id']) for case in data['cases']}
+    def resolve(url):
+        entry=entries[url]
+        if entry is None:raise ValueError('No local source for this case; online fallback is disabled')
+        path=Path(entry['path'])
+        if not path.is_file():raise FileNotFoundError(path)
+        output=subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
+            '-show_entries','stream=width,height','-of','json',str(path)],text=True)
+        stream=json.loads(output)['streams'][0]
+        return dict(stream_url=str(path),http_headers={},width=stream['width'],height=stream['height'],
+            video_id=path.name,format_id='local-file',file_sha256=sha256(path))
+    return resolve
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--set',default='data_manifests/video/comparison_20261129.json')
     parser.add_argument('--output');parser.add_argument('--limit',type=int)
     parser.add_argument('--all-windows',action='store_true');parser.add_argument('--check',action='store_true')
-    args=parser.parse_args();data=load_set(args.set)
+    parser.add_argument('--local-sources',help='JSON mapping of case IDs to locally obtained original files; disables all online fetching')
+    args=parser.parse_args()
+    sources=load_local_sources(args.local_sources) if args.local_sources else None
+    data=validate_local_set(json.loads(Path(args.set).read_text())) if sources is not None else load_set(args.set)
     if args.limit is not None:
         if args.limit<1:parser.error('--limit must be positive')
         data['cases']=data['cases'][:args.limit]
@@ -73,9 +118,13 @@ def main():
         print(json.dumps(dict(n_videos=len(data['cases']),n_windows=len(plan_windows(data,args.all_windows)),fps=5,window_seconds=2)));return
     if not args.output:parser.error('--output is required unless --check is used')
     root=Path(args.output);root.mkdir(parents=True,exist_ok=False)
-    write_json(root/'config.json',dict(command=sys.argv,set_sha256=sha256(args.set),**git_state()))
+    write_json(root/'config.json',dict(command=sys.argv,set_sha256=sha256(args.set),**git_state(),
+        input_mode='local_files' if sources is not None else 'youtube_stream',
+        source_declarations={k:{f:v.get(f) for f in ['permission_basis','rights_holder','redistribution_allowed']} for k,v in (sources or {}).items()},
+        rights_status='User declarations only; this tool does not verify legal permission',
+        local_input_sha256={k:sha256(v['path']) for k,v in (sources or {}).items() if Path(v['path']).is_file()}))
     write_json(root/'status.json',dict(state='running',started_at=datetime.now(timezone.utc).isoformat()))
-    result=export(data,root,args.all_windows)
+    result=export(data,root,args.all_windows,resolver=local_resolver(data,sources)) if sources is not None else export(data,root,args.all_windows)
     write_json(root/'status.json',dict(state='completed' if not result['n_failures'] else 'completed_with_failures',**result))
     print(json.dumps(result))
 
