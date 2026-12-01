@@ -1,0 +1,23 @@
+{
+  "state": "completed",
+  "selected_rgb_frames_per_model": 70,
+  "source_model_hashes_unchanged": true,
+  "all_models_same_rgb_inputs": true,
+  "selection_failures_retained": true,
+  "view_annotation": "assistant visual judgments; not user-confirmed pose labels",
+  "selection_frozen_before_negative_predictions": true,
+  "positive_full_results_known_before_selection": true,
+  "relevant_tests": "13 passed",
+  "whole_suite_local": "collection blocked: default Python environment lacks torch; 12 import errors",
+  "export": {
+    "n_windows": 20,
+    "n_frames": 175,
+    "n_failures": 0,
+    "n_complete": 14
+  },
+  "transport_retry": "Initial rsync failed because destination parent did not exist. Created the parent and verified successful transfer and inference.",
+  "python": "3.13.16",
+  "git_commit": "013686504a937a6bef807fae0f524579945d9d96",
+  "git_dirty": true,
+  "public_predictions_reproduce_reports": true
+}
