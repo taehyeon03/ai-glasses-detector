@@ -1,5 +1,9 @@
 # YouTube 테스트 세트
 
+다른 PC에서 같은 영상으로 평가하려면 [공유 평가 안내](../../docs/guides/shared_video_evaluation.md)를 먼저 따른다.
+5 fps와 2초 EMA 검사는 새 안내를 사용한다.
+아래의 구간 평균 평가는 과거 프로토콜로 보존한다.
+
 카메라 안경 실물 없이 공개 영상의 착용 장면으로 모델을 확인한다.
 이 폴더에는 영상 주소와 구간과 정답만 둔다.
 영상과 프레임과 체크포인트는 Git에 올리지 않는다.
@@ -7,8 +11,8 @@
 
 ## 파일
 
-- `v1.json`: 영상 19개와 구간 90개, 합계 29:39
-- `training-products-20261127.json`: 학습 데이터의 제품 77개 목록이다. 5070 Ti의 데이터 manifest에서 제품 이름과 분할별 장수만 뽑았다.
+- `comparison_20261129.json`: 영상 19개와 구간 90개, 합계 29:39
+- `training_products_20261127.json`: 학습 데이터의 제품 77개 목록이다. 5070 Ti의 데이터 manifest에서 제품 이름과 분할별 장수만 뽑았다.
 
 ## v1 구성
 
@@ -74,7 +78,7 @@ Brilliant Labs Halo는 제목에만 의존한다.
   - `same_family`: 같은 제품군의 다른 세대나 모델이 학습 데이터에 있다.
   - `ood`: 학습 데이터에 없는 제품군이다.
   - 정답이 `no_glasses`인 구간은 집계할 때 자동으로 `not_applicable`이 된다.
-- `training_product_ids`: `training-products-20261127.json`의 `product_id`다. `in_training`과 `same_family`에는 반드시 적는다.
+- `training_product_ids`: `training_products_20261127.json`의 `product_id`다. `in_training`과 `same_family`에는 반드시 적는다.
 - `product_evidence`: 제품을 무엇으로 확인했는지 적는다.
 - `person_group`: `korean`, `non_korean`, `unknown` 중 하나다.
   - 얼굴을 보고 추정하지 않는다.

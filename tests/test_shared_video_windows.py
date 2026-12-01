@@ -1,0 +1,46 @@
+import tempfile
+import unittest
+from pathlib import Path
+import numpy as np
+from tools.evaluation.export_video_windows import export,plan_windows
+from tools.evaluation.score_video_windows import score_dataset
+import json
+
+
+def fixture():
+    return dict(cases=[dict(id='positive',url='fixture://positive',review=dict(status='pending_human_review'),
+                           segments=[dict(start='0:00',end='0:05',label='camera_glasses',view='frontal')]),
+                       dict(id='negative',url='fixture://negative',review=dict(status='pending_human_review'),
+                           segments=[dict(start='0:00',end='0:02',label='ordinary_glasses',view='frontal')])])
+
+
+class SharedWindowTests(unittest.TestCase):
+    def test_export_and_model_independent_scoring(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            def decode(video,start,end,fps):
+                for i in range(int((end-start)*fps)):yield start+i/fps,np.full((8,8,3),i,np.uint8)
+            result=export(fixture(),root,resolver=lambda url:{},decoder=decode)
+            self.assertEqual(result['n_frames'],20)
+            data=json.loads((root/'dataset.json').read_text());labels={w['inspection_id']:w['label'] for w in data['windows']}
+            predictions=[dict(frame_id=f['frame_id'],rgb_sha256=f['rgb_sha256'],camera_score=.9 if labels[f['inspection_id']]=='camera_glasses' else .1) for f in data['frames']]
+            report=score_dataset(data,predictions)
+            self.assertEqual(report['decided_metrics']['confusion_matrix'],[[1,0],[0,1]])
+            report=score_dataset(data,predictions[1:])
+            self.assertEqual(report['n_abstained'],1)
+            self.assertEqual(report['camera_recall_including_abstentions'],0)
+            predictions[0]['rgb_sha256']='wrong'
+            with self.assertRaises(ValueError):score_dataset(data,predictions)
+
+    def test_nonoverlapping_windows_keep_short_tail(self):
+        windows=plan_windows(fixture(),all_windows=True)
+        self.assertEqual([(w['start'],w['end']) for w in windows[:3]],[(0,2),(2,4),(4,5)])
+
+    def test_download_failures_remain_in_denominator(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            def fail(url):raise RuntimeError('fixture unavailable')
+            export(fixture(),root,resolver=fail)
+            report=score_dataset(json.loads((root/'dataset.json').read_text()),[])
+            self.assertEqual(report['n_binary'],2)
+            self.assertEqual(report['n_abstained'],2)
