@@ -92,6 +92,8 @@ python -m tools.evaluation.predict_video_windows \
   --output predictions.jsonl
 ```
 
+이 adapter는 점수 파일 옆에 모델 해시와 전처리를 기록한 metadata.json도 만든다.
+집계 도구는 이 정보가 있으면 보고서 설정에 함께 남긴다.
 이 adapter는 저장소의 bundle 형식만 지원한다.
 임의의 ONNX 파일을 그대로 받는 도구는 아니다.
 묶음에는 `manifest.json`과 `model.onnx` 및 `face_detection_yunet_2023mar.onnx`가 필요하다.

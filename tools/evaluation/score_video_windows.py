@@ -58,10 +58,13 @@ def main():
     args=parser.parse_args();TemporalEMA(alpha=args.alpha,threshold=args.threshold)
     data=json.loads(Path(args.dataset).read_text());predictions=[json.loads(l) for l in Path(args.predictions).read_text().splitlines() if l.strip()]
     root=Path(args.output);root.mkdir(parents=True,exist_ok=False)
-    write_json(root/'config.json',dict(command=sys.argv,dataset_sha256=sha256(args.dataset),predictions_sha256=sha256(args.predictions),**git_state()))
+    metadata_path=Path(args.predictions).with_suffix('.metadata.json')
+    predictor=json.loads(metadata_path.read_text()) if metadata_path.exists() else None
+    if predictor and predictor.get('dataset_sha256')!=sha256(args.dataset):raise ValueError('Predictor used a different dataset')
+    write_json(root/'config.json',dict(command=sys.argv,dataset_sha256=sha256(args.dataset),predictions_sha256=sha256(args.predictions),predictor=predictor,**git_state()))
     result=score_dataset(data,predictions,args.alpha,args.threshold);write_json(root/'report.json',result)
     m=result['decided_metrics'];f1=f"{m['macro_f1']:.4f}" if m else 'not measured'
-    (root/'report.md').write_text(f"# EMAでの評価ではなく、EMA로 평가한 개발 영상\n\n판정한 이진 검사: {result['n_decided']}/{result['n_binary']}\n\n판정한 검사만의 macro-F1: {f1}\n\n판정 보류: {result['n_abstained']}\n\n이 결과는 오프라인 영상 시각을 사용합니다. 실제 장치의 2초 처리 성능이 아닙니다.\n".replace('EMAでの評価ではなく、',''))
+    (root/'report.md').write_text(f"# EMA로 평가한 개발 영상\n\n판정한 이진 검사: {result['n_decided']}/{result['n_binary']}\n\n판정한 검사만의 macro-F1: {f1}\n\n판정 보류: {result['n_abstained']}\n\n이 결과는 오프라인 영상 시각을 사용합니다. 실제 장치의 2초 처리 성능이 아닙니다.\n")
     write_json(root/'status.json',dict(state='completed'))
     print(json.dumps(dict(n_windows=result['n_windows'],n_decided=result['n_decided'],n_abstained=result['n_abstained'],macro_f1=m['macro_f1'] if m else None)))
 
