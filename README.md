@@ -30,6 +30,7 @@ flowchart LR
 ## 재현과 검토
 
 - [팀 공유용 요약](docs/experiments/results/mobileclip-20261128/team-brief.png)에서 작업 과정, 세 실험의 혼동 행렬, Git 브랜치 그래프를 볼 수 있다.
+- [두 접근 방식의 비교](docs/approach-comparison.md)에 MobileCLIP 방식과 DINOv2 부위 방식의 합성·영상 성능을 정리했다.
 - [프로젝트 진행 문서](docs/project-context.md)에 혼동 행렬과 검증 조건을 정리했다. [집계 JSON](docs/experiments/results/mobileclip-20261128/validation-summary.json)에서 수치를 확인할 수 있다.
 - 실행 절차는 [전체 사진 기준 평가](docs/experiments/mobileclip-zero-shot.md), [YOLOE 영역 비교](docs/experiments/yoloe-mobileclip-crops.md), [MobileCLIP 파인튜닝](docs/experiments/mobileclip-finetune-pilot.md)에 있다.
 
