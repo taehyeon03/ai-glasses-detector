@@ -57,3 +57,15 @@ class SharedWindowTests(unittest.TestCase):
             path=Path(directory)/'sources.json'
             path.write_text(json.dumps({'own':{'path':'original.mp4','permission_basis':'self_recorded'}}))
             self.assertEqual(load_local_sources(path)['own']['path'],str(Path(directory)/'original.mp4'))
+
+    def test_rotation_metadata_matches_ffmpeg_display_dimensions(self):
+        from unittest.mock import patch
+        from tools.evaluation.export_video_windows import local_resolver
+        with tempfile.TemporaryDirectory() as directory:
+            video=Path(directory)/'portrait.mp4';video.write_bytes(b'fixture')
+            data=dict(cases=[dict(id='portrait')]);resolve=local_resolver(data,{'portrait':{'path':str(video)}})
+            probe=json.dumps(dict(streams=[dict(width=1920,height=1080,side_data_list=[dict(rotation=-90)])]))
+            with patch('tools.evaluation.export_video_windows.subprocess.check_output',return_value=probe):
+                result=resolve('local://portrait')
+            self.assertEqual((result['width'],result['height']),(1080,1920))
+            self.assertEqual((result['encoded_width'],result['encoded_height']),(1920,1080))
