@@ -1,0 +1,75 @@
+{
+  "training_code": "a2a4855",
+  "evaluation_code": "a30ffaf",
+  "continuation_code": "5c1cd0b",
+  "summary_code": "2eda19c",
+  "training_runs": 9,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 15,
+  "source_log_checks_passed": 9,
+  "test_evaluations_per_run": 1,
+  "video_status": {
+    "state": "completed",
+    "n_videos": 19,
+    "finished_at": "2026-11-30T06:13:17.167700+00:00"
+  },
+  "n_videos": 19,
+  "n_segments": 90,
+  "n_binary_segments": 74,
+  "n_common_decided_binary_segments": 72,
+  "n_decoded_frames": 3558,
+  "n_scored_frames": 3382,
+  "human_label_review": "pending",
+  "jetson_validation": "pending",
+  "source_runs": "/mnt/data/ai-glasses-research/runs/dino-input-regions-20261130",
+  "video_runs": "/mnt/data/ai-glasses-research/runs/dino-region-video-20261130",
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "numpy": "2.4.6",
+    "transformers": "5.18.0",
+    "matplotlib": "3.11.2",
+    "onnxruntime": "1.32.0",
+    "yt_dlp": "2026.11.23"
+  },
+  "failures": [
+    {
+      "attempt": "smoke-v1",
+      "kind": "setup",
+      "reason": "FETCH_HEAD was not resolved in the new worktree; module was not available"
+    },
+    {
+      "attempt": "smoke-v2",
+      "kind": "dependency",
+      "reason": "System yt-dlp 2022.04.08 could not parse the video metadata"
+    },
+    {
+      "attempt": "full-evaluation",
+      "kind": "stream",
+      "completed_videos_before_failure": 13,
+      "reason": "One signed stream URL returned HTTP 403; a fresh URL worked on continuation"
+    }
+  ],
+  "continuation": {
+    "model_and_dataset_identity_unchanged": true,
+    "scoring_files_byte_identical": true,
+    "runtime_ast_identical": true,
+    "completed_cases_reused": 13,
+    "previous_partial_occlusion_rows_preserved_privately": true,
+    "signed_urls_omitted_from_public_records": true
+  },
+  "primary_record_correction": {
+    "affected": "private per-run run.json and run.log model display",
+    "actual_primary_score": "original_dino_parts",
+    "incorrect_display": "full_image-s42",
+    "comparison_table_affected": false,
+    "reason": "Comparisons are computed from the correctly named compared_models entries",
+    "fixed_in": "d71485d"
+  },
+  "summary_script_sha256": "3222872ca25d47a44d4c028858e43f10443b88d890845cea94d452aa7f0b8aa5",
+  "unit_tests_passed": 60
+}

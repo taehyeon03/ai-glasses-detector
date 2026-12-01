@@ -1,0 +1,7 @@
+{
+  "condition": "dinov2_frozen_mil",
+  "parameters": 22106883,
+  "trainable_parameters": 50307,
+  "teacher_inference_required": true,
+  "supervision": "image classes only; class-associated patch scores, not lens ground truth"
+}

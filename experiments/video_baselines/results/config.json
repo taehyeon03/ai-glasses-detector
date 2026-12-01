@@ -1,0 +1,98 @@
+{
+  "set_sha256": "6dfb2ce2fade73e57c5bc91c9baf731b76052352ef65f5c8349ba6c56e7d165e",
+  "fps": 2.0,
+  "limit": null,
+  "models": {
+    "mobilenet-crop-s44": {
+      "format_version": 1,
+      "mode": "mobilenet-roi_crop",
+      "display_name": "MobileNetV3-Small / glasses crop / seed 44",
+      "image_size": 224,
+      "local_size": 112,
+      "threshold": 0.5,
+      "class_order": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "batch_size": 1,
+      "opset": 13,
+      "source_checkpoint_sha256": "a8f9c28f230c9b49c06c58574718635e3338e939c4211de344e65078d3375fae",
+      "model_sha256": "1faf3ee132cae13f54506ae8d8e60f7d15b91aa2267292c525763cf78aa74ee0",
+      "selection": "seed 44 selected by validation F1 in the completed crop baseline study",
+      "input_names": [
+        "global_image"
+      ],
+      "normalization": "inside ONNX graph",
+      "jetson_validation": "pending"
+    },
+    "mobileclip-finetune-s42": {
+      "format_version": 1,
+      "mode": "mobileclip_finetune",
+      "image_size": 224,
+      "local_size": 112,
+      "threshold": 0.5,
+      "class_order": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "source_checkpoint_sha256": "443b9cfb71d552cf6c3e4cf849e0307d7e8eff2e8f93beb79130fe51bda447f1",
+      "model_sha256": "ea6b28debac283eee305670bf123dcc071ed7da64cb4e28105aa2ca184d7df6d",
+      "input_names": [
+        "global_image"
+      ],
+      "normalization": "inside ONNX graph",
+      "geometry_policy": "fixed YuNet estimates; missing geometry requires retry",
+      "opset": 13,
+      "batch_size": 1,
+      "jetson_validation": "pending"
+    },
+    "matched-global-s44": {
+      "format_version": 1,
+      "mode": "matched_global",
+      "image_size": 224,
+      "local_size": 112,
+      "threshold": 0.5,
+      "class_order": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "source_checkpoint_sha256": "dce1bfa53cb598bb6cfaf71449cf48a7145f875f0e223aa5b6aee02e39c84f55",
+      "model_sha256": "bedd419549dc866a1f54f60be5aad840afbbf9f8db85d02a47b2da4fe3dec81e",
+      "input_names": [
+        "global_image"
+      ],
+      "normalization": "inside ONNX graph",
+      "geometry_policy": "fixed YuNet estimates; missing geometry requires retry",
+      "opset": 13,
+      "batch_size": 1,
+      "jetson_validation": "pending"
+    },
+    "parts-gate-s44": {
+      "format_version": 1,
+      "mode": "parts_gate",
+      "image_size": 224,
+      "local_size": 112,
+      "threshold": 0.5,
+      "class_order": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "source_checkpoint_sha256": "212cc062b49b6c33dd90a32b48093ade2f2d98f866b2f9d52df23aad970695d9",
+      "model_sha256": "419c4851b94944c834cdf4458d447a5b187a6c0f1149358b9bc649db42977bd4",
+      "input_names": [
+        "global_image",
+        "parts",
+        "quality",
+        "valid"
+      ],
+      "normalization": "inside ONNX graph",
+      "geometry_policy": "fixed YuNet estimates; missing geometry requires retry",
+      "opset": 13,
+      "batch_size": 1,
+      "jetson_validation": "pending"
+    }
+  },
+  "git_commit": "3aef50463ea110ee3d0ebeb8d7824af4cca392a8",
+  "git_branch": "codex/youtube-comparison-20261129",
+  "git_dirty": false
+}

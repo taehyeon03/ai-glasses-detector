@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "mode": "pilot_student_mil",
+  "image_size": 224,
+  "local_size": 112,
+  "threshold": 0.5,
+  "class_order": [
+    "ordinary_glasses",
+    "camera_glasses"
+  ],
+  "source_checkpoint_sha256": "7626d7426bffc70d908e7dee5a6b0cb2919d5bb7bf62f370aae952fecb4608a8",
+  "model_sha256": "6d8c855c9f686fec0f399932392d8ff1b9999f7d4ea5a9efe94662d527dc68c5",
+  "input_names": [
+    "global_image",
+    "parts",
+    "valid"
+  ],
+  "normalization": "inside ONNX graph",
+  "geometry_policy": "fixed YuNet estimates; missing geometry requires retry",
+  "opset": 13,
+  "batch_size": 1,
+  "display_name": "imagenet_aug_mil",
+  "annotation_supervision": "image classes only; no confirmed aperture or observability labels",
+  "teacher_baseline_only": false,
+  "jetson_validation": "pending"
+}

@@ -1,0 +1,12 @@
+{
+  "python": "3.13.16 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:24:22) [GCC 14.3.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "opencv": "5.1.0",
+  "onnxruntime": "1.32.0",
+  "yt_dlp": "2026.11.23",
+  "opencv_threads": 1,
+  "ort_threads": 1,
+  "workers": 2,
+  "ort_spinning": false,
+  "scope": "Offline CPU comparison; no Nano benchmark"
+}

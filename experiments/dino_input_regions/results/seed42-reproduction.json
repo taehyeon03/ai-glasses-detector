@@ -1,0 +1,6 @@
+{
+  "all_weights_identical": true,
+  "max_absolute_difference": 0.0,
+  "original_checkpoint_sha256": "0947c6e4d594430089099902bb3c94ca76bb6354d9e63d36d28c0af1a1d5861c",
+  "replica_checkpoint_sha256": "d8d062581224eb7f76e2b959edd859d73a27b22d2118e823801b251ed98c4589"
+}

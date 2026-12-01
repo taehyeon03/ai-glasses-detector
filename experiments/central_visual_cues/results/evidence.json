@@ -1,0 +1,819 @@
+{
+  "by_label": {
+    "1": {
+      "effects": {
+        "local_all/bridge_region/mean": {
+          "mean": 0.005871054530143738,
+          "interval95": [
+            -0.01446935325860977,
+            0.027623245347291228
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.02261748045682907,
+            0.03994127200543881
+          ],
+          "raw_margin_drop_mean": 0.005937144160270691,
+          "target_probability_drop_mean": 0.001453777849674225,
+          "n_videos": 10,
+          "n_frames": 17,
+          "by_seed": {
+            "42": 0.0057049296796321865,
+            "43": 0.00724412351846695,
+            "44": 0.004747851938009262,
+            "45": 0.005564117431640625,
+            "46": 0.006094250082969666
+          }
+        },
+        "local_all/rim_region/mean": {
+          "mean": -0.063825224339962,
+          "interval95": [
+            -0.08962746055796743,
+            -0.03905989901721477
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.10370684142084792,
+            -0.02725470912363362
+          ],
+          "raw_margin_drop_mean": -0.053178175687789916,
+          "target_probability_drop_mean": -0.008858472108840942,
+          "n_videos": 10,
+          "n_frames": 17,
+          "by_seed": {
+            "42": -0.0640747606754303,
+            "43": -0.06406061202287675,
+            "44": -0.06302589699625968,
+            "45": -0.06387369111180305,
+            "46": -0.06409116089344025
+          }
+        },
+        "local_all/optical_lens_region/mean": {
+          "mean": 0.012507971115410329,
+          "interval95": [
+            -0.014578420236706734,
+            0.04011535870470104
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.028724613596685232,
+            0.054891681523062556
+          ],
+          "raw_margin_drop_mean": 0.008518555201590061,
+          "target_probability_drop_mean": 0.0004505577683448791,
+          "n_videos": 10,
+          "n_frames": 17,
+          "by_seed": {
+            "42": 0.012373782508075238,
+            "43": 0.01306852251291275,
+            "44": 0.012499885261058807,
+            "45": 0.013257027044892311,
+            "46": 0.011340638250112533
+          }
+        },
+        "local_all/bridge_region/blur": {
+          "mean": -0.005089055672287941,
+          "interval95": [
+            -0.013779824580997229,
+            0.0017802915424108493
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.019140314993448555,
+            0.003973794942721742
+          ],
+          "raw_margin_drop_mean": -0.0019732041656970976,
+          "target_probability_drop_mean": -0.0005145305395126342,
+          "n_videos": 10,
+          "n_frames": 17,
+          "by_seed": {
+            "42": -0.004759937897324562,
+            "43": -0.00509045496582985,
+            "44": -0.004981043189764023,
+            "45": -0.0050582878291606905,
+            "46": -0.005555554479360581
+          }
+        },
+        "local_all/rim_region/blur": {
+          "mean": -0.0030237570405006408,
+          "interval95": [
+            -0.01047615584358573,
+            0.004375330964103342
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.015098690877668559,
+            0.008542034352198247
+          ],
+          "raw_margin_drop_mean": 0.0018195217102766038,
+          "target_probability_drop_mean": 0.00014634370803833007,
+          "n_videos": 10,
+          "n_frames": 17,
+          "by_seed": {
+            "42": -0.002719971165060997,
+            "43": -0.003086177259683609,
+            "44": -0.0031613949686288834,
+            "45": -0.003089204430580139,
+            "46": -0.003062037378549576
+          }
+        },
+        "local_all/optical_lens_region/blur": {
+          "mean": 0.0010524985939264298,
+          "interval95": [
+            -0.006089277870953083,
+            0.008684396745637053
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.009270590832689777,
+            0.013260822172975188
+          ],
+          "raw_margin_drop_mean": 0.0018825910985469819,
+          "target_probability_drop_mean": 0.00046780407428741454,
+          "n_videos": 10,
+          "n_frames": 17,
+          "by_seed": {
+            "42": 0.0011458788067102432,
+            "43": 0.0010047219693660736,
+            "44": 0.0010434791445732116,
+            "45": 0.0009920358657836913,
+            "46": 0.0010763771831989288
+          }
+        },
+        "bridge_only/bridge_region/mean": {
+          "mean": -0.012949598431587219,
+          "interval95": [
+            -0.05474181411415338,
+            0.03845320286229251
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.07038312803488224,
+            0.06902893888670962
+          ],
+          "raw_margin_drop_mean": 0.045254683792591094,
+          "target_probability_drop_mean": 0.009389543533325195,
+          "n_videos": 10,
+          "n_frames": 17,
+          "by_seed": {
+            "42": -0.012865884602069855,
+            "43": -0.010301882028579712,
+            "44": -0.01573575735092163,
+            "45": -0.013841389119625092,
+            "46": -0.012003079056739807
+          }
+        },
+        "bridge_only/rim_region/mean": {
+          "mean": -0.1311700861155987,
+          "interval95": [
+            -0.17578265176713467,
+            -0.09133001649752262
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.20679518617223946,
+            -0.07076516397576772
+          ],
+          "raw_margin_drop_mean": -0.05266126438975334,
+          "target_probability_drop_mean": -0.007749639749526978,
+          "n_videos": 10,
+          "n_frames": 17,
+          "by_seed": {
+            "42": -0.13264435306191444,
+            "43": -0.13047685474157333,
+            "44": -0.12939849868416786,
+            "45": -0.13070245757699012,
+            "46": -0.13262826651334764
+          }
+        },
+        "bridge_only/optical_lens_region/mean": {
+          "mean": 0.04129432886838913,
+          "interval95": [
+            -0.025206762991845606,
+            0.11038746891915795
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.058497549368534234,
+            0.1511557820420722
+          ],
+          "raw_margin_drop_mean": 0.07754215389490128,
+          "target_probability_drop_mean": 0.01621946632862091,
+          "n_videos": 10,
+          "n_frames": 17,
+          "by_seed": {
+            "42": 0.04093457087874412,
+            "43": 0.0424940399825573,
+            "44": 0.041704311221838,
+            "45": 0.042205894738435744,
+            "46": 0.039132827520370485
+          }
+        },
+        "bridge_only/bridge_region/blur": {
+          "mean": -0.008149577528238297,
+          "interval95": [
+            -0.024800810366868972,
+            0.009458380896598088
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.03345474604936317,
+            0.019231987964827633
+          ],
+          "raw_margin_drop_mean": -0.001925588846206665,
+          "target_probability_drop_mean": -0.00042632997035980225,
+          "n_videos": 10,
+          "n_frames": 17,
+          "by_seed": {
+            "42": -0.007398256659507751,
+            "43": -0.007927604019641876,
+            "44": -0.007902881503105164,
+            "45": -0.00821487307548523,
+            "46": -0.009304272383451462
+          }
+        },
+        "bridge_only/rim_region/blur": {
+          "mean": -0.005783959925174713,
+          "interval95": [
+            -0.019323566019535065,
+            0.009121891073882579
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.026984584766440094,
+            0.017520060194656267
+          ],
+          "raw_margin_drop_mean": 0.009286577105522156,
+          "target_probability_drop_mean": 0.0018867361545562744,
+          "n_videos": 10,
+          "n_frames": 17,
+          "by_seed": {
+            "42": -0.005155318975448608,
+            "43": -0.005790688097476959,
+            "44": -0.006138791143894195,
+            "45": -0.005989006161689759,
+            "46": -0.005845995247364044
+          }
+        },
+        "bridge_only/optical_lens_region/blur": {
+          "mean": 0.0038005313277244567,
+          "interval95": [
+            -0.009908651776611804,
+            0.01765609967708586
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.01756586855556816,
+            0.024616872939281186
+          ],
+          "raw_margin_drop_mean": 0.005804295539855957,
+          "target_probability_drop_mean": 0.0008048582077026368,
+          "n_videos": 10,
+          "n_frames": 17,
+          "by_seed": {
+            "42": 0.004025594890117645,
+            "43": 0.003915718197822571,
+            "44": 0.0036346688866615295,
+            "45": 0.0035534769296646116,
+            "46": 0.0038731977343559264
+          }
+        }
+      },
+      "contrasts": {
+        "local_all/bridge_region minus rim_region/mean": {
+          "mean": 0.06969627887010574,
+          "interval95": [
+            0.037020829537883396,
+            0.10411201146990061
+          ],
+          "family_adjusted_bootstrap_interval": [
+            0.022545899283140897,
+            0.1221021604239941
+          ]
+        },
+        "local_all/bridge_region minus optical_lens_region/mean": {
+          "mean": -0.00663691658526659,
+          "interval95": [
+            -0.042337233055382964,
+            0.03018892949819564
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.06220523557369598,
+            0.0525120214361236
+          ]
+        },
+        "local_all/rim_region minus optical_lens_region/mean": {
+          "mean": -0.07633319545537233,
+          "interval95": [
+            -0.11717017512582244,
+            -0.03543635897431523
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.13716703296045307,
+            -0.010468863126356028
+          ]
+        },
+        "local_all/bridge_region minus rim_region/blur": {
+          "mean": -0.0020652986317873,
+          "interval95": [
+            -0.012936383992433548,
+            0.00837614740058779
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.01839361674617976,
+            0.014489574028644828
+          ]
+        },
+        "local_all/bridge_region minus optical_lens_region/blur": {
+          "mean": -0.0061415542662143704,
+          "interval95": [
+            -0.019585538521409034,
+            0.006270749781280755
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.026783920935355126,
+            0.011713178602512942
+          ]
+        },
+        "local_all/rim_region minus optical_lens_region/blur": {
+          "mean": -0.004076255634427071,
+          "interval95": [
+            -0.014923598617315292,
+            0.0060553300082683515
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.02026684153266251,
+            0.011324377374025153
+          ]
+        },
+        "bridge_only/bridge_region minus rim_region/mean": {
+          "mean": 0.11822048768401146,
+          "interval95": [
+            0.058926186099648475,
+            0.18362033353000878
+          ],
+          "family_adjusted_bootstrap_interval": [
+            0.03621840043226257,
+            0.22400843707146206
+          ]
+        },
+        "bridge_only/bridge_region minus optical_lens_region/mean": {
+          "mean": -0.05424392729997635,
+          "interval95": [
+            -0.13585320672392845,
+            0.027801595550030447
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.18537128849793225,
+            0.07232778109144457
+          ]
+        },
+        "bridge_only/rim_region minus optical_lens_region/mean": {
+          "mean": -0.17246441498398782,
+          "interval95": [
+            -0.25887497613579036,
+            -0.08533067671209577
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.30150065307505425,
+            -0.030136078609152916
+          ]
+        },
+        "bridge_only/bridge_region minus rim_region/blur": {
+          "mean": -0.0023656176030635834,
+          "interval95": [
+            -0.028707902051508426,
+            0.024121111147105672
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.04455090983118862,
+            0.03997976150596516
+          ]
+        },
+        "bridge_only/bridge_region minus optical_lens_region/blur": {
+          "mean": -0.011950108855962753,
+          "interval95": [
+            -0.03832508508861065,
+            0.016379666924476604
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.04978374885953963,
+            0.03125637398660195
+          ]
+        },
+        "bridge_only/rim_region minus optical_lens_region/blur": {
+          "mean": -0.00958449125289917,
+          "interval95": [
+            -0.031238467402756213,
+            0.010652416624128812
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.04257596924714744,
+            0.019438678573817023
+          ]
+        }
+      },
+      "n_videos": 10,
+      "n_frames": 17,
+      "primary": true
+    },
+    "0": {
+      "effects": {
+        "local_all/bridge_region/mean": {
+          "mean": -0.002045474131591618,
+          "interval95": [
+            -0.016405588388442992,
+            0.012069329712539911
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.019537080749869346,
+            0.013386458158493042
+          ],
+          "raw_margin_drop_mean": -0.017487947619520126,
+          "target_probability_drop_mean": -0.0013652324676513671,
+          "n_videos": 4,
+          "n_frames": 5,
+          "by_seed": {
+            "42": -0.003140972461551428,
+            "43": -0.001706697978079319,
+            "44": -0.003098870743997395,
+            "45": -0.0015702680684626102,
+            "46": -0.0007105614058673382
+          }
+        },
+        "local_all/rim_region/mean": {
+          "mean": 0.017117078974843027,
+          "interval95": [
+            -0.10775774147361518,
+            0.10946192294359207
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.17963171005249023,
+            0.1134101157635452
+          ],
+          "raw_margin_drop_mean": 0.019219494331628083,
+          "target_probability_drop_mean": 0.0034115836024284363,
+          "n_videos": 4,
+          "n_frames": 5,
+          "by_seed": {
+            "42": 0.01597013371065259,
+            "43": 0.01736739045009017,
+            "44": 0.018861442804336548,
+            "45": 0.01854942599311471,
+            "46": 0.014837001916021109
+          }
+        },
+        "local_all/optical_lens_region/mean": {
+          "mean": 0.03501771539449692,
+          "interval95": [
+            -0.02027752040885389,
+            0.09061704874038697
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.0349207117408514,
+            0.11919216588139547
+          ],
+          "raw_margin_drop_mean": 0.023471452109515668,
+          "target_probability_drop_mean": 0.004200437664985656,
+          "n_videos": 4,
+          "n_frames": 5,
+          "by_seed": {
+            "42": 0.036491844803094864,
+            "43": 0.03322238940745592,
+            "44": 0.03568244259804487,
+            "45": 0.03316732030361891,
+            "46": 0.03652457986027002
+          }
+        },
+        "local_all/bridge_region/blur": {
+          "mean": -0.013827171828597783,
+          "interval95": [
+            -0.07057954527437688,
+            0.03484409036580473
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.09567721024155616,
+            0.051952629908919336
+          ],
+          "raw_margin_drop_mean": -0.002637861017137766,
+          "target_probability_drop_mean": -8.213222026824951e-05,
+          "n_videos": 4,
+          "n_frames": 5,
+          "by_seed": {
+            "42": -0.013531634118407965,
+            "43": -0.013313364703208208,
+            "44": -0.013593525625765324,
+            "45": -0.014378503430634737,
+            "46": -0.014318831264972687
+          }
+        },
+        "local_all/rim_region/blur": {
+          "mean": 0.012193650752305985,
+          "interval95": [
+            -0.00176898755133152,
+            0.03111493171658367
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.0024399042129516603,
+            0.04188527054619045
+          ],
+          "raw_margin_drop_mean": 0.018610078282654284,
+          "target_probability_drop_mean": 0.004321695864200592,
+          "n_videos": 4,
+          "n_frames": 5,
+          "by_seed": {
+            "42": 0.011735264211893082,
+            "43": 0.011761200614273548,
+            "44": 0.012515898793935776,
+            "45": 0.011965475976467133,
+            "46": 0.012990414164960384
+          }
+        },
+        "local_all/optical_lens_region/blur": {
+          "mean": -0.00858911219984293,
+          "interval95": [
+            -0.020364585106726736,
+            0.0027408421039581297
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.026162305342732,
+            0.007361338585615159
+          ],
+          "raw_margin_drop_mean": -0.01654780963435769,
+          "target_probability_drop_mean": -0.002618919312953949,
+          "n_videos": 4,
+          "n_frames": 5,
+          "by_seed": {
+            "42": -0.009843428619205952,
+            "43": -0.008695600554347038,
+            "44": -0.008388674352318048,
+            "45": -0.008168966975063086,
+            "46": -0.007848890498280525
+          }
+        },
+        "bridge_only/bridge_region/mean": {
+          "mean": -0.003667500987648964,
+          "interval95": [
+            -0.06411326937377453,
+            0.06156894085928796
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.08428634122945368,
+            0.08816173559054737
+          ],
+          "raw_margin_drop_mean": -0.06189763275906444,
+          "target_probability_drop_mean": -0.009268493205308915,
+          "n_videos": 4,
+          "n_frames": 5,
+          "by_seed": {
+            "42": -0.005830162204802036,
+            "43": -0.004599313251674175,
+            "44": -0.005509592592716217,
+            "45": -0.0024388395249843597,
+            "46": 4.040263593196869e-05
+          }
+        },
+        "bridge_only/rim_region/mean": {
+          "mean": -0.034705838095396756,
+          "interval95": [
+            -0.3412386108934879,
+            0.21524112671613693
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.5185603316128254,
+            0.23836695849895478
+          ],
+          "raw_margin_drop_mean": -0.048178140679374336,
+          "target_probability_drop_mean": -0.014489442110061646,
+          "n_videos": 4,
+          "n_frames": 5,
+          "by_seed": {
+            "42": -0.03501753881573677,
+            "43": -0.0337498402222991,
+            "44": -0.030520505271852016,
+            "45": -0.03219112055376172,
+            "46": -0.04205018561333418
+          }
+        },
+        "bridge_only/optical_lens_region/mean": {
+          "mean": 0.12157265052665026,
+          "interval95": [
+            -0.018937355233356358,
+            0.2635587140917778
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.03377644136082381,
+            0.3229193463921547
+          ],
+          "raw_margin_drop_mean": 0.09228366783354432,
+          "target_probability_drop_mean": 0.01764266937971115,
+          "n_videos": 4,
+          "n_frames": 5,
+          "by_seed": {
+            "42": 0.12655663955956697,
+            "43": 0.11664312658831477,
+            "44": 0.12163634924218059,
+            "45": 0.1175406533293426,
+            "46": 0.12548648391384631
+          }
+        },
+        "bridge_only/bridge_region/blur": {
+          "mean": -0.032376764342188835,
+          "interval95": [
+            -0.18554192148149012,
+            0.077564119361341
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.26030894473195076,
+            0.10946937649976464
+          ],
+          "raw_margin_drop_mean": -0.005473874416202307,
+          "target_probability_drop_mean": 6.258413195610046e-05,
+          "n_videos": 4,
+          "n_frames": 5,
+          "by_seed": {
+            "42": -0.03137450572103262,
+            "43": -0.030911392532289028,
+            "44": -0.0327377887442708,
+            "45": -0.03322063200175762,
+            "46": -0.033639502711594105
+          }
+        },
+        "bridge_only/rim_region/blur": {
+          "mean": -0.0036965515464544296,
+          "interval95": [
+            -0.03388713821768761,
+            0.023199284449219704
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.05245430251816288,
+            0.02443095836788416
+          ],
+          "raw_margin_drop_mean": 0.018403193354606627,
+          "target_probability_drop_mean": 0.004227359592914581,
+          "n_videos": 4,
+          "n_frames": 5,
+          "by_seed": {
+            "42": -0.004239225760102272,
+            "43": -0.004657835699617863,
+            "44": -0.0034969905391335487,
+            "45": -0.003690785728394985,
+            "46": -0.0023979200050234795
+          }
+        },
+        "bridge_only/optical_lens_region/blur": {
+          "mean": -0.008334764558821917,
+          "interval95": [
+            -0.035757262539118526,
+            0.00907430499792099
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.04939084085868672,
+            0.011989660896360879
+          ],
+          "raw_margin_drop_mean": -0.02395474100485444,
+          "target_probability_drop_mean": -0.001210232824087143,
+          "n_videos": 4,
+          "n_frames": 5,
+          "by_seed": {
+            "42": -0.011064126156270504,
+            "43": -0.00867229513823986,
+            "44": -0.007505455054342747,
+            "45": -0.007178530562669039,
+            "46": -0.007253415882587433
+          }
+        }
+      },
+      "contrasts": {
+        "local_all/bridge_region minus rim_region/mean": {
+          "mean": -0.019162553106434645,
+          "interval95": [
+            -0.1111887715011835,
+            0.09605688391253349
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.12662863731384277,
+            0.16045024394989013
+          ]
+        },
+        "local_all/bridge_region minus optical_lens_region/mean": {
+          "mean": -0.03706318952608854,
+          "interval95": [
+            -0.09629989264882169,
+            0.016430518869310618
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.13275032043457033,
+            0.01811157642863692
+          ]
+        },
+        "local_all/rim_region minus optical_lens_region/mean": {
+          "mean": -0.017900636419653893,
+          "interval95": [
+            -0.10006803436204792,
+            0.04009420989546925
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.14607188031077387,
+            0.04518402031622828
+          ]
+        },
+        "local_all/bridge_region minus rim_region/blur": {
+          "mean": -0.02602082258090377,
+          "interval95": [
+            -0.06896855503320694,
+            0.008504479564726355
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.09407831847667694,
+            0.010557385351858111
+          ]
+        },
+        "local_all/bridge_region minus optical_lens_region/blur": {
+          "mean": -0.005238059628754854,
+          "interval95": [
+            -0.062404984980821615,
+            0.05502214673906565
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.0822492578625679,
+            0.07810519055812622
+          ]
+        },
+        "local_all/rim_region minus optical_lens_region/blur": {
+          "mean": 0.020782762952148915,
+          "interval95": [
+            -0.0035992845892906192,
+            0.05371515620499849
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.009405270256102084,
+            0.06766240364406258
+          ]
+        },
+        "bridge_only/bridge_region minus rim_region/mean": {
+          "mean": 0.031038337107747793,
+          "interval95": [
+            -0.17883489951491355,
+            0.2870768427848816
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.20524749755859376,
+            0.43427113145589824
+          ]
+        },
+        "bridge_only/bridge_region minus optical_lens_region/mean": {
+          "mean": -0.1252401515142992,
+          "interval95": [
+            -0.2653702724725008,
+            -0.02485713404603302
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.33689220994710917,
+            -0.0005374997889156935
+          ]
+        },
+        "bridge_only/rim_region minus optical_lens_region/mean": {
+          "mean": -0.15627848862204702,
+          "interval95": [
+            -0.3737825898686424,
+            -0.002155129797756672
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.488757487218827,
+            0.03576178848743439
+          ]
+        },
+        "bridge_only/bridge_region minus rim_region/blur": {
+          "mean": -0.028680212795734406,
+          "interval95": [
+            -0.16718034185469152,
+            0.08916061893105506
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.2515761402994394,
+            0.09080126156331975
+          ]
+        },
+        "bridge_only/bridge_region minus optical_lens_region/blur": {
+          "mean": -0.024041999783366918,
+          "interval95": [
+            -0.18643672523787244,
+            0.11138569256290792
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.2596384277194738,
+            0.1590054563758896
+          ]
+        },
+        "bridge_only/rim_region minus optical_lens_region/blur": {
+          "mean": 0.004638213012367487,
+          "interval95": [
+            -0.03911729605169966,
+            0.05150829758495092
+          ],
+          "family_adjusted_bootstrap_interval": [
+            -0.056493066109251235,
+            0.0710293667460792
+          ]
+        }
+      },
+      "n_videos": 4,
+      "n_frames": 5,
+      "primary": false
+    }
+  },
+  "primary_family_size": 24,
+  "adjusted_interval_coverage": 0.9979166666666667,
+  "unit": "true-class logit margin drop beyond texture-matched controls; average frames within video first",
+  "annotation_status": "assistant visual candidates, not human-confirmed component ground truth",
+  "interpretation": "local region-neighborhood perturbations; not complete-component removal or a lens detector"
+}
