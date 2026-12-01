@@ -7,6 +7,17 @@
     "muted": false
   },
   "decision": {
+    "mode": "ema",
+    "threshold": 0.5,
+    "alpha": 0.3,
+    "fps": 5.0,
+    "window_seconds": 2.0,
+    "required_frames": 10,
+    "max_gap": 0.6,
+    "cooldown_s": 5.0
+  },
+  "decision_vote_example": {
+    "mode": "vote",
     "window": 10,
     "required": 7,
     "threshold": 0.5,

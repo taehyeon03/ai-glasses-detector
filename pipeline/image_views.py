@@ -8,6 +8,9 @@ import numpy as np
 
 from PIL import Image
 
+# Pillow < 9.1 (Python 3.6 on JetPack 4.6) has no Image.Resampling.
+BILINEAR = getattr(Image, "Resampling", Image).BILINEAR
+
 YUNET_REVISION = '48b10fa505aeb51fbd127fc60a5c660040e823b7'
 
 YUNET_URL = 'https://media.githubusercontent.com/media/opencv/opencv_zoo/' + YUNET_REVISION + '/models/face_detection_yunet/face_detection_yunet_2023mar.onnx'
@@ -43,7 +46,7 @@ def geometry(face, size=224):
     return dict(roi=box, regions=regions, landmarks=points.tolist(), face_box=[float(v) for v in face[:4]], confidence=float(face[-1]))
 
 def matched_views(original, info, size):
-    full = np.asarray(original.resize((size, size), Image.Resampling.BILINEAR)).copy()
+    full = np.asarray(original.resize((size, size), BILINEAR)).copy()
     if info is None:
         return {name: full.copy() for name in ['full', 'roi_mask', 'roi_crop']}
     x0, y0, x1, y1 = info['roi']
@@ -51,7 +54,7 @@ def matched_views(original, info, size):
     masked[:] = MEAN_RGB
     masked[y0:y1, x0:x1] = full[y0:y1, x0:x1]
     sx, sy = (original.width / size, original.height / size)
-    crop = original.crop((x0 * sx, y0 * sy, x1 * sx, y1 * sy)).resize((size, size), Image.Resampling.BILINEAR)
+    crop = original.crop((x0 * sx, y0 * sy, x1 * sx, y1 * sy)).resize((size, size), BILINEAR)
     return dict(full=full, roi_mask=masked, roi_crop=np.asarray(crop))
 
 def add_bridge_region(geometry, size=224):
@@ -77,7 +80,7 @@ def local_views(original, geometry, full_size=224, local_size=112):
     sx, sy = (original.width / full_size, original.height / full_size)
     for index, name in enumerate(PARTS):
         x0, y0, x1, y1 = geometry['regions'][name]
-        view = np.asarray(original.crop((x0 * sx, y0 * sy, x1 * sx, y1 * sy)).resize((local_size, local_size), Image.Resampling.BILINEAR))
+        view = np.asarray(original.crop((x0 * sx, y0 * sy, x1 * sx, y1 * sy)).resize((local_size, local_size), BILINEAR))
         gray = cv2.cvtColor(view, cv2.COLOR_RGB2GRAY)
         images[index] = view.transpose(2, 0, 1)
         quality[index] = [min(np.log1p(cv2.Laplacian(gray, cv2.CV_64F).var()) / 10, 1), gray.mean() / 255, gray.std() / 128, geometry['confidence']]
