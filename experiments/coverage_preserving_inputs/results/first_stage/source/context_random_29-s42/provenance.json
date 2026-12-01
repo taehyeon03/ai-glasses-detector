@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-11-30T08:28:40.027493+00:00",
+  "config": {
+    "experiment_id": "coverage-preserving-inputs-20261130",
+    "dataset_id": "KTH03/camera-glasses-research-20261127",
+    "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+    "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+    "view_cache": "/mnt/data/ai-glasses-research/mobile-views-v1",
+    "part_cache": "/mnt/data/ai-glasses-research/part-views-v1",
+    "teacher_dir": "/home/kth/.cache/huggingface/hub/models--facebook--dinov2-small/snapshots/ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "teacher_revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "teacher_cache": "/mnt/data/ai-glasses-research/pilot-dinov2-tokens-v1.pt",
+    "seed": 42,
+    "epochs": 15,
+    "batch_size": 64,
+    "eval_batch_size": 128,
+    "lr_head": 0.001,
+    "lr_backbone": 0.0001,
+    "image_size": 224,
+    "local_size": 112,
+    "annotation_supervision": "image classes only; no confirmed lens locations",
+    "dinov3_access": "403; do not bypass the model gate",
+    "interpretation": "weakly supervised pilot inspired by staged distillation; not GKD or DisParQ reproduction",
+    "youtube_role": "development only; no training or selection using video labels",
+    "jetson_validation": "pending",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "input_views": [
+      "full_image",
+      "glasses_crop",
+      "local_parts"
+    ],
+    "full_image_cache": "/mnt/data/ai-glasses-research/dino-full-image-tokens-v1.pt",
+    "source_teacher_run": "/mnt/data/ai-glasses-research/runs/evidence-pilot-20261129/dinov2_frozen_mil-s42",
+    "source_cnn_run": "/mnt/data/ai-glasses-research/runs/evidence-pilot-20261129/imagenet_frozen_mil-s42",
+    "video_set": "data_manifests/video/comparison_20261129.json",
+    "occlusion_random_repeats": 10,
+    "occlusion_seed": 20261130,
+    "bootstrap_repeats": 2000,
+    "matched_source_cache": "/mnt/data/ai-glasses-research/matched-source-features-20261130",
+    "matched_video_cache": "/mnt/data/ai-glasses-research/matched-video-features-20261130",
+    "minimum_effect": 0.03,
+    "required_positive_seeds": 4,
+    "human_annotation_status": "none confirmed; automatic regions are not lens labels",
+    "baseline_runs": "/mnt/data/ai-glasses-research/runs/region-stable-heads-20261130",
+    "baseline_video": "/mnt/data/ai-glasses-research/runs/region-stable-head-evaluation-20261130/report.json",
+    "new_policies": [
+      "context_only",
+      "context_edges",
+      "context_random_17",
+      "context_random_29",
+      "context_random_43"
+    ],
+    "primary_contrast": "context_edges minus local_all",
+    "secondary_contrast": "context_edges minus mean(context_random_17,context_random_29,context_random_43)",
+    "review_snapshot_sha256": "ea83fc852894d30a1b6d939559026e331a57b2acba3409f3fb781e42d17ae57b",
+    "encoder_comparison": "Common cached overview 224x224 plus three 112x112 crops. All conditions reuse the same encoder outputs; deployment costs after pruning unused views differ.",
+    "selection": "source validation only; video evaluation is development, not an independent final test",
+    "condition": "dinov2_frozen_mil",
+    "policy": "context_random_29",
+    "layout": "random_29",
+    "mode": "coverage_preserving_inputs"
+  },
+  "command": [
+    "/mnt/data/ai-glasses-research/repo-coverage-preserving-20261130/camera_glasses/training/context_regions.py",
+    "--config",
+    "configs/experiments/coverage_preserving_inputs.json",
+    "--runs",
+    "/mnt/data/ai-glasses-research/runs/coverage-preserving-inputs-20261130"
+  ],
+  "git_commit": "dd0209087fc6977caa3cc786bd2f10907684ea2b",
+  "git_branch": "",
+  "git_dirty": false,
+  "python": "3.11.17 (main, Oct  1 2026, 20:17:42) [GCC 14.3.0]",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "jetson_validation": "pending",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "teacher": {
+    "identity": {
+      "metadata_sha256": "be33b00d42b86029ea1588e4071740e7b16643dea3dda18db19b3df7be670897",
+      "parts_metadata_sha256": "c456274b93b2f6b1b22139f9f88c3cce185d22cdd2548830e2dba57467cdebad",
+      "encoder_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+      "crop_code_sha256": "ab8e9b48b15e67dc3ee647afcb8417389c2894c9c30600315b89ad6481b4677b",
+      "layouts": [
+        "anatomical",
+        "uniform",
+        "random_17",
+        "random_29",
+        "random_43"
+      ],
+      "input_sizes": [
+        112,
+        112
+      ],
+      "grid": 4,
+      "dtype": "float32"
+    },
+    "n": 10000,
+    "reference_pixel_checks_passed": 10000,
+    "fallbacks": {},
+    "reference_valid_sha256": "dedb9d350519d7c65284ebb28db45a83f1aa235458e19767753163f800c0ee03",
+    "feature_sha256": {
+      "uniform": "de741f0665a0901c482b3e5dc4f5bc1f8d93151c28fb6d9708b4757d7a0a44ec",
+      "random_17": "bd7cd29909d0694fc6313534c36bb6cf295573c2b92e86bfd56ff1da1f361239",
+      "random_29": "4a0a46d71c25b2fdd8d1ffd5b737e313c128d25ca031f529d1e5c1ced7713224",
+      "random_43": "bf0cd3001ba7afa139ebb553c610b8aba6c23dc024b1db35eff2667c13685956"
+    }
+  }
+}

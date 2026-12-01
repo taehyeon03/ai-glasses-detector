@@ -1,0 +1,36 @@
+{
+  "n": 1500,
+  "loss": 0.34175196290016174,
+  "accuracy": 0.9166666666666666,
+  "macro_f1": 0.9166621849441682,
+  "confusion_matrix": [
+    [
+      682,
+      68
+    ],
+    [
+      57,
+      693
+    ]
+  ],
+  "class_order": [
+    "ordinary_glasses",
+    "camera_glasses"
+  ],
+  "per_class": {
+    "ordinary_glasses": {
+      "precision": 0.9228687415426252,
+      "recall": 0.9093333333333333,
+      "f1": 0.9160510409670921,
+      "support": 750
+    },
+    "camera_glasses": {
+      "precision": 0.9106438896189225,
+      "recall": 0.924,
+      "f1": 0.9172733289212442,
+      "support": 750
+    }
+  },
+  "false_positive_rate": 0.09066666666666667,
+  "camera_recall": 0.924
+}

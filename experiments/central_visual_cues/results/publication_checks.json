@@ -1,0 +1,51 @@
+{
+  "verified_at": "2026-11-30T11:13:48.344131+00:00",
+  "n_models": 2,
+  "n_seeds": 5,
+  "n_frames_mixed": 22,
+  "n_frames_frontal": 15,
+  "n_frames_oblique": 7,
+  "n_regions": 3,
+  "n_replacements": 2,
+  "n_effect_rows": 1320,
+  "n_target_designs": 66,
+  "all_target_and_control_areas_equal_144": true,
+  "control_target_overlap": false,
+  "n_new_training_runs": 0,
+  "human_confirmed_semantic_or_pose_annotations": false,
+  "pose_correction_applied": true,
+  "raw_mixed_pose_results_preserved": true,
+  "appearance_original_features_max_error": 0,
+  "original_baseline_segments_exact": true,
+  "numerical_failure_preserved": true,
+  "tests": {
+    "count": 82,
+    "result": "passed",
+    "command": "OMP_NUM_THREADS=4 /mnt/data/ai-glasses-research-venv-qwen/bin/python -m unittest discover -s tests -q"
+  },
+  "visual_qa": [
+    "frontal-region-effects.png",
+    "private-pose-comparison.png"
+  ],
+  "private_images": "/mnt/data/ai-glasses-research/central-cue-review-20261130",
+  "private_appearance_features": "/mnt/data/ai-glasses-research/runs/central-appearance-controls-batch15-20261130/private-features",
+  "independent_final_evaluation": "pending",
+  "jetson_validation": "pending",
+  "file_sha256": {
+    "appearance/config.json": "80a49c5747ba2c71103aa98fc77cbb800ec5e61a6c8c0c298d4c6bb15b7169f6",
+    "appearance/evidence.json": "0dadf78eba9f722445703ebd419221a00a43515463fd68c7eb6f0f91e3b7a04b",
+    "appearance/reencoding-check.json": "1088be6307e87dbc0e72d0cb08547f436035d93c0b7865f29c816c9a43c30b64",
+    "appearance/status.json": "06528b116ede35ec4cbaf6945069379934831974aa414c652a77163cc234b60a",
+    "central-appearance-effects.svg": "709d14b68ef7b6abb48a695720a3129e98963d79ee19cd7e975666056bbc791b",
+    "config.json": "246a9ca9d10b72fbf078061b2f83ff2d5dba88d2a8f9e08ddf3eb7b89aca65ba",
+    "effects.json": "4f821eb020be7e3aab0285e2894a0000c36ee20060cc735758253f93fc45c396",
+    "evidence.json": "7a86799a0f432f7ad5c82e77fab8ffccfcf9f010ea78162174e375c7fdbb9241",
+    "failed_batch128/config.json": "0da75fa5951f477693366e6a0a4d6753dfa90b1c6c3b23915b96d28e82328d8b",
+    "failed_batch128/reencoding-check.json": "c210f590dcb8f37eee5491fcf3df5bbc07a6556aa37e365304d89669a557bea5",
+    "failed_batch128/status.json": "22d440f9e33ba61f7af63b187929bb246061ef196339a5d80083f16ef0130228",
+    "frontal-region-effects.svg": "5535eb955844cad40e4d26fe25b169f925f26b068d366ccfb9b20a924a8649ae",
+    "mask-design.json": "607130f8746f739194f4eb9ab17fa97cd1aab8c5f45f989806b1dc3fa3c0d88a",
+    "pose-separated-evidence.json": "20f10fe3df96b11cefbf1ba77cbc896b180c1d7aee908c7e82244cb48509bd60",
+    "status.json": "ac9ecf30efccdf10e74bdc907f44990b5009f74e831dc2588bec1012ff2cf068"
+  }
+}

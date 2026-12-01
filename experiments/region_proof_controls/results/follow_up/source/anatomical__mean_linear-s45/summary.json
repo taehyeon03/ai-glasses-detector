@@ -1,0 +1,117 @@
+{
+  "best_epoch": 15,
+  "threshold": 0.5,
+  "final": {
+    "train": {
+      "n": 7000,
+      "loss": 0.36783459782600403,
+      "accuracy": 0.8802857142857143,
+      "macro_f1": 0.880240508743872,
+      "confusion_matrix": [
+        [
+          3013,
+          487
+        ],
+        [
+          351,
+          3149
+        ]
+      ],
+      "class_order": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8956599286563615,
+          "recall": 0.8608571428571429,
+          "f1": 0.877913752913753,
+          "support": 3500
+        },
+        "camera_glasses": {
+          "precision": 0.8660616061606161,
+          "recall": 0.8997142857142857,
+          "f1": 0.882567264573991,
+          "support": 3500
+        }
+      },
+      "false_positive_rate": 0.13914285714285715,
+      "camera_recall": 0.8997142857142857
+    },
+    "validation": {
+      "n": 1500,
+      "loss": 0.3667202889919281,
+      "accuracy": 0.882,
+      "macro_f1": 0.8818524994092625,
+      "confusion_matrix": [
+        [
+          688,
+          62
+        ],
+        [
+          115,
+          635
+        ]
+      ],
+      "class_order": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8567870485678705,
+          "recall": 0.9173333333333333,
+          "f1": 0.8860270444301351,
+          "support": 750
+        },
+        "camera_glasses": {
+          "precision": 0.9110473457675753,
+          "recall": 0.8466666666666667,
+          "f1": 0.8776779543883897,
+          "support": 750
+        }
+      },
+      "false_positive_rate": 0.08266666666666667,
+      "camera_recall": 0.8466666666666667
+    },
+    "test": {
+      "n": 1500,
+      "loss": 0.3239584267139435,
+      "accuracy": 0.9206666666666666,
+      "macro_f1": 0.9206649389253365,
+      "confusion_matrix": [
+        [
+          687,
+          63
+        ],
+        [
+          56,
+          694
+        ]
+      ],
+      "class_order": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.9246298788694481,
+          "recall": 0.916,
+          "f1": 0.9202947086403215,
+          "support": 750
+        },
+        "camera_glasses": {
+          "precision": 0.916776750330251,
+          "recall": 0.9253333333333333,
+          "f1": 0.9210351692103516,
+          "support": 750
+        }
+      },
+      "false_positive_rate": 0.084,
+      "camera_recall": 0.9253333333333333
+    }
+  },
+  "checkpoint_sha256": "76c13e8fb4f95d7c3ed7a9681317c6ff76dd9e887433f21d136c929b5ef8984a",
+  "selection": "validation macro-F1; ties FPR/loss; video labels unused",
+  "jetson_validation": "pending"
+}

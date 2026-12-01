@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "scope": "FP32 original models and shared-encoder path; five validation inputs",
+  "script_sha256": "47a7b14ccf43a34358e9475701a5514a1890093cac503bf97c2850369921d2e2",
+  "models": {
+    "dino": {
+      "passed": true,
+      "cases": [
+        {
+          "validation_index": 7000,
+          "onnx_max_abs_error": 2.47955322265625e-05,
+          "shared_encoder_max_abs_error": 0.0,
+          "same_decision": true
+        },
+        {
+          "validation_index": 7001,
+          "onnx_max_abs_error": 4.76837158203125e-06,
+          "shared_encoder_max_abs_error": 0.0,
+          "same_decision": true
+        },
+        {
+          "validation_index": 7002,
+          "onnx_max_abs_error": 2.384185791015625e-06,
+          "shared_encoder_max_abs_error": 0.0,
+          "same_decision": true
+        },
+        {
+          "validation_index": 7003,
+          "onnx_max_abs_error": 1.9073486328125e-05,
+          "shared_encoder_max_abs_error": 0.0,
+          "same_decision": true
+        },
+        {
+          "validation_index": 7004,
+          "onnx_max_abs_error": 6.67572021484375e-06,
+          "shared_encoder_max_abs_error": 0.0,
+          "same_decision": true
+        }
+      ],
+      "checkpoint_sha256": "0947c6e4d594430089099902bb3c94ca76bb6354d9e63d36d28c0af1a1d5861c"
+    },
+    "cnn": {
+      "passed": true,
+      "cases": [
+        {
+          "validation_index": 7000,
+          "onnx_max_abs_error": 4.291534423828125e-05,
+          "shared_encoder_max_abs_error": 0.0,
+          "same_decision": true
+        },
+        {
+          "validation_index": 7001,
+          "onnx_max_abs_error": 1.983344554901123e-05,
+          "shared_encoder_max_abs_error": 0.0,
+          "same_decision": true
+        },
+        {
+          "validation_index": 7002,
+          "onnx_max_abs_error": 3.814697265625e-06,
+          "shared_encoder_max_abs_error": 0.0,
+          "same_decision": true
+        },
+        {
+          "validation_index": 7003,
+          "onnx_max_abs_error": 1.4424324035644531e-05,
+          "shared_encoder_max_abs_error": 0.0,
+          "same_decision": true
+        },
+        {
+          "validation_index": 7004,
+          "onnx_max_abs_error": 6.4373016357421875e-06,
+          "shared_encoder_max_abs_error": 0.0,
+          "same_decision": true
+        }
+      ],
+      "checkpoint_sha256": "432eec6e3e36cc9d4cfb3af9ee8c2d58dc633871281d4592f1d50167ff6f30cb"
+    }
+  }
+}

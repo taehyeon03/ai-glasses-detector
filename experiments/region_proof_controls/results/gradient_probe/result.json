@@ -1,0 +1,38 @@
+{
+  "results": {
+    "max": {
+      "mean_active_feature_tokens": 1.9213333333333333,
+      "distribution": {
+        "1": 118,
+        "2": 1382
+      },
+      "global_gradient_tokens_when_local_is_valid": 0
+    },
+    "mean": {
+      "mean_active_feature_tokens": 46.08,
+      "distribution": {
+        "16": 90,
+        "48": 1410
+      },
+      "global_gradient_tokens_when_local_is_valid": 0
+    }
+  },
+  "n_validation_samples": 1500,
+  "feature_tokens_per_valid_local_bag": 48,
+  "same_weights": true,
+  "checkpoint_sha256": "e3e67780b197c5049c9287342de6c4fecae54aea98571ff8c9f593cf3412b258",
+  "selected_split": "source validation only; no test queries",
+  "threshold": "1e-6 times the largest per-sample feature-gradient norm",
+  "quantity": "gradient of camera logit minus ordinary logit with respect to frozen patch features",
+  "actual_pixel_lens_semantics_verified": false,
+  "command": [
+    "/mnt/data/ai-glasses-research/repo-region-proof-20261130/tools/evaluation/probe_pooling_gradients.py",
+    "--config",
+    "configs/experiments/region_stable_heads.json",
+    "--output",
+    "/mnt/data/ai-glasses-research/runs/region-pooling-gradient-20261130"
+  ],
+  "git_commit": "5f59de8202eaaea69f2894d557acdc587fb938e0",
+  "git_branch": "",
+  "git_dirty": false
+}

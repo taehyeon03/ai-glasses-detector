@@ -1,5 +1,5 @@
 import unittest
-from pipeline.records import audit_splits, metrics
+from camera_glasses.experiments.records import audit_splits, metrics
 
 
 class RecordTests(unittest.TestCase):

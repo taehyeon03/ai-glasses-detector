@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "mode": "pilot_teacher_mil",
+  "image_size": 224,
+  "local_size": 112,
+  "threshold": 0.5,
+  "class_order": [
+    "ordinary_glasses",
+    "camera_glasses"
+  ],
+  "source_checkpoint_sha256": "0947c6e4d594430089099902bb3c94ca76bb6354d9e63d36d28c0af1a1d5861c",
+  "model_sha256": "9149d9a73a788ed039475864c1ea136ddc4efc2ec92027f4063b066203b63ab2",
+  "input_names": [
+    "global_image",
+    "parts",
+    "valid"
+  ],
+  "normalization": "inside ONNX graph",
+  "geometry_policy": "fixed YuNet estimates; missing geometry requires retry",
+  "opset": 13,
+  "batch_size": 1,
+  "display_name": "dinov2_frozen_mil",
+  "annotation_supervision": "image classes only; no confirmed aperture or observability labels",
+  "teacher_baseline_only": true,
+  "jetson_validation": "pending"
+}
