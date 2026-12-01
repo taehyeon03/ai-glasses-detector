@@ -44,3 +44,16 @@ class SharedWindowTests(unittest.TestCase):
             report=score_dataset(json.loads((root/'dataset.json').read_text()),[])
             self.assertEqual(report['n_binary'],2)
             self.assertEqual(report['n_abstained'],2)
+
+    def test_local_inputs_never_fall_back_to_online(self):
+        from tools.evaluation.export_video_windows import local_resolver,validate_local_set
+        data=validate_local_set(dict(cases=[dict(id='own',segments=[dict(start='0:00',end='0:02',label='unknown')])]))
+        resolver=local_resolver(data,{})
+        with self.assertRaisesRegex(ValueError,'online fallback is disabled'):resolver('local://own')
+
+    def test_local_path_is_relative_to_mapping_file(self):
+        from tools.evaluation.export_video_windows import load_local_sources
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'sources.json'
+            path.write_text(json.dumps({'own':{'path':'original.mp4','permission_basis':'self_recorded'}}))
+            self.assertEqual(load_local_sources(path)['own']['path'],str(Path(directory)/'original.mp4'))

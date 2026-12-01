@@ -1,5 +1,9 @@
 # YouTube 테스트 세트
 
+현재 19개 영상의 이용 근거는 source_rights_20261201.json에 확인 대기로 기록했다.
+주소와 구간의 공개를 원본 영상이나 추출 프레임의 재배포 허락으로 해석하지 않는다.
+[영상 이용 근거 안내](../../docs/guides/video_source_permissions.md)를 확인한다.
+
 다른 PC에서 같은 영상으로 평가하려면 [공유 평가 안내](../../docs/guides/shared_video_evaluation.md)를 먼저 따른다.
 5 fps와 2초 EMA 검사는 새 안내를 사용한다.
 아래의 구간 평균 평가는 과거 프로토콜로 보존한다.

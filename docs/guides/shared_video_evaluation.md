@@ -5,6 +5,10 @@
 이 문서는 Linux 또는 WSL에서 실행하는 절차다.
 영상의 클래스 정답은 잠정 상태다.
 현재 자료는 개발용이다.
+현재 목록 19개의 이용 허락은 확인하지 않았다.
+[영상의 이용 근거](video_source_permissions.md)를 함께 확인한다.
+원본이나 프레임의 추출 및 공유가 허용된 자료를 준비해서 사용한다.
+목록 확인에는 영상 다운로드가 필요하지 않다.
 
 ## 1. 설치하고 목록 확인하기
 
@@ -21,19 +25,68 @@ python -m tools.evaluation.export_video_windows --check
 `--check`는 영상을 받지 않고 목록만 검사한다.
 모델 가중치는 이 단계에서 필요하지 않다.
 
-## 2. 같은 구간의 프레임 받기
+## 2. 이용 가능한 원본 파일에서 프레임 만들기
 
-먼저 영상 하나로 설치를 확인한다.
+허락받은 원본 파일이나 직접 촬영한 영상을 준비한다.
+허락받은 기존 영상은 원래 시간축과 같은 파일을 사용한다.
+일부만 잘라 받은 파일은 그 파일의 시각에 맞춘 새 구간 목록을 작성한다.
+
+로컬 영상 목록의 최소 예시는 다음과 같다.
+`local-set.json`에 저장한다.
+
+```json
+{
+  "cases": [{
+    "id": "own-glasses-01",
+    "review": {"status": "pending_human_review"},
+    "segments": [{"start": "0:00", "end": "0:02", "label": "ordinary_glasses", "view": "frontal"}]
+  }]
+}
+```
+
+정답을 확인하지 않았다면 label은 unknown으로 적는다.
+정답을 사람이 확인한 경우에만 review.status를 confirmed로 바꾼다.
+직접 촬영한 카메라 안경이 아직 없으므로 양성의 실제 착용 재현율을 측정했다고 주장하지 않는다.
+
+`local-sources.json`에는 영상 파일의 위치와 이용 근거를 적는다.
+다음 예시의 이용 근거는 실제 상황에 맞게 바꾼다.
+파일 경로는 이 JSON 파일이 있는 위치를 기준으로 한다.
+
+```json
+{
+  "own-glasses-01": {
+    "path": "videos/own-glasses-01.mp4",
+    "permission_basis": "self_recorded",
+    "rights_holder": "actual creator",
+    "redistribution_allowed": false
+  }
+}
+```
+
+```bash
+python -m tools.evaluation.export_video_windows \
+  --set local-set.json --local-sources local-sources.json \
+  --output data/local-video-windows
+```
+
+이 명령은 YouTube에 접속하지 않는다.
+대응하는 로컬 파일이 없으면 실패로 기록한다.
+온라인 영상으로 자동 대체하지 않는다.
+도구가 이용 근거의 진위를 판단하지는 않는다.
+
+기존 19개 목록에도 같은 옵션을 쓸 수 있다.
+local-sources.json의 키를 comparison_20261129.json의 case ID와 맞추면 된다.
+
+기존 온라인 추출 기능도 남아 있다.
+그 기능의 존재가 자동 접근이나 다운로드의 허락을 의미하지 않는다.
+이용 근거와 서비스 조건을 확인한 경우에만 사용한다.
 
 ```bash
 python -m tools.evaluation.export_video_windows --limit 1 --output data/video-smoke
 ```
 
-전체 목록을 받으려면 다음 명령을 사용한다.
-
-```bash
-python -m tools.evaluation.export_video_windows --output data/shared-video-windows
-```
+이후 예시에서는 추출 폴더를 data/shared-video-windows라고 가정한다.
+다른 경로를 사용했다면 dataset.json의 경로를 맞춘다.
 
 기본은 지정된 각 구간의 첫 2초다.
 초당 5장씩 최대 10장을 저장한다.
@@ -58,7 +111,7 @@ python -m tools.evaluation.export_video_windows --output data/shared-video-windo
 
 같은 URL도 배포되는 영상 형식이 바뀔 수 있다.
 엄밀하게 비교하려면 프레임의 RGB 해시가 같은지 확인한다.
-팀 내부에서 동일한 비공개 추출 폴더를 전달해도 된다.
+동일한 추출 폴더를 팀 내부에 전달하려면 해당 공유 범위도 허용되는지 확인한다.
 그 폴더의 경로는 상대 경로이므로 다른 PC로 이동할 수 있다.
 원본 얼굴 이미지와 동영상은 Git에 올리지 않는다.
 
@@ -141,5 +194,5 @@ EMA의 최적 설정이라고 검증된 값이 아니다.
 기하학적인 중앙 crop을 실제 연결부라고 해석하지 않는다.
 
 다른 사람에게는 저장소의 브랜치와 이 문서 주소를 전달하면 된다.
-같은 모델을 재현할 때만 모델 묶음을 별도로 전달한다.
+같은 모델을 재현할 때는 배포 권한이 있는 모델 묶음을 별도로 전달한다.
 메시지나 모델 파일을 자동으로 다른 사람에게 보내는 작업은 하지 않았다.
