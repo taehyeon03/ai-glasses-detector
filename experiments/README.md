@@ -18,6 +18,8 @@
 
 | [central_visual_cues](central_visual_cues/README.md) | 촬영 각도를 나누어 실제 부위 후보를 가리면 어떤 효과가 나타나는가? | [부위 비교](../configs/experiments/central_visual_cues.json), [입력 특성 비교](../configs/experiments/central_appearance_controls.json) |
 
+| [ema_decisions](ema_decisions/README.md) | 초당 5장의 점수를 2초 동안 EMA로 모으면 판정이 어떻게 달라지는가? | [공유 평가 안내](../docs/guides/shared_video_evaluation.md) |
+
 ## 결과를 읽는 방법
 
 합성 사진의 테스트와 공개 영상의 평가는 구분합니다.

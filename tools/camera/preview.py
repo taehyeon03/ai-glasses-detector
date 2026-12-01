@@ -202,11 +202,9 @@ def main():
                 if recorder.active is not None:
                     done = recorder.observe(prediction, time.monotonic())
                     if done:
-                        groups = recorder.flush()
-                        field = groups.get("real_worn", {})
-                        rate = field.get("false_positive_rate")
-                        message = f"일반 안경 검사 {field.get('n_negative',0)}회 / 오탐률 {rate:.1%}" if rate is not None else "기록했습니다. 일반 안경의 완료된 검사가 아직 없습니다."
-                        progress.set(message + " · 실제 카메라 안경 재현율: 미측정")
+                        result=recorder.last_result
+                        text="카메라 안경 의심" if result['decision']=='camera_glasses' else "일반 안경 쪽으로 분류" if result['decision']=='ordinary_glasses' else "판정 보류"
+                        progress.set(f"검사 결과: {text} · {result['reported_after_start']:.2f}초 · EMA에 사용한 프레임 {result['n_ema_frames']}/10")
                     else:
                         progress.set(f"검사 중: {recorder.active['accepted']}/10 · 같은 자세를 유지하세요.")
                 if recorder.active is None:

@@ -10,6 +10,7 @@ from camera_glasses.evaluation.video import git_state
 
 
 def score_dataset(data,predictions,alpha=.3,threshold=.5):
+    if (data.get('fps'),data.get('window_seconds'),data.get('required_frames'))!=(5,2,10):raise ValueError('Expected the shared 5-fps, two-second protocol')
     frames={f['frame_id']:f for f in data['frames']};scores={}
     for row in predictions:
         key=row['frame_id']
@@ -22,8 +23,10 @@ def score_dataset(data,predictions,alpha=.3,threshold=.5):
     outcomes=[]
     for window in data['windows']:
         ema=TemporalEMA(alpha=alpha,threshold=threshold);last=None;valid=0
-        for key in window['frames']:
-            row=frames[key];p=scores.get(key);valid+=p is not None
+        for slot,key in enumerate(window['frames']):
+            row=frames[key]
+            if abs(row['media_time']-(window['start']+slot/5))>1e-6:raise ValueError('Frame timestamps do not match 5 fps')
+            p=scores.get(key);valid+=p is not None
             last=ema.update(p,row['media_time'])
         complete=window.get('state')=='exported' and len(window['frames'])==10 and valid==10 and last['n_frames']==10
         prediction=last['state'] if complete else 'abstain'
