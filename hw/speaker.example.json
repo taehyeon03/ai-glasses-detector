@@ -1,0 +1,18 @@
+{
+  "speaker": {
+    "backend": "auto",
+    "device": "auto",
+    "sounds_dir": "sounds",
+    "cooldown_s": 5.0,
+    "muted": false
+  },
+  "decision": {
+    "window": 10,
+    "required": 7,
+    "threshold": 0.5,
+    "min_confidence": 0.6,
+    "reset_after_missing": 3,
+    "cooldown_s": 5.0
+  },
+  "event_log": "runs/events/alerts.jsonl"
+}
