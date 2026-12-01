@@ -18,6 +18,30 @@ def validate(root):
     for key in ["dataset_id", "dataset_revision", "seed"]:
         if key not in provenance["config"]:
             raise ValueError(f"Missing data/config identity: {key}")
+    config = provenance["config"]
+    if config.get("method") == "zero_shot" and config.get("split") == "validation":
+        if summary["class_order"] != ["ordinary_glasses", "camera_glasses"]:
+            raise ValueError("Class order changed")
+        cm = summary["confusion_matrix"]
+        if len(cm) != 2 or any(len(row) != 2 for row in cm) or sum(map(sum, cm)) != 1500:
+            raise ValueError("Expected a 2x2 confusion matrix covering 1,500 samples")
+        if summary["n"] != 1500:
+            raise ValueError("Expected 1,500 validation labels")
+        for name in ("false_positive_rate", "camera_recall", "accuracy", "macro_f1"):
+            if not 0 <= summary[name] <= 1:
+                raise ValueError(f"Invalid metric: {name}")
+        predictions = (root / "validation-predictions.jsonl").read_text().splitlines()
+        if len(predictions) != summary["n"]:
+            raise ValueError("Validation predictions are incomplete")
+        for name in ("pip-freeze.txt", "validation-confusion.png", "data-audit.json"):
+            if not (root / name).is_file():
+                raise ValueError(f"Missing artifact: {name}")
+        if config.get("roi_manifest"):
+            comparison = json.loads((root / "validation-roi-comparison.json").read_text())
+            found = sum(json.loads(line)["roi_found"] for line in predictions)
+            if comparison["matched_n"] != found:
+                raise ValueError("ROI comparison coverage disagrees with the prediction records")
+        return dict(valid=True, validation_samples=summary["n"])
     rows = [json.loads(v) for v in (root / "metrics.jsonl").read_text().splitlines()]
     for row in rows:
         for key in ["loss", "accuracy", "macro_f1", "confusion_matrix", "class_order",
@@ -37,6 +61,23 @@ def validate(root):
         if {v["epoch"] for v in items} != expected or len(items) != len(expected):
             raise ValueError(f"Missing or repeated epochs: {split}")
     tests = [v for v in rows if v["split"] == "test"]
+    if config.get("method") == "finetune_pilot":
+        if tests or not summary["encoder_updated"]:
+            raise ValueError("A pilot requires an updated encoder and no test evaluation.")
+        by_split = {row["split"]: row["n"] for row in rows if row["epoch"] == 1}
+        if by_split != {"train": 7000, "validation": 1500}:
+            raise ValueError("Pilot did not process the full train and validation splits.")
+        if hashlib.sha256((root / "checkpoint.pt").read_bytes()).hexdigest() != summary["checkpoint_sha256"]:
+            raise ValueError("Checkpoint digest mismatch.")
+        for name in ["pip-freeze.txt", "learning_curves.png", "data-audit.json",
+                     "validation-confusion.png", "validation-score-diagnostics.json"]:
+            if not (root / name).is_file():
+                raise ValueError(f"Missing artifact: {name}")
+        predictions = [json.loads(line) for line in (root / "validation-predictions.jsonl").read_text().splitlines()]
+        if len(predictions) != 1500 or len({row["sample_id"] for row in predictions}) != 1500:
+            raise ValueError("Validation predictions are incomplete or duplicated.")
+        return dict(valid=True, epochs=len(expected), validation_samples=1500, test_evaluations=0,
+                    jetson_validation=summary["jetson_validation"])
     if len(tests) != 1 or tests[0]["epoch"] != summary["best_epoch"]:
         raise ValueError("Expected one test evaluation for selected checkpoint")
     digest = hashlib.sha256((root / "checkpoint.pt").read_bytes()).hexdigest()

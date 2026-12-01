@@ -1,0 +1,325 @@
+{
+  "date": "2026-11-28",
+  "split": "validation",
+  "fixed_threshold": 0.5,
+  "runs": [
+    {
+      "label": "전체 사진 제로샷",
+      "run": "mobileclip-zero-shot-20261128T063715144918Z",
+      "wandb_id": "3lopr6q7",
+      "commit": "3f13d17569a633ae5c3fbf3aaf34abcf2228ebc2",
+      "metrics": {
+        "n": 1500,
+        "loss": 0.7223488688468933,
+        "accuracy": 0.5406666666666666,
+        "macro_f1": 0.4214100128818148,
+        "confusion_matrix": [
+          [
+            746,
+            4
+          ],
+          [
+            685,
+            65
+          ]
+        ],
+        "class_order": [
+          "ordinary_glasses",
+          "camera_glasses"
+        ],
+        "false_positive_rate": 0.005333333333333333,
+        "camera_recall": 0.08666666666666667,
+        "per_class": {
+          "ordinary_glasses": {
+            "precision": 0.5213137665967854,
+            "recall": 0.9946666666666667,
+            "f1": 0.6840898670334709,
+            "support": 750
+          },
+          "camera_glasses": {
+            "precision": 0.9420289855072463,
+            "recall": 0.08666666666666667,
+            "f1": 0.15873015873015872,
+            "support": 750
+          }
+        }
+      },
+      "diagnostics": {
+        "split": "validation",
+        "n": 1500,
+        "roc_auc": 0.7563786666666668,
+        "average_precision": 0.7411525332194074,
+        "operating_points": [
+          {
+            "threshold": 0.5,
+            "false_alarm_limit": null,
+            "false_positives": 4,
+            "true_positives": 65,
+            "false_negatives": 685,
+            "ordinary_total": 750,
+            "camera_total": 750,
+            "false_positive_rate": 0.005333333333333333,
+            "camera_recall": 0.08666666666666667
+          },
+          {
+            "threshold": 0.4912084937095642,
+            "false_alarm_limit": 0.01,
+            "false_positives": 7,
+            "true_positives": 72,
+            "false_negatives": 678,
+            "ordinary_total": 750,
+            "camera_total": 750,
+            "false_positive_rate": 0.009333333333333334,
+            "camera_recall": 0.096
+          },
+          {
+            "threshold": 0.41224682331085205,
+            "false_alarm_limit": 0.05,
+            "false_positives": 36,
+            "true_positives": 146,
+            "false_negatives": 604,
+            "ordinary_total": 750,
+            "camera_total": 750,
+            "false_positive_rate": 0.048,
+            "camera_recall": 0.19466666666666665
+          },
+          {
+            "threshold": 0.34813547134399414,
+            "false_alarm_limit": 0.1,
+            "false_positives": 74,
+            "true_positives": 274,
+            "false_negatives": 476,
+            "ordinary_total": 750,
+            "camera_total": 750,
+            "false_positive_rate": 0.09866666666666667,
+            "camera_recall": 0.36533333333333334
+          }
+        ]
+      },
+      "record_validation": {
+        "valid": true,
+        "validation_samples": 1500
+      }
+    },
+    {
+      "label": "YOLOE 영역 제로샷",
+      "run": "mobileclip-zero-shot-roi-20261128T072210313312Z",
+      "wandb_id": "b5uk3xew",
+      "commit": "40b33cc8439448431aafc09b6891947a5f09f270",
+      "metrics": {
+        "n": 1500,
+        "loss": 0.594907283782959,
+        "accuracy": 0.6086666666666667,
+        "macro_f1": 0.5439655060791652,
+        "confusion_matrix": [
+          [
+            739,
+            11
+          ],
+          [
+            576,
+            174
+          ]
+        ],
+        "class_order": [
+          "ordinary_glasses",
+          "camera_glasses"
+        ],
+        "false_positive_rate": 0.014666666666666666,
+        "camera_recall": 0.232,
+        "per_class": {
+          "ordinary_glasses": {
+            "precision": 0.5619771863117871,
+            "recall": 0.9853333333333333,
+            "f1": 0.7157384987893464,
+            "support": 750
+          },
+          "camera_glasses": {
+            "precision": 0.9405405405405406,
+            "recall": 0.232,
+            "f1": 0.37219251336898396,
+            "support": 750
+          }
+        }
+      },
+      "diagnostics": {
+        "split": "validation",
+        "n": 1500,
+        "roc_auc": 0.9034835555555556,
+        "average_precision": 0.8818213726887232,
+        "operating_points": [
+          {
+            "threshold": 0.5,
+            "false_alarm_limit": null,
+            "false_positives": 11,
+            "true_positives": 174,
+            "false_negatives": 576,
+            "ordinary_total": 750,
+            "camera_total": 750,
+            "false_positive_rate": 0.014666666666666666,
+            "camera_recall": 0.232
+          },
+          {
+            "threshold": 0.525546669960022,
+            "false_alarm_limit": 0.01,
+            "false_positives": 7,
+            "true_positives": 144,
+            "false_negatives": 606,
+            "ordinary_total": 750,
+            "camera_total": 750,
+            "false_positive_rate": 0.009333333333333334,
+            "camera_recall": 0.192
+          },
+          {
+            "threshold": 0.42695704102516174,
+            "false_alarm_limit": 0.05,
+            "false_positives": 37,
+            "true_positives": 338,
+            "false_negatives": 412,
+            "ordinary_total": 750,
+            "camera_total": 750,
+            "false_positive_rate": 0.04933333333333333,
+            "camera_recall": 0.45066666666666666
+          },
+          {
+            "threshold": 0.35941067337989807,
+            "false_alarm_limit": 0.1,
+            "false_positives": 74,
+            "true_positives": 520,
+            "false_negatives": 230,
+            "ordinary_total": 750,
+            "camera_total": 750,
+            "false_positive_rate": 0.09866666666666667,
+            "camera_recall": 0.6933333333333334
+          }
+        ]
+      },
+      "record_validation": {
+        "valid": true,
+        "validation_samples": 1500
+      },
+      "crop_comparison": {
+        "baseline_run": "mobileclip-zero-shot-20261128T063715144918Z",
+        "crop_coverage": {
+          "0": {
+            "total": 750,
+            "found": 687
+          },
+          "1": {
+            "total": 750,
+            "found": 718
+          }
+        },
+        "matched_n": 1405,
+        "matched_whole_auc": 0.7691428154383233,
+        "matched_crop_auc": 0.9162024141132776
+      }
+    },
+    {
+      "label": "전체 사진 파인튜닝",
+      "run": "mobileclip-finetune-pilot-20261128T072313471420Z",
+      "wandb_id": "u485mz6m",
+      "commit": "604c23a44c7cd760e9f70f3b8c584123e2bfbff8",
+      "metrics": {
+        "n": 1500,
+        "loss": 0.019610184632241727,
+        "accuracy": 0.9946666666666667,
+        "macro_f1": 0.9946665149586478,
+        "confusion_matrix": [
+          [
+            750,
+            0
+          ],
+          [
+            8,
+            742
+          ]
+        ],
+        "class_order": [
+          "ordinary_glasses",
+          "camera_glasses"
+        ],
+        "false_positive_rate": 0.0,
+        "camera_recall": 0.9893333333333333,
+        "per_class": {
+          "ordinary_glasses": {
+            "precision": 0.9894459102902374,
+            "recall": 1.0,
+            "f1": 0.9946949602122016,
+            "support": 750
+          },
+          "camera_glasses": {
+            "precision": 1.0,
+            "recall": 0.9893333333333333,
+            "f1": 0.9946380697050938,
+            "support": 750
+          }
+        }
+      },
+      "diagnostics": {
+        "split": "validation",
+        "n": 1500,
+        "roc_auc": 0.9998915555555555,
+        "average_precision": 0.9998936763175489,
+        "operating_points": [
+          {
+            "threshold": 0.5,
+            "false_alarm_limit": null,
+            "false_positives": 0,
+            "true_positives": 742,
+            "false_negatives": 8,
+            "ordinary_total": 750,
+            "camera_total": 750,
+            "false_positive_rate": 0.0,
+            "camera_recall": 0.9893333333333333
+          },
+          {
+            "threshold": 0.1057480052113533,
+            "false_alarm_limit": 0.01,
+            "false_positives": 7,
+            "true_positives": 747,
+            "false_negatives": 3,
+            "ordinary_total": 750,
+            "camera_total": 750,
+            "false_positive_rate": 0.009333333333333334,
+            "camera_recall": 0.996
+          },
+          {
+            "threshold": 0.02392805553972721,
+            "false_alarm_limit": 0.05,
+            "false_positives": 22,
+            "true_positives": 750,
+            "false_negatives": 0,
+            "ordinary_total": 750,
+            "camera_total": 750,
+            "false_positive_rate": 0.029333333333333333,
+            "camera_recall": 1.0
+          },
+          {
+            "threshold": 0.02392805553972721,
+            "false_alarm_limit": 0.1,
+            "false_positives": 22,
+            "true_positives": 750,
+            "false_negatives": 0,
+            "ordinary_total": 750,
+            "camera_total": 750,
+            "false_positive_rate": 0.029333333333333333,
+            "camera_recall": 1.0
+          }
+        ]
+      },
+      "record_validation": {
+        "valid": true,
+        "epochs": 1,
+        "validation_samples": 1500,
+        "test_evaluations": 0,
+        "jetson_validation": "pending"
+      },
+      "laptop_runtime": {
+        "elapsed_seconds": 112.31,
+        "gpu_peak_allocated_mib": 2449.12,
+        "gpu_peak_reserved_mib": 2966.0
+      }
+    }
+  ]
+}
