@@ -1,0 +1,80 @@
+{
+  "cases": [
+    {
+      "id": "provided-20261201-01",
+      "filename": "20261201_122847.mp4",
+      "source_sha256": "d54eebfa2782e4827cd624610295f51276c3f20faffb705abbf3d4f03c861ec5",
+      "product": "Ray-Ban AI glasses, user-reported; exact model unverified",
+      "person_group": "provided-session-01",
+      "review": {
+        "status": "confirmed",
+        "basis": "User explicitly confirmed recording cameras in all four supplied videos"
+      },
+      "segments": [
+        {
+          "start": "0:00",
+          "end": "7.6967",
+          "label": "camera_glasses",
+          "view": "mixed"
+        }
+      ]
+    },
+    {
+      "id": "provided-20261201-02",
+      "filename": "20261201_122857.mp4",
+      "source_sha256": "505a399c8041b2f706843400cfcdd7295d7c60c1083ea4430c5fc77332ae9bbb",
+      "product": "Ray-Ban AI glasses, user-reported; exact model unverified",
+      "person_group": "provided-session-01",
+      "review": {
+        "status": "confirmed",
+        "basis": "User explicitly confirmed recording cameras in all four supplied videos"
+      },
+      "segments": [
+        {
+          "start": "0:00",
+          "end": "9.295089",
+          "label": "camera_glasses",
+          "view": "mixed"
+        }
+      ]
+    },
+    {
+      "id": "provided-20261201-03",
+      "filename": "2026_12_01 13_45 (1).mp4",
+      "source_sha256": "a0a275d2169accab420e99fabfaa2e8cf932a939e0221018eddf3482885a4a7a",
+      "product": "Ray-Ban AI glasses, user-reported; exact model unverified",
+      "person_group": "provided-session-01",
+      "review": {
+        "status": "confirmed",
+        "basis": "User explicitly confirmed recording cameras in all four supplied videos"
+      },
+      "segments": [
+        {
+          "start": "0:00",
+          "end": "12.9",
+          "label": "camera_glasses",
+          "view": "mixed"
+        }
+      ]
+    },
+    {
+      "id": "provided-20261201-04",
+      "filename": "2026_12_01 13_45.mp4",
+      "source_sha256": "73a0bb4adfa93ce9f2a6e40d5cf51c0091b4f39e86c7674d48d14e8b34b1def5",
+      "product": "Ray-Ban AI glasses, user-reported; exact model unverified",
+      "person_group": "provided-session-01",
+      "review": {
+        "status": "confirmed",
+        "basis": "User explicitly confirmed recording cameras in all four supplied videos"
+      },
+      "segments": [
+        {
+          "start": "0:00",
+          "end": "19.533333",
+          "label": "camera_glasses",
+          "view": "mixed"
+        }
+      ]
+    }
+  ]
+}

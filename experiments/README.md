@@ -20,6 +20,8 @@
 
 | [ema_decisions](ema_decisions/README.md) | 초당 5장의 점수를 2초 동안 EMA로 모으면 판정이 어떻게 달라지는가? | [공유 평가 안내](../docs/guides/shared_video_evaluation.md) |
 
+| [worn_video_evaluation](worn_video_evaluation/README.md) | 제공받은 착용 영상에서 고정한 모델은 카메라 안경을 얼마나 놓치는가? | [영상 목록](../data_manifests/video/provided_wearing_20261201.json) |
+
 ## 결과를 읽는 방법
 
 합성 사진의 테스트와 공개 영상의 평가는 구분합니다.
