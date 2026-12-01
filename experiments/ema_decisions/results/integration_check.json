@@ -1,0 +1,42 @@
+{
+  "scope": "Integration smoke test, not an estimate of model accuracy",
+  "real_public_videos_tested": 1,
+  "real_windows_exported": 4,
+  "real_frames_exported": 40,
+  "export_failures": 0,
+  "predictions_written": 40,
+  "decided_windows": 1,
+  "abstained_windows": 3,
+  "source_manifest_sha256": "6dfb2ce2fade73e57c5bc91c9baf731b76052352ef65f5c8349ba6c56e7d165e",
+  "private_dataset_sha256": "89e79ad3c310897a4eb31131093114dd7f205a4517815bdac477224787ad114f",
+  "predictions_sha256": "3e3dcabe027dfbd8cdb1cf036f77d72b1c33632debb9df6ac209ee70eef5351b",
+  "model_sha256": "1faf3ee132cae13f54506ae8d8e60f7d15b91aa2267292c525763cf78aa74ee0",
+  "full_shared_set_check": {
+    "videos": 19,
+    "windows": 90,
+    "fps": 5,
+    "window_seconds": 2
+  },
+  "clean_environment": {
+    "venv": "New isolated Python environment",
+    "requirements": "requirements/video_windows.txt",
+    "installation": "passed",
+    "manifest_check": "passed",
+    "scoring": "passed",
+    "pytorch_required": false
+  },
+  "unit_tests": {
+    "count": 91,
+    "result": "passed"
+  },
+  "public_videos_not_all_redownloaded": true,
+  "model_weights_not_published": true,
+  "live_camera_ui": "not manually tested",
+  "five_fps_on_jetson": "pending",
+  "two_second_device_deadline": "pending",
+  "realtime_performance_claim": false,
+  "alpha": 0.3,
+  "alpha_status": "initial setting, not tuned",
+  "offline_timing": "media timestamps only",
+  "private_results_location": "/home/kth/Documents/ChatGPT/\uc784\ubca0\ub514\ub4dc/outputs/shared-video-evaluation-20261201"
+}
