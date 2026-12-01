@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "inspection_ids": [
+    "provided-20261201-01/s00/w0002",
+    "provided-20261201-03/s00/w0002",
+    "provided-20261201-04/s00/w0003",
+    "provided-20261201-04/s00/w0004",
+    "ordinary-20261201-04/s00/w0001",
+    "ordinary-20261201-05/s00/w0000",
+    "ordinary-20261201-07/s00/w0000"
+  ],
+  "label_status": "User-confirmed camera and ordinary labels; post-hoc development evaluation",
+  "review": {
+    "created_at": "2026-12-01T10:48:09.398072+00:00",
+    "reviewer": "assistant visual review",
+    "user_confirmed_view_labels": false,
+    "policy": "Keep the original nonoverlapping 0,2,4,... second windows. All ten 5-fps frames must be front or near-front. Both lens regions must be visible without strong yaw foreshortening. Exclude visibly oblique transitions, pronounced upward pitch, and uncertain windows. No numeric pose angle was measured. Detector success is not an eligibility condition.",
+    "previous_positive_results_already_known": true,
+    "negative_predictions_not_yet_generated": true,
+    "selection_uses": "source images only; model scores and detector states hidden during review",
+    "positive_included_numbers": [
+      2,
+      9,
+      16,
+      17
+    ],
+    "positive_exclusion_reason": "Side view, transition toward/away from front, or uncertain upward pitch for the landscape close-up. Short tails excluded for every case.",
+    "negative_included": [
+      {
+        "case_id": "ordinary-20261201-04",
+        "start": 2,
+        "end": 4
+      },
+      {
+        "case_id": "ordinary-20261201-05",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "case_id": "ordinary-20261201-07",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "negative_exclusions": {
+      "ordinary-20261201-01": "First window begins obliquely; second is a turn toward the side.",
+      "ordinary-20261201-02": "First window begins from the side; second turns away from the front.",
+      "ordinary-20261201-03": "First window begins from the side; second turns away from the front.",
+      "ordinary-20261201-04": "Other complete windows are oblique transitions.",
+      "ordinary-20261201-05": "Tail is shorter than two seconds.",
+      "ordinary-20261201-06": "The 2-4 second window begins near-front but ends in an uncertain oblique view. Other windows are oblique.",
+      "ordinary-20261201-07": "Tail is shorter than two seconds."
+    },
+    "duplicate_files": [
+      {
+        "id": "ordinary-20261201-08",
+        "filename": "2026_12_01 19_42 (8).mp4",
+        "sha256": "972dc9d985a3b314cfdd5808d66ba8e21a2c18881e0453e11e731447fb34d828",
+        "duplicate_of": "ordinary-20261201-01"
+      },
+      {
+        "id": "ordinary-20261201-09",
+        "filename": "2026_12_01 19_42.mp4",
+        "sha256": "30bec3306cb0a9a67a557c8180cb92d0d3e853343beb757b52aee8c19ce991b5",
+        "duplicate_of": "ordinary-20261201-07"
+      }
+    ],
+    "limitations": [
+      "Post-hoc positive frontal subset, not a preregistered independent final test",
+      "Nearby windows from the same person, product or recording are correlated",
+      "Frontal labels are assistant judgments, not measured pose or user-confirmed annotations"
+    ],
+    "frozen_selection_sha256": "c3f940bad821a87841be801c580d65daf2c314a136a812096ab7db9ad3f4854c"
+  }
+}
