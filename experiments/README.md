@@ -11,16 +11,13 @@
 | [aspect_ratio](aspect_ratio/README.md) | 영상의 비율을 보존하면 오분류가 줄어드는가? | 실행 명령을 README에 기록 |
 | [teacher_student](teacher_student/README.md) | DINOv2의 특징을 경량 학생에게 옮길 수 있는가? | [교사와 학생 비교](../configs/experiments/teacher_student_comparison.json) |
 | [dino_input_regions](dino_input_regions/README.md) | DINOv2가 높은 이유를 입력 영역과 가림 검사로 설명할 수 있는가? | [영역 비교](../configs/experiments/dino_input_regions.json) |
-
 | [region_proof_controls](region_proof_controls/README.md) | 부위 위치의 효과를 통제해도 유지되는가? 분류기의 편차를 줄일 수 있는가? | [위치 대조](../configs/experiments/region_proof_controls.json), [추가 실험](../configs/experiments/region_stable_heads.json) |
 | [coverage_preserving_inputs](coverage_preserving_inputs/README.md) | 전체 입력을 추가하면 빠진 부품을 보완하는가? 중앙을 제거한 영향은 무엇인가? | [첫 비교](../configs/experiments/coverage_preserving_inputs.json), [후속 대조](../configs/experiments/coverage_preserving_followup.json) |
-
-
 | [central_visual_cues](central_visual_cues/README.md) | 촬영 각도를 나누어 실제 부위 후보를 가리면 어떤 효과가 나타나는가? | [부위 비교](../configs/experiments/central_visual_cues.json), [입력 특성 비교](../configs/experiments/central_appearance_controls.json) |
-
 | [ema_decisions](ema_decisions/README.md) | 초당 5장의 점수를 2초 동안 EMA로 모으면 판정이 어떻게 달라지는가? | [공유 평가 안내](../docs/guides/shared_video_evaluation.md) |
-
 | [worn_video_evaluation](worn_video_evaluation/README.md) | 제공받은 착용 영상에서 고정한 모델은 카메라 안경을 얼마나 놓치는가? | [영상 목록](../data_manifests/video/provided_wearing_20261201.json) |
+
+| [youtube_frontal_evaluation](youtube_frontal_evaluation/README.md) | 유튜브에서 정면으로 착용한 구간에도 오분류가 남는가? | [정면 평가](../configs/experiments/youtube_frontal_evaluation.json) |
 
 ## 결과를 읽는 방법
 
