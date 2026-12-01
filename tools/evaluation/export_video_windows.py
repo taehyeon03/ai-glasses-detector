@@ -52,7 +52,7 @@ def export(data,root,all_windows=False,resolver=resolve_video,decoder=stream_fra
         write_json(root/'dataset.json',dict(schema_version=1,fps=5,window_seconds=2,required_frames=10,
             window_policy='nonoverlapping_all' if all_windows else 'first_window_per_segment',
             windows=windows,frames=frames,failures=failures,
-            videos={k:{f:v.get(f) for f in ['video_id','format_id','width','height']} for k,v in videos.items()},
+            videos={k:{f:v.get(f) for f in ['video_id','format_id','width','height','encoded_width','encoded_height','rotation_degrees']} for k,v in videos.items()},
             label_status='provisional development labels; not an independent final test',
             input_hash_note='Same URLs need not yield identical pixels. Compare RGB hashes or distribute the same private export.'))
     template=[dict(frame_id=f['frame_id'],rgb_sha256=f['rgb_sha256'],camera_score=None) for f in frames]
@@ -96,9 +96,13 @@ def local_resolver(data,sources):
         path=Path(entry['path'])
         if not path.is_file():raise FileNotFoundError(path)
         output=subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
-            '-show_entries','stream=width,height','-of','json',str(path)],text=True)
+            '-show_entries','stream=width,height:stream_side_data=rotation:stream_tags=rotate','-of','json',str(path)],text=True)
         stream=json.loads(output)['streams'][0]
-        return dict(stream_url=str(path),http_headers={},width=stream['width'],height=stream['height'],
+        rotation=float(next((item['rotation'] for item in stream.get('side_data_list',[]) if 'rotation' in item),stream.get('tags',{}).get('rotate',0)))
+        width,height=stream['width'],stream['height']
+        if round(rotation)%180==90:width,height=height,width
+        return dict(stream_url=str(path),http_headers={},width=width,height=height,
+            encoded_width=stream['width'],encoded_height=stream['height'],rotation_degrees=rotation,
             video_id=path.name,format_id='local-file',file_sha256=sha256(path))
     return resolve
 
