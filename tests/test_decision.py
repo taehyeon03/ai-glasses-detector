@@ -1,6 +1,6 @@
 import unittest
 
-from pipeline.decision import FrameVote
+from pipeline.decision import EmaDecision, FrameVote, TemporalEMA, make_decision
 
 
 class Clock:
@@ -62,6 +62,41 @@ class FrameVoteTests(unittest.TestCase):
     def test_invalid_settings_are_rejected(self):
         with self.assertRaises(ValueError):
             FrameVote(window=5, required=6)
+
+
+class EmaTests(unittest.TestCase):
+    def test_matches_branch_rule(self):
+        ema = TemporalEMA()
+        states = [ema.update(0.9, 0.2 * i)["state"] for i in range(10)]
+        self.assertEqual(states[:9], ["collecting"] * 9)
+        self.assertEqual(states[9], "camera_glasses")
+        self.assertEqual(ema.update(None, 2.2)["reset_reason"], "missing_prediction")
+
+    def test_gap_resets(self):
+        ema = TemporalEMA()
+        for i in range(9):
+            ema.update(0.9, 0.2 * i)
+        self.assertEqual(ema.update(0.9, 5.0)["reset_reason"], "capture_gap")
+
+    def test_alert_and_cooldown(self):
+        clock = Clock()
+        decision = EmaDecision(clock=clock)
+        states = []
+        for i in range(60):
+            clock.now = 0.2 * i
+            states.append(decision.update(dict(camera_probability=0.9, frame_received_at=0.2 * i))["state"])
+        alerts = [i for i, s in enumerate(states) if s == "alert"]
+        self.assertEqual(alerts[0], 9)
+        self.assertEqual(alerts[1], 9 + 25)
+
+    def test_ordinary_scores_never_alert(self):
+        decision = EmaDecision()
+        states = [decision.update(dict(camera_probability=0.2, frame_received_at=0.2 * i))["state"] for i in range(30)]
+        self.assertNotIn("alert", states)
+
+    def test_make_decision(self):
+        self.assertIsInstance(make_decision({}), EmaDecision)
+        self.assertIsInstance(make_decision({"mode": "vote"}), FrameVote)
 
 
 if __name__ == "__main__":

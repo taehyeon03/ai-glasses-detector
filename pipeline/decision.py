@@ -4,6 +4,7 @@ This module has no hardware dependency.
 It runs on Python 3.6 (JetPack 4.6) and on the PC.
 The input is the dictionary that `pipeline.onnx_runtime.Runtime.predict` returns.
 """
+import math
 import time
 from collections import deque
 
@@ -74,3 +75,119 @@ class FrameVote:
         return dict(alert=state == "alert", state=state, camera_votes=sum(self.votes),
                     frames=len(self.votes), window=self.window, required=self.required,
                     camera_probability=probability, time=now)
+
+
+class TemporalEMA:
+    """Causal EMA over one inspection target.
+
+    Ported without changes in behaviour from `camera_glasses/evaluation/temporal_decision.py`
+    on the experiments/ema-decisions branch, so that the Nano uses the same rule as the
+    video evaluations (5 frames per second, 2 seconds, alpha 0.3, threshold 0.5).
+    """
+
+    def __init__(self, threshold=.5, alpha=.3, fps=5., window_seconds=2., required_frames=10, max_gap=.6):
+        if not 0 < alpha <= 1 or not 0 <= threshold <= 1 or fps <= 0 or window_seconds <= 0 \
+                or required_frames < 1 or max_gap <= 0:
+            raise ValueError("Invalid temporal decision settings")
+        self.threshold = threshold
+        self.alpha = alpha
+        self.fps = fps
+        self.window_seconds = window_seconds
+        self.required_frames = required_frames
+        self.max_gap = max_gap
+        self.frames = deque()
+        self.last_time = None
+        self.last_box = None
+
+    def reset(self):
+        self.frames.clear()
+        self.last_time = None
+        self.last_box = None
+
+    @staticmethod
+    def overlap(a, b):
+        area = max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
+        union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - area
+        return area / union if union > 0 else 0.
+
+    def update(self, score, timestamp, box=None):
+        if not math.isfinite(timestamp):
+            raise ValueError("Invalid timestamp")
+        if self.last_time is not None and timestamp <= self.last_time:
+            raise ValueError("Frame timestamps must increase")
+        if score is None:
+            self.reset()
+            return dict(ema_score=None, n_frames=0, state="abstain", reset_reason="missing_prediction")
+        if not math.isfinite(score) or not 0 <= score <= 1:
+            raise ValueError("Invalid score")
+        reason = None
+        if self.last_time is not None and timestamp - self.last_time > self.max_gap:
+            reason = "capture_gap"
+        if box is not None and self.last_box is not None and self.overlap(box, self.last_box) < .2:
+            reason = "large_box_change"
+        if reason:
+            self.reset()
+        self.frames.append((timestamp, float(score)))
+        while self.frames and (timestamp - self.frames[0][0] >= self.window_seconds
+                               or len(self.frames) > self.required_frames):
+            self.frames.popleft()
+        value = self.frames[0][1]
+        for _, p in list(self.frames)[1:]:
+            value = self.alpha * p + (1 - self.alpha) * value
+        self.last_time = timestamp
+        self.last_box = box
+        ready = len(self.frames) >= self.required_frames
+        state = ("camera_glasses" if value >= self.threshold else "ordinary_glasses") if ready else "collecting"
+        return dict(ema_score=value, n_frames=len(self.frames), state=state, reset_reason=reason)
+
+
+class EmaDecision:
+    """Alert wrapper around TemporalEMA with the same `update(prediction)` interface as FrameVote."""
+
+    def __init__(self, threshold=.5, alpha=.3, fps=5., window_seconds=2., required_frames=10, max_gap=.6,
+                 cooldown_s=5.0, clock=time.monotonic):
+        self.ema = TemporalEMA(threshold, alpha, fps, window_seconds, required_frames, max_gap)
+        self.cooldown_s = cooldown_s
+        self.clock = clock
+        self.last_alert = None
+        self.window = required_frames
+        self.required = required_frames
+
+    @classmethod
+    def from_config(cls, config, **overrides):
+        keys = ("threshold", "alpha", "fps", "window_seconds", "required_frames", "max_gap", "cooldown_s")
+        values = {key: config[key] for key in keys if key in config}
+        values.update(overrides)
+        return cls(**values)
+
+    def update(self, prediction):
+        timestamp = prediction.get("frame_received_at")
+        if timestamp is None:
+            timestamp = self.clock()
+        result = self.ema.update(prediction.get("camera_probability"), timestamp,
+                                 prediction.get("estimated_glasses_box"))
+        state = result["state"]
+        if result["reset_reason"] == "missing_prediction":
+            state = "reset"
+        elif result["state"] == "camera_glasses":
+            now = self.clock()
+            if self.last_alert is not None and now - self.last_alert < self.cooldown_s:
+                state = "cooldown"
+            else:
+                self.last_alert = now
+                state = "alert"
+        return dict(alert=state == "alert", state=state, ema_score=result["ema_score"],
+                    frames=result["n_frames"], camera_votes=result["n_frames"] if state == "alert" else 0,
+                    reset_reason=result["reset_reason"], camera_probability=prediction.get("camera_probability"),
+                    time=timestamp)
+
+
+def make_decision(config):
+    """Build the decision rule named by config["mode"]: "ema" (default) or "vote"."""
+    config = dict(config or {})
+    mode = config.pop("mode", "ema")
+    if mode == "ema":
+        return EmaDecision.from_config(config)
+    if mode == "vote":
+        return FrameVote.from_config(config)
+    raise ValueError("unknown decision mode {}".format(mode))

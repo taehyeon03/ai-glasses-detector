@@ -8,7 +8,7 @@ import numpy as np
 import onnxruntime as ort
 from PIL import Image
 
-from pipeline.image_views import geometry,local_views,matched_views
+from pipeline.image_views import BILINEAR,geometry,local_views,matched_views
 from pipeline.records import sha256
 
 
@@ -28,7 +28,7 @@ class Runtime:
         start=perf_counter()
         original=Image.fromarray(rgb)
         size=self.metadata["image_size"]
-        small=np.asarray(original.resize((size,size),Image.Resampling.BILINEAR))
+        small=np.asarray(original.resize((size,size),BILINEAR))
         self.detector.setScoreThreshold(.6)
         _,faces=self.detector.detect(cv2.cvtColor(small,cv2.COLOR_RGB2BGR))
         if faces is None:

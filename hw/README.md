@@ -13,9 +13,16 @@ PyTorch와 Ultralytics는 이 폴더에서 import하지 않는다.
 | `tones.py` | 표준 라이브러리만으로 알림음 WAV를 만든다. |
 | `check_speaker.py` | Nano에서 스피커 연결과 경고 흐름을 점검한다. |
 | `speaker.example.json` | 스피커 장치와 판정 창 설정의 예시다. |
+| `nano_runtime.py` | Nano용 모델 실행기다. 브랜치의 `Runtime`과 같은 전처리를 사용한다. |
+| `yunet.py` | OpenCV가 오래된 보드에서 YuNet을 onnxruntime으로 실행한다. |
+| `camera.py` | CSI·USB 카메라에서 가장 최근 프레임만 가져온다. |
+| `run_detector.py` | 카메라→모델→판정→스피커를 실행하고 지연·메모리·온도를 기록한다. |
+| `jetson_check.sh` | 보드 환경을 점검하고 `trtexec`로 FP16 엔진을 만든다. |
+| `JETSON.md` | Nano 첫 실측 순서다. |
 | `sounds/` | 재생할 WAV 파일을 둔다. 생성 파일이므로 Git에 올리지 않는다. |
 
 프레임 판정 로직은 하드웨어와 무관하므로 `pipeline/decision.py`에 있다.
+기본 판정은 영상 평가와 같은 EMA(alpha 0.3, 2초, 10장)다. `"mode": "vote"`로 10프레임 중 7프레임 규칙을 쓸 수 있다.
 
 ## 동작 방식
 

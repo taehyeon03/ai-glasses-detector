@@ -56,7 +56,7 @@ class AlertControllerTests(unittest.TestCase):
             for name in tones.PATTERNS:
                 tones.write_pattern(folder / "sounds" / (name + ".wav"), name)
             config = dict(speaker=dict(backend="null", sounds_dir="sounds"),
-                          decision=dict(window=3, required=3), event_log=str(folder / "events.jsonl"))
+                          decision=dict(mode="vote", window=3, required=3), event_log=str(folder / "events.jsonl"))
             (folder / "config.json").write_text(json.dumps(config))
             controller = AlertController.from_config_file(folder / "config.json", model_version="m1")
             self.assertEqual(controller.start(), "started")

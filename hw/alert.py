@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from hw.speaker import Speaker
-from pipeline.decision import FrameVote
+from pipeline.decision import make_decision
 
 LOG = logging.getLogger("hw.alert")
 
@@ -39,7 +39,7 @@ class AlertController:
 
     @classmethod
     def from_config(cls, config, model_version=None, **speaker_overrides):
-        vote = FrameVote.from_config(config.get("decision", {}))
+        vote = make_decision(config.get("decision", {}))
         speaker = Speaker.from_config(config.get("speaker", {}), **speaker_overrides)
         return cls(vote, speaker, config.get("event_log"), model_version)
 
