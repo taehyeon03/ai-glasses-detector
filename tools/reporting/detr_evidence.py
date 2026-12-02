@@ -17,6 +17,17 @@ def main():
     if status['state']!='completed':raise ValueError('Incomplete inference')
     rows=[json.loads(line) for line in (root/'predictions.jsonl').read_text().splitlines()]
     originals={r['sample_id']:r for r in rows if r['name']=='original'}
+    designs={r['sample_id']:r for r in json.loads((root/'design.json').read_text())['records']}
+    visibility={}
+    for r in rows:
+        if r['name']!='grid':continue
+        d=designs[r['sample_id']];crop=d.get('input_source_box')
+        if crop is None:fraction=1.
+        else:
+            b=r['box'];c=[round(x) for x in crop]
+            area=max(0,min(b[2],c[2])-max(b[0],c[0]))*max(0,min(b[3],c[3])-max(b[1],c[1]))
+            fraction=area/((b[2]-b[0])*(b[3]-b[1]))
+        visibility[r['sample_id'],r['scale'],r['region'],r['ix'],r['iy']]=fraction
     groups=defaultdict(list)
     for row in rows:
         if row['name']=='grid':groups[row['sample_id'],row['scale'],row['operator'],row['region']].append(row)
@@ -30,6 +41,7 @@ def main():
             fixed_query_mean=float(np.mean([r['fixed_query_correct_probability_drop'] for r in values])),
             margin_mean=float(np.mean([r['correct_margin_drop'] for r in values])),
             query_switch_fraction=float(np.mean([r['query_changed'] for r in values])))
+        record['mean_fraction_inside_model_input']=float(np.mean([visibility[r['sample_id'],r['scale'],r['region'],r['ix'],r['iy']] for r in values]))
         aggregates.append(record)
     summary=dict(method='detr_removal_analysis',exploratory=True,training_performed=False,independent_final_test=False,
         physical_component_claim_supported=False,jetson_validation='pending',single_training_seed=42,
@@ -48,7 +60,7 @@ def main():
                 for operator in config['operators']:
                     selected=[r for r in subset if r['scale']==scale and r['operator']==operator]
                     result={}
-                    for metric in ['probability_mean','fixed_query_mean','margin_mean','query_switch_fraction']:
+                    for metric in ['probability_mean','fixed_query_mean','margin_mean','query_switch_fraction','mean_fraction_inside_model_input']:
                         result[metric]={}
                         for region in range(3):
                             values=[dict(r,joint_probability_drop=r[metric]) for r in selected if r['region']==region]
@@ -98,10 +110,29 @@ def main():
     for axis,label,matrix in zip(axes,['Ordinary glasses','Camera glasses'],matrices):
         heat=axis.imshow(matrix,cmap='RdBu_r',vmin=-limit,vmax=limit);axis.set_title(label);axis.set_xlabel('Position across the full source');axis.set_ylabel('Position down the full source')
     figure.subplots_adjust(right=.82,top=.82,bottom=.18,wspace=.5);coloraxis=figure.add_axes([.87,.24,.02,.5]);figure.colorbar(heat,cax=coloraxis,label='Correct-class probability drop (pp)')
-    figure.suptitle('DETR full-frame sensitivity: frontal development data')
+    condition='full frame' if config.get('input_zoom_factor') is None else f'input zoom {config["input_zoom_factor"]}'
+    figure.suptitle(f'DETR source-space sensitivity: {condition}')
     figure.text(.05,.04,'Video-weighted. Coarse Telea/mean masks. A location is not a confirmed physical component.',fontsize=9)
     figure.savefig(output/'detr-full-frame.svg');figure.savefig(output/'detr-full-frame.png',dpi=160);plt.close(figure)
     p=output/'detr-full-frame.svg';p.write_text('\n'.join(line.rstrip() for line in p.read_text().splitlines())+'\n')
+    figure,axes=plt.subplots(1,3,figsize=(11,4));matrices=[]
+    for region in range(3):
+        matrix=np.zeros((5,5))
+        for iy in range(5):
+            for ix in range(5):
+                by_case=defaultdict(list)
+                for r in rows:
+                    if r['name']=='grid' and r['scale']==0 and r['region']==region and r['view']=='frontal_or_nearfrontal' and r['label']==1 and (r['iy'],r['ix'])==(iy,ix):by_case[r['case_id']].append(r['correct_probability_drop'])
+                matrix[iy,ix]=100*np.mean([np.mean(v) for v in by_case.values()])
+        matrices.append(matrix)
+    limit=max(abs(m).max() for m in matrices)
+    for axis,name,matrix in zip(axes,['Image left','Between eyes','Image right'],matrices):
+        heat=axis.imshow(matrix,cmap='RdBu_r',vmin=-limit,vmax=limit);axis.set_title(name);axis.set_xlabel('Local patch position')
+    figure.subplots_adjust(right=.84,top=.80,bottom=.18,wspace=.5);coloraxis=figure.add_axes([.89,.24,.015,.5]);figure.colorbar(heat,cax=coloraxis,label='Camera probability drop (pp)')
+    figure.suptitle(f'DETR local source masks: {condition}; frontal camera-glasses development images')
+    figure.text(.05,.04,'Small equal-area masks. Video-weighted. Crop visibility differs under zoom 1. Physical parts remain unconfirmed.',fontsize=9)
+    figure.savefig(output/'detr-local-regions.svg');figure.savefig(output/'detr-local-regions.png',dpi=160);plt.close(figure)
+    p=output/'detr-local-regions.svg';p.write_text('\n'.join(line.rstrip() for line in p.read_text().splitlines())+'\n')
     print(json.dumps(dict(images=summary['n_images'],local=summary['n_local_images'],frame_f1=summary['development_frame_metrics']['macro_f1'])))
 
 
