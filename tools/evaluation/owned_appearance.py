@@ -233,7 +233,7 @@ def main():
         summary = dict(summarize(rows), exploratory=True, training_performed=False, independent_final_test=False,
             physical_component_claim_supported=False, sample_unit='video; frames and seeds are repeated measurements',
             input_space='prepared local RGB branches, not source-level physical interventions',
-            generalization='supplied known product and selected frontal development frames only',
+            generalization='supplied products and manifest-selected development frames only; pose is not independently verified',
             cross_group_equal_area_comparison=False, nano_validation='pending', n_predictions=len(rows),
             predictions_sha256=sha256(root / 'predictions.jsonl'), config_sha256=sha256(root / 'config.json'),
             source_manifest_sha256=sha256(root / 'source-manifest.json'))
