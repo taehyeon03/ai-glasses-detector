@@ -67,12 +67,17 @@ def main():
     for r in rows:
         if r['name']=='coarse':
             key=r['sample_id'],r['ix'],r['iy'];combined[key].append(r['correct_probability_drop']);specs[key]=r
-    peaks=[]
+    peaks=[];decision_peaks=[]
     for sid,original in originals.items():
         keys=[key for key in combined if key[0]==sid]
         key=max(keys,key=lambda key:np.mean(combined[key]));r=specs[key]
         peaks.append(dict(sample_id=sid,case_id=r['case_id'],label=r['label'],view=r['view'],box=r['box'],selected_mean_drop=float(np.mean(combined[key])),selection='same-grid maximum over two coarse operators; not independently validated'))
+        direction=1 if (original['probability']>=.5)==bool(original['label']) else -1
+        decision_key=max(keys,key=lambda k:direction*np.mean(combined[k]))
+        selected=specs[decision_key]
+        decision_peaks.append(dict(sample_id=sid,case_id=selected['case_id'],truth=selected['label'],prediction=int(original['probability']>=.5),view=selected['view'],box=selected['box'],selected_predicted_class_drop=float(direction*np.mean(combined[decision_key])),selection='Supplementary post-inference diagnostic: maximum decrease in the original predicted class, not ground-truth class. Same-grid selection bias remains.'))
     summary['coarse_peaks']=peaks
+    summary['predicted_class_peaks']=decision_peaks
     write_json(root/'summary.json',summary);write_json(output/'summary.json',summary)
     import matplotlib
     matplotlib.use('Agg')
