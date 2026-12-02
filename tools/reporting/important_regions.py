@@ -87,12 +87,14 @@ def main():
     plt.rcParams['svg.fonttype']='none'
     figure, axes = plt.subplots(2,3,figsize=(12.5,7),squeeze=False)
     display=[]
+    frontal_available = any(r['label'] == 1 and r['view'] == 'frontal_or_nearfrontal' for r in rows)
+    display_cohort = 'frontal_or_nearfrontal' if frontal_available else 'all'
     for ki,kind in enumerate(config['models']):
         for region in range(3):
             matrix=np.zeros((config['grid_points'],config['grid_points']))
             cellgroups=defaultdict(list)
             for r in rows:
-                if r.get('region')==region and r.get('scale')==0 and r['kind']==kind and r['label']==1 and r['view']=='frontal_or_nearfrontal':
+                if r.get('region')==region and r.get('scale')==0 and r['kind']==kind and r['label']==1 and (display_cohort == 'all' or r['view'] == display_cohort):
                     cellgroups[r['iy'],r['ix'],r['case_id']].append(r['correct_probability_drop'])
             for iy in range(config['grid_points']):
                 for ix in range(config['grid_points']):
@@ -105,7 +107,7 @@ def main():
         axis.set_xticks(range(5));axis.set_yticks(range(5))
         axis.set_xlabel('Patch position: left to right')
         axis.set_ylabel('Patch position: top to bottom')
-    figure.suptitle('Frontal camera-glasses development images: equal-area source removal\nVideo-weighted mean over two fills and five seeds; small patch scale')
+    figure.suptitle(f'Camera-glasses development images ({display_cohort}): equal-area source removal\nVideo-weighted mean over two fills and five seeds; small patch scale')
     figure.subplots_adjust(top=.85,wspace=.5,hspace=.5,right=.86)
     color_axis=figure.add_axes([.90,.22,.018,.56])
     figure.colorbar(heat,cax=color_axis,label='Correct-class probability drop (pp)')
