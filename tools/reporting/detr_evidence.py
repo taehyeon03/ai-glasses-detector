@@ -36,7 +36,7 @@ def main():
         n_images=len(originals),n_local_images=len({r['sample_id'] for r in aggregates}),n_predictions=len(rows),
         predictions_sha256=sha256(root/'predictions.jsonl'),design_sha256=sha256(root/'design.json'),
         source_manifest_sha256=sha256(root/'source-manifest.json'),
-        video_predictions_sha256=sha256(root/'video-predictions.jsonl'),cohorts={})
+        video_predictions_sha256=sha256(root/'video-predictions.jsonl') if (root/'video-predictions.jsonl').exists() else None,input_zoom_factor=config.get('input_zoom_factor'),cohorts={})
     baseline=list(originals.values());truth=[r['label'] for r in baseline];scores=[r['probability'] for r in baseline]
     summary['development_frame_metrics']=metrics(truth,[int(p>=.5) for p in scores],float(np.mean([-np.log(max(p if y else 1-p,1e-12)) for p,y in zip(scores,truth)])))
     for label in [0,1]:
