@@ -15,6 +15,18 @@ def fixture():
 
 
 class SharedWindowTests(unittest.TestCase):
+    def test_positive_only_video_does_not_claim_binary_f1(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);data=fixture();data['cases']=data['cases'][:1]
+            def decode(video,start,end,fps):
+                for i in range(10):yield start+i/fps,np.full((8,8,3),i,np.uint8)
+            export(data,root,resolver=lambda url:{},decoder=decode)
+            dataset=json.loads((root/'dataset.json').read_text())
+            predictions=[dict(frame_id=f['frame_id'],rgb_sha256=f['rgb_sha256'],camera_score=.9) for f in dataset['frames']]
+            report=score_dataset(dataset,predictions)
+            self.assertIsNone(report['decided_metrics']['macro_f1'])
+            self.assertEqual(report['camera_recall_including_abstentions'],1.)
+
     def test_export_and_model_independent_scoring(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
