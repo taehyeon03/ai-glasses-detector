@@ -1,0 +1,521 @@
+{
+  "outcomes": [
+    {
+      "inspection_id": "oakley-meta-hstn-review/s04/w0000",
+      "case_id": "oakley-meta-hstn-review",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.5586181384501342,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "oakley-meta-hstn-review/s06/w0000",
+      "case_id": "oakley-meta-hstn-review",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.5661807746067751,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "xiaomi-ai-3wk/s00/w0000",
+      "case_id": "xiaomi-ai-3wk",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.5232802224762338,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "xiaomi-ai-3wk/s01/w0000",
+      "case_id": "xiaomi-ai-3wk",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.4867630448623838,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "xiaomi-ai-3wk/s02/w0000",
+      "case_id": "xiaomi-ai-3wk",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.5756661102169203,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "rayban-meta-2yr/s00/w0000",
+      "case_id": "rayban-meta-2yr",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.7145834594352443,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "rayban-meta-fulltime-eyeguy/s00/w0000",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "abstain",
+      "ema_score": 0.8345079680797636,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 9
+    },
+    {
+      "inspection_id": "rayban-meta-fulltime-eyeguy/s01/w0000",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.801771988463982,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "rayban-meta-fulltime-eyeguy/s02/w0000",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.6590988920998366,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "rayban-meta-fulltime-eyeguy/s03/w0000",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.75263776605226,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "rayban-meta-fulltime-eyeguy/s05/w0000",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.7267074898514273,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "rayban-meta-6mo/s00/w0000",
+      "case_id": "rayban-meta-6mo",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.6734455269940237,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "rayban-meta-6mo/s01/w0000",
+      "case_id": "rayban-meta-6mo",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.7537938091408898,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "rayban-meta-gen2-week/s00/w0000",
+      "case_id": "rayban-meta-gen2-week",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.6975463860185308,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "rayban-meta-gen2-6mo/s00/w0000",
+      "case_id": "rayban-meta-gen2-6mo",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.7083452719565358,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "rayban-meta-gen2-6mo/s01/w0000",
+      "case_id": "rayban-meta-gen2-6mo",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.6908710777079665,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "rayban-meta-gen2-6mo/s02/w0000",
+      "case_id": "rayban-meta-gen2-6mo",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.7461472905237171,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "rayban-meta-gen2-6mo/s03/w0000",
+      "case_id": "rayban-meta-gen2-6mo",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.7222265423951776,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "meta-rayban-display-6mo/s00/w0000",
+      "case_id": "meta-rayban-display-6mo",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.810450445560809,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "meta-rayban-display-6mo/s01/w0000",
+      "case_id": "meta-rayban-display-6mo",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.615986099110851,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "meta-rayban-display-6mo/s04/w0000",
+      "case_id": "meta-rayban-display-6mo",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.4587324571629292,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "meta-rayban-display-6mo/s06/w0000",
+      "case_id": "meta-rayban-display-6mo",
+      "label": "camera_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.6447031976080908,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "zeelool-face-shape/s00/w0000",
+      "case_id": "zeelool-face-shape",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.265477334220205,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "zeelool-face-shape/s01/w0000",
+      "case_id": "zeelool-face-shape",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.33845440783818886,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "zeelool-face-shape/s02/w0000",
+      "case_id": "zeelool-face-shape",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "abstain",
+      "ema_score": null,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 8
+    },
+    {
+      "inspection_id": "zeelool-face-shape/s04/w0000",
+      "case_id": "zeelool-face-shape",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.17601456340303437,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "zeelool-haul/s00/w0000",
+      "case_id": "zeelool-haul",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.2085683758699142,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "warby-parker-try-on/s00/w0000",
+      "case_id": "warby-parker-try-on",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.35278745310556997,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "warby-parker-try-on/s01/w0000",
+      "case_id": "warby-parker-try-on",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.3028868862755623,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "warby-parker-haul-7/s00/w0000",
+      "case_id": "warby-parker-haul-7",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.24485403696233765,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "warby-parker-haul-7/s01/w0000",
+      "case_id": "warby-parker-haul-7",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.24285212099132758,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "warby-parker-haul-7/s02/w0000",
+      "case_id": "warby-parker-haul-7",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.23815583207097935,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "warby-parker-haul-7/s03/w0000",
+      "case_id": "warby-parker-haul-7",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.20803299975078177,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "zenni-haul/s00/w0000",
+      "case_id": "zenni-haul",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "camera_glasses",
+      "ema_score": 0.5242088756052278,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "zenni-haul/s01/w0000",
+      "case_id": "zenni-haul",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.2862264945669599,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "zenni-haul/s02/w0000",
+      "case_id": "zenni-haul",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.3422960228750802,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "zenni-haul/s03/w0000",
+      "case_id": "zenni-haul",
+      "label": "ordinary_glasses",
+      "view": "frontal",
+      "review_status": "pending_human_review",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.3056005956784402,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    }
+  ],
+  "n_windows": 37,
+  "n_binary": 37,
+  "n_decided": 35,
+  "n_abstained": 2,
+  "decided_metrics": {
+    "n": 35,
+    "loss": 0.3944376200053351,
+    "accuracy": 0.9142857142857143,
+    "macro_f1": 0.911690496215307,
+    "confusion_matrix": [
+      [
+        13,
+        1
+      ],
+      [
+        2,
+        19
+      ]
+    ],
+    "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.8666666666666667,
+        "recall": 0.9285714285714286,
+        "f1": 0.896551724137931,
+        "support": 14
+      },
+      "camera_glasses": {
+        "precision": 0.95,
+        "recall": 0.9047619047619048,
+        "f1": 0.9268292682926829,
+        "support": 21
+      }
+    },
+    "false_positive_rate": 0.07142857142857142,
+    "camera_recall": 0.9047619047619048
+  },
+  "confusion_with_abstentions": [
+    [
+      13,
+      1,
+      1
+    ],
+    [
+      2,
+      19,
+      1
+    ]
+  ],
+  "confusion_rows": [
+    "ordinary_glasses",
+    "camera_glasses"
+  ],
+  "confusion_columns": [
+    "ordinary_glasses",
+    "camera_glasses",
+    "abstain"
+  ],
+  "camera_recall_including_abstentions": 0.8636363636363636,
+  "ordinary_false_alarm_rate": 0.06666666666666667,
+  "no_glasses_false_alarms": 0,
+  "alpha": 0.3,
+  "threshold": 0.5,
+  "threshold_status": "user-supplied; must be selected on development data before final evaluation",
+  "fps": 5,
+  "window_seconds": 2,
+  "required_frames": 10,
+  "timing_scope": "Offline media timestamps only; this does not measure a two-second wall-clock deadline or Nano speed",
+  "labels": "Provisional YouTube development labels from the existing comparison set; not human-confirmed final-test labels",
+  "aggregation_unit": "inspection window; windows from the same video are correlated"
+}

@@ -1,0 +1,115 @@
+{
+  "rows": [
+    {
+      "sample_id": "c53c45d860d6b789108188b7",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 94.5,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.6888533234596252,
+          "after": 0.6888533234596252,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.6833989024162292,
+          "after": 0.6833989024162292,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.6898104548454285,
+          "after": 0.6898104548454285,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.6861718893051147,
+          "after": 0.6861718893051147,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.6794266104698181,
+          "after": 0.6794266104698181,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "three diagnostic examples, not a representative estimate"
+    },
+    {
+      "sample_id": "65793fa56f2e4553018d2578",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 209.5,
+      "bridge_input_identical": false,
+      "probabilities": {
+        "42": {
+          "before": 0.5851472020149231,
+          "after": 0.5669351816177368,
+          "absolute_difference": 0.01821202039718628
+        },
+        "43": {
+          "before": 0.5793256163597107,
+          "after": 0.5648190379142761,
+          "absolute_difference": 0.01450657844543457
+        },
+        "44": {
+          "before": 0.5816155672073364,
+          "after": 0.5613611340522766,
+          "absolute_difference": 0.020254433155059814
+        },
+        "45": {
+          "before": 0.5789756178855896,
+          "after": 0.5621582269668579,
+          "absolute_difference": 0.01681739091873169
+        },
+        "46": {
+          "before": 0.5784242153167725,
+          "after": 0.5613919496536255,
+          "absolute_difference": 0.017032265663146973
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "three diagnostic examples, not a representative estimate"
+    },
+    {
+      "sample_id": "8c37d548c979b949d744e707",
+      "case_id": "rayban-meta-2yr",
+      "time": 80.0,
+      "bridge_input_identical": true,
+      "probabilities": {
+        "42": {
+          "before": 0.9031140208244324,
+          "after": 0.9031140208244324,
+          "absolute_difference": 0.0
+        },
+        "43": {
+          "before": 0.9011532664299011,
+          "after": 0.9011532664299011,
+          "absolute_difference": 0.0
+        },
+        "44": {
+          "before": 0.9058224558830261,
+          "after": 0.9058224558830261,
+          "absolute_difference": 0.0
+        },
+        "45": {
+          "before": 0.9011065363883972,
+          "after": 0.9011065363883972,
+          "absolute_difference": 0.0
+        },
+        "46": {
+          "before": 0.9004256129264832,
+          "after": 0.9004256129264832,
+          "absolute_difference": 0.0
+        }
+      },
+      "actual_camera_identity": "not assigned; candidate boxes retained",
+      "selection": "three diagnostic examples, not a representative estimate"
+    }
+  ],
+  "no_annotations_modified": true,
+  "reference_confirmed_user_records": 0,
+  "scope": "Pixel equality and model scores under fixed detector geometry",
+  "git_commit": "731fe9ae0ed46260e4b6012ae3d392fb68ccfc5b",
+  "git_branch": "",
+  "git_dirty": false
+}

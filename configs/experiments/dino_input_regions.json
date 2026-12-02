@@ -1,0 +1,41 @@
+{
+  "experiment_id": "dino-input-regions-20261130",
+  "dataset_id": "KTH03/camera-glasses-research-20261127",
+  "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+  "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+  "view_cache": "/mnt/data/ai-glasses-research/mobile-views-v1",
+  "part_cache": "/mnt/data/ai-glasses-research/part-views-v1",
+  "teacher_dir": "/home/kth/.cache/huggingface/hub/models--facebook--dinov2-small/snapshots/ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "teacher_revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "teacher_cache": "/mnt/data/ai-glasses-research/pilot-dinov2-tokens-v1.pt",
+  "seed": 42,
+  "epochs": 15,
+  "batch_size": 64,
+  "eval_batch_size": 128,
+  "lr_head": 0.001,
+  "lr_backbone": 0.0001,
+  "image_size": 224,
+  "local_size": 112,
+  "annotation_supervision": "image classes only; no confirmed lens locations",
+  "dinov3_access": "403; do not bypass the model gate",
+  "interpretation": "weakly supervised pilot inspired by staged distillation; not GKD or DisParQ reproduction",
+  "youtube_role": "development only; no training or selection using video labels",
+  "jetson_validation": "pending",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "input_views": [
+    "full_image",
+    "glasses_crop",
+    "local_parts"
+  ],
+  "full_image_cache": "/mnt/data/ai-glasses-research/dino-full-image-tokens-v1.pt",
+  "source_teacher_run": "/mnt/data/ai-glasses-research/runs/evidence-pilot-20261129/dinov2_frozen_mil-s42",
+  "source_cnn_run": "/mnt/data/ai-glasses-research/runs/evidence-pilot-20261129/imagenet_frozen_mil-s42",
+  "video_set": "data_manifests/video/comparison_20261129.json",
+  "occlusion_random_repeats": 10,
+  "occlusion_seed": 20261130,
+  "bootstrap_repeats": 1000
+}
