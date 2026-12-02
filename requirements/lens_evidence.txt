@@ -1,0 +1,2 @@
+# Add to the existing PC teacher environment. Do not install on Nano.
+scipy==1.16.3
