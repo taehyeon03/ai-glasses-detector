@@ -17,7 +17,14 @@ from tools.evaluation.export_video_windows import load_local_sources
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--dataset',action='append',required=True);parser.add_argument('--sources',action='append',required=True);parser.add_argument('--selection',required=True);parser.add_argument('--output',required=True);parser.add_argument('--detector',required=True);args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--dataset',action='append',required=True);parser.add_argument('--sources',action='append',required=True);parser.add_argument('--case-set',action='append',required=True);parser.add_argument('--selection',required=True);parser.add_argument('--output',required=True);parser.add_argument('--detector',required=True);args=parser.parse_args()
+    cases={}
+    for entry in args.case_set:
+        for case in json.loads(Path(entry).read_text())['cases']:
+            if case['review']['status']!='confirmed':raise ValueError('Own-video class label is not confirmed')
+            classes={s['label'] for s in case['segments']}
+            if len(classes)!=1 or not classes<={'camera_glasses','ordinary_glasses'}:raise ValueError('Time-aligned reviewed labels required')
+            cases[case['id']]=dict(case,label=next(iter(classes)))
     sources={}
     for path in args.sources:sources.update(load_local_sources(path))
     selected=set(json.loads(Path(args.selection).read_text())['inspection_ids']);windows=[];frames=[];locations={};labels={};verified={}
@@ -28,7 +35,8 @@ def main():
             case=window['case_id']
             if case not in sources:raise ValueError('Missing locally held original: '+case)
             digest=sha256(sources[case]['path']);assert_source(dict(case_id=case,source_sha256=digest))
-            verified[case]=digest;window=dict(window,source_sha256=digest);windows.append(window)
+            if case not in cases or digest!=cases[case]['source_sha256']:raise ValueError('Confirmed class manifest does not match the original')
+            verified[case]=digest;window=dict(window,label=cases[case]['label'],source_sha256=digest,label_basis='User-confirmed case manifest; source export may predate confirmation');windows.append(window)
             for key in window['frames']:
                 frame=dict(by_id[key]);locations[key]=path.parent/frame['path'];labels[key]=window;frames.append(frame)
     if not windows:raise ValueError('No permitted selected windows')
@@ -55,7 +63,7 @@ def main():
         records.append(record);metadata.append(dict(record,path=str(path.resolve()),geometry=info))
     write_json(root/'review/metadata.json',dict(rows=metadata))
     write_json(root/'scan-manifest.json',dict(role='development_only',selection_policy='One midpoint frame per previously reviewed frontal window; no new model scores used',metadata_sha256=sha256(root/'review/metadata.json'),records=records))
-    write_json(root/'preparation.json',dict(verified_original_sha256=verified,permission_registry_sha256=sha256(REGISTRY),source_dataset_sha256={p:sha256(p) for p in args.dataset},source_selection_sha256=sha256(args.selection),windows=len(windows),frames=len(frames),map_images=len(records),source_permissions_checked=True))
+    write_json(root/'preparation.json',dict(verified_original_sha256=verified,permission_registry_sha256=sha256(REGISTRY),source_dataset_sha256={p:sha256(p) for p in args.dataset},confirmed_case_manifest_sha256={p:sha256(p) for p in args.case_set},source_selection_sha256=sha256(args.selection),windows=len(windows),frames=len(frames),map_images=len(records),source_permissions_checked=True))
     print(json.dumps(dict(windows=len(windows),frames=len(frames),map_images=len(records),classes=sorted({r['label'] for r in records}))))
 
 

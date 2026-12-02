@@ -38,8 +38,8 @@
   "youtube_role": "development_only",
   "independent_real_video_test": false,
   "training_performed": false,
-  "scan_manifest": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202/scan-manifest.json",
-  "review_root": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202/review",
+  "scan_manifest": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-retry1/scan-manifest.json",
+  "review_root": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-retry1/review",
   "grid_points": 5,
   "patch_fractions": [
     0.3333333333333333,
@@ -56,9 +56,9 @@
     "mean"
   ],
   "video_datasets": [
-    "/mnt/data/ai-glasses-research/owned-video-inputs-20261202/dataset.json"
+    "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-retry1/dataset.json"
   ],
-  "frontal_selection": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202/selection.json",
+  "frontal_selection": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-retry1/selection.json",
   "bootstrap_seed": 20261202,
   "bootstrap_repeats": 10000,
   "minimum_video_clusters": 5,
