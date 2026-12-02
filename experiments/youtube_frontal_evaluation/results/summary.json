@@ -1,0 +1,521 @@
+{
+  "evaluation_role": "Post-hoc YouTube development evaluation; provisional class labels",
+  "n_candidate_videos": 17,
+  "n_candidate_windows": 59,
+  "n_candidate_frames": 590,
+  "n_selected_videos": 13,
+  "n_selected_windows": 37,
+  "n_selected_frames": 370,
+  "n_excluded_windows": 22,
+  "class_counts": {
+    "ordinary_glasses": 15,
+    "camera_glasses": 22
+  },
+  "fps": 5,
+  "window_seconds": 2,
+  "required_frames": 10,
+  "alpha": 0.3,
+  "threshold": 0.5,
+  "geometry_policy": "letterbox",
+  "class_order": [
+    "ordinary_glasses",
+    "camera_glasses"
+  ],
+  "confusion_columns": [
+    "ordinary_glasses",
+    "camera_glasses",
+    "abstain"
+  ],
+  "macro_f1_denominator": "Decided windows only; all models decided on the same 35 of 37 windows",
+  "camera_recall_denominator": "All 22 camera windows, including abstention",
+  "ordinary_false_alarm_denominator": "All 15 ordinary windows; also read abstentions and decided-only FPR",
+  "selection_sha256": "aeb91d3f58f4e5514b9a0ec16ff4b4495b0abeb5f107d42b98bf037fded18e18",
+  "candidate_dataset_sha256": "4a857cce055cd972ddb214c07c104d76fae371a9f5bb2f927f77383402cf8ee2",
+  "models": {
+    "mobilenet-s44": {
+      "decided_metrics": {
+        "n": 35,
+        "loss": 1.4068321691744128,
+        "accuracy": 0.6,
+        "macro_f1": 0.5833333333333333,
+        "confusion_matrix": [
+          [
+            14,
+            0
+          ],
+          [
+            14,
+            7
+          ]
+        ],
+        "class_order": [
+          "ordinary_glasses",
+          "camera_glasses"
+        ],
+        "per_class": {
+          "ordinary_glasses": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 14
+          },
+          "camera_glasses": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "support": 21
+          }
+        },
+        "false_positive_rate": 0.0,
+        "camera_recall": 0.3333333333333333
+      },
+      "n_decided": 35,
+      "n_abstained": 2,
+      "confusion_with_abstentions": [
+        [
+          14,
+          0,
+          1
+        ],
+        [
+          14,
+          7,
+          1
+        ]
+      ],
+      "camera_recall_including_abstentions": 0.3181818181818182,
+      "ordinary_false_alarm_rate": 0.0,
+      "model_sha256": "1faf3ee132cae13f54506ae8d8e60f7d15b91aa2267292c525763cf78aa74ee0",
+      "predictions_sha256": "cf8560826e1360f9cb6c69ecee6515dde9ad360689ae7b989066f36ffdce7adb",
+      "by_video": {
+        "meta-rayban-display-6mo": {
+          "label": "camera_glasses",
+          "training_overlap": "ood",
+          "n_windows": 4,
+          "correct": 4,
+          "abstained": 0
+        },
+        "oakley-meta-hstn-review": {
+          "label": "camera_glasses",
+          "training_overlap": "in_training",
+          "n_windows": 2,
+          "correct": 0,
+          "abstained": 0
+        },
+        "rayban-meta-2yr": {
+          "label": "camera_glasses",
+          "training_overlap": "same_family",
+          "n_windows": 1,
+          "correct": 0,
+          "abstained": 0
+        },
+        "rayban-meta-6mo": {
+          "label": "camera_glasses",
+          "training_overlap": "same_family",
+          "n_windows": 2,
+          "correct": 0,
+          "abstained": 0
+        },
+        "rayban-meta-fulltime-eyeguy": {
+          "label": "camera_glasses",
+          "training_overlap": "same_family",
+          "n_windows": 5,
+          "correct": 2,
+          "abstained": 1
+        },
+        "rayban-meta-gen2-6mo": {
+          "label": "camera_glasses",
+          "training_overlap": "in_training",
+          "n_windows": 4,
+          "correct": 0,
+          "abstained": 0
+        },
+        "rayban-meta-gen2-week": {
+          "label": "camera_glasses",
+          "training_overlap": "in_training",
+          "n_windows": 1,
+          "correct": 1,
+          "abstained": 0
+        },
+        "warby-parker-haul-7": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 4,
+          "correct": 4,
+          "abstained": 0
+        },
+        "warby-parker-try-on": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 2,
+          "correct": 2,
+          "abstained": 0
+        },
+        "xiaomi-ai-3wk": {
+          "label": "camera_glasses",
+          "training_overlap": "in_training",
+          "n_windows": 3,
+          "correct": 0,
+          "abstained": 0
+        },
+        "zeelool-face-shape": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 4,
+          "correct": 3,
+          "abstained": 1
+        },
+        "zeelool-haul": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 1,
+          "correct": 1,
+          "abstained": 0
+        },
+        "zenni-haul": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 4,
+          "correct": 4,
+          "abstained": 0
+        }
+      },
+      "frame_reasons": {
+        "scored": 367,
+        "multiple_faces": 3
+      }
+    },
+    "dino-max-s42": {
+      "decided_metrics": {
+        "n": 35,
+        "loss": 0.18872212989126996,
+        "accuracy": 0.9428571428571428,
+        "macro_f1": 0.9416666666666667,
+        "confusion_matrix": [
+          [
+            14,
+            0
+          ],
+          [
+            2,
+            19
+          ]
+        ],
+        "class_order": [
+          "ordinary_glasses",
+          "camera_glasses"
+        ],
+        "per_class": {
+          "ordinary_glasses": {
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1": 0.9333333333333333,
+            "support": 14
+          },
+          "camera_glasses": {
+            "precision": 1.0,
+            "recall": 0.9047619047619048,
+            "f1": 0.9500000000000001,
+            "support": 21
+          }
+        },
+        "false_positive_rate": 0.0,
+        "camera_recall": 0.9047619047619048
+      },
+      "n_decided": 35,
+      "n_abstained": 2,
+      "confusion_with_abstentions": [
+        [
+          14,
+          0,
+          1
+        ],
+        [
+          2,
+          19,
+          1
+        ]
+      ],
+      "camera_recall_including_abstentions": 0.8636363636363636,
+      "ordinary_false_alarm_rate": 0.0,
+      "model_sha256": "e3e67780b197c5049c9287342de6c4fecae54aea98571ff8c9f593cf3412b258",
+      "predictions_sha256": "4501db00941fc3177e2da8b263e65516e59d3236e79a405e4c639acae61ed1bd",
+      "by_video": {
+        "meta-rayban-display-6mo": {
+          "label": "camera_glasses",
+          "training_overlap": "ood",
+          "n_windows": 4,
+          "correct": 4,
+          "abstained": 0
+        },
+        "oakley-meta-hstn-review": {
+          "label": "camera_glasses",
+          "training_overlap": "in_training",
+          "n_windows": 2,
+          "correct": 2,
+          "abstained": 0
+        },
+        "rayban-meta-2yr": {
+          "label": "camera_glasses",
+          "training_overlap": "same_family",
+          "n_windows": 1,
+          "correct": 1,
+          "abstained": 0
+        },
+        "rayban-meta-6mo": {
+          "label": "camera_glasses",
+          "training_overlap": "same_family",
+          "n_windows": 2,
+          "correct": 2,
+          "abstained": 0
+        },
+        "rayban-meta-fulltime-eyeguy": {
+          "label": "camera_glasses",
+          "training_overlap": "same_family",
+          "n_windows": 5,
+          "correct": 4,
+          "abstained": 1
+        },
+        "rayban-meta-gen2-6mo": {
+          "label": "camera_glasses",
+          "training_overlap": "in_training",
+          "n_windows": 4,
+          "correct": 4,
+          "abstained": 0
+        },
+        "rayban-meta-gen2-week": {
+          "label": "camera_glasses",
+          "training_overlap": "in_training",
+          "n_windows": 1,
+          "correct": 1,
+          "abstained": 0
+        },
+        "warby-parker-haul-7": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 4,
+          "correct": 4,
+          "abstained": 0
+        },
+        "warby-parker-try-on": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 2,
+          "correct": 2,
+          "abstained": 0
+        },
+        "xiaomi-ai-3wk": {
+          "label": "camera_glasses",
+          "training_overlap": "in_training",
+          "n_windows": 3,
+          "correct": 1,
+          "abstained": 0
+        },
+        "zeelool-face-shape": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 4,
+          "correct": 3,
+          "abstained": 1
+        },
+        "zeelool-haul": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 1,
+          "correct": 1,
+          "abstained": 0
+        },
+        "zenni-haul": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 4,
+          "correct": 4,
+          "abstained": 0
+        }
+      },
+      "frame_reasons": {
+        "scored": 367,
+        "multiple_faces": 3
+      }
+    },
+    "dino-mean-s42": {
+      "decided_metrics": {
+        "n": 35,
+        "loss": 0.3944376200053351,
+        "accuracy": 0.9142857142857143,
+        "macro_f1": 0.911690496215307,
+        "confusion_matrix": [
+          [
+            13,
+            1
+          ],
+          [
+            2,
+            19
+          ]
+        ],
+        "class_order": [
+          "ordinary_glasses",
+          "camera_glasses"
+        ],
+        "per_class": {
+          "ordinary_glasses": {
+            "precision": 0.8666666666666667,
+            "recall": 0.9285714285714286,
+            "f1": 0.896551724137931,
+            "support": 14
+          },
+          "camera_glasses": {
+            "precision": 0.95,
+            "recall": 0.9047619047619048,
+            "f1": 0.9268292682926829,
+            "support": 21
+          }
+        },
+        "false_positive_rate": 0.07142857142857142,
+        "camera_recall": 0.9047619047619048
+      },
+      "n_decided": 35,
+      "n_abstained": 2,
+      "confusion_with_abstentions": [
+        [
+          13,
+          1,
+          1
+        ],
+        [
+          2,
+          19,
+          1
+        ]
+      ],
+      "camera_recall_including_abstentions": 0.8636363636363636,
+      "ordinary_false_alarm_rate": 0.06666666666666667,
+      "model_sha256": "5e2b18e4d568315a198bfe18bf99d04ff9aed47dc9c6cfc32d915fe6239fe94d",
+      "predictions_sha256": "bf6806a620cb385c03f1f232f0aea54bf56db62c2b9c0926e6507d35accc384f",
+      "by_video": {
+        "meta-rayban-display-6mo": {
+          "label": "camera_glasses",
+          "training_overlap": "ood",
+          "n_windows": 4,
+          "correct": 3,
+          "abstained": 0
+        },
+        "oakley-meta-hstn-review": {
+          "label": "camera_glasses",
+          "training_overlap": "in_training",
+          "n_windows": 2,
+          "correct": 2,
+          "abstained": 0
+        },
+        "rayban-meta-2yr": {
+          "label": "camera_glasses",
+          "training_overlap": "same_family",
+          "n_windows": 1,
+          "correct": 1,
+          "abstained": 0
+        },
+        "rayban-meta-6mo": {
+          "label": "camera_glasses",
+          "training_overlap": "same_family",
+          "n_windows": 2,
+          "correct": 2,
+          "abstained": 0
+        },
+        "rayban-meta-fulltime-eyeguy": {
+          "label": "camera_glasses",
+          "training_overlap": "same_family",
+          "n_windows": 5,
+          "correct": 4,
+          "abstained": 1
+        },
+        "rayban-meta-gen2-6mo": {
+          "label": "camera_glasses",
+          "training_overlap": "in_training",
+          "n_windows": 4,
+          "correct": 4,
+          "abstained": 0
+        },
+        "rayban-meta-gen2-week": {
+          "label": "camera_glasses",
+          "training_overlap": "in_training",
+          "n_windows": 1,
+          "correct": 1,
+          "abstained": 0
+        },
+        "warby-parker-haul-7": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 4,
+          "correct": 4,
+          "abstained": 0
+        },
+        "warby-parker-try-on": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 2,
+          "correct": 2,
+          "abstained": 0
+        },
+        "xiaomi-ai-3wk": {
+          "label": "camera_glasses",
+          "training_overlap": "in_training",
+          "n_windows": 3,
+          "correct": 2,
+          "abstained": 0
+        },
+        "zeelool-face-shape": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 4,
+          "correct": 3,
+          "abstained": 1
+        },
+        "zeelool-haul": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 1,
+          "correct": 1,
+          "abstained": 0
+        },
+        "zenni-haul": {
+          "label": "ordinary_glasses",
+          "training_overlap": "ood",
+          "n_windows": 4,
+          "correct": 3,
+          "abstained": 0
+        }
+      },
+      "frame_reasons": {
+        "scored": 367,
+        "multiple_faces": 3
+      }
+    }
+  },
+  "environment": {
+    "python": "3.11.17",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "numpy": "2.4.6",
+    "pillow": "12.3.0",
+    "torch": "2.11.0+cu128",
+    "onnxruntime": "1.32.0",
+    "opencv": "5.1.0",
+    "device": "NVIDIA GeForce RTX 5070 Ti",
+    "source_sha256": {
+      "tools/evaluation/predict_frozen_video_windows.py": "a04ac071f7765a5850958167252e6a05b8ef01effc19867318409ac8b7062718",
+      "tools/evaluation/predict_video_windows.py": "d998f09fc737a8fee35bb60cad8045d91bdcac01c44b115b8ea4c2c0a2946550",
+      "tools/evaluation/export_video_windows.py": "78cf20d2aca5b705d039d79c20d0e2c4e5f0788981db9aaef04fa5ef70440e0c",
+      "camera_glasses/evaluation/video.py": "9dfc5fb1c17f4933f4534113ab1dbfd2aee3aa6a0422c44576b84b3c62462e93",
+      "camera_glasses/data/aspect_ratio.py": "333e5bfd1d155770a38a8de3939762414b7f1ae12781461d4fca2828209db335",
+      "camera_glasses/data/image_transforms.py": "9086d129827cadc0ae614aae6736c3699d1a4f6b5afcee3d6172d96b571ab7c0",
+      "camera_glasses/inference/onnx.py": "e75dff71c12a40b7b2be428b04cbdd6662d0d15ffbdd018e75a928df621da19b"
+    }
+  },
+  "private_output_root": "/mnt/data/ai-glasses-research/youtube-frontal-20261201",
+  "training": "not performed; epoch metrics are not applicable",
+  "nano": "pending",
+  "models_adjusted_on_these_videos": false,
+  "started_at": "2026-12-01T12:46:29.195279+00:00",
+  "selection_frozen_at": "2026-12-01T12:51:35.781955+00:00",
+  "finished_at": "2026-12-01T12:54:09.093922+00:00"
+}

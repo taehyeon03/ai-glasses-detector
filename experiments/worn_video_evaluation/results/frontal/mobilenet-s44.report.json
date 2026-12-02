@@ -1,0 +1,161 @@
+{
+  "outcomes": [
+    {
+      "inspection_id": "provided-20261201-01/s00/w0002",
+      "case_id": "provided-20261201-01",
+      "label": "camera_glasses",
+      "view": "mixed",
+      "review_status": "confirmed",
+      "prediction": "camera_glasses",
+      "ema_score": 0.6097193507605705,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "provided-20261201-03/s00/w0002",
+      "case_id": "provided-20261201-03",
+      "label": "camera_glasses",
+      "view": "mixed",
+      "review_status": "confirmed",
+      "prediction": "camera_glasses",
+      "ema_score": 0.9998523311698024,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "provided-20261201-04/s00/w0003",
+      "case_id": "provided-20261201-04",
+      "label": "camera_glasses",
+      "view": "mixed",
+      "review_status": "confirmed",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.07250180098896934,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "provided-20261201-04/s00/w0004",
+      "case_id": "provided-20261201-04",
+      "label": "camera_glasses",
+      "view": "mixed",
+      "review_status": "confirmed",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.030022122793985077,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "ordinary-20261201-04/s00/w0001",
+      "case_id": "ordinary-20261201-04",
+      "label": "ordinary_glasses",
+      "view": "mixed",
+      "review_status": "confirmed",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.0003992795998339643,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "ordinary-20261201-05/s00/w0000",
+      "case_id": "ordinary-20261201-05",
+      "label": "ordinary_glasses",
+      "view": "mixed",
+      "review_status": "confirmed",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.01368062721378522,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    },
+    {
+      "inspection_id": "ordinary-20261201-07/s00/w0000",
+      "case_id": "ordinary-20261201-07",
+      "label": "ordinary_glasses",
+      "view": "mixed",
+      "review_status": "confirmed",
+      "prediction": "ordinary_glasses",
+      "ema_score": 0.0006326908330142789,
+      "n_expected": 10,
+      "n_exported": 10,
+      "n_scored": 10
+    }
+  ],
+  "n_windows": 7,
+  "n_binary": 7,
+  "n_decided": 7,
+  "n_abstained": 0,
+  "decided_metrics": {
+    "n": 7,
+    "loss": 0.9485251609565243,
+    "accuracy": 0.7142857142857143,
+    "macro_f1": 0.7083333333333333,
+    "confusion_matrix": [
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.7499999999999999,
+        "support": 3
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 4
+      }
+    },
+    "false_positive_rate": 0.0,
+    "camera_recall": 0.5
+  },
+  "confusion_with_abstentions": [
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ]
+  ],
+  "confusion_rows": [
+    "ordinary_glasses",
+    "camera_glasses"
+  ],
+  "confusion_columns": [
+    "ordinary_glasses",
+    "camera_glasses",
+    "abstain"
+  ],
+  "camera_recall_including_abstentions": 0.5,
+  "ordinary_false_alarm_rate": 0.0,
+  "no_glasses_false_alarms": 0,
+  "alpha": 0.3,
+  "threshold": 0.5,
+  "threshold_status": "user-supplied; must be selected on development data before final evaluation",
+  "fps": 5,
+  "window_seconds": 2,
+  "required_frames": 10,
+  "timing_scope": "Offline media timestamps only; this does not measure a two-second wall-clock deadline or Nano speed",
+  "labels": "User-confirmed camera and ordinary labels; post-hoc development evaluation",
+  "aggregation_unit": "inspection window; windows from the same video are correlated"
+}

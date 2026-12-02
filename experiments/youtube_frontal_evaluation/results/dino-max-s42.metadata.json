@@ -1,0 +1,17 @@
+{
+  "state": "completed",
+  "dataset_sha256": "c46186a17d2b5225f2614d8f9f9e0d0e9c39f821e183a34747520f1c7d5cf95c",
+  "model_sha256": "e3e67780b197c5049c9287342de6c4fecae54aea98571ff8c9f593cf3412b258",
+  "encoder_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+  "detector_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+  "model_name": "dino-max-s42",
+  "geometry_policy": "letterbox",
+  "labels_used_for_inference": false,
+  "git_commit": "f0b46b06c93641aaeb1000df289549e05620fcee",
+  "git_branch": "",
+  "git_dirty": false,
+  "timing_scope": "GPU compute on predecoded image; not capture-to-display latency",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "n_frames": 370
+}

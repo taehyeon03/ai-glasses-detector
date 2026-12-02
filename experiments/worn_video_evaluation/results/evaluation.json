@@ -1,0 +1,218 @@
+{
+  "dataset_sha256": "d5bed394e7885555bfad62b83e2c1c754b870bbc7e566eed722ff2d8165a8f2d",
+  "archive_sha256": "edc3529ff9df8facb708b4c60550eca92107adb2f63d64eca7c25ff79f12b6e2",
+  "n_videos": 4,
+  "total_duration_seconds": 49.425122,
+  "n_frames": 247,
+  "n_windows": 26,
+  "n_complete_two_second_windows": 22,
+  "n_short_tail_windows": 4,
+  "labels": "all camera_glasses; user explicitly confirmed physical recording cameras in all four videos",
+  "source_permission": "User states self-recorded and authorizes use",
+  "brand": "Ray-Ban AI glasses, user-reported; exact product models not independently verified",
+  "alpha": 0.3,
+  "threshold": 0.5,
+  "fps": 5,
+  "required_frames": 10,
+  "window_seconds": 2,
+  "selection": "Previously trained, fixed checkpoints; no training or threshold selection on these videos",
+  "no_negative_videos": true,
+  "metrics_not_reported": [
+    "overall macro-F1",
+    "ordinary false positive rate",
+    "precision over representative classes"
+  ],
+  "unit": "non-overlapping two-second windows; correlated within video and person",
+  "models": {
+    "mobilenet-s44": {
+      "n_full_windows": 22,
+      "detected": 7,
+      "missed": 6,
+      "abstained": 9,
+      "camera_detection_rate_all_full_windows": 0.3181818181818182,
+      "camera_recall_decided_only": 0.5384615384615384,
+      "decision_coverage": 0.5909090909090909,
+      "frame_reasons": {
+        "geometry_missing": 63,
+        "scored": 184
+      },
+      "by_video": {
+        "provided-20261201-01": {
+          "n_full_windows": 3,
+          "detected": 2,
+          "missed": 0,
+          "abstained": 1
+        },
+        "provided-20261201-02": {
+          "n_full_windows": 4,
+          "detected": 3,
+          "missed": 0,
+          "abstained": 1
+        },
+        "provided-20261201-03": {
+          "n_full_windows": 6,
+          "detected": 2,
+          "missed": 1,
+          "abstained": 3
+        },
+        "provided-20261201-04": {
+          "n_full_windows": 9,
+          "detected": 0,
+          "missed": 5,
+          "abstained": 4
+        }
+      },
+      "confusion_matrix_with_abstentions": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          7,
+          9
+        ]
+      ],
+      "confusion_rows": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "confusion_columns": [
+        "ordinary_glasses",
+        "camera_glasses",
+        "abstain"
+      ],
+      "model_sha256": "1faf3ee132cae13f54506ae8d8e60f7d15b91aa2267292c525763cf78aa74ee0",
+      "predictions_sha256": "a23cfe8a4673560b1bb93f1ea2cb7ed2e0e544e348365d2ed78259e79f1fa363"
+    },
+    "dino-max-s42": {
+      "n_full_windows": 22,
+      "detected": 12,
+      "missed": 1,
+      "abstained": 9,
+      "camera_detection_rate_all_full_windows": 0.5454545454545454,
+      "camera_recall_decided_only": 0.9230769230769231,
+      "decision_coverage": 0.5909090909090909,
+      "frame_reasons": {
+        "geometry_missing": 63,
+        "scored": 184
+      },
+      "by_video": {
+        "provided-20261201-01": {
+          "n_full_windows": 3,
+          "detected": 2,
+          "missed": 0,
+          "abstained": 1
+        },
+        "provided-20261201-02": {
+          "n_full_windows": 4,
+          "detected": 3,
+          "missed": 0,
+          "abstained": 1
+        },
+        "provided-20261201-03": {
+          "n_full_windows": 6,
+          "detected": 3,
+          "missed": 0,
+          "abstained": 3
+        },
+        "provided-20261201-04": {
+          "n_full_windows": 9,
+          "detected": 4,
+          "missed": 1,
+          "abstained": 4
+        }
+      },
+      "confusion_matrix_with_abstentions": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          12,
+          9
+        ]
+      ],
+      "confusion_rows": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "confusion_columns": [
+        "ordinary_glasses",
+        "camera_glasses",
+        "abstain"
+      ],
+      "model_sha256": "e3e67780b197c5049c9287342de6c4fecae54aea98571ff8c9f593cf3412b258",
+      "predictions_sha256": "f28d429ffe70aa0e8a202d38e937e411a2c5046f8d5c1a069cd07d97c63d6dd9"
+    },
+    "dino-mean-s42": {
+      "n_full_windows": 22,
+      "detected": 9,
+      "missed": 4,
+      "abstained": 9,
+      "camera_detection_rate_all_full_windows": 0.4090909090909091,
+      "camera_recall_decided_only": 0.6923076923076923,
+      "decision_coverage": 0.5909090909090909,
+      "frame_reasons": {
+        "geometry_missing": 63,
+        "scored": 184
+      },
+      "by_video": {
+        "provided-20261201-01": {
+          "n_full_windows": 3,
+          "detected": 2,
+          "missed": 0,
+          "abstained": 1
+        },
+        "provided-20261201-02": {
+          "n_full_windows": 4,
+          "detected": 3,
+          "missed": 0,
+          "abstained": 1
+        },
+        "provided-20261201-03": {
+          "n_full_windows": 6,
+          "detected": 3,
+          "missed": 0,
+          "abstained": 3
+        },
+        "provided-20261201-04": {
+          "n_full_windows": 9,
+          "detected": 1,
+          "missed": 4,
+          "abstained": 4
+        }
+      },
+      "confusion_matrix_with_abstentions": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          9,
+          9
+        ]
+      ],
+      "confusion_rows": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "confusion_columns": [
+        "ordinary_glasses",
+        "camera_glasses",
+        "abstain"
+      ],
+      "model_sha256": "5e2b18e4d568315a198bfe18bf99d04ff9aed47dc9c6cfc32d915fe6239fe94d",
+      "predictions_sha256": "37b02110c8612ef9fb8d6b452fdd048a155ccf6e0935f781e684e37b694cb091"
+    }
+  },
+  "rotation_handling": "Three files have encoded 1920x1080 pixels with -90-degree display rotation; decoded as 1080x1920",
+  "input_rgb_hashes_match_across_models": true,
+  "device_latency": "not evaluated; inference ran offline on different PC hardware",
+  "jetson_validation": "pending"
+}

@@ -1,0 +1,31 @@
+{
+  "n_videos": 4,
+  "n_frames": 247,
+  "full_windows": 22,
+  "short_tails": 4,
+  "user_confirmed_camera_labels": true,
+  "training_performed": false,
+  "threshold_tuned_on_supplied_videos": false,
+  "checkpoint_selection": "Fixed previous models before inference",
+  "all_models_same_frame_rgb_hashes": true,
+  "rotation_visual_qa": "1080x1920 portrait output inspected",
+  "tests": {
+    "count": 94,
+    "result": "passed"
+  },
+  "figure_qa": "provided-video-detection.png inspected",
+  "only_numeric_results_published": true,
+  "no_negative_samples": true,
+  "macro_f1_not_reported": true,
+  "local_private_artifacts": "/home/kth/Documents/ChatGPT/\uc784\ubca0\ub514\ub4dc/outputs/provided-videos-20261201",
+  "gpu_private_artifacts": "/mnt/data/ai-glasses-research/provided-videos-20261201",
+  "realtime_latency": "pending",
+  "jetson_validation": "pending",
+  "file_sha256": {
+    "dino-max-s42.predictions.jsonl": "f28d429ffe70aa0e8a202d38e937e411a2c5046f8d5c1a069cd07d97c63d6dd9",
+    "dino-mean-s42.predictions.jsonl": "37b02110c8612ef9fb8d6b452fdd048a155ccf6e0935f781e684e37b694cb091",
+    "evaluation.json": "acd2827dd41c7813f898c3c6542b1313db459c4913b93f85a567d44c5a9cb0a1",
+    "mobilenet-s44.predictions.jsonl": "a23cfe8a4673560b1bb93f1ea2cb7ed2e0e544e348365d2ed78259e79f1fa363",
+    "provided-video-detection.svg": "15c7a1c2a27ba490a4337672097f075b4eafa9e1d1dadd1d2852543c973ee635"
+  }
+}
