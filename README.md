@@ -72,3 +72,10 @@ Nano에서 실행할 하드웨어 코드는 [hw/](hw/README.md)에 있다.
 현재 학습 상태와 발표 반영 기준: [docs/training-status.md](docs/training-status.md)
 
 > 판정은 감독관 보조용이다. 크롤링 이미지·얼굴 데이터는 이 저장소에 올리지 않는다.
+
+## 평가 영상의 사용 근거
+
+새 영상 평가는 [사용 허가를 확인한 자료](docs/research/authorized_video_sources.md)로 제한합니다.
+원본의 해시와 허가 근거는 [승인 목록](data_manifests/video/approved_sources_20261202.json)에 기록합니다.
+새 실험은 `pipeline.source_permissions`로 원본이나 파생 프레임의 출처를 확인해야 합니다.
+공개 링크나 코드의 라이선스만으로 영상의 사용 허가를 대신하지 않습니다.
