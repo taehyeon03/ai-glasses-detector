@@ -102,7 +102,7 @@ def validate_run(root, summary, provenance):
         if sorted(design['permutation']) != list(range(16)):
             raise ValueError('Invalid shuffle permutation')
         specs = [('none', 'original'), ('none', 'identity')]
-        groups = [f'region_{i}' for i, active in enumerate(design['valid']) if active] + ['all']
+        groups = [f'region_{i}' for i in np.flatnonzero(np.asarray(design['valid']))] + ['all']
         specs += [(group, operator) for group in groups for operator in OPERATORS]
         for kind in config['models']:
             for seed in config['seeds']:
