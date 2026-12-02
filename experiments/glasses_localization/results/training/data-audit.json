@@ -1,0 +1,29 @@
+{
+  "audit": {
+    "sample_id": {
+      "cross_split_overlap": 0,
+      "unique_values": 10000
+    },
+    "identity_group_id": {
+      "cross_split_overlap": 0,
+      "unique_values": 22
+    },
+    "regeneration_family_id": {
+      "cross_split_overlap": 0,
+      "unique_values": 9860
+    },
+    "portrait_reference_sha256": {
+      "cross_split_overlap": 0,
+      "unique_values": 82
+    },
+    "image_sha256": {
+      "cross_split_overlap": 0,
+      "unique_values": 10000
+    }
+  },
+  "cache_identity": {
+    "metadata_sha256": "be33b00d42b86029ea1588e4071740e7b16643dea3dda18db19b3df7be670897",
+    "size": 320,
+    "version": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "checked_on": "2026-12-02",
+  "review_document": "docs/research/authorized_video_sources.md",
+  "fattaillabs_dataset_reference": "https://github.com/fattaillabs/smartglasses-detect/blob/6a95421514093d2af96a7d90b5c90e5b56a62323/DATASET.md",
+  "decision": "Do not use its YouTube/image-search media: the dataset document explicitly says that owner permission was not obtained.",
+  "ego_exo_candidate": "https://ego-exo4d-data.org/",
+  "ego_exo_status": "Not used; license agreement and access approval required",
+  "current_sources": "User-confirmed self-recorded and permitted camera 4 plus ordinary 7 originals"
+}
