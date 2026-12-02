@@ -38,7 +38,7 @@ def score_dataset(data,predictions,alpha=.3,threshold=.5):
     positive=[r for r in binary if r['label']=='camera_glasses'];negative=[r for r in binary if r['label']=='ordinary_glasses']
     loss=sum(-math.log(max(1e-12,min(1-1e-12,r['ema_score'] if r['label']=='camera_glasses' else 1-r['ema_score']))) for r in decided)/len(decided) if decided else None
     cm=[[sum(r['label']==label and r['prediction']==pred for r in binary) for pred in ['ordinary_glasses','camera_glasses','abstain']] for label in ['ordinary_glasses','camera_glasses']]
-    return dict(outcomes=outcomes,n_windows=len(outcomes),n_binary=len(binary),n_decided=len(decided),
+    result=dict(outcomes=outcomes,n_windows=len(outcomes),n_binary=len(binary),n_decided=len(decided),
         n_abstained=sum(r['prediction']=='abstain' for r in binary),
         decided_metrics=metrics([int(r['label']=='camera_glasses') for r in decided],[int(r['prediction']=='camera_glasses') for r in decided],loss) if decided else None,
         confusion_with_abstentions=cm,confusion_rows=['ordinary_glasses','camera_glasses'],
@@ -50,6 +50,11 @@ def score_dataset(data,predictions,alpha=.3,threshold=.5):
         fps=5,window_seconds=2,required_frames=10,
         timing_scope='Offline media timestamps only; this does not measure a two-second wall-clock deadline or Nano speed',
         labels=data['label_status'],aggregation_unit='inspection window; windows from the same video are correlated')
+    result['binary_class_support_complete']={r['label'] for r in binary}=={'ordinary_glasses','camera_glasses'}
+    if not result['binary_class_support_complete'] and result['decided_metrics'] is not None:
+        result['decided_metrics']['macro_f1']=None
+        result['binary_f1_note']='Not estimated: both camera and ordinary source classes are required.'
+    return result
 
 
 def main():
@@ -63,7 +68,7 @@ def main():
     if predictor and predictor.get('dataset_sha256')!=sha256(args.dataset):raise ValueError('Predictor used a different dataset')
     write_json(root/'config.json',dict(command=sys.argv,dataset_sha256=sha256(args.dataset),predictions_sha256=sha256(args.predictions),predictor=predictor,**git_state()))
     result=score_dataset(data,predictions,args.alpha,args.threshold);write_json(root/'report.json',result)
-    m=result['decided_metrics'];f1=f"{m['macro_f1']:.4f}" if m else 'not measured'
+    m=result['decided_metrics'];f1=f"{m['macro_f1']:.4f}" if m and m['macro_f1'] is not None else 'not measured'
     (root/'report.md').write_text(f"# EMA로 평가한 개발 영상\n\n판정한 이진 검사: {result['n_decided']}/{result['n_binary']}\n\n판정한 검사만의 macro-F1: {f1}\n\n판정 보류: {result['n_abstained']}\n\n이 결과는 오프라인 영상 시각을 사용합니다. 실제 장치의 2초 처리 성능이 아닙니다.\n")
     write_json(root/'status.json',dict(state='completed'))
     print(json.dumps(dict(n_windows=result['n_windows'],n_decided=result['n_decided'],n_abstained=result['n_abstained'],macro_f1=m['macro_f1'] if m else None)))
