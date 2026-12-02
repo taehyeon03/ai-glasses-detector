@@ -1,0 +1,274 @@
+{
+  "author": "assistant visual review",
+  "human_confirmed": false,
+  "description": "Qualitative view candidates. Frontal or nearfrontal requires both lenses and their connecting area to be visually interpretable. Not a measured yaw angle.",
+  "timing": "Added after user identified the pose confound. Raw mixed-view results remain preserved. Region boxes were not changed after scoring.",
+  "records": [
+    {
+      "index": 0,
+      "sample_id": "c53c45d860d6b789108188b7",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 1,
+      "sample_id": "65793fa56f2e4553018d2578",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 2,
+      "sample_id": "5ce6e42ebb19867f6c98b801",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 3,
+      "sample_id": "f402a2cd4c1bf3e5e23d0da1",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 4,
+      "sample_id": "e1655e584debaae3e6b9fbad",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 5,
+      "sample_id": "0c4507a7a6da02e9ac44239c",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 6,
+      "sample_id": "8c37d548c979b949d744e707",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 7,
+      "sample_id": "0149e6a4c6b730ae8012fc35",
+      "view": "uncertain",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 8,
+      "sample_id": "fbf454a97d877cce0d275ec3",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 9,
+      "sample_id": "fe456a8a42dd0f061c7f31a9",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 10,
+      "sample_id": "ec6eebf82dc400c2a915e077",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 11,
+      "sample_id": "b18308320bd00583893ddb30",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 12,
+      "sample_id": "ae9f9e85de38a7b532802a1a",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 13,
+      "sample_id": "bc6f436321ca91f28e096fc5",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 14,
+      "sample_id": "11c3a459bc79fb96880e6336",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 15,
+      "sample_id": "df1b5e05b160f63e834a60c3",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 16,
+      "sample_id": "a0ee3653fda3081f46ab821b",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 17,
+      "sample_id": "26dcdeb955c1702ef6fb76fe",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 18,
+      "sample_id": "5ccb3046fafb441786283196",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 19,
+      "sample_id": "7ee93276c2abcfe5f1499030",
+      "view": "side",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 20,
+      "sample_id": "e6e9fc14a9db0a1780044b6f",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 21,
+      "sample_id": "9d8962dd827322a51078a70f",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 22,
+      "sample_id": "a6e45a13e061a7a3d7158654",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 23,
+      "sample_id": "9b6a9c8dee4a6ea1549c6926",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 24,
+      "sample_id": "d00e622c1140e3bfe58e7f1c",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 25,
+      "sample_id": "7ae538a032c59d20723c2840",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 26,
+      "sample_id": "d3960ad5ab3dec6ecf15410b",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 27,
+      "sample_id": "8a0f6cef39da5986549745b3",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 28,
+      "sample_id": "020a05448394e763aee1c795",
+      "view": "uncertain",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 29,
+      "sample_id": "3052f2881d0d267669a0be1e",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 30,
+      "sample_id": "4f34583b7246400630ec8e22",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 31,
+      "sample_id": "b5645f77feee34fdd30fcdc5",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 32,
+      "sample_id": "b58d16fe69a979b5ae7b1899",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 33,
+      "sample_id": "e0cd7dd3c1aa3a5ddd08c65d",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 34,
+      "sample_id": "48ce02403fa40065099fc780",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 35,
+      "sample_id": "f4b6879e40baf0e301247ba5",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 36,
+      "sample_id": "57ef600bd42e96ff87c6768c",
+      "view": "frontal_or_nearfrontal",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    },
+    {
+      "index": 37,
+      "sample_id": "831c7832e92ef7c9f0f40bdd",
+      "view": "oblique",
+      "source": "Original wider image inspected; not inferred from the central crop or classifier scores",
+      "physical_bridge_assumed_from_crop_name": false
+    }
+  ]
+}

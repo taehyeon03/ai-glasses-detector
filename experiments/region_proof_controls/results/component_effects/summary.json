@@ -1,0 +1,96 @@
+{
+  "conditional_bounds": {
+    "max_prototype": {
+      "mean": {
+        "n_videos": 7,
+        "mean_lower_bound": 0.37502033625330244,
+        "mean_upper_bound": 1.8416638446705682,
+        "uncertainty_and_assignment_interval95": [
+          -0.37263061067887715,
+          3.0166101277938906
+        ],
+        "positive_for_every_candidate_assignment": false,
+        "assumptions": [
+          "the product is the referenced Ray-Ban Meta family",
+          "exactly one marked candidate is the camera",
+          "the user boxes contain the complete visible camera aperture"
+        ],
+        "actual_camera_assignment_verified": false
+      },
+      "blur": {
+        "n_videos": 7,
+        "mean_lower_bound": 0.09762825667858124,
+        "mean_upper_bound": 0.6252343735524586,
+        "uncertainty_and_assignment_interval95": [
+          -0.05465403732444559,
+          0.9254278505061351
+        ],
+        "positive_for_every_candidate_assignment": false,
+        "assumptions": [
+          "the product is the referenced Ray-Ban Meta family",
+          "exactly one marked candidate is the camera",
+          "the user boxes contain the complete visible camera aperture"
+        ],
+        "actual_camera_assignment_verified": false
+      }
+    },
+    "mean_linear": {
+      "mean": {
+        "n_videos": 7,
+        "mean_lower_bound": 0.09482234120368957,
+        "mean_upper_bound": 0.19791341168539864,
+        "uncertainty_and_assignment_interval95": [
+          0.009000914905752454,
+          0.28102208717593125
+        ],
+        "positive_for_every_candidate_assignment": true,
+        "assumptions": [
+          "the product is the referenced Ray-Ban Meta family",
+          "exactly one marked candidate is the camera",
+          "the user boxes contain the complete visible camera aperture"
+        ],
+        "actual_camera_assignment_verified": false
+      },
+      "blur": {
+        "n_videos": 7,
+        "mean_lower_bound": 0.004336907182421003,
+        "mean_upper_bound": 0.06015992420060294,
+        "uncertainty_and_assignment_interval95": [
+          -0.018319783977099827,
+          0.10858854597700494
+        ],
+        "positive_for_every_candidate_assignment": false,
+        "assumptions": [
+          "the product is the referenced Ray-Ban Meta family",
+          "exactly one marked candidate is the camera",
+          "the user boxes contain the complete visible camera aperture"
+        ],
+        "actual_camera_assignment_verified": false
+      }
+    }
+  },
+  "reference_urls": [
+    "https://www.ray-ban.com/global/c/frequently-asked-questions-ray-ban-meta-smart-glasses"
+  ],
+  "protocol_role": "post-hoc development analysis; no independent confirmatory test",
+  "command": [
+    "/mnt/data/ai-glasses-research/repo-region-proof-20261130/tools/evaluation/annotated_component_effects.py",
+    "--config",
+    "configs/experiments/region_stable_heads.json",
+    "--follow-runs",
+    "/mnt/data/ai-glasses-research/runs/region-stable-heads-20261130",
+    "--output",
+    "/mnt/data/ai-glasses-research/runs/region-annotated-component-effects-20261130"
+  ],
+  "python": "3.11.17",
+  "torch_version": "2.11.0+cu128",
+  "config_sha256": "7c8c8b4a83dfb0314cfca9399c66cf5459ac6f251561f14fb2aa0fe481eaa4aa",
+  "n_user_records": 38,
+  "n_reference_confirmed": 0,
+  "no_annotations_relabelled": true,
+  "actual_lens_identity_verified": false,
+  "interpretation": "Conditional partial identification; not verified camera ground truth.",
+  "git_commit": "a411634073ae6f10283949379860a6021e09652f",
+  "git_branch": "",
+  "git_dirty": false
+}

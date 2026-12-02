@@ -1,0 +1,7 @@
+{
+  "n_train": 7000,
+  "n_with_weak_boxes": 6700,
+  "excluded_from_optimization": 300,
+  "evaluation_keeps_all_images": true,
+  "box_ground_truth": "automatic face-landmark ROI; not human annotations"
+}

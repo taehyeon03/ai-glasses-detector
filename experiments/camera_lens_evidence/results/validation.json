@@ -1,0 +1,12 @@
+{
+  "valid": true,
+  "method": "lens_intervention_analysis",
+  "analyzed": 20,
+  "skipped": 0,
+  "effect_conditions": 1600,
+  "predictions": 29300,
+  "no_op_invariance_verified": true,
+  "training_epochs": 0,
+  "independent_final_tests": 0,
+  "jetson_validation": "pending"
+}

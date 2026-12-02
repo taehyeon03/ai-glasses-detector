@@ -1,0 +1,520 @@
+{
+  "created_at": "2026-12-02T05:34:23.895176+00:00",
+  "source_annotation_sha256": "ea83fc852894d30a1b6d939559026e331a57b2acba3409f3fb781e42d17ae57b",
+  "source_metadata_sha256": "313565ad1b6dfef01aadbb0c2cd3a64b93b1c1b81d5aca7bf9a33226d78c3bd6",
+  "user_annotations_unchanged": true,
+  "annotation_note": "Original user boxes called both candidates camera_aperture. They remain candidate boxes. Reference_camera_index is an assistant hypothesis, not a replacement of user labels or confirmed physical ground truth.",
+  "records": [
+    {
+      "index": 0,
+      "sample_id": "c53c45d860d6b789108188b7",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 94.5,
+      "rgb_sha256": "b12d4c79441080dd13ef65ecb8dd6e40d350006d0aaac191059749a6acea90cc",
+      "view": "oblique",
+      "boxes": [
+        [
+          458.4375,
+          306.9655859375,
+          476.516796875,
+          323.090625
+        ],
+        [
+          676.813359375,
+          306.3926953125,
+          695.93671875,
+          324.809375
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 1,
+      "sample_id": "65793fa56f2e4553018d2578",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 209.5,
+      "rgb_sha256": "bbe1073e4d47132baf64ada49be45279bc21bb6ba8bccbfe2e0647a599de1071",
+      "view": "oblique",
+      "boxes": [
+        [
+          470.28875,
+          367.16375,
+          485.325,
+          384.6
+        ],
+        [
+          603.995,
+          378.1125,
+          625.445,
+          399.27
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 2,
+      "sample_id": "5ce6e42ebb19867f6c98b801",
+      "case_id": "oakley-meta-hstn-review",
+      "time": 29.5,
+      "rgb_sha256": "b8924585f14a7fd2659f09c75b528ade3178073469239d11e324ea5a7929107a",
+      "view": "oblique",
+      "boxes": [
+        [
+          412.82625,
+          290.62625,
+          432.9525,
+          307.8725
+        ],
+        [
+          645.05375,
+          265.4225,
+          665.865,
+          282.16375
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 3,
+      "sample_id": "f402a2cd4c1bf3e5e23d0da1",
+      "case_id": "oakley-meta-hstn-review",
+      "time": 257.0,
+      "rgb_sha256": "09523e126f8f8903433c55a4835c2c9c3b18515de61d95938f121a68eab6f9d3",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          506.9015625,
+          270.543984375,
+          526.1565625,
+          292.616171875
+        ],
+        [
+          738.07015625,
+          271.038515625,
+          759.095546875,
+          290.982265625
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 4,
+      "sample_id": "e1655e584debaae3e6b9fbad",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 50.0,
+      "rgb_sha256": "b61bca165aa0bdfc00a0b22fe0b17b1e574382299d5be02c6bd4ab481252a5b3",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          560.89375,
+          217.8225,
+          583.5725,
+          235.4625
+        ],
+        [
+          754.7,
+          197.0375,
+          771.80375,
+          210.73
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 5,
+      "sample_id": "0c4507a7a6da02e9ac44239c",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 230.0,
+      "rgb_sha256": "0f662992625e75618cd0cba55746ae10ac5fd9dba619ded1ff3327853ab77cd4",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          581.042265625,
+          222.55453125,
+          600.809296875,
+          238.564375
+        ],
+        [
+          781.087109375,
+          210.75609375,
+          800.61765625,
+          227.100546875
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 6,
+      "sample_id": "8c37d548c979b949d744e707",
+      "case_id": "rayban-meta-2yr",
+      "time": 80.0,
+      "rgb_sha256": "403d191ce7dba0a7f24f9e13fff896a2a498ea38be1f35b1ba9abbacab970829",
+      "view": "oblique",
+      "boxes": [
+        [
+          488.83125,
+          319.619609375,
+          503.951953125,
+          332.20703125
+        ],
+        [
+          690.0884375,
+          274.083203125,
+          704.6440625,
+          285.1071875
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 8,
+      "sample_id": "fbf454a97d877cce0d275ec3",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 58.0,
+      "rgb_sha256": "ef76e0ace35b083000c8053233319b228ccea55bc5734aedca3ce6503a739406",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          520.11875,
+          208.2625,
+          539.38375,
+          226.55875
+        ],
+        [
+          752.60375,
+          201.79875,
+          769.35875,
+          216.1325
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 9,
+      "sample_id": "fe456a8a42dd0f061c7f31a9",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 266.5,
+      "rgb_sha256": "aee0e7165afac31dc5c2f71e2ae2394d2da83e8877bcb8a8e7960501ac359f5b",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          486.46328125,
+          214.7356640625,
+          507.95828125,
+          231.5925
+        ],
+        [
+          767.241015625,
+          200.5507421875,
+          792.264375,
+          221.14734375
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 11,
+      "sample_id": "b18308320bd00583893ddb30",
+      "case_id": "rayban-meta-6mo",
+      "time": 147.0,
+      "rgb_sha256": "5a9ccea70e1d17707580fb25ba3cef06d57f0e441268c7448728362ba28ebf1b",
+      "view": "oblique",
+      "boxes": [
+        [
+          500.81453125,
+          152.307421875,
+          523.08765625,
+          176.0437890625
+        ],
+        [
+          732.2575,
+          195.544453125,
+          751.874765625,
+          217.66203125
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 12,
+      "sample_id": "ae9f9e85de38a7b532802a1a",
+      "case_id": "rayban-meta-gen2-week",
+      "time": 86.0,
+      "rgb_sha256": "1842aa1e102658af9048787404204f39a9bd5db5edd6c06e162f2f79b05c9f1b",
+      "view": "oblique",
+      "boxes": [
+        [
+          676.69,
+          206.005,
+          696.02875,
+          225.81625
+        ],
+        [
+          852.13125,
+          222.17625,
+          867.27625,
+          240.03625
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 13,
+      "sample_id": "bc6f436321ca91f28e096fc5",
+      "case_id": "rayban-meta-gen2-week",
+      "time": 106.0,
+      "rgb_sha256": "627f24c404ce779d511557ff8fd85beffcd7fadc722d081aa9fb1b47c052ac2a",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          567.1696875,
+          214.0805078125,
+          586.33375,
+          230.8821875
+        ],
+        [
+          779.1878125,
+          203.345625,
+          800.0140625,
+          220.3021875
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 14,
+      "sample_id": "11c3a459bc79fb96880e6336",
+      "case_id": "oakley-meta-vanguard",
+      "time": 239.5,
+      "rgb_sha256": "3aad91c29a2d62443f1450f7455ab057858b833e33d1e66f810a3ad4e65967e8",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          681.34875,
+          212.08875,
+          697.66375,
+          226.4025
+        ]
+      ],
+      "reference_camera_index": 0,
+      "reference_url": "https://www.meta.com/ai-glasses/oakley-meta-vanguard/",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 15,
+      "sample_id": "df1b5e05b160f63e834a60c3",
+      "case_id": "oakley-meta-vanguard",
+      "time": 244.0,
+      "rgb_sha256": "bbea3feffc82b2dc0c860067ef22bfa601f76424c9fc38c2955233daefe83d2d",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          681.08515625,
+          313.480625,
+          699.899375,
+          331.1540625
+        ]
+      ],
+      "reference_camera_index": 0,
+      "reference_url": "https://www.meta.com/ai-glasses/oakley-meta-vanguard/",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 16,
+      "sample_id": "a0ee3653fda3081f46ab821b",
+      "case_id": "rayban-meta-gen2-6mo",
+      "time": 82.5,
+      "rgb_sha256": "8419721e8a139ab1bc3a5c54132de9c5db2636a407bf3d4f8dda23aebc10bbfa",
+      "view": "oblique",
+      "boxes": [
+        [
+          599.0525,
+          210.3475,
+          614.0575,
+          225.8125
+        ],
+        [
+          777.45,
+          221.49125,
+          790.97125,
+          234.58
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 18,
+      "sample_id": "5ccb3046fafb441786283196",
+      "case_id": "solos-airgo-vision",
+      "time": 73.0,
+      "rgb_sha256": "8c2c7175e84b9184258aac5376f755d1f0f69176d048858a35fe1fa29560fb11",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          713.3871875,
+          316.535546875,
+          740.88984375,
+          344.851484375
+        ],
+        [
+          402.73828125,
+          304.3008984375,
+          427.882265625,
+          326.836796875
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 19,
+      "sample_id": "7ee93276c2abcfe5f1499030",
+      "case_id": "solos-airgo-vision",
+      "time": 239.5,
+      "rgb_sha256": "1926fcb270f0471e02b3b6decc9e8d8c04d57984fc249a19f8c99aeb54f8107d",
+      "view": "side",
+      "boxes": [
+        [
+          878.9559375,
+          326.71125,
+          888.82640625,
+          361.6084375
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 20,
+      "sample_id": "e6e9fc14a9db0a1780044b6f",
+      "case_id": "rayban-meta-gen2-nyc",
+      "time": 72.5,
+      "rgb_sha256": "f8dd0d85263150e091a7106d4ed8299627e681f85a9618ef07c26d189100bc69",
+      "view": "oblique",
+      "boxes": [
+        [
+          807.34625,
+          231.19625,
+          827.2075,
+          254.14875
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned: a single marked candidate cannot distinguish camera from LED",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 21,
+      "sample_id": "9d8962dd827322a51078a70f",
+      "case_id": "rayban-meta-gen2-nyc",
+      "time": 259.5,
+      "rgb_sha256": "f22ec7bc338f2975094865366f72bfc35afedc958a925ae227895cfabdb8ee2e",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          795.78265625,
+          284.70625,
+          825.892421875,
+          316.006796875
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned: a single marked candidate cannot distinguish camera from LED",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    },
+    {
+      "index": 22,
+      "sample_id": "a6e45a13e061a7a3d7158654",
+      "case_id": "meta-rayban-display-6mo",
+      "time": 47.5,
+      "rgb_sha256": "9940ab614d2729c921a48f1687aa1842751831a6c59f64c207b86a1374b60a7a",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          452.491875,
+          254.552109375,
+          471.01921875,
+          273.05109375
+        ],
+        [
+          703.17140625,
+          268.295234375,
+          715.73390625,
+          281.779296875
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false
+    }
+  ],
+  "revision_note": "Before any new inference: do not assign camera identity from a single Ray-Ban candidate. First launch failed at scipy import before model execution."
+}

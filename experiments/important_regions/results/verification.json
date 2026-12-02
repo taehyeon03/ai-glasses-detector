@@ -1,0 +1,37 @@
+{
+  "public_summary_reproduced_exactly": true,
+  "region_effects_reproduced_exactly": true,
+  "public_archive_validation": true,
+  "mutation_checks": [
+    {
+      "scenario": "unchanged_input_changed_score",
+      "rejected": true,
+      "reason": "Unchanged active input changed scores"
+    },
+    {
+      "scenario": "missing_prediction",
+      "rejected": true,
+      "reason": "Incomplete scan predictions"
+    },
+    {
+      "scenario": "unverified_component_claim",
+      "rejected": true,
+      "reason": "Unsupported training, test or component claim"
+    }
+  ],
+  "relevant_tests": "34 passed",
+  "baseline_vs_prior_lens_experiment": {
+    "matched_predictions": 200,
+    "maximum_absolute_error": {
+      "probability": 4.76837158203125e-07,
+      "margin": 4.291534423828125e-06
+    },
+    "strict_margin_1e_minus_6_check_passed": false,
+    "hard_class_changes": 0,
+    "note": "Cross-run comparison is not bitwise identical. Classifier variant batch lengths differ. Within-run no-op invariance passed. The small cross-run difference is retained rather than redefining the strict threshold."
+  },
+  "numeric_figure_visually_inspected": true,
+  "private_example_contact_sheet_visually_inspected": true,
+  "numeric_svg_contains_source_photos": false,
+  "documentation_links_verified": true
+}

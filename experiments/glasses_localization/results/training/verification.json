@@ -1,0 +1,23 @@
+{
+  "final_metrics": {
+    "train": {
+      "n": 7000,
+      "prediction_sha256": "3ef69bcf8a666da5d39e322737d2d36922ad89dc2e147ff689a5bfc03b1e1ec2",
+      "metrics_recomputed": true
+    },
+    "validation": {
+      "n": 1500,
+      "prediction_sha256": "757cea12111230246c6be8cb718494edcb1cb67586261626143f3b88043ef18e",
+      "metrics_recomputed": true
+    },
+    "test": {
+      "n": 1500,
+      "prediction_sha256": "e36de13bb31e20b9b6552762d8ae5cf471177d7c8a060e31a1ff1cfb91ebaca9",
+      "metrics_recomputed": true
+    }
+  },
+  "selection_verified": true,
+  "test_used_for_selection": false,
+  "weak_box_metrics_are_not_human_detection_accuracy": true,
+  "single_seed": 42
+}

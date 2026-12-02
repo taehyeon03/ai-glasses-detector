@@ -1,0 +1,4 @@
+# Export frames and score predictions without PyTorch or a trained model.
+numpy>=1.24,<3
+Pillow>=10,<13
+yt-dlp>=2026.11.23

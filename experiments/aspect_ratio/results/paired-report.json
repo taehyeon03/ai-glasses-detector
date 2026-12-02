@@ -1,0 +1,378 @@
+{
+  "matched-global-s44": {
+    "stretch": {
+      "n_segments": 90,
+      "n_binary": 74,
+      "n_decided": 74,
+      "n_held": 0,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.08,
+      "coverage": 1.0,
+      "macro_f1": 0.32939322301024426,
+      "accuracy": 0.3783783783783784,
+      "loss": 1.8936456347878583,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          46,
+          4
+        ]
+      ]
+    },
+    "letterbox": {
+      "n_segments": 90,
+      "n_binary": 74,
+      "n_decided": 72,
+      "n_held": 2,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.10416666666666667,
+      "coverage": 0.972972972972973,
+      "macro_f1": 0.35807588637777316,
+      "accuracy": 0.4027777777777778,
+      "loss": 2.2558366099125546,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          43,
+          5
+        ]
+      ]
+    },
+    "common_stretch": {
+      "n_segments": 88,
+      "n_binary": 72,
+      "n_decided": 72,
+      "n_held": 0,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.08333333333333333,
+      "coverage": 1.0,
+      "macro_f1": 0.3377926421404682,
+      "accuracy": 0.3888888888888889,
+      "loss": 1.8913039221760504,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          44,
+          4
+        ]
+      ]
+    },
+    "common_letterbox": {
+      "n_segments": 88,
+      "n_binary": 72,
+      "n_decided": 72,
+      "n_held": 0,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.10416666666666667,
+      "coverage": 1.0,
+      "macro_f1": 0.35807588637777316,
+      "accuracy": 0.4027777777777778,
+      "loss": 2.2558366099125546,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          43,
+          5
+        ]
+      ]
+    },
+    "camera_alarm_fraction_all_stretch": 0.08,
+    "camera_alarm_fraction_all_letterbox": 0.1,
+    "n_improved": 2,
+    "n_worsened": 1
+  },
+  "mobileclip-finetune-s42": {
+    "stretch": {
+      "n_segments": 90,
+      "n_binary": 74,
+      "n_decided": 74,
+      "n_held": 0,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.18,
+      "coverage": 1.0,
+      "macro_f1": 0.42220529422967057,
+      "accuracy": 0.44594594594594594,
+      "loss": 1.624705195075068,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          41,
+          9
+        ]
+      ]
+    },
+    "letterbox": {
+      "n_segments": 90,
+      "n_binary": 74,
+      "n_decided": 72,
+      "n_held": 2,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.2916666666666667,
+      "coverage": 0.972972972972973,
+      "macro_f1": 0.5184893784421715,
+      "accuracy": 0.5277777777777778,
+      "loss": 1.2758242741810977,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          34,
+          14
+        ]
+      ]
+    },
+    "common_stretch": {
+      "n_segments": 88,
+      "n_binary": 72,
+      "n_decided": 72,
+      "n_held": 0,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.1875,
+      "coverage": 1.0,
+      "macro_f1": 0.4337568058076225,
+      "accuracy": 0.4583333333333333,
+      "loss": 1.6241186896350408,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          39,
+          9
+        ]
+      ]
+    },
+    "common_letterbox": {
+      "n_segments": 88,
+      "n_binary": 72,
+      "n_decided": 72,
+      "n_held": 0,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.2916666666666667,
+      "coverage": 1.0,
+      "macro_f1": 0.5184893784421715,
+      "accuracy": 0.5277777777777778,
+      "loss": 1.2758242741810977,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          34,
+          14
+        ]
+      ]
+    },
+    "camera_alarm_fraction_all_stretch": 0.18,
+    "camera_alarm_fraction_all_letterbox": 0.28,
+    "n_improved": 5,
+    "n_worsened": 0
+  },
+  "mobilenet-crop-s44": {
+    "stretch": {
+      "n_segments": 90,
+      "n_binary": 74,
+      "n_decided": 74,
+      "n_held": 0,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.14,
+      "coverage": 1.0,
+      "macro_f1": 0.3865432812801234,
+      "accuracy": 0.4189189189189189,
+      "loss": 1.7510680594992472,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          43,
+          7
+        ]
+      ]
+    },
+    "letterbox": {
+      "n_segments": 90,
+      "n_binary": 74,
+      "n_decided": 72,
+      "n_held": 2,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.2916666666666667,
+      "coverage": 0.972972972972973,
+      "macro_f1": 0.5184893784421715,
+      "accuracy": 0.5277777777777778,
+      "loss": 1.5433818989176515,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          34,
+          14
+        ]
+      ]
+    },
+    "common_stretch": {
+      "n_segments": 88,
+      "n_binary": 72,
+      "n_decided": 72,
+      "n_held": 0,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.14583333333333334,
+      "coverage": 1.0,
+      "macro_f1": 0.3969356486210419,
+      "accuracy": 0.4305555555555556,
+      "loss": 1.6919664460767052,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          41,
+          7
+        ]
+      ]
+    },
+    "common_letterbox": {
+      "n_segments": 88,
+      "n_binary": 72,
+      "n_decided": 72,
+      "n_held": 0,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.2916666666666667,
+      "coverage": 1.0,
+      "macro_f1": 0.5184893784421715,
+      "accuracy": 0.5277777777777778,
+      "loss": 1.5433818989176515,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          34,
+          14
+        ]
+      ]
+    },
+    "camera_alarm_fraction_all_stretch": 0.14,
+    "camera_alarm_fraction_all_letterbox": 0.28,
+    "n_improved": 10,
+    "n_worsened": 3
+  },
+  "parts-gate-s44": {
+    "stretch": {
+      "n_segments": 90,
+      "n_binary": 74,
+      "n_decided": 74,
+      "n_held": 0,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.16,
+      "coverage": 1.0,
+      "macro_f1": 0.4045977011494253,
+      "accuracy": 0.43243243243243246,
+      "loss": 2.824623609615768,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          42,
+          8
+        ]
+      ]
+    },
+    "letterbox": {
+      "n_segments": 90,
+      "n_binary": 74,
+      "n_decided": 72,
+      "n_held": 2,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.25,
+      "coverage": 0.972972972972973,
+      "macro_f1": 0.48571428571428577,
+      "accuracy": 0.5,
+      "loss": 3.0620659101508414,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          36,
+          12
+        ]
+      ]
+    },
+    "common_stretch": {
+      "n_segments": 88,
+      "n_binary": 72,
+      "n_decided": 72,
+      "n_held": 0,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.16666666666666666,
+      "coverage": 1.0,
+      "macro_f1": 0.41558441558441556,
+      "accuracy": 0.4444444444444444,
+      "loss": 2.7342309673909497,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          40,
+          8
+        ]
+      ]
+    },
+    "common_letterbox": {
+      "n_segments": 88,
+      "n_binary": 72,
+      "n_decided": 72,
+      "n_held": 0,
+      "false_positive_rate": 0.0,
+      "camera_recall": 0.25,
+      "coverage": 1.0,
+      "macro_f1": 0.48571428571428577,
+      "accuracy": 0.5,
+      "loss": 3.0620659101508414,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          36,
+          12
+        ]
+      ]
+    },
+    "camera_alarm_fraction_all_stretch": 0.16,
+    "camera_alarm_fraction_all_letterbox": 0.24,
+    "n_improved": 5,
+    "n_worsened": 1
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "validation_index": 7000,
+      "max_abs_logit_error": 6.67572021484375e-06,
+      "same_decision": true
+    },
+    {
+      "validation_index": 7001,
+      "max_abs_logit_error": 3.337860107421875e-06,
+      "same_decision": true
+    },
+    {
+      "validation_index": 7002,
+      "max_abs_logit_error": 3.814697265625e-06,
+      "same_decision": true
+    },
+    {
+      "validation_index": 7003,
+      "max_abs_logit_error": 2.86102294921875e-06,
+      "same_decision": true
+    },
+    {
+      "validation_index": 7004,
+      "max_abs_logit_error": 3.0994415283203125e-06,
+      "same_decision": true
+    }
+  ],
+  "scope": "PC FP32; five validation cases; batch 1",
+  "jetson_validation": "pending"
+}
