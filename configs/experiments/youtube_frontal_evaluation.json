@@ -1,0 +1,24 @@
+{
+  "experiment_id": "youtube-frontal-20261201",
+  "method": "frozen_models_video_subset",
+  "dataset_id": "youtube-comparison-20261129/frontal-candidates",
+  "dataset_revision": "aeb91d3f58f4e5514b9a0ec16ff4b4495b0abeb5f107d42b98bf037fded18e18",
+  "seed": {
+    "mobilenet": 44,
+    "dino": 42
+  },
+  "training": false,
+  "selection_manifest": "data_manifests/video/youtube_frontal_selection_20261201.json",
+  "candidate_manifest": "data_manifests/video/youtube_frontal_candidates_20261201.json",
+  "fps": 5,
+  "window_seconds": 2,
+  "required_frames": 10,
+  "ema_alpha": 0.3,
+  "threshold": 0.5,
+  "geometry_policy": "letterbox",
+  "models_unchanged_from": "experiments/worn_video_evaluation/results/frontal/summary.json",
+  "encoder_config": "configs/experiments/region_stable_heads.json",
+  "private_remote_root": "/mnt/data/ai-glasses-research/youtube-frontal-20261201",
+  "selection_role": "post-hoc development subset with provisional class labels",
+  "nano_validation": "pending"
+}

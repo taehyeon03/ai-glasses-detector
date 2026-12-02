@@ -1,0 +1,13 @@
+{
+  "inspection_ids": [
+    "provided-20261201-01/s00/w0002",
+    "provided-20261201-03/s00/w0002",
+    "provided-20261201-04/s00/w0003",
+    "provided-20261201-04/s00/w0004",
+    "ordinary-20261201-04/s00/w0001",
+    "ordinary-20261201-05/s00/w0000",
+    "ordinary-20261201-07/s00/w0000"
+  ],
+  "label_status": "User-confirmed class labels on own supplied videos; existing frontal development selection",
+  "excluded_unavailable_selection_ids": []
+}

@@ -1,0 +1,26 @@
+{
+  "state": "completed",
+  "finished_at": "2026-12-01T12:54:09.093922+00:00",
+  "candidate_export": {
+    "n_windows": 59,
+    "n_frames": 590,
+    "n_failures": 0,
+    "n_complete": 59
+  },
+  "selection_before_new_predictions": true,
+  "review_model_predictions_shown": false,
+  "previous_youtube_results_already_known": true,
+  "all_three_models_match_previous_weight_hashes": true,
+  "all_models_same_370_rgb_frames": true,
+  "all_models_same_scored_frame_ids": true,
+  "selected_failures_retained": true,
+  "selected_pose_labels": "assistant visual review; angles not measured",
+  "class_labels": "existing provisional development labels",
+  "relevant_tests": "13 passed",
+  "no_new_training": true,
+  "common_training_validator": "not applicable to video subsets; checked RGB/model hashes and aggregation separately",
+  "transport_note": "The extraction SSH client disconnected before completion. The existing remote process continued. Its final status confirmed all 590 frames exported with no failures. No restart or re-export was used.",
+  "public_predictions_and_manifest_reproduce_all_reports": true,
+  "all_remote_inference_helpers_match_this_checkout": true,
+  "document_links_and_confusion_totals_valid": true
+}

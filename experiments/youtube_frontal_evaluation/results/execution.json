@@ -1,0 +1,123 @@
+{
+  "commands": [
+    {
+      "role": "candidate_export",
+      "cwd": "/mnt/data/ai-glasses-research/repo-worn-video-evaluation-20261201",
+      "environment": {
+        "PYTHONPATH": "/mnt/data/ai-glasses-research/dependencies/youtube-20261130"
+      },
+      "argv": [
+        "/mnt/data/ai-glasses-research/dependencies/shared-video-env-20261201/bin/python",
+        "-u",
+        "-m",
+        "tools.evaluation.export_video_windows",
+        "--set",
+        "/mnt/data/ai-glasses-research/youtube-frontal-candidates-20261201.json",
+        "--output",
+        "/mnt/data/ai-glasses-research/youtube-frontal-20261201/candidates"
+      ]
+    },
+    {
+      "role": "blinded_review_rendering",
+      "argv": [
+        "/mnt/data/ai-glasses-research/dependencies/shared-video-env-20261201/bin/python",
+        "/mnt/data/ai-glasses-research/youtube-frontal-20261201/review_video_windows.py",
+        "--dataset",
+        "/mnt/data/ai-glasses-research/youtube-frontal-20261201/candidates/dataset.json",
+        "--output",
+        "/mnt/data/ai-glasses-research/youtube-frontal-20261201/review"
+      ]
+    },
+    {
+      "role": "frozen_dino_inference",
+      "cwd": "/mnt/data/ai-glasses-research/repo-worn-video-evaluation-20261201",
+      "argv": [
+        "/mnt/data/ai-glasses-research-venv-qwen/bin/python",
+        "-u",
+        "-m",
+        "tools.evaluation.predict_frozen_video_windows",
+        "--dataset",
+        "/mnt/data/ai-glasses-research/youtube-frontal-20261201/candidates/dataset-frontal.json",
+        "--config",
+        "configs/experiments/region_stable_heads.json",
+        "--prototype-checkpoint",
+        "/mnt/data/ai-glasses-research/runs/region-proof-controls-20261130/anatomical-s42/checkpoint.pt",
+        "--linear-checkpoint",
+        "/mnt/data/ai-glasses-research/runs/region-stable-heads-20261130/anatomical__mean_linear-s42/checkpoint.pt",
+        "--output",
+        "/mnt/data/ai-glasses-research/youtube-frontal-20261201/dino-predictions"
+      ]
+    },
+    {
+      "role": "frozen_mobilenet_inference",
+      "cwd": "/mnt/data/ai-glasses-research/repo-worn-video-evaluation-20261201",
+      "argv": [
+        "/mnt/data/ai-glasses-research-venv-qwen/bin/python",
+        "-u",
+        "-m",
+        "tools.evaluation.predict_video_windows",
+        "--dataset",
+        "/mnt/data/ai-glasses-research/youtube-frontal-20261201/candidates/dataset-frontal.json",
+        "--bundle",
+        "/mnt/data/ai-glasses-research/bundles/mobilenet-crop-s44-laptop",
+        "--output",
+        "/mnt/data/ai-glasses-research/youtube-frontal-20261201/mobilenet-s44.jsonl"
+      ]
+    },
+    {
+      "role": "aggregation",
+      "cwd": "/home/kth/camera-glasses-research",
+      "argv": [
+        "python",
+        "-m",
+        "tools.evaluation.score_selected_video_windows",
+        "--selection",
+        "data_manifests/video/youtube_frontal_selection_20261201.json",
+        "--dataset",
+        "/home/kth/Documents/ChatGPT/\uc784\ubca0\ub514\ub4dc/outputs/youtube-frontal-20261201/dataset.json",
+        "--predictions",
+        "/home/kth/Documents/ChatGPT/\uc784\ubca0\ub514\ub4dc/outputs/youtube-frontal-20261201/mobilenet-s44.jsonl",
+        "--output",
+        "runs/youtube-frontal-20261201/mobilenet-s44"
+      ]
+    },
+    {
+      "role": "aggregation",
+      "cwd": "/home/kth/camera-glasses-research",
+      "argv": [
+        "python",
+        "-m",
+        "tools.evaluation.score_selected_video_windows",
+        "--selection",
+        "data_manifests/video/youtube_frontal_selection_20261201.json",
+        "--dataset",
+        "/home/kth/Documents/ChatGPT/\uc784\ubca0\ub514\ub4dc/outputs/youtube-frontal-20261201/dataset.json",
+        "--predictions",
+        "/home/kth/Documents/ChatGPT/\uc784\ubca0\ub514\ub4dc/outputs/youtube-frontal-20261201/dino-predictions/dino-max-s42.jsonl",
+        "--output",
+        "runs/youtube-frontal-20261201/dino-max-s42"
+      ]
+    },
+    {
+      "role": "aggregation",
+      "cwd": "/home/kth/camera-glasses-research",
+      "argv": [
+        "python",
+        "-m",
+        "tools.evaluation.score_selected_video_windows",
+        "--selection",
+        "data_manifests/video/youtube_frontal_selection_20261201.json",
+        "--dataset",
+        "/home/kth/Documents/ChatGPT/\uc784\ubca0\ub514\ub4dc/outputs/youtube-frontal-20261201/dataset.json",
+        "--predictions",
+        "/home/kth/Documents/ChatGPT/\uc784\ubca0\ub514\ub4dc/outputs/youtube-frontal-20261201/dino-predictions/dino-mean-s42.jsonl",
+        "--output",
+        "runs/youtube-frontal-20261201/dino-mean-s42"
+      ]
+    }
+  ],
+  "selection_frozen_before_inference": true,
+  "renderer_source_sha256": "5e76fe4b2ced1e1ae206ab50954316248382486022df08e692053f42b256fdd3",
+  "aggregation_source_sha256": "0f000ae923ae12dfa357d695893a72a4588af04673fd909d4c2e04e8a662bf41",
+  "all_remote_inference_helpers_match_this_checkout": true
+}

@@ -1,0 +1,7 @@
+{
+  "permutation_max_absolute_error": 2.86102294921875e-06,
+  "duplicated_view_max_absolute_error": 7.62939453125e-06,
+  "n_frame_model_pairs": 106740,
+  "statement": "The classifier is invariant to local-view order. Repeating identical local tokens adds no information.",
+  "anatomical_semantics_verified": false
+}

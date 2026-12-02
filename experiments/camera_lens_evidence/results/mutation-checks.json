@@ -1,0 +1,22 @@
+[
+  {
+    "scenario": "source_manifest_changed",
+    "rejected": true,
+    "reason": "Source annotation manifest changed"
+  },
+  {
+    "scenario": "effects_changed",
+    "rejected": true,
+    "reason": "effects changed after summary"
+  },
+  {
+    "scenario": "binary_f1_invented",
+    "rejected": true,
+    "reason": "Positive-only assay must not claim binary macro-F1"
+  },
+  {
+    "scenario": "lens_claim_without_identity",
+    "rejected": true,
+    "reason": "Lens identity was not independently established"
+  }
+]

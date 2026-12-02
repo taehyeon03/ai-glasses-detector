@@ -1,5 +1,5 @@
 import pytest
-from pipeline.source_permissions import assert_source,assert_dataset
+from camera_glasses.data.source_permissions import assert_source,assert_dataset
 
 
 def approved():
