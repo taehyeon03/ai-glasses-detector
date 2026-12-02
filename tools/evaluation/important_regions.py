@@ -63,12 +63,14 @@ def main():
             python=platform.python_version(),torch=torch.__version__,numpy=np.__version__,opencv=cv2.__version__,
             device=torch.cuda.get_device_name(),head_sha256=hashes,
             encoder_sha256=sha256(Path(config['teacher_dir'])/'model.safetensors'),**git_state()))
-        designs = []
+        designs, skipped = [], []
         with (root/'predictions.jsonl').open('x') as output:
             for record in manifest['records']:
                 sid = record['sample_id']; meta = metadata[sid]
                 if meta['geometry'] is None:
-                    raise ValueError(f'Geometry missing for {sid}')
+                    skipped.append(dict(sample_id=sid,reason='source_geometry_missing'))
+                    write_json(root/'skipped.json',dict(records=skipped))
+                    continue
                 rgb = np.asarray(Image.open(meta['path']).convert('RGB'))
                 if hashlib.sha256(rgb.tobytes()).hexdigest() != record['rgb_sha256']:
                     raise ValueError('Source pixels changed')
@@ -109,7 +111,8 @@ def main():
                 designs.append(dict(record,crops=crops,shape=list(rgb.shape),active_local_views=valid.tolist(),specs=specs))
                 write_json(root/'design.json',dict(records=designs))
                 print(f'Completed {len(designs)}/{len(manifest["records"])}: {sid}',flush=True)
-        write_json(root/'status.json',dict(state='completed',finished_at=now(),analyzed=len(designs),training_performed=False,independent_final_test=False,nano_validation='pending'))
+        write_json(root/'skipped.json',dict(records=skipped))
+        write_json(root/'status.json',dict(state='completed',finished_at=now(),analyzed=len(designs),skipped=len(skipped),training_performed=False,independent_final_test=False,nano_validation='pending'))
     except BaseException as error:
         write_json(root/'status.json',dict(state='failed',finished_at=now(),error_type=type(error).__name__,error=str(error)))
         raise
