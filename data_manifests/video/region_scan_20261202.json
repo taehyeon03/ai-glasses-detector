@@ -1,0 +1,311 @@
+{
+  "metadata_sha256": "313565ad1b6dfef01aadbb0c2cd3a64b93b1c1b81d5aca7bf9a33226d78c3bd6",
+  "view_review_sha256": "7800e6a1ff7cfb4b6c7801851d0d82fc8ad267cc197daf143bcd3794d3c360a6",
+  "role": "development_only",
+  "records": [
+    {
+      "sample_id": "c53c45d860d6b789108188b7",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 94.5,
+      "label": 1,
+      "rgb_sha256": "b12d4c79441080dd13ef65ecb8dd6e40d350006d0aaac191059749a6acea90cc",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "65793fa56f2e4553018d2578",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 209.5,
+      "label": 1,
+      "rgb_sha256": "bbe1073e4d47132baf64ada49be45279bc21bb6ba8bccbfe2e0647a599de1071",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "5ce6e42ebb19867f6c98b801",
+      "case_id": "oakley-meta-hstn-review",
+      "time": 29.5,
+      "label": 1,
+      "rgb_sha256": "b8924585f14a7fd2659f09c75b528ade3178073469239d11e324ea5a7929107a",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "f402a2cd4c1bf3e5e23d0da1",
+      "case_id": "oakley-meta-hstn-review",
+      "time": 257.0,
+      "label": 1,
+      "rgb_sha256": "09523e126f8f8903433c55a4835c2c9c3b18515de61d95938f121a68eab6f9d3",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "e1655e584debaae3e6b9fbad",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 50.0,
+      "label": 1,
+      "rgb_sha256": "b61bca165aa0bdfc00a0b22fe0b17b1e574382299d5be02c6bd4ab481252a5b3",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "0c4507a7a6da02e9ac44239c",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 230.0,
+      "label": 1,
+      "rgb_sha256": "0f662992625e75618cd0cba55746ae10ac5fd9dba619ded1ff3327853ab77cd4",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "8c37d548c979b949d744e707",
+      "case_id": "rayban-meta-2yr",
+      "time": 80.0,
+      "label": 1,
+      "rgb_sha256": "403d191ce7dba0a7f24f9e13fff896a2a498ea38be1f35b1ba9abbacab970829",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "0149e6a4c6b730ae8012fc35",
+      "case_id": "rayban-meta-2yr",
+      "time": 82.0,
+      "label": 1,
+      "rgb_sha256": "021bfc2fe92d06916a780349c6944776ddcac74e57a4f34a57f6ae673b5de6bc",
+      "view": "uncertain"
+    },
+    {
+      "sample_id": "fbf454a97d877cce0d275ec3",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 58.0,
+      "label": 1,
+      "rgb_sha256": "ef76e0ace35b083000c8053233319b228ccea55bc5734aedca3ce6503a739406",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "fe456a8a42dd0f061c7f31a9",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 266.5,
+      "label": 1,
+      "rgb_sha256": "aee0e7165afac31dc5c2f71e2ae2394d2da83e8877bcb8a8e7960501ac359f5b",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "ec6eebf82dc400c2a915e077",
+      "case_id": "rayban-meta-6mo",
+      "time": 41.5,
+      "label": 1,
+      "rgb_sha256": "abb4cfc2f718ef6797aa4cf369b3ef43a86f7ba8d679c5f1ffe824ee907d96e6",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "b18308320bd00583893ddb30",
+      "case_id": "rayban-meta-6mo",
+      "time": 147.0,
+      "label": 1,
+      "rgb_sha256": "5a9ccea70e1d17707580fb25ba3cef06d57f0e441268c7448728362ba28ebf1b",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "ae9f9e85de38a7b532802a1a",
+      "case_id": "rayban-meta-gen2-week",
+      "time": 86.0,
+      "label": 1,
+      "rgb_sha256": "1842aa1e102658af9048787404204f39a9bd5db5edd6c06e162f2f79b05c9f1b",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "bc6f436321ca91f28e096fc5",
+      "case_id": "rayban-meta-gen2-week",
+      "time": 106.0,
+      "label": 1,
+      "rgb_sha256": "627f24c404ce779d511557ff8fd85beffcd7fadc722d081aa9fb1b47c052ac2a",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "11c3a459bc79fb96880e6336",
+      "case_id": "oakley-meta-vanguard",
+      "time": 239.5,
+      "label": 1,
+      "rgb_sha256": "3aad91c29a2d62443f1450f7455ab057858b833e33d1e66f810a3ad4e65967e8",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "df1b5e05b160f63e834a60c3",
+      "case_id": "oakley-meta-vanguard",
+      "time": 244.0,
+      "label": 1,
+      "rgb_sha256": "bbea3feffc82b2dc0c860067ef22bfa601f76424c9fc38c2955233daefe83d2d",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "a0ee3653fda3081f46ab821b",
+      "case_id": "rayban-meta-gen2-6mo",
+      "time": 82.5,
+      "label": 1,
+      "rgb_sha256": "8419721e8a139ab1bc3a5c54132de9c5db2636a407bf3d4f8dda23aebc10bbfa",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "26dcdeb955c1702ef6fb76fe",
+      "case_id": "rayban-meta-gen2-6mo",
+      "time": 226.5,
+      "label": 1,
+      "rgb_sha256": "01567562a1e6d659cdabb33d6e345ec6899196521b14b9c008ef24f5616c1e82",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "5ccb3046fafb441786283196",
+      "case_id": "solos-airgo-vision",
+      "time": 73.0,
+      "label": 1,
+      "rgb_sha256": "8c2c7175e84b9184258aac5376f755d1f0f69176d048858a35fe1fa29560fb11",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "7ee93276c2abcfe5f1499030",
+      "case_id": "solos-airgo-vision",
+      "time": 239.5,
+      "label": 1,
+      "rgb_sha256": "1926fcb270f0471e02b3b6decc9e8d8c04d57984fc249a19f8c99aeb54f8107d",
+      "view": "side"
+    },
+    {
+      "sample_id": "e6e9fc14a9db0a1780044b6f",
+      "case_id": "rayban-meta-gen2-nyc",
+      "time": 72.5,
+      "label": 1,
+      "rgb_sha256": "f8dd0d85263150e091a7106d4ed8299627e681f85a9618ef07c26d189100bc69",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "9d8962dd827322a51078a70f",
+      "case_id": "rayban-meta-gen2-nyc",
+      "time": 259.5,
+      "label": 1,
+      "rgb_sha256": "f22ec7bc338f2975094865366f72bfc35afedc958a925ae227895cfabdb8ee2e",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "a6e45a13e061a7a3d7158654",
+      "case_id": "meta-rayban-display-6mo",
+      "time": 47.5,
+      "label": 1,
+      "rgb_sha256": "9940ab614d2729c921a48f1687aa1842751831a6c59f64c207b86a1374b60a7a",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "9b6a9c8dee4a6ea1549c6926",
+      "case_id": "meta-rayban-display-6mo",
+      "time": 261.0,
+      "label": 1,
+      "rgb_sha256": "531c0cdcee665d248c1c8676e7e32025093ea65366d0beb27417816050a01042",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "d00e622c1140e3bfe58e7f1c",
+      "case_id": "brilliant-halo-part3",
+      "time": 98.5,
+      "label": 1,
+      "rgb_sha256": "39603aeb2ca43d4ad35c3c5e95717b4adfd1c65deebdcb10d8599e77298dc526",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "7ae538a032c59d20723c2840",
+      "case_id": "brilliant-halo-part3",
+      "time": 218.0,
+      "label": 1,
+      "rgb_sha256": "a4947671f314df7c8cbfaad4286712d014d7e99704f944f4b71419ebbc33b934",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "d3960ad5ab3dec6ecf15410b",
+      "case_id": "zeelool-face-shape",
+      "time": 126.0,
+      "label": 0,
+      "rgb_sha256": "637ec7608b14b24a546b6654e5c5731e12804f992a484fb411db67cb639cfe4e",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "8a0f6cef39da5986549745b3",
+      "case_id": "zeelool-face-shape",
+      "time": 261.0,
+      "label": 0,
+      "rgb_sha256": "ca4a885efe5ca0aa9640b25367ff424048d6d3680add400576e5e941e83c9509",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "020a05448394e763aee1c795",
+      "case_id": "zeelool-haul",
+      "time": 71.5,
+      "label": 0,
+      "rgb_sha256": "c953b3a8a2667387eb4f0abc5a780a7702ef6344fd9f8668feba2844fc76a858",
+      "view": "uncertain"
+    },
+    {
+      "sample_id": "3052f2881d0d267669a0be1e",
+      "case_id": "zeelool-haul",
+      "time": 276.0,
+      "label": 0,
+      "rgb_sha256": "9c70da0581d3ef1f2b88e4e9f7873d3c03c883147f4b671ed1cc719c2d14da8f",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "4f34583b7246400630ec8e22",
+      "case_id": "warby-parker-try-on",
+      "time": 220.0,
+      "label": 0,
+      "rgb_sha256": "049655b1a86b6594b241456676fbe9d55c8a632872978577fc9d606931c8ea95",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "b5645f77feee34fdd30fcdc5",
+      "case_id": "warby-parker-try-on",
+      "time": 248.0,
+      "label": 0,
+      "rgb_sha256": "ddc8820e45242d7d24f3fd1df968e819c64fbb04caa3fd3adff378c2d8883e96",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "b58d16fe69a979b5ae7b1899",
+      "case_id": "warby-parker-haul-7",
+      "time": 27.0,
+      "label": 0,
+      "rgb_sha256": "3a6a7993f2f5c30bb2f7a2b0f4524a8964c4abb49c056f67dcceb4e47c669a82",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "e0cd7dd3c1aa3a5ddd08c65d",
+      "case_id": "warby-parker-haul-7",
+      "time": 251.0,
+      "label": 0,
+      "rgb_sha256": "a4f424b83b51f97bab00c3f56d1cb00e37ac2d52c34dd60d8e0956a9be1da389",
+      "view": "oblique"
+    },
+    {
+      "sample_id": "48ce02403fa40065099fc780",
+      "case_id": "zenni-haul",
+      "time": 65.0,
+      "label": 0,
+      "rgb_sha256": "83b8df8cfd101ea6b9834c3c772d0578bb9fda516d6600cac05402becb0cad80",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "f4b6879e40baf0e301247ba5",
+      "case_id": "zenni-haul",
+      "time": 247.0,
+      "label": 0,
+      "rgb_sha256": "c512e5e23e66965b994077fd41394d10d9eb49c6de98684cc2593c5913b48eba",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "57ef600bd42e96ff87c6768c",
+      "case_id": "zenni-review-try-on",
+      "time": 31.5,
+      "label": 0,
+      "rgb_sha256": "dc92821341b328392b88c67aaa40bcd00a46185cbfa6cf54c931e13663183aff",
+      "view": "frontal_or_nearfrontal"
+    },
+    {
+      "sample_id": "831c7832e92ef7c9f0f40bdd",
+      "case_id": "zenni-review-try-on",
+      "time": 267.0,
+      "label": 0,
+      "rgb_sha256": "f45a4c9afac7619a12fa18276ad9945831ebe40441a6be6a6c3ba13193cf8b45",
+      "view": "oblique"
+    }
+  ]
+}
