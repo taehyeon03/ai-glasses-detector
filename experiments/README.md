@@ -16,8 +16,8 @@
 | [central_visual_cues](central_visual_cues/README.md) | 촬영 각도를 나누어 실제 부위 후보를 가리면 어떤 효과가 나타나는가? | [부위 비교](../configs/experiments/central_visual_cues.json), [입력 특성 비교](../configs/experiments/central_appearance_controls.json) |
 | [ema_decisions](ema_decisions/README.md) | 초당 5장의 점수를 2초 동안 EMA로 모으면 판정이 어떻게 달라지는가? | [공유 평가 안내](../docs/guides/shared_video_evaluation.md) |
 | [worn_video_evaluation](worn_video_evaluation/README.md) | 제공받은 착용 영상에서 고정한 모델은 카메라 안경을 얼마나 놓치는가? | [영상 목록](../data_manifests/video/provided_wearing_20261201.json) |
-
 | [youtube_frontal_evaluation](youtube_frontal_evaluation/README.md) | 유튜브에서 정면으로 착용한 구간에도 오분류가 남는가? | [정면 평가](../configs/experiments/youtube_frontal_evaluation.json) |
+| [camera_lens_evidence](camera_lens_evidence/README.md) | 촬영용 렌즈 후보를 제거하거나 바꿨을 때 점수가 어떻게 달라지는가? | [원본 개입 대조](../configs/experiments/camera_lens_evidence.json) |
 
 ## 결과를 읽는 방법
 

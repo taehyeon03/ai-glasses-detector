@@ -19,6 +19,9 @@ def validate(root):
         if key not in provenance["config"]:
             raise ValueError(f"Missing data/config identity: {key}")
     config = provenance["config"]
+    if config.get("method") == "lens_intervention_analysis":
+        from camera_glasses.evaluation.lens_validation import validate_lens_run
+        return validate_lens_run(root, summary, provenance)
     if config.get("method") == "zero_shot" and config.get("split") == "validation":
         if summary["class_order"] != ["ordinary_glasses", "camera_glasses"]:
             raise ValueError("Class order changed")

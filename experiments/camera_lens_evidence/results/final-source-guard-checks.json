@@ -1,0 +1,17 @@
+[
+  {
+    "set": "comparison_20261129.json",
+    "reused_sources": 19,
+    "rejected": true
+  },
+  {
+    "set": "provided_wearing_20261201.json",
+    "reused_sources": 4,
+    "rejected": true
+  },
+  {
+    "set": "provided_ordinary_20261201.json",
+    "reused_sources": 7,
+    "rejected": true
+  }
+]
