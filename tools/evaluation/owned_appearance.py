@@ -84,6 +84,11 @@ def validate_run(root, summary, provenance):
     config = json.loads((root / 'config.json').read_text())
     if config != provenance['config'] or sha256(root / 'config.json') != provenance['config_sha256']:
         raise ValueError('Config changed')
+    if set(provenance['head_sha256']) != {f'{kind}-s{seed}' for kind in config['models'] for seed in config['seeds']}:
+        raise ValueError('Missing classifier identity')
+    for digest in list(provenance['head_sha256'].values()) + [provenance['encoder_sha256']]:
+        if len(digest) != 64 or any(c not in '0123456789abcdef' for c in digest):
+            raise ValueError('Invalid model hash')
     for key, name in [('predictions', 'predictions.jsonl'), ('source_manifest', 'source-manifest.json'), ('config', 'config.json')]:
         if summary[key + '_sha256'] != sha256(root / name):
             raise ValueError(f'Changed artifact: {name}')
@@ -122,6 +127,8 @@ def validate_run(root, summary, provenance):
         model_id = key[:3]
         if row['operator'] == 'original':
             originals[model_id] = row
+        if row['operator'] in ('original', 'identity') and row['changed_values'] != 0:
+            raise ValueError('No-op changed input')
         base = originals[model_id]
         sign = 1 if row['label'] else -1
         for value, field in [(base['probability'] - row['probability'], 'camera_probability_drop'),

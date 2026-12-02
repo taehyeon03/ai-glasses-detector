@@ -1,0 +1,32 @@
+{
+  "date_kst": "2026-12-03",
+  "pytest_command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /mnt/data/ai-glasses-research-venv-qwen/bin/python -m pytest tests/test_owned_appearance.py tests/test_owned_appearance_reporting.py tests/test_source_permissions.py tests/test_region_scan.py tests/test_lens_interventions.py -q",
+  "pytest_passed": 19,
+  "archived_runs_decompressed_and_validated": [
+    "frontal_region_records",
+    "frontal_appearance_records",
+    "fixed_region_records",
+    "fixed_appearance_records"
+  ],
+  "git_diff_check_passed": true,
+  "new_svg_visual_check": "Numerical sensitivity heatmaps only; no source faces or original photographs",
+  "initial_failures": [
+    {"stage": "codegen", "reason": "Upstage HTTP 401 invalid_api_key", "action": "Manual implementation; no credential logged"},
+    {"stage": "pytest_collection", "reason": "Wrong Python 3.10 environment had incompatible pytest plugin", "action": "Use existing Python 3.11 experiment environment"},
+    {"stage": "appearance_test_collection", "reason": "sklearn missing", "action": "Compute two-class metrics directly from confusion matrix"},
+    {"stage": "appearance_record_validation", "reason": "Validator treated 1x3 valid mask as one region", "action": "Flatten mask; unchanged predictions validate"}
+  ],
+  "fixed_appearance_metadata_correction": {
+    "initial_run": "fixed-owned-appearance-20261203",
+    "corrected_run": "fixed-owned-appearance-metadata-20261203",
+    "reason": "Remove an incorrect constant description of the sample as frontal",
+    "predictions_bitwise_identical": true,
+    "predictions_sha256": "2b74641a17e6508fb144af4b52e234f728427d282a85a8a08defcb49d20f4c78",
+    "initial_run_preserved": true
+  },
+  "goal_complete": false,
+  "missing_evidence": [
+    "Independently verified physical aperture, indicator and frame annotations",
+    "Controlled comparisons on independent products and recording conditions"
+  ]
+}
