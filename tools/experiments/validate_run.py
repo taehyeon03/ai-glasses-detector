@@ -19,6 +19,9 @@ def validate(root):
         if key not in provenance["config"]:
             raise ValueError(f"Missing data/config identity: {key}")
     config = provenance["config"]
+    if config.get("method") == "prepared_appearance_analysis":
+        from tools.evaluation.owned_appearance import validate_run
+        return validate_run(root, summary, provenance)
     if config.get("method") == "detr_removal_analysis":
         from camera_glasses.evaluation.detr_validation import validate_detr_evidence
         return validate_detr_evidence(root, summary, provenance)
