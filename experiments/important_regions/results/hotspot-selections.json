@@ -1,0 +1,384 @@
+{
+  "exploratory": true,
+  "selection": "Highest same-grid drop over both fills and five seeds. No independent validation.",
+  "records": [
+    {
+      "sample_id": "f402a2cd4c1bf3e5e23d0da1",
+      "case_id": "oakley-meta-hstn-review",
+      "time": 257.0,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            739,
+            269,
+            758,
+            288
+          ],
+          "drop_pp": 48.16552400588989,
+          "region": 2
+        },
+        "mean_linear": {
+          "box": [
+            730,
+            269,
+            749,
+            288
+          ],
+          "drop_pp": 7.4282997846603385,
+          "region": 2
+        }
+      }
+    },
+    {
+      "sample_id": "e1655e584debaae3e6b9fbad",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 50.0,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            758,
+            206,
+            771,
+            219
+          ],
+          "drop_pp": 43.524545431137085,
+          "region": 2
+        },
+        "mean_linear": {
+          "box": [
+            751,
+            206,
+            764,
+            219
+          ],
+          "drop_pp": 10.462615489959717,
+          "region": 2
+        }
+      }
+    },
+    {
+      "sample_id": "0c4507a7a6da02e9ac44239c",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 230.0,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            781,
+            222,
+            796,
+            237
+          ],
+          "drop_pp": 40.749884843826294,
+          "region": 2
+        },
+        "mean_linear": {
+          "box": [
+            781,
+            222,
+            796,
+            237
+          ],
+          "drop_pp": 6.389637589454651,
+          "region": 2
+        }
+      }
+    },
+    {
+      "sample_id": "fbf454a97d877cce0d275ec3",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 58.0,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            518,
+            206,
+            535,
+            223
+          ],
+          "drop_pp": 0.015529990196228027,
+          "region": 0
+        },
+        "mean_linear": {
+          "box": [
+            518,
+            206,
+            535,
+            223
+          ],
+          "drop_pp": 3.3265888690948486,
+          "region": 0
+        }
+      }
+    },
+    {
+      "sample_id": "fe456a8a42dd0f061c7f31a9",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 266.5,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            764,
+            252,
+            784,
+            272
+          ],
+          "drop_pp": 4.568091630935669,
+          "region": 2
+        },
+        "mean_linear": {
+          "box": [
+            764,
+            212,
+            784,
+            232
+          ],
+          "drop_pp": 6.030997633934021,
+          "region": 2
+        }
+      }
+    },
+    {
+      "sample_id": "ec6eebf82dc400c2a915e077",
+      "case_id": "rayban-meta-6mo",
+      "time": 41.5,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            508,
+            192,
+            525,
+            209
+          ],
+          "drop_pp": 10.023378934711218,
+          "region": 0
+        },
+        "mean_linear": {
+          "box": [
+            688,
+            204,
+            705,
+            221
+          ],
+          "drop_pp": 4.887902736663818,
+          "region": 2
+        }
+      }
+    },
+    {
+      "sample_id": "bc6f436321ca91f28e096fc5",
+      "case_id": "rayban-meta-gen2-week",
+      "time": 106.0,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            572,
+            206,
+            589,
+            223
+          ],
+          "drop_pp": 8.770496249198914,
+          "region": 0
+        },
+        "mean_linear": {
+          "box": [
+            683,
+            208,
+            700,
+            225
+          ],
+          "drop_pp": 4.688188433647156,
+          "region": 1
+        }
+      }
+    },
+    {
+      "sample_id": "11c3a459bc79fb96880e6336",
+      "case_id": "oakley-meta-vanguard",
+      "time": 239.5,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            792,
+            218,
+            805,
+            231
+          ],
+          "drop_pp": 2.816109429113567,
+          "region": 2
+        },
+        "mean_linear": {
+          "box": [
+            680,
+            200,
+            693,
+            213
+          ],
+          "drop_pp": 3.0440904200077057,
+          "region": 1
+        }
+      }
+    },
+    {
+      "sample_id": "df1b5e05b160f63e834a60c3",
+      "case_id": "oakley-meta-vanguard",
+      "time": 244.0,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            688,
+            322,
+            707,
+            341
+          ],
+          "drop_pp": 65.5886298418045,
+          "region": 1
+        },
+        "mean_linear": {
+          "box": [
+            706,
+            334,
+            725,
+            353
+          ],
+          "drop_pp": 10.271357595920563,
+          "region": 1
+        }
+      }
+    },
+    {
+      "sample_id": "26dcdeb955c1702ef6fb76fe",
+      "case_id": "rayban-meta-gen2-6mo",
+      "time": 226.5,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            692,
+            172,
+            711,
+            191
+          ],
+          "drop_pp": 23.497743904590607,
+          "region": 2
+        },
+        "mean_linear": {
+          "box": [
+            692,
+            226,
+            711,
+            245
+          ],
+          "drop_pp": 3.469990491867066,
+          "region": 2
+        }
+      }
+    },
+    {
+      "sample_id": "5ccb3046fafb441786283196",
+      "case_id": "solos-airgo-vision",
+      "time": 73.0,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            402,
+            308,
+            424,
+            330
+          ],
+          "drop_pp": 69.8309177160263,
+          "region": 0
+        },
+        "mean_linear": {
+          "box": [
+            389,
+            308,
+            411,
+            330
+          ],
+          "drop_pp": 9.98890608549118,
+          "region": 0
+        }
+      }
+    },
+    {
+      "sample_id": "9d8962dd827322a51078a70f",
+      "case_id": "rayban-meta-gen2-nyc",
+      "time": 259.5,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            779,
+            295,
+            805,
+            321
+          ],
+          "drop_pp": 18.970941305160522,
+          "region": 2
+        },
+        "mean_linear": {
+          "box": [
+            779,
+            275,
+            805,
+            301
+          ],
+          "drop_pp": 8.230135440826416,
+          "region": 2
+        }
+      }
+    },
+    {
+      "sample_id": "a6e45a13e061a7a3d7158654",
+      "case_id": "meta-rayban-display-6mo",
+      "time": 47.5,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            706,
+            272,
+            725,
+            291
+          ],
+          "drop_pp": 13.113288283348085,
+          "region": 2
+        },
+        "mean_linear": {
+          "box": [
+            688,
+            258,
+            707,
+            277
+          ],
+          "drop_pp": 5.121212601661682,
+          "region": 2
+        }
+      }
+    },
+    {
+      "sample_id": "9b6a9c8dee4a6ea1549c6926",
+      "case_id": "meta-rayban-display-6mo",
+      "time": 261.0,
+      "selected": {
+        "max_prototype": {
+          "box": [
+            769,
+            155,
+            782,
+            168
+          ],
+          "drop_pp": 20.05253314971924,
+          "region": 2
+        },
+        "mean_linear": {
+          "box": [
+            769,
+            155,
+            782,
+            168
+          ],
+          "drop_pp": 8.054147958755493,
+          "region": 2
+        }
+      }
+    }
+  ]
+}
