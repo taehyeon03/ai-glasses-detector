@@ -27,7 +27,7 @@ def main():
         for b,color in [(box,'#00bfc4'),(peaks[sid]['box'],'#e3002b')]:
             if b:draw.rectangle([5+b[0]*scale,30+b[1]*scale,5+b[2]*scale,30+b[3]*scale],outline=color,width=3)
         draw.text((5,315),f'Provisional class={r["label"]}; camera p={r["probability"]:.3f}',fill='black')
-        draw.text((5,330),f'Selected same-grid drop={100*peaks[sid]["selected_mean_drop"]:+.2f} pp',fill='#e3002b')
+        draw.text((5,330),f'Selected correct-class drop={100*peaks[sid]["selected_mean_drop"]:+.2f} pp',fill='#e3002b')
         draw.text((5,345),'Cyan: DETR box; red: exploratory coarse removal',fill='black')
         tiles.append(tile)
     canvas=Image.new('RGB',(1200,360*((len(tiles)+1)//2)),(235,235,235))
