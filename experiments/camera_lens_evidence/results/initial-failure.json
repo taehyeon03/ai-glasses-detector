@@ -1,0 +1,9 @@
+{
+  "state": "failed",
+  "stage": "module_import_before_output_created",
+  "error_type": "ModuleNotFoundError",
+  "error": "No module named scipy",
+  "recorded_at": "2026-12-02T05:40:26.184894+00:00",
+  "inference_started": false,
+  "log": "/mnt/data/ai-glasses-research/camera-lens-evidence-20261202.log"
+}

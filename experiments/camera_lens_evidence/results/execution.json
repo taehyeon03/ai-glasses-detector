@@ -1,0 +1,42 @@
+{
+  "inference_commit": "be9ebd5c11930567bccd37fd3c9e705eef3e82ec",
+  "inference_worktree": "/mnt/data/ai-glasses-research/repo-lens-evidence-20261202",
+  "python_executable": "/mnt/data/ai-glasses-research-venv-qwen/bin/python",
+  "argv_recorded_by_program": [
+    "/mnt/data/ai-glasses-research/repo-lens-evidence-20261202/tools/evaluation/lens_evidence.py",
+    "--config",
+    "configs/experiments/camera_lens_evidence.json",
+    "--output",
+    "/mnt/data/ai-glasses-research/runs/camera-lens-evidence-20261202-retry1"
+  ],
+  "required_environment": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "inference_environment": {
+    "python": "3.11.17",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6",
+    "opencv": "5.1.0",
+    "device": "NVIDIA GeForce RTX 5070 Ti"
+  },
+  "installed_imputation_dependency": "scipy==1.16.3",
+  "dependency_install_log": "/mnt/data/ai-glasses-research/camera-lens-evidence-scipy-install-20261202.log",
+  "started_at": "2026-12-02T05:41:24.731714+00:00",
+  "completion": {
+    "state": "completed",
+    "finished_at": "2026-12-02T05:41:36.667876+00:00",
+    "n_analyzed": 20,
+    "n_skipped": 0,
+    "physical_camera_identity_verified": false
+  },
+  "initial_failed_run": "/mnt/data/ai-glasses-research/runs/camera-lens-evidence-20261202",
+  "completed_run": "/mnt/data/ai-glasses-research/runs/camera-lens-evidence-20261202-retry1",
+  "local_private_review": "/home/kth/Documents/ChatGPT/임베디드/outputs/camera-lens-evidence-20261202/source-review",
+  "public_figure_types": [
+    "source-removal.svg",
+    "camera-versus-indicator.svg"
+  ],
+  "training_performed": false,
+  "jetson_validation": "pending",
+  "reproduction_scope": "Public numeric aggregation can be reproduced. New model inference requires private source images and checkpoints."
+}
