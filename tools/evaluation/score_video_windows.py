@@ -51,8 +51,12 @@ def score_dataset(data,predictions,alpha=.3,threshold=.5):
         timing_scope='Offline media timestamps only; this does not measure a two-second wall-clock deadline or Nano speed',
         labels=data['label_status'],aggregation_unit='inspection window; windows from the same video are correlated')
     result['binary_class_support_complete']={r['label'] for r in binary}=={'ordinary_glasses','camera_glasses'}
-    if not result['binary_class_support_complete'] and result['decided_metrics'] is not None:
+    decided_classes={r['label'] for r in decided}
+    result['decided_class_support_complete']=decided_classes=={'ordinary_glasses','camera_glasses'}
+    if not result['decided_class_support_complete'] and result['decided_metrics'] is not None:
         result['decided_metrics']['macro_f1']=None
+        if 'ordinary_glasses' not in decided_classes:result['decided_metrics']['false_positive_rate']=None
+        if 'camera_glasses' not in decided_classes:result['decided_metrics']['camera_recall']=None
         result['binary_f1_note']='Not estimated: both camera and ordinary source classes are required.'
     return result
 

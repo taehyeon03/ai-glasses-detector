@@ -25,6 +25,7 @@ class SharedWindowTests(unittest.TestCase):
             predictions=[dict(frame_id=f['frame_id'],rgb_sha256=f['rgb_sha256'],camera_score=.9) for f in dataset['frames']]
             report=score_dataset(dataset,predictions)
             self.assertIsNone(report['decided_metrics']['macro_f1'])
+            self.assertIsNone(report['decided_metrics']['false_positive_rate'])
             self.assertEqual(report['camera_recall_including_abstentions'],1.)
 
     def test_export_and_model_independent_scoring(self):
