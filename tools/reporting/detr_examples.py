@@ -11,6 +11,8 @@ from camera_glasses.evaluation.detr_geometry import source_box as to_source_box
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--run',required=True);parser.add_argument('--review',required=True);parser.add_argument('--output',required=True);args=parser.parse_args()
     root=Path(args.run);review=Path(args.review);output=Path(args.output);output.mkdir(parents=True,exist_ok=True)
+    from camera_glasses.data.source_permissions import assert_picture_manifest
+    assert_picture_manifest(json.loads((root/'source-manifest.json').read_text()))
     summary=json.loads((root/'summary.json').read_text());peaks={r['sample_id']:r for r in summary['coarse_peaks']}
     designs={r['sample_id']:r for r in json.loads((root/'design.json').read_text())['records']}
     originals={}

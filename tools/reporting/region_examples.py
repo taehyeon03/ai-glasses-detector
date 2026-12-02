@@ -15,6 +15,8 @@ def main():
     parser.add_argument('--output',required=True)
     args=parser.parse_args()
     root=Path(args.run);review=Path(args.review);output=Path(args.output)
+    from camera_glasses.data.source_permissions import assert_picture_manifest
+    assert_picture_manifest(json.loads((root/'source-manifest.json').read_text()))
     output.mkdir(parents=True,exist_ok=True)
     designs=json.loads((root/'design.json').read_text())['records']
     values=defaultdict(list);boxes={}
