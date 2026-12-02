@@ -8,7 +8,7 @@
 
 | 확인한 자료 | 확인한 내용 | 현재 결정 |
 | --- | --- | --- |
-| [smartglasses-detect](https://github.com/fattaillabs/smartglasses-detect/blob/main/DATASET.md) | 작성자가 유튜브와 이미지 검색 부분을 권리자의 허락 없이 재배포했다고 명시했다. | 해당 부분을 사용하지 않는다. 코드의 라이선스와 원본 영상의 권리는 구별한다. |
+| [smartglasses-detect](https://github.com/fattaillabs/smartglasses-detect/blob/6a95421514093d2af96a7d90b5c90e5b56a62323/DATASET.md) | 작성자가 유튜브와 이미지 검색 부분을 권리자의 허락 없이 재배포했다고 명시했다. | 해당 부분을 사용하지 않는다. 코드의 라이선스와 원본 영상의 권리는 구별한다. |
 | [Ego-Exo4D](https://ego-exo4d-data.org/) | 동의한 참여자를 외부 GoPro에서 촬영한 영상이 있다. 착용 장치는 Aria다. [다운로드](https://docs.ego-exo4d-data.org/download/)에는 별도 라이선스 동의와 접근 승인이 필요하다. | 정식 접근 승인을 받기 전에는 사용하지 않는다. Ray-Ban과 다른 제품이라는 평가 범위도 구별해야 한다. |
 | [SAW-Bench](https://github.com/UCSB-AI/SAW-Bench/blob/main/README.md) | 비상업 연구용 CC BY-NC 4.0이 명시되어 있다. Ray-Ban으로 촬영한 1인칭 영상이다. 추가적인 용도 제한도 있다. | 외부에서 착용한 안경을 보는 현재 과업의 대체 자료로 채택하지 않는다. |
 | [MMCSG](https://ai.meta.com/datasets/mmcsg-dataset/) | 연구용 라이선스가 안내되어 있다. 안경에서 찍은 대화 영상이며 얼굴을 흐리게 처리했다. | 렌즈와 외형을 검사하는 현재 평가에 채택하지 않는다. |
@@ -19,7 +19,7 @@
 공개 검색에서 즉시 사용할 수 있는 적합한 착용 영상 세트를 확정하지 못했다.
 이것이 그런 자료가 어디에도 없다는 뜻은 아니다.
 현재 평가는 촬영과 사용 허가가 확인된 자체 영상으로 제한한다.
-공개 후보의 자료를 다운로드하지 않았다.
+이번 검색에서는 공개 후보의 미디어를 다운로드하지 않았다.
 외부 서비스에 자료 사용 신청도 보내지 않았다.
 
 카메라 안경 영상 네 개는 사용자가 직접 촬영했고 사용을 허가했다고 명시했다.

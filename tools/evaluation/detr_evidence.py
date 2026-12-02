@@ -70,9 +70,10 @@ def main():
         write_json(root/'provenance.json',record);write_json(root/'config.json',config)
         if not config.get('region_only',False):
             # Always preserve all frames/windows. The fixed frontal subset is scored separately.
-            video_rows=[];video_windows=[];video_frames=[]
+            video_rows=[];video_windows=[];video_frames=[];video_label_status=[]
             for entry in config['video_datasets']:
                 path=Path(entry);data=json.loads(path.read_text());predictions=[]
+                video_label_status.append(data['label_status'])
                 for start in range(0,len(data['frames']),32):
                     frames=data['frames'][start:start+32];pixels=[];masks=[]
                     for f in frames:
@@ -84,7 +85,7 @@ def main():
                         predictions.append(dict(frame_id=f['frame_id'],rgb_sha256=f['rgb_sha256'],camera_score=float(scores[i]),objectness=float(objectness[i])))
                 video_rows.extend(predictions);video_windows.extend(data['windows']);video_frames.extend(data['frames'])
                 write_json(root/(path.parent.name+'-video-report.json'),score_dataset(data,predictions))
-            combined=dict(fps=5,window_seconds=2,required_frames=10,windows=video_windows,frames=video_frames,label_status='provisional development labels; no independent final test')
+            combined=dict(fps=5,window_seconds=2,required_frames=10,windows=video_windows,frames=video_frames,label_status='; '.join(dict.fromkeys(video_label_status)))
             if len({f['frame_id'] for f in video_frames})!=len(video_frames):raise ValueError('Video datasets overlap')
             selected=set(json.loads(Path(config['frontal_selection']).read_text())['inspection_ids'])
             windows=[w for w in video_windows if w['inspection_id'] in selected]

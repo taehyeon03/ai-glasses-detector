@@ -1,0 +1,259 @@
+{
+  "model": "Original DETR ResNet-50 fine-tuned with weak automatic eyewear boxes",
+  "training_seed": 42,
+  "training_epochs": 8,
+  "selected_epoch": 8,
+  "synthetic_test": {
+    "n": 1500,
+    "loss": 0.44936035029093424,
+    "accuracy": 0.8346666666666667,
+    "macro_f1": 0.8343651376016071,
+    "confusion_matrix": [
+      [
+        594,
+        156
+      ],
+      [
+        92,
+        658
+      ]
+    ],
+    "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.8658892128279884,
+        "recall": 0.792,
+        "f1": 0.8272980501392757,
+        "support": 750
+      },
+      "camera_glasses": {
+        "precision": 0.8083538083538083,
+        "recall": 0.8773333333333333,
+        "f1": 0.8414322250639386,
+        "support": 750
+      }
+    },
+    "false_positive_rate": 0.208,
+    "camera_recall": 0.8773333333333333,
+    "weak_box_agreement": {
+      "n": 1498,
+      "mean_iou": 0.8465211948713633,
+      "fraction_iou50": 0.9639519359145527,
+      "human_ground_truth": false
+    }
+  },
+  "active_video_policy": "Only own videos explicitly confirmed as self-recorded and permitted by the user",
+  "approved_originals": 11,
+  "evaluated_originals": 6,
+  "n_frontal_windows": 7,
+  "n_frames": 70,
+  "own_video": {
+    "full": {
+      "n_windows": 7,
+      "n_decided": 7,
+      "n_abstained": 0,
+      "decided_metrics": {
+        "n": 7,
+        "loss": 0.39259911555646626,
+        "accuracy": 0.8571428571428571,
+        "macro_f1": 0.8571428571428571,
+        "confusion_matrix": [
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "class_order": [
+          "ordinary_glasses",
+          "camera_glasses"
+        ],
+        "per_class": {
+          "ordinary_glasses": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "support": 3
+          },
+          "camera_glasses": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "support": 4
+          }
+        },
+        "false_positive_rate": 0.0,
+        "camera_recall": 0.75
+      },
+      "confusion_with_abstentions": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "camera_recall_including_abstentions": 0.75,
+      "ordinary_false_alarm_rate": 0.0
+    },
+    "zoom1": {
+      "n_windows": 7,
+      "n_decided": 7,
+      "n_abstained": 0,
+      "decided_metrics": {
+        "n": 7,
+        "loss": 0.4877266219794549,
+        "accuracy": 0.7142857142857143,
+        "macro_f1": 0.7083333333333333,
+        "confusion_matrix": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "class_order": [
+          "ordinary_glasses",
+          "camera_glasses"
+        ],
+        "per_class": {
+          "ordinary_glasses": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "support": 3
+          },
+          "camera_glasses": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
+          }
+        },
+        "false_positive_rate": 0.3333333333333333,
+        "camera_recall": 0.75
+      },
+      "confusion_with_abstentions": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "camera_recall_including_abstentions": 0.75,
+      "ordinary_false_alarm_rate": 0.3333333333333333
+    },
+    "zoom2": {
+      "n_windows": 7,
+      "n_decided": 7,
+      "n_abstained": 0,
+      "decided_metrics": {
+        "n": 7,
+        "loss": 0.2688050554189218,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "confusion_matrix": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "class_order": [
+          "ordinary_glasses",
+          "camera_glasses"
+        ],
+        "per_class": {
+          "ordinary_glasses": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "camera_glasses": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          }
+        },
+        "false_positive_rate": 0.0,
+        "camera_recall": 1.0
+      },
+      "confusion_with_abstentions": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ]
+      ],
+      "camera_recall_including_abstentions": 1.0,
+      "ordinary_false_alarm_rate": 0.0
+    }
+  },
+  "own_regions": {
+    "full": {
+      "run": "owned-binary-detr-evidence-20261202",
+      "validation": {
+        "valid": true,
+        "images": 7,
+        "excluded": 0,
+        "predictions": 3248,
+        "equal_source_area_verified": true,
+        "no_op_invariance_verified": true,
+        "query_controls_verified": true,
+        "training_epochs": 0,
+        "independent_final_tests": 0,
+        "jetson_validation": "pending"
+      },
+      "source_manifest_sha256": "2eeeddbf32a101b26426bbb5c677bcfced4e6eccaa37cd9619acda26bc089ffe"
+    },
+    "zoom2": {
+      "run": "owned-binary-detr-zoom2-evidence-20261202",
+      "validation": {
+        "valid": true,
+        "images": 7,
+        "excluded": 0,
+        "predictions": 3248,
+        "equal_source_area_verified": true,
+        "no_op_invariance_verified": true,
+        "query_controls_verified": true,
+        "training_epochs": 0,
+        "independent_final_tests": 0,
+        "jetson_validation": "pending"
+      },
+      "source_manifest_sha256": "2eeeddbf32a101b26426bbb5c677bcfced4e6eccaa37cd9619acda26bc089ffe"
+    }
+  },
+  "physical_lens_use_established": false,
+  "independent_real_video_test": false,
+  "jetson_validation": "pending",
+  "historical_external_outputs": "Private development history only; excluded from current approved-source evaluation",
+  "private_model_checkpoint": "/mnt/data/ai-glasses-research/runs/detr-glasses-20261202/checkpoint.pt"
+}

@@ -1,0 +1,12 @@
+{
+  "valid": true,
+  "images": 7,
+  "excluded": 0,
+  "predictions": 3248,
+  "equal_source_area_verified": true,
+  "no_op_invariance_verified": true,
+  "query_controls_verified": true,
+  "training_epochs": 0,
+  "independent_final_tests": 0,
+  "jetson_validation": "pending"
+}

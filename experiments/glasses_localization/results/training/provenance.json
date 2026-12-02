@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-02T13:04:01.995986+00:00",
+  "config": {
+    "experiment_id": "detr-glasses-20261202",
+    "dataset_id": "KTH03/camera-glasses-research-20261127",
+    "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+    "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+    "dataset_root": "/home/kth/.local/share/ai-glasses-datasets/20261127-v1",
+    "image_cache": "/mnt/data/ai-glasses-research/cache",
+    "view_cache": "/mnt/data/ai-glasses-research/mobile-views-v1",
+    "image_size": 320,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "epochs": 8,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "batch_size": 16,
+    "eval_batch_size": 32,
+    "amp": "bfloat16",
+    "augmentation": "horizontal flip 0.5 with box and mask transformed",
+    "explanation_target": "camera_logit_minus_ordinary_logit",
+    "gradcam_layers": [
+      8,
+      12
+    ],
+    "occlusion_samples": 300,
+    "occlusion_random_repeats": 10,
+    "geometry_review": "pending",
+    "jetson_validation": "pending",
+    "method": "weak_box_detr",
+    "seed": 42,
+    "lr_backbone": 1e-05,
+    "prepared_cache": "/mnt/data/ai-glasses-research/detr-inputs-320-v1",
+    "pretrained_model": "facebook/detr-resnet-50",
+    "pretrained_revision": "1d5f47bd3bdd2c4bbfa585418ffe6da5028b4c0b",
+    "box_supervision": "weak automatic face-landmark ROI; human component boxes unavailable",
+    "selection": "validation macro-F1; lower FPR; lower classification CE",
+    "threshold": 0.5,
+    "youtube_role": "development_only",
+    "independent_real_video_test": false
+  },
+  "command": [
+    "/mnt/data/ai-glasses-research/repo-detr-glasses-20261202/tools/training/glasses_detr.py",
+    "--config",
+    "configs/experiments/glasses_detr.json",
+    "--output",
+    "/mnt/data/ai-glasses-research/runs/detr-glasses-20261202"
+  ],
+  "git_commit": "4bc5426d16fd05ae851aa613918e36243803b137",
+  "git_branch": "",
+  "git_dirty": false,
+  "python": "3.11.17 (main, Oct  1 2026, 20:17:42) [GCC 14.3.0]",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "jetson_validation": "pending",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.4.6",
+  "device": "NVIDIA GeForce RTX 5070 Ti"
+}

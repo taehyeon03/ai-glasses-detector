@@ -1,0 +1,8 @@
+{
+  "state": "failed",
+  "recorded_at": "2026-12-02T13:53:25.672039+00:00",
+  "error_type": "KeyError",
+  "error": "unknown",
+  "reason": "Legacy export predates the user confirmation of camera labels",
+  "inference_started": false
+}
