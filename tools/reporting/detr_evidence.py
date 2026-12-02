@@ -51,6 +51,10 @@ def main():
         video_predictions_sha256=sha256(root/'video-predictions.jsonl') if (root/'video-predictions.jsonl').exists() else None,input_zoom_factor=config.get('input_zoom_factor'),cohorts={})
     baseline=list(originals.values());truth=[r['label'] for r in baseline];scores=[r['probability'] for r in baseline]
     summary['development_frame_metrics']=metrics(truth,[int(p>=.5) for p in scores],float(np.mean([-np.log(max(p if y else 1-p,1e-12)) for p,y in zip(scores,truth)])))
+    if set(truth)!={0,1}:
+        summary['development_frame_metrics']['macro_f1']=None
+        summary['development_frame_metrics']['false_positive_rate']=None
+        summary['binary_f1_note']='Both source classes are required; no binary F1 is claimed from positive-only images.'
     for label in [0,1]:
         for pose in ['all','frontal_or_nearfrontal','oblique','side','uncertain']:
             subset=[r for r in aggregates if r['label']==label and (pose=='all' or r['view']==pose)]
@@ -104,10 +108,12 @@ def main():
                 by_case=defaultdict(list)
                 for r in rows:
                     if r['name']=='coarse' and r['view']=='frontal_or_nearfrontal' and r['label']==label and (r['iy'],r['ix'])==(iy,ix):by_case[r['case_id']].append(r['correct_probability_drop'])
-                matrix[iy,ix]=100*np.mean([np.mean(v) for v in by_case.values()])
+                matrix[iy,ix]=100*np.mean([np.mean(v) for v in by_case.values()]) if by_case else np.nan
         matrices.append(matrix)
-    limit=max(abs(m).max() for m in matrices)
+    limit=max(np.nanmax(abs(m)) for m in matrices if np.isfinite(m).any())
     for axis,label,matrix in zip(axes,['Ordinary glasses','Camera glasses'],matrices):
+        if not np.isfinite(matrix).any():
+            axis.text(.5,.5,'No approved source class',ha='center',va='center',transform=axis.transAxes);axis.set_axis_off();continue
         heat=axis.imshow(matrix,cmap='RdBu_r',vmin=-limit,vmax=limit);axis.set_title(label);axis.set_xlabel('Position across the full source');axis.set_ylabel('Position down the full source')
     figure.subplots_adjust(right=.82,top=.82,bottom=.18,wspace=.5);coloraxis=figure.add_axes([.87,.24,.02,.5]);figure.colorbar(heat,cax=coloraxis,label='Correct-class probability drop (pp)')
     condition='full frame' if config.get('input_zoom_factor') is None else f'input zoom {config["input_zoom_factor"]}'
