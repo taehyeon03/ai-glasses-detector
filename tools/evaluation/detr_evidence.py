@@ -55,9 +55,12 @@ def main():
     write_json(root/'status.json',dict(state='running',started_at=now()))
     try:
         torch.set_num_threads(6)
+        torch.backends.cuda.matmul.allow_tf32=False
+        torch.backends.cudnn.allow_tf32=False
         checkpoint=torch.load(args.checkpoint,map_location='cpu',weights_only=True)
         training=checkpoint['config'];model=build_model(training,False).cuda().eval();model.load_state_dict(checkpoint['model'])
         record=provenance(config);record.update(checkpoint_sha256=sha256(args.checkpoint),selected_training_epoch=checkpoint['best_epoch'],torch=torch.__version__,device=torch.cuda.get_device_name())
+        record.update(video_datasets_sha256={p:sha256(p) for p in config['video_datasets']},frontal_selection_sha256=sha256(config['frontal_selection']),source_manifest_sha256=sha256(config['scan_manifest']))
         write_json(root/'provenance.json',record);write_json(root/'config.json',config)
         # Always preserve all frames/windows. The fixed frontal subset is scored separately.
         video_rows=[];video_windows=[];video_frames=[]
