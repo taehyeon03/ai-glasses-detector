@@ -8,9 +8,7 @@
   "view_cache": "/mnt/data/ai-glasses-research/mobile-views-v1",
   "image_size": 320,
   "seeds": [
-    42,
-    43,
-    44
+    42
   ],
   "epochs": 8,
   "lr": 0.0001,
@@ -65,5 +63,8 @@
   "bootstrap_repeats": 10000,
   "minimum_video_clusters": 5,
   "primary_family_size": 24,
-  "exploratory": true
+  "exploratory": true,
+  "models": [
+    "detr_resnet50"
+  ]
 }
