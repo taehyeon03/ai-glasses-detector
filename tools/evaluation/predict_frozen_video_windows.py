@@ -23,6 +23,8 @@ def main():
     parser.add_argument('--output',required=True)
     args=parser.parse_args();config=json.loads(Path(args.config).read_text());source=Path(args.dataset)
     data=json.loads(source.read_text());root=Path(args.output);root.mkdir(parents=True,exist_ok=False)
+    from camera_glasses.data.source_permissions import assert_dataset
+    assert_dataset(data)
     write_json(root/'status.json',dict(state='running'))
     torch.set_num_threads(4);cv2.setNumThreads(2)
     torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False

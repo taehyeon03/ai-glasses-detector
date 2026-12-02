@@ -15,6 +15,8 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--dataset',required=True);parser.add_argument('--bundle',required=True)
     parser.add_argument('--output',required=True);parser.add_argument('--geometry-policy',choices=['stretch','letterbox'],default='letterbox')
     args=parser.parse_args();source=Path(args.dataset);data=json.loads(source.read_text())
+    from camera_glasses.data.source_permissions import assert_dataset
+    assert_dataset(data)
     runtime=Runtime(args.bundle,geometry_policy=args.geometry_policy)
     output=Path(args.output);metadata=output.with_suffix('.metadata.json')
     if output.exists() or metadata.exists():raise FileExistsError('Use a new prediction output path')

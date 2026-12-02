@@ -21,6 +21,7 @@ def plan_windows(data,all_windows=False):
                 begin=start+offset;finish=min(begin+2,end)
                 key=f"{case['id']}/s{index:02d}/w{offset//2:04d}"
                 result.append(dict(inspection_id=key,case_id=case['id'],url=case.get('url','local://'+case['id']),segment_index=index,
+                    source_sha256=case.get('source_sha256'),
                     start=begin,end=finish,label=segment['label'],view=segment.get('view','mixed'),
                     review_status=case['review']['status'],frames=[]))
                 if not all_windows:break
@@ -121,11 +122,14 @@ def main():
     if args.check:
         print(json.dumps(dict(n_videos=len(data['cases']),n_windows=len(plan_windows(data,args.all_windows)),fps=5,window_seconds=2)));return
     if not args.output:parser.error('--output is required unless --check is used')
+    from camera_glasses.data.source_permissions import assert_source,REGISTRY
+    for case in data['cases']:assert_source(case)
     root=Path(args.output);root.mkdir(parents=True,exist_ok=False)
     write_json(root/'config.json',dict(command=sys.argv,set_sha256=sha256(args.set),**git_state(),
         input_mode='local_files' if sources is not None else 'youtube_stream',
         source_declarations={k:{f:v.get(f) for f in ['permission_basis','rights_holder','redistribution_allowed']} for k,v in (sources or {}).items()},
-        rights_status='User declarations only; this tool does not verify legal permission',
+        rights_status='Recorded permission registry checked; user declarations remain declarations',
+        permission_registry_sha256=sha256(REGISTRY),
         local_input_sha256={k:sha256(v['path']) for k,v in (sources or {}).items() if Path(v['path']).is_file()}))
     write_json(root/'status.json',dict(state='running',started_at=datetime.now(timezone.utc).isoformat()))
     result=export(data,root,args.all_windows,resolver=local_resolver(data,sources)) if sources is not None else export(data,root,args.all_windows)

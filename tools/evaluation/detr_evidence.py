@@ -56,6 +56,10 @@ def main():
     args=parser.parse_args();config=json.loads(Path(args.config).read_text());root=Path(args.output);root.mkdir(parents=True,exist_ok=False)
     write_json(root/'status.json',dict(state='running',started_at=now()))
     try:
+        from camera_glasses.data.source_permissions import assert_dataset,assert_picture_manifest
+        assert_picture_manifest(json.loads(Path(config['scan_manifest']).read_text()))
+        if not config.get('region_only',False):
+            for source in config['video_datasets']:assert_dataset(json.loads(Path(source).read_text()))
         torch.set_num_threads(6)
         torch.backends.cuda.matmul.allow_tf32=False
         torch.backends.cudnn.allow_tf32=False

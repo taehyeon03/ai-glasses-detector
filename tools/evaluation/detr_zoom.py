@@ -27,6 +27,8 @@ def main():
         torch.set_num_threads(6);cv2.setNumThreads(2);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
         checkpoint=torch.load(args.checkpoint,map_location='cpu',weights_only=True);training=checkpoint['config'];model=build_model(training,False).cuda().eval();model.load_state_dict(checkpoint['model'])
         path=Path(config['video_datasets'][0]);data=json.loads(path.read_text())
+        from camera_glasses.data.source_permissions import assert_dataset
+        assert_dataset(data)
         detector_path=Path(training['view_cache'])/'face_detection_yunet_2023mar.onnx'
         detector=cv2.FaceDetectorYN.create(str(detector_path),'',(224,224),.6,.3,5000)
         record=provenance(config);record.update(checkpoint_sha256=sha256(args.checkpoint),dataset_sha256=sha256(path),selection_sha256=sha256(config['frontal_selection']),detector_sha256=sha256(detector_path),post_hoc_after_whole_frame_result=True,new_training=False,threshold_changed=False)

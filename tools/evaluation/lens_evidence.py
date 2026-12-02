@@ -63,6 +63,8 @@ def main():
         torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.allow_tf32 = False
         manifest = json.loads(Path(config['reference_manifest']).read_text())
+        from camera_glasses.data.source_permissions import assert_picture_manifest
+        assert_picture_manifest(manifest)
         review = Path(config['review_root'])
         if sha256(review / 'annotations.jsonl') != manifest['source_annotation_sha256']:
             raise ValueError('User annotation snapshot changed')

@@ -167,6 +167,8 @@ def yt_dlp_command():
 
 def resolve_video(url, max_height=720):
     """Return metadata and a direct stream URL. Nothing is downloaded."""
+    from camera_glasses.data.source_permissions import assert_source
+    assert_source(dict(url=url))
     fmt = f"bv*[height<={max_height}][vcodec!=none]/b[height<={max_height}]/b"
     out = subprocess.run([*yt_dlp_command(), "-J", "--no-playlist", "--no-warnings", "-f", fmt, url],
                          capture_output=True, text=True, timeout=120)
