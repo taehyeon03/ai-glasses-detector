@@ -461,9 +461,9 @@
           254.14875
         ]
       ],
-      "reference_camera_index": 0,
-      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
-      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned: a single marked candidate cannot distinguish camera from LED",
       "user_confirmed_camera_vs_led": false,
       "product_and_orientation_independently_confirmed": false
     },
@@ -482,9 +482,9 @@
           316.006796875
         ]
       ],
-      "reference_camera_index": 0,
-      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
-      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned: a single marked candidate cannot distinguish camera from LED",
       "user_confirmed_camera_vs_led": false,
       "product_and_orientation_independently_confirmed": false
     },
@@ -515,5 +515,6 @@
       "user_confirmed_camera_vs_led": false,
       "product_and_orientation_independently_confirmed": false
     }
-  ]
+  ],
+  "revision_note": "Before any new inference: do not assign camera identity from a single Ray-Ban candidate. First launch failed at scipy import before model execution."
 }
