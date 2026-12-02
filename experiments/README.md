@@ -18,6 +18,7 @@
 | [worn_video_evaluation](worn_video_evaluation/README.md) | 제공받은 착용 영상에서 고정한 모델은 카메라 안경을 얼마나 놓치는가? | [영상 목록](../data_manifests/video/provided_wearing_20261201.json) |
 | [youtube_frontal_evaluation](youtube_frontal_evaluation/README.md) | 유튜브에서 정면으로 착용한 구간에도 오분류가 남는가? | [정면 평가](../configs/experiments/youtube_frontal_evaluation.json) |
 | [camera_lens_evidence](camera_lens_evidence/README.md) | 촬영용 렌즈 후보를 제거하거나 바꿨을 때 점수가 어떻게 달라지는가? | [원본 개입 대조](../configs/experiments/camera_lens_evidence.json) |
+| [important_regions](important_regions/README.md) | 같은 면적을 가리면 세 입력의 어느 위치에서 점수가 변하는가? | [위치를 훑는 비교](../configs/experiments/important_regions.json) |
 
 ## 결과를 읽는 방법
 

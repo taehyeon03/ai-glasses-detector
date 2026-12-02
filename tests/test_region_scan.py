@@ -13,5 +13,7 @@ def test_grid_has_equal_source_area_and_stays_inside_each_crop():
         assert (b[2]-b[0])*(b[3]-b[1]) == row['side']**2
 
 
-def test_grid_does_not_depend_on_image_content_or_model_scores():
-    assert grid_boxes([[0, 0, 60, 60]], (100, 100, 3), 5, .5) == grid_boxes([[0, 0, 60, 60]], (100, 100, 3), 5, .5)
+def test_grid_rejects_crops_outside_the_original_image():
+    import pytest
+    with pytest.raises(ValueError, match='outside'):
+        grid_boxes([[0, 0, 160, 160]], (100, 100, 3), 5, .5)

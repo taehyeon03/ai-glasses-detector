@@ -1,0 +1,6 @@
+{
+  "state": "failed",
+  "finished_at": "2026-12-02T09:38:42.642758+00:00",
+  "error_type": "ValueError",
+  "error": "Geometry missing for 020a05448394e763aee1c795"
+}

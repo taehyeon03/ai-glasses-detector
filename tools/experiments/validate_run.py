@@ -19,6 +19,9 @@ def validate(root):
         if key not in provenance["config"]:
             raise ValueError(f"Missing data/config identity: {key}")
     config = provenance["config"]
+    if config.get("method") == "source_region_scan":
+        from camera_glasses.evaluation.region_validation import validate_region_scan
+        return validate_region_scan(root, summary, provenance)
     if config.get("method") == "lens_intervention_analysis":
         from camera_glasses.evaluation.lens_validation import validate_lens_run
         return validate_lens_run(root, summary, provenance)

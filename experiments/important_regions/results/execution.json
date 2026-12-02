@@ -1,0 +1,38 @@
+{
+  "inference_commit": "9f6908331ee03afee447a385fed8d833af950e74",
+  "command_recorded_by_program": [
+    "/mnt/data/ai-glasses-research/repo-lens-evidence-20261202/tools/evaluation/important_regions.py",
+    "--config",
+    "configs/experiments/important_regions.json",
+    "--output",
+    "/mnt/data/ai-glasses-research/runs/important-regions-20261202-retry1"
+  ],
+  "python_executable": "/mnt/data/ai-glasses-research-venv-qwen/bin/python",
+  "required_environment": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "inference_environment": {
+    "python": "3.11.17",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6",
+    "opencv": "5.1.0",
+    "device": "NVIDIA GeForce RTX 5070 Ti"
+  },
+  "started_at": "2026-12-02T09:39:37.941603+00:00",
+  "completion": {
+    "state": "completed",
+    "finished_at": "2026-12-02T09:41:03.885148+00:00",
+    "analyzed": 37,
+    "skipped": 1,
+    "training_performed": false,
+    "independent_final_test": false,
+    "nano_validation": "pending"
+  },
+  "first_failed_run": "/mnt/data/ai-glasses-research/runs/important-regions-20261202",
+  "successful_run": "/mnt/data/ai-glasses-research/runs/important-regions-20261202-retry1",
+  "private_figures": "/home/kth/Documents/ChatGPT/\uc784\ubca0\ub514\ub4dc/outputs/important-regions-20261202",
+  "public_figure": "region-sensitivity.svg",
+  "training_performed": false,
+  "independent_final_test": false,
+  "nano_validation": "pending"
+}
