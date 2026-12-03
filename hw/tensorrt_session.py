@@ -28,6 +28,7 @@ class TensorRTSession:
                 raise RuntimeError('\n'.join(str(parser.get_error(i)) for i in range(parser.num_errors)))
             config = builder.create_builder_config()
             config.max_workspace_size = workspace
+            config.avg_timing_iterations = 1
             if builder.platform_has_fast_fp16:
                 config.set_flag(trt.BuilderFlag.FP16)
             serialized = builder.build_serialized_network(network, config)

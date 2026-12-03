@@ -1,0 +1,69 @@
+{
+  "state": "completed",
+  "bundle": "/home/jetson-nano/camera-glasses/nano-detr-wide-roi-s42",
+  "backend": "hybrid",
+  "source_checkpoint_sha256": "6ee4ad689110e686b0ff243bc35bd8b1ea4b60f1e68e51a41522dbe173e292bd",
+  "model_sha256": "13c99c6805244a9bb6a2296f56fab484f17ec70654b6005f6255ad78ee851454",
+  "model_only_ms": {
+    "n": 50,
+    "mean": 839.08,
+    "p50": 831.95,
+    "p95": 860.63,
+    "max": 1019.09
+  },
+  "model_only_fps": 1.192,
+  "session_and_detector_load_seconds": 7.178,
+  "total_seconds": 78.866,
+  "process_peak_rss_mb": 1300.28,
+  "board_system": {
+    "available": true,
+    "samples": 78,
+    "ram_used_mb_max": 2604,
+    "ram_used_mb_first": 2002,
+    "ram_used_mb_last": 2604,
+    "swap_used_mb_max": 200,
+    "temperature_c_max": {
+      "PLL": 32.5,
+      "CPU": 35.5,
+      "PMIC": 50.0,
+      "GPU": 34.5,
+      "AO": 40.5,
+      "thermal": 34.75
+    }
+  },
+  "memory_after": {
+    "MemTotal": 4050768,
+    "MemAvailable": 1430468,
+    "SwapTotal": 2025376,
+    "SwapFree": 1820576
+  },
+  "warmup": 10,
+  "runs": 50,
+  "input": "fixed-shape synthetic tensors; timing only; not a real accuracy measurement",
+  "timing_scope": "synchronous full classifier graph including output transfer; excludes face detector and camera",
+  "reference_pipeline": {
+    "frame_id": "85a7ee19643cbe63034e32b1",
+    "rgb_sha256": "d22ca32ec7095d3169aed612e0a8cb5ebe51a35e67b47f435d25aa9210d7c7aa",
+    "source_sha256": "d54eebfa2782e4827cd624610295f51276c3f20faffb705abbf3d4f03c861ec5",
+    "pipeline_ms": {
+      "n": 20,
+      "mean": 899.57,
+      "p50": 894.76,
+      "p95": 917.4,
+      "max": 921.43
+    },
+    "classifier_ms": {
+      "n": 20,
+      "mean": 830.93,
+      "p50": 829.57,
+      "p95": 843.12,
+      "max": 859.67
+    },
+    "scored": 20,
+    "repeats": 20,
+    "scope": "Repeated predecoded frame; includes detector and preprocessing; excludes camera and network; not accuracy"
+  },
+  "capture_to_decision": "pending separate camera test",
+  "stability_30_minutes": "pending",
+  "completed_at": "2026-12-03T07:04:12.916022+00:00"
+}

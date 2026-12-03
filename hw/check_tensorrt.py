@@ -24,8 +24,15 @@ def main():
         gpu = TensorRTSession(path)
         names = [item.name for item in cpu.get_outputs()]
         worst_abs, worst_scaled, worst_probability = 0., 0., 0.
-        for _ in range(5):
+        for case in range(5):
             feed = {item.name: rng.uniform(0, 255, item.shape).astype(np.float32) for item in cpu.get_inputs()}
+            for item in cpu.get_inputs():
+                if item.type == 'tensor(int64)':
+                    feed[item.name] = np.ones(item.shape, dtype=np.int64)
+                elif item.type == 'tensor(uint8)':
+                    feed[item.name] = feed[item.name].astype(np.uint8)
+            if 'valid' in feed:
+                feed['valid'] = np.asarray([[1,1,1],[0,0,0],[1,0,0],[0,1,0],[0,0,1]][case],np.float32)[None]
             reference, actual = cpu.run(names, feed), gpu.run(names, feed)
             for a, b in zip(reference, actual):
                 if not np.all(np.isfinite(b)):

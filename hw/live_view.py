@@ -25,10 +25,11 @@ img{width:100%;border-radius:12px} pre{white-space:pre-wrap;line-height:1.6} #la
 .row{display:flex;justify-content:space-between;gap:16px;margin:16px 0 8px}.track{height:24px;background:#09121c;border-radius:12px;overflow:hidden}
 .fill{height:100%;width:0;transition:width .18s linear;background:#58cbb4}.ordinary{background:#81a8ff}
 .muted{font-size:14px;color:#a9bacd} select{font:inherit;background:#273c50;color:white;padding:6px;border-radius:6px}
+.video{position:relative}.video img{display:block}.overlay{position:absolute;left:2%;top:2%;padding:8px 12px;background:#07111ddd;color:#fff;border-radius:8px;pointer-events:none;font-size:clamp(12px,2.8vw,20px);white-space:pre-line}
 </style><h1>Jetson 안경 검사</h1><div class="card"><div class="muted">현재 실행 중인 모델</div>
-<p id="model">MobileNet · mobilenet-crop-s44</p><div id="engine" class="muted">실행 방식 확인 중</div></div>
+<p id="model">MobileNet · mobilenet-crop-s44</p><label for="model-select">모델 선택 </label><select id="model-select"><option value="mobilenet-crop-s44">MobileNet · 안경 영역</option></select><p id="model-note" class="muted">Nano에서 실행을 확인한 모델만 선택할 수 있습니다.</p><div id="engine" class="muted">실행 방식 확인 중</div></div>
 <p>화면을 보는 용도입니다. 영상은 저장하지 않습니다.</p>
-<img src="/stream.mjpg" alt="Jetson 카메라"><p id="label">시작 중</p>
+<div class="video"><img src="/stream.mjpg" alt="Jetson 카메라"><div id="video-score" class="overlay">판정 준비 중</div></div><p id="label">시작 중</p>
 <div class="card"><div class="row"><span>AI 안경 · 촬영용 카메라가 있는 안경</span><strong id="camera-p">—</strong></div>
 <div class="track" role="progressbar" aria-label="AI 안경 확률" aria-valuemin="0" aria-valuemax="100" id="camera-track"><div id="camera-bar" class="fill"></div></div>
 <div class="row"><span>일반 안경</span><strong id="ordinary-p">—</strong></div>
@@ -37,17 +38,25 @@ img{width:100%;border-radius:12px} pre{white-space:pre-wrap;line-height:1.6} #la
 <p id="ema">EMA 판정: 대기 중</p></div>
 <div class="card"><label for="wb">카메라 화이트밸런스 </label><select id="wb"><option value="1">자동</option><option value="5">주광</option><option value="3">형광등</option><option value="2">백열등</option></select>
 <p class="muted" id="wb-note">카메라가 보내는 색을 사용합니다.</p></div>
-<pre id="stats"></pre><p>정면에서 한 사람씩 검사하세요. 안경이 없거나 옆면인 장면은 검증하지 않았습니다.</p>
+<pre id="stats"></pre><p>얼굴이 가장 크게 보이는 사람을 검사합니다. 주황색 테두리가 선택된 얼굴입니다.</p><p>정확한 거리는 측정하지 않습니다. 선택 대상은 정면을 바라봐 주세요.</p>
 <script>
-const names={camera_glasses:'카메라 안경 의심',ordinary_glasses:'일반 안경으로 분류',collecting:'판정 자료 수집 중',abstain:'판정 보류',starting:'시작 중',error:'장치 오류'};
+const names={camera_glasses:'카메라 안경 의심',ordinary_glasses:'일반 안경으로 분류',collecting:'판정 자료 수집 중',abstain:'판정 보류',starting:'시작 중',loading_model:'모델 변경 중',error:'장치 오류'};
 const number=(v)=>v==null?'—':Number(v).toFixed(2);
+fetch('/models.json').then(r=>r.json()).then(models=>{const select=document.querySelector('#model-select');select.replaceChildren();for(const m of models){let option=document.createElement('option');option.value=m.key;option.textContent=m.display_name+(m.available===false?' · '+m.reason:'');option.disabled=m.available===false;select.append(option)}});
+document.querySelector('#model-select').addEventListener('change',async e=>{try{let r=await fetch('/model',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:e.target.value})});if(!r.ok)throw Error();document.querySelector('#model-note').textContent='모델을 변경하고 있습니다. EMA를 초기화합니다.'}catch(e){document.querySelector('#model-note').textContent='모델을 변경하지 못했습니다.'}});
 document.querySelector('#wb').addEventListener('change',async e=>{try{let r=await fetch('/camera',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({wbmode:Number(e.target.value)})}); if(!r.ok)throw Error();document.querySelector('#wb-note').textContent='설정을 적용했습니다. 판정 자료를 다시 수집합니다.'}catch(e){document.querySelector('#wb-note').textContent='설정을 적용하지 못했습니다.'}});
 async function poll(){try{let r=await fetch('/status.json',{cache:'no-store'});let s=await r.json();
 let fresh=s.prediction_age_s!==null&&s.prediction_age_s<1;
 document.querySelector('#label').textContent=s.state==='error'?'장치 오류':fresh?(names[s.state]||s.state):'새로운 판정 대기 중';
-document.querySelector('#model').textContent='MobileNet · '+s.model;
+document.querySelector('#model').textContent=s.display_name||s.model;
+document.querySelector('#model-select').value=s.requested_model||s.model;
+document.querySelector('#model-select').disabled=s.state==='loading_model';
+if(s.model===s.requested_model&&s.state!=='loading_model')document.querySelector('#model-note').textContent='모델을 바꾸면 EMA의 점수를 새로 모읍니다. DINO와 DETR는 느릴 수 있습니다.';
 document.querySelector('#engine').textContent=s.engine;
 const usable=fresh&&s.camera_probability!==null&&s.camera_probability!==undefined;
+const overlay=document.querySelector('#video-score');
+overlay.textContent=usable?('AI 안경 '+(100*s.camera_probability).toFixed(1)+'% · 일반 안경 '+(100*(1-s.camera_probability)).toFixed(1)+'%\n'+(names[s.state]||s.state)):(names[s.state]||'판정 대기 중');
+if(usable&&s.selected_face_box){overlay.style.left=Math.min(65,Math.max(1,100*s.selected_face_box[0]/s.frame_width))+'%';overlay.style.top=Math.min(85,Math.max(1,100*s.selected_face_box[1]/s.frame_height-10))+'%'}else{overlay.style.left='2%';overlay.style.top='2%'}
 for(let [key,value] of [['camera',usable?s.camera_probability:null],['ordinary',usable?1-s.camera_probability:null]]){
 document.querySelector('#'+key+'-p').textContent=value===null?'판정 보류':(100*value).toFixed(1)+'%';
 document.querySelector('#'+key+'-bar').style.width=value===null?'0%':(100*value)+'%';
@@ -58,6 +67,7 @@ document.querySelector('#stats').textContent=[
 'AI가 분석한 속도: 초당 '+number(s.inference_fps)+'장',
 '영상 표시 속도: 초당 '+number(s.preview_fps)+'장',
 '촬영 후 판정까지: '+number(s.capture_to_decision_ms)+' ms',
+'검사 대상: 가장 크게 보이는 얼굴 · 검출된 얼굴 '+(s.detected_faces||0)+'개',
 '카메라 안경 점수: '+number(s.camera_probability),
 'EMA 점수: '+number(s.ema_score)+' · 수집: '+(s.n_frames||0)+'/10장',
 s.reason==='geometry_missing'?'정면 얼굴이 보이도록 카메라를 맞춰 주세요.':'',
@@ -91,22 +101,74 @@ def main():
     media = dict(jpeg=None, count=0, stamp=None)
     times = dict(prediction=None, camera=None)
     settings = dict(version=0)
+    models = {'mobilenet-crop-s44': dict(bundle=args.bundle, display_name='MobileNet · 안경 영역',
+                                       direct_trt=args.direct_trt, detector_trt=args.direct_trt)}
+    parts = Path(args.bundle).resolve().parent/'nano-parts-gate-s44'
+    if (parts/'device-validation.json').is_file():
+        models['parts-gate-s44'] = dict(bundle=str(parts), display_name='부위 결합 · parts-gate-s44',
+                                      direct_trt=False, detector_trt=args.direct_trt)
+    pending = [dict(key='daepil-best',display_name='대필 · MobileCLIP + YOLOE',available=False,reason='가중치 필요')]
+    for key,folder,title in [('dino-max-s42','nano-dino-max-s42','태현 · DINOv2 최대값'),
+                              ('detr-wide-roi-s42','nano-detr-wide-roi-s42','태현 · DETR 넓은 안경 영역')]:
+        bundle = Path(args.bundle).resolve().parent/folder
+        proof = bundle/'device-validation.json'
+        if proof.is_file() and (bundle/'manifest.json').is_file():
+            validated = json.loads(proof.read_text())
+            manifest = json.loads((bundle/'manifest.json').read_text())
+            if validated.get('model_sha256') == manifest['model_sha256']:
+                models[key] = dict(bundle=str(bundle),display_name=title,
+                                   direct_trt=validated.get('backend')=='trt',detector_trt=args.direct_trt)
+                continue
+        pending.append(dict(key=key,display_name=title,available=False,reason='Nano 측정 중'))
+    settings['requested_model'] = 'mobilenet-crop-s44'
+    state['requested_model'] = settings['requested_model']
     camera = CsiCapture().start()
 
     def inference():
         try:
-            runtime = NanoRuntime(args.bundle, providers=('cpu',), direct_trt=args.direct_trt)
-            (log_dir / 'environment.json').write_text(json.dumps(runtime.info, indent=2))
+            runtime, active_model = None, None
             ema = TemporalEMA()
             count = None
             settings_version = 0
             stamps = deque(maxlen=50)
+            previous_face = None
             due = time.monotonic()
             with (log_dir / 'predictions.jsonl').open('a', buffering=1) as log:
                 while not stop.is_set():
                     if stop.wait(max(0, due-time.monotonic())):
                         break
                     due = max(due + .2, time.monotonic())
+                    with lock:
+                        requested = settings['requested_model']
+                    if runtime is None or requested != active_model:
+                        with lock:
+                            state.update(state='loading_model', camera_probability=None, ema_score=None, n_frames=0)
+                        model = models[requested]
+                        if runtime is not None:
+                            runtime.close()
+                            runtime = None
+                            import gc
+                            gc.collect()
+                        try:
+                            runtime = NanoRuntime(model['bundle'], providers=('cpu',),
+                                direct_trt=model['direct_trt'], detector_trt=model['detector_trt'],target_policy='largest_face')
+                        except Exception as exc:
+                            with lock:
+                                state.update(state='error',error=str(exc),camera_probability=None)
+                            while not stop.is_set():
+                                with lock:
+                                    changed = settings['requested_model'] != requested
+                                if changed or stop.wait(.1):
+                                    break
+                            continue
+                        active_model = requested
+                        (log_dir / ('environment-'+requested+'.json')).write_text(json.dumps(runtime.info, indent=2))
+                        ema.reset()
+                        previous_face = None
+                        stamps.clear()
+                        engine = 'TensorRT 8 FP16 (GPU)' if model['direct_trt'] else 'ONNX Runtime CPU · 얼굴 검출은 GPU'
+                        with lock:
+                            state.update(model=requested, display_name=model['display_name'], engine=engine, state='collecting')
                     try:
                         frame, stamp, count = camera.latest(newer_than=count, timeout=2)
                     except RuntimeError as exc:
@@ -125,21 +187,32 @@ def main():
                         profile = cProfile.Profile()
                         profile.enable()
                     result = runtime.predict(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+                    current_face = result.get('selected_face_box')
+                    target_changed = current_face is not None and previous_face is not None and TemporalEMA.overlap(current_face, previous_face) < .2
+                    if target_changed:
+                        ema.reset()
+                    previous_face = current_face
                     if not stamps:
                         profile.disable()
                         import pstats
                         with (log_dir / 'startup-profile.txt').open('w') as report:
                             pstats.Stats(profile, stream=report).sort_stats('cumulative').print_stats(20)
                     decision = ema.update(result.get('camera_probability'), stamp, result.get('estimated_glasses_box'))
+                    if target_changed:
+                        decision['reset_reason'] = 'target_changed'
                     done = time.monotonic()
                     stamps.append(done)
                     fps = (len(stamps)-1)/(stamps[-1]-stamps[0]) if len(stamps)>1 else 0.
                     record = dict(result, **decision)
                     record.update(capture_to_decision_ms=round((done-stamp)*1000, 2),
-                                  inference_fps=round(fps, 2), frame=count, timestamp=time.time())
+                                  inference_fps=round(fps, 2), frame=count, timestamp=time.time(),
+                                  model=active_model, model_sha256=runtime.info['model_sha256'],
+                                  frame_width=frame.shape[1], frame_height=frame.shape[0])
                     with lock:
+                        if settings['requested_model'] != active_model:
+                            continue
                         state.pop('error', None)
-                        for key in ('preprocessing_ms', 'inference_ms', 'geometry_confidence', 'estimated_glasses_box'):
+                        for key in ('preprocessing_ms', 'inference_ms', 'geometry_confidence', 'estimated_glasses_box', 'selected_face_box', 'detected_faces'):
                             state.pop(key, None)
                         state.update(record)
                         state['frames'] += 1
@@ -168,6 +241,9 @@ def main():
                     prediction_stamp = times['prediction']
                 canvas = frame.copy()
                 fresh = prediction_stamp is not None and time.monotonic()-prediction_stamp < 1
+                if fresh and prediction.get('selected_face_box'):
+                    x0,y0,x1,y1 = [int(v) for v in prediction['selected_face_box']]
+                    cv2.rectangle(canvas, (x0,y0), (x1,y1), (0,170,255), 2)
                 if fresh and prediction.get('camera_probability') is not None and prediction.get('estimated_glasses_box'):
                     x0,y0,x1,y1 = prediction['estimated_glasses_box']
                     cv2.rectangle(canvas, (x0,y0), (x1,y1), (0,230,160), 2)
@@ -186,7 +262,7 @@ def main():
 
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):
-            if self.path != '/camera':
+            if self.path not in ('/camera', '/model'):
                 self.send_error(404)
                 return
             if self.headers.get('Origin') not in (None, 'http://{}:{}'.format(args.host, args.port)):
@@ -196,11 +272,19 @@ def main():
                 size = int(self.headers.get('Content-Length', '0'))
                 if not 0 < size <= 100:
                     raise ValueError('Invalid request length')
-                mode = json.loads(self.rfile.read(size))['wbmode']
-                camera.set_white_balance(mode)
+                request = json.loads(self.rfile.read(size))
+                if self.path == '/model':
+                    key = request['model']
+                    if key not in models:
+                        raise ValueError('Model is not installed')
+                else:
+                    camera.set_white_balance(request['wbmode'])
                 with lock:
                     settings['version'] += 1
-                    state.update(state='collecting', camera_probability=None, ema_score=None, n_frames=0)
+                    if self.path == '/model':
+                        settings['requested_model'] = key
+                        state['requested_model'] = key
+                    state.update(state='loading_model' if self.path == '/model' else 'collecting', camera_probability=None, ema_score=None, n_frames=0)
                 self.send_response(204)
                 self.end_headers()
             except (ValueError, KeyError, TypeError):
@@ -229,7 +313,9 @@ def main():
                 except (BrokenPipeError, ConnectionResetError):
                     pass
                 return
-            if path == '/status.json':
+            if path == '/models.json':
+                payload, kind = json.dumps(pending+[dict(key=key,display_name=m['display_name'],available=True) for key,m in models.items()],ensure_ascii=False).encode(), 'application/json'
+            elif path == '/status.json':
                 with lock:
                     value = dict(state)
                     value['prediction_age_s'] = round(time.monotonic()-times['prediction'], 2) if times['prediction'] else None

@@ -23,7 +23,7 @@ import numpy as np
 from PIL import Image
 
 from hw.yunet import OrtYuNet
-from pipeline.aspect_ratio import letterbox, views as aspect_views
+from pipeline.aspect_ratio import letterbox, original_box, views as aspect_views
 from pipeline.image_views import BILINEAR, geometry, local_views, matched_views
 
 YUNET = "face_detection_yunet_2023mar.onnx"
@@ -77,7 +77,8 @@ def make_detector(bundle, size, backend="auto"):
 
 class NanoRuntime:
     def __init__(self, bundle, geometry_policy="letterbox", providers=("trt", "cuda", "cpu"),
-                 ort_threads=4, detector="auto", engine_cache=None, verify=True, direct_trt=False):
+                 ort_threads=4, detector="auto", engine_cache=None, verify=True, direct_trt=False,
+                 target_policy="single", detector_trt=False):
         import onnxruntime as ort
         self.root = Path(bundle)
         self.metadata = json.loads((self.root / "manifest.json").read_text())
@@ -86,6 +87,9 @@ class NanoRuntime:
         if verify and sha256(self.root / "model.onnx") != self.metadata["model_sha256"]:
             raise ValueError("Model checksum does not match the bundle manifest")
         self.geometry_policy = geometry_policy
+        if target_policy not in ("single", "largest_face"):
+            raise ValueError("Unknown target policy")
+        self.target_policy = target_policy
         options = ort.SessionOptions()
         options.intra_op_num_threads = ort_threads
         chosen, available = resolve_providers(providers, engine_cache or (self.root / "trt-cache"))
@@ -98,16 +102,19 @@ class NanoRuntime:
         self.load_seconds = perf_counter() - started
         self.inputs = self.session.get_inputs()
         size = self.metadata["image_size"]
-        if direct_trt:
-            self.detector = OrtYuNet(self.root / YUNET_224, (size, size),
+        self.detector_size = self.metadata.get('detector_size', size)
+        if direct_trt or detector_trt:
+            from hw.tensorrt_session import TensorRTSession
+            self.detector = OrtYuNet(self.root / YUNET_224, (self.detector_size, self.detector_size),
                                      session=TensorRTSession(self.root / YUNET_224))
             self.detector_backend = "TensorRT8-direct"
         else:
-            self.detector, self.detector_backend = make_detector(self.root, size, detector)
+            self.detector, self.detector_backend = make_detector(self.root, self.detector_size, detector)
         self.info = dict(bundle=str(self.root), model_sha256=self.metadata.get("model_sha256"),
                          geometry_policy=geometry_policy, providers_requested=list(providers),
                          providers_available=available, providers_used=self.session.get_providers(),
-                         detector=self.detector_backend, onnxruntime=ort.__version__, opencv=cv2.__version__,
+                         detector=self.detector_backend, target_policy=target_policy,
+                         onnxruntime=ort.__version__, opencv=cv2.__version__,
                          session_load_seconds=round(self.load_seconds, 2),
                          inputs={item.name: [item.type, item.shape] for item in self.inputs})
 
@@ -124,10 +131,11 @@ class NanoRuntime:
         start = perf_counter()
         original = Image.fromarray(rgb)
         size = self.metadata["image_size"]
+        detector_size = self.detector_size
         if self.geometry_policy == "letterbox":
-            small, transform = letterbox(original, size)
+            small, transform = letterbox(original, detector_size)
         else:
-            small = np.asarray(original.resize((size, size), BILINEAR))
+            small = np.asarray(original.resize((detector_size, detector_size), BILINEAR))
         bgr = cv2.cvtColor(small, cv2.COLOR_RGB2BGR)
         self.detector.setScoreThreshold(.6)
         _, faces = self.detector.detect(bgr)
@@ -136,13 +144,32 @@ class NanoRuntime:
             _, faces = self.detector.detect(bgr)
         detected = perf_counter()
         timing = dict(detector_ms=(detected - start) * 1000)
-        if faces is not None and len(faces) > 1:
+        if faces is not None and len(faces) > 1 and self.target_policy == "single":
             return dict(camera_probability=None, reason="multiple_faces", pipeline_ms=(perf_counter() - start) * 1000, **timing)
-        info = geometry(max(faces, key=lambda v: v[2] * v[3]), size) if faces is not None else None
+        selected = select_face(faces)
+        info = geometry(selected, detector_size) if selected is not None else None
+        if selected is not None:
+            x,y,w,h = [float(v) for v in selected[:4]]
+            face_box = original_box([x,y,x+w,y+h], transform) if self.geometry_policy == "letterbox" else [x*rgb.shape[1]/size,y*rgb.shape[0]/size,(x+w)*rgb.shape[1]/size,(y+h)*rgb.shape[0]/size]
+            timing.update(selected_face_box=face_box, detected_faces=len(faces))
         if info is None:
             return dict(camera_probability=None, reason="geometry_missing", pipeline_ms=(perf_counter() - start) * 1000, **timing)
-        need_parts = any(item.name != "global_image" for item in self.inputs)
-        if self.geometry_policy == "letterbox":
+        need_parts = any(item.name == "parts" for item in self.inputs)
+        if self.metadata.get('mode') == 'detr-wide-roi':
+            roi = original_box(info['roi'], transform)
+            if roi is None:
+                return dict(camera_probability=None, reason='geometry_missing', pipeline_ms=(perf_counter()-start)*1000, **timing)
+            cx,cy = (roi[0]+roi[2])/2, (roi[1]+roi[3])/2
+            factor = self.metadata['roi_expansion']
+            halfw,halfh = (roi[2]-roi[0])*factor/2, (roi[3]-roi[1])*factor/2
+            box = [max(0,cx-halfw),max(0,cy-halfh),min(original.width,cx+halfw),min(original.height,cy+halfh)]
+            crop = original.crop(tuple(box))
+            pixels, placement = letterbox(crop, size)
+            mask = np.zeros((size,size), dtype=np.int64)
+            width,height = round(crop.width*placement['scale_x']), round(crop.height*placement['scale_y'])
+            mask[placement['top']:placement['top']+height,placement['left']:placement['left']+width] = 1
+            values = dict(global_image=pixels.transpose(2,0,1)[None].copy(), pixel_mask=mask[None])
+        elif self.geometry_policy == "letterbox":
             values, box = aspect_views(original, info, transform, size, self.metadata["local_size"], need_parts)
             if values is None:
                 return dict(camera_probability=None, reason="geometry_missing", pipeline_ms=(perf_counter() - start) * 1000, **timing)
@@ -155,7 +182,13 @@ class NanoRuntime:
             box = [int(v * (rgb.shape[1] if i % 2 == 0 else rgb.shape[0]) / size) for i, v in enumerate(info["roi"])]
         feed = self._feed(values)
         ready = perf_counter()
-        logits = self.session.run(None, feed)[0][0].astype(np.float64)
+        output = self.session.run(None, feed)
+        logits = output[0][0].astype(np.float64)
+        if self.metadata.get('mode') == 'detr-wide-roi':
+            probabilities = np.exp(logits-logits.max(axis=-1,keepdims=True))
+            probabilities /= probabilities.sum(axis=-1,keepdims=True)
+            query = probabilities[:,:2].max(axis=-1).argmax()
+            logits = logits[query,:2]
         done = perf_counter()
         scores = np.exp(logits - logits.max())
         scores /= scores.sum()
@@ -171,6 +204,8 @@ class NanoRuntime:
             shape = [d if isinstance(d, int) else 1 for d in item.shape]
             if item.type == "tensor(uint8)":
                 values[item.name] = np.random.randint(0, 255, shape, dtype=np.uint8)
+            elif item.type == 'tensor(int64)':
+                values[item.name] = np.ones(shape, dtype=np.int64)
             else:
                 values[item.name] = np.random.rand(*shape).astype(np.float32)
         for _ in range(warmup):
@@ -182,6 +217,11 @@ class NanoRuntime:
             times.append((perf_counter() - start) * 1000)
         return summarize(times)
 
+    def close(self):
+        for session in (self.session, getattr(self.detector, 'session', None)):
+            if hasattr(session, 'close'):
+                session.close()
+
 
 def summarize(values):
     if not values:
@@ -189,3 +229,10 @@ def summarize(values):
     array = np.asarray(values, dtype=np.float64)
     return dict(n=int(array.size), mean=round(float(array.mean()), 2), p50=round(float(np.percentile(array, 50)), 2),
                 p95=round(float(np.percentile(array, 95)), 2), max=round(float(array.max()), 2))
+
+
+def select_face(faces):
+    """Largest image area approximates the nearest person; it is not depth."""
+    if faces is None or len(faces) == 0:
+        return None
+    return max(faces, key=lambda face: max(0, float(face[2]))*max(0, float(face[3])))

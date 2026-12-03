@@ -1,0 +1,9 @@
+{
+  "parsed": true,
+  "model_sha256": "2b9c316fabefe5bd22ca915f2c2c7c9cb2e8cbc788c7b9a8f9f3caa5488e9e9a",
+  "source_checkpoint_sha256": "e3e67780b197c5049c9287342de6c4fecae54aea98571ff8c9f593cf3412b258",
+  "tensorrt": "8.2.1.9",
+  "errors": [],
+  "engine_built": false,
+  "measurement": "parser only; no claim of inference compatibility or speed"
+}
