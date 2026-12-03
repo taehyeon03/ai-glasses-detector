@@ -65,15 +65,15 @@ YOLOE의 **0.15**는 안경 위치 후보를 고르는 기준이고, MobileCLIP�
 | --- | --- |
 | 경고 상태 처리 | pipeline/two_stage_warning.py의 TwoStageWarning. update(score, seconds)가 상태 변화를 반환한다. 비정상 점수와 중복·역순 타임스탬프를 검증한다. 점수가 없는 관측은 기준을 충족한 프레임으로 세지 않는다. |
 | 영상 점수 재생 | scripts/replay_two_stage_warning.py. 식별자를 바꾼 저장 점수를 시간순으로 읽어 의심·경고 시각과 영상별 집계를 재현한다. |
-| 실험 점수 | docs/experiments/motion-blur-two-stage/scores.json. 원본과 모션 블러 조건, 각 영상의 분류 점수와 타임스탬프를 담았다. |
+| 실험 점수 | models/daepil_yoloe_mobileclip/scores.json. 원본과 모션 블러 조건, 각 영상의 분류 점수와 타임스탬프를 담았다. |
 | 팀의 기존 ONNX 경로 | pipeline/onnx_runtime.py는 YuNet 얼굴 위치를 사용하는 별도 경로다. 이 문서의 YOLOE와 MobileCLIP 성능은 노트북의 PyTorch 실험에서 측정했다. |
 
-**재생 명령** · python -m scripts.replay_two_stage_warning docs/experiments/motion-blur-two-stage/scores.json replay.json
+**재생 명령** · python -m scripts.replay_two_stage_warning models/daepil_yoloe_mobileclip/scores.json replay.json
 
 **검증 명령** · python -m unittest discover -s tests
 
 **기기 검증** · 저장된 영상 점수는 시간순으로 재생해 확인했다. 표의 시간은 영상 타임스탬프 기준이다. Jetson Nano에서 카메라 입력부터 화면 경고까지 연결하고, 실제 종단 지연, 처리 프레임률, 메모리를 측정해야 한다. 실제 흔들림과 다양한 일반 안경에서의 독립 평가도 남아 있다.
 
-**팀 공유 브랜치** · experiment/mobileclip-blur-two-stage
+**팀 공유 브랜치** · experiment/mobileclip-blur-two-stage (2026-12-03 main에 병합 후 삭제)
 
-**관련 기록** · mobileclip-blur-two-stage.md에 전처리 비교, 증강 조건, 혼동행렬, 재현율, 오경보율을 정리했다.
+**관련 기록** · experiment-log.md에 전처리 비교, 증강 조건, 혼동행렬, 재현율, 오경보율을 정리했다.

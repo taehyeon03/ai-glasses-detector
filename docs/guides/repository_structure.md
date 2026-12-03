@@ -9,6 +9,8 @@
 파일을 직접 실행하는 경로보다 모듈 경로를 사용합니다.
 
 설정은 `configs/experiments/`에 둡니다.
+대표 모델의 설명은 `models/<만든사람>_<방식>/README.md`에 둡니다.
+Jetson Nano 코드는 `hw/`에 둡니다.
 실험 설명은 `experiments/<비교_목적>/README.md`에 둡니다.
 공개할 결과는 같은 폴더의 `results/`에 둡니다.
 데이터의 출처와 구간 목록은 `data_manifests/`에 둡니다.

@@ -117,7 +117,10 @@ def main(argv=None):
     parser.add_argument("--detector", default="auto", choices=["auto", "opencv", "onnxruntime"])
     parser.add_argument("--config", default=str(HERE / "speaker.example.json"))
     parser.add_argument("--no-speaker", action="store_true")
+    parser.add_argument("--speaker-device", help="ALSA device, e.g. plughw:CARD=Device,DEV=0 (default: first USB card)")
     parser.add_argument("--benchmark-only", action="store_true")
+    parser.add_argument("--web-port", type=int, default=0, help="serve the live web view on this port (e.g. 8765)")
+    parser.add_argument("--web-host", default="0.0.0.0")
     parser.add_argument("--out", default=None)
     args = parser.parse_args(argv)
 
@@ -141,6 +144,8 @@ def main(argv=None):
 
     from hw.camera import Camera
     overrides = dict(backend="null") if args.no_speaker else {}
+    if args.speaker_device and not args.no_speaker:
+        overrides["device"] = args.speaker_device
     controller = AlertController.from_config_file(args.config, model_version=runtime.info["model_sha256"], **overrides)
     controller.event_log = out / "alerts.jsonl"
     tegra = Tegrastats(out / "tegrastats.log")
@@ -150,6 +155,11 @@ def main(argv=None):
     signal.signal(signal.SIGTERM, lambda *_: stop.update(flag=True))
 
     camera = None
+    web = None
+    if args.web_port:
+        from hw.web import WebView
+        web = WebView(args.web_port, args.web_host, sounds_dir=controller.speaker.sounds_dir).start()
+        print("web view: http://<this-board>:{}/".format(args.web_port), flush=True)
     timings = {key: [] for key in ("pipeline_ms", "detector_ms", "inference_ms", "capture_to_decision_ms")}
     reasons, states = Counter(), Counter()
     processed = skipped = 0
@@ -184,6 +194,10 @@ def main(argv=None):
                               ema_score=decision.get("ema_score"),
                               **{key: round(prediction[key], 2) for key in timings if prediction.get(key) is not None})
                 frames.write(json.dumps(record) + "\n")
+                if web is not None:
+                    web.publish(bgr, prediction, decision, controller.alerts, decision.get("speaker"),
+                                fps=processed / max(decided - started, 1e-6),
+                                latency_p95=summarize(timings["capture_to_decision_ms"][-50:]).get("p95"))
                 if decided - last_report >= 5:
                     last_report = decided
                     print("[{:6.0f}s] fps={:.1f} p95_pipeline={}ms score={} state={} alerts={}".format(
@@ -198,6 +212,8 @@ def main(argv=None):
         elapsed = time.monotonic() - started
         if camera is not None:
             camera.close()
+        if web is not None:
+            web.close()
         controller.close()
         system = tegra.stop()
         summary = dict(seconds=round(elapsed, 1), processed_frames=processed, skipped_camera_frames=skipped,

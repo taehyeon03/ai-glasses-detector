@@ -103,9 +103,9 @@ B의 가중치를 두 실험의 공통 출발점으로 삼았다. 두 모델에 
 
 ## 7. 브랜치와 재현
 
-- **브랜치** · experiment/mobileclip-blur-two-stage
+- **브랜치** · experiment/mobileclip-blur-two-stage (2026-12-03 main에 병합 후 삭제)
 - **판정 코드** · pipeline/two_stage_warning.py
-- **재생 명령** · python -m scripts.replay_two_stage_warning docs/experiments/motion-blur-two-stage/scores.json replay.json
+- **재생 명령** · python -m scripts.replay_two_stage_warning models/daepil_yoloe_mobileclip/scores.json replay.json
 - **검증 명령** · python -m unittest discover -s tests -p test_two_stage_warning.py
 - **학습 근거** · 데이터셋 리비전 0d8cef1decdbd80bcce5aacd6f36a093c71af3cc. 노트북 기준 CUDA 혼합 정밀도 학습. 재생 점수는 영상 식별자를 바꿔 저장했다.
 
