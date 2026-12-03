@@ -1,0 +1,1 @@
+{"python": "3.11.17 (main, Oct  1 2026, 20:17:42) [GCC 14.3.0]", "torch": "2.11.0+cu128", "torchvision": "0.26.0+cu128", "transformers": "5.18.0", "huggingface_hub": "1.33.0", "safetensors": "0.8.0", "onnx": "1.23.2", "onnxruntime": "1.32.0", "cuda": "12.8", "device": "NVIDIA GeForce RTX 5070 Ti"}

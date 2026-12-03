@@ -1,0 +1,326 @@
+{
+  "created_at": "2026-11-30T07:29:04.103996+00:00",
+  "annotation_snapshot_sha256": "99ea6923271cc389b7890d16e9c04373b33b950eeb3713976154d5467575b8b1",
+  "n_saved": 19,
+  "n_confirmed": 0,
+  "n_audited": 16,
+  "n_all_marked_components_outside": 1,
+  "n_identical_inputs_after_mask": 1,
+  "results": [
+    {
+      "sample_id": "c53c45d860d6b789108188b7",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 94.5,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        0.5555555555555556,
+        0.5789473684210527
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 4273,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "65793fa56f2e4553018d2578",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 209.5,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        0.0,
+        0.13043478260869565
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 978,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "5ce6e42ebb19867f6c98b801",
+      "case_id": "oakley-meta-hstn-review",
+      "time": 29.5,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        0.7619047619047619,
+        0.0
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 2782,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "f402a2cd4c1bf3e5e23d0da1",
+      "case_id": "oakley-meta-hstn-review",
+      "time": 257.0,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        1.0,
+        1.0
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 8937,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "e1655e584debaae3e6b9fbad",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 50.0,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        0.2916666666666667,
+        0.35714285714285715
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 4613,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "0c4507a7a6da02e9ac44239c",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 230.0,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        0.6,
+        0.9444444444444444
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 8832,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "8c37d548c979b949d744e707",
+      "case_id": "rayban-meta-2yr",
+      "time": 80.0,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        0.0,
+        0.0
+      ],
+      "all_marked_components_outside": true,
+      "fixed_local_inputs_identical_after_joint_mask": true,
+      "changed_local_channel_values": 0,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "0149e6a4c6b730ae8012fc35",
+      "case_id": "rayban-meta-2yr",
+      "time": 82.0,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 0,
+      "state": "no_boxes_or_no_geometry"
+    },
+    {
+      "sample_id": "fbf454a97d877cce0d275ec3",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 58.0,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        1.0,
+        1.0
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 8286,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "fe456a8a42dd0f061c7f31a9",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 266.5,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        1.0,
+        0.5
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 5549,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "ec6eebf82dc400c2a915e077",
+      "case_id": "rayban-meta-6mo",
+      "time": 41.5,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 0,
+      "state": "no_boxes_or_no_geometry"
+    },
+    {
+      "sample_id": "b18308320bd00583893ddb30",
+      "case_id": "rayban-meta-6mo",
+      "time": 147.0,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        0.36666666666666664,
+        1.0
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 5932,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "ae9f9e85de38a7b532802a1a",
+      "case_id": "rayban-meta-gen2-week",
+      "time": 86.0,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        0.0,
+        0.631578947368421
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 4458,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "bc6f436321ca91f28e096fc5",
+      "case_id": "rayban-meta-gen2-week",
+      "time": 106.0,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        1.0,
+        1.0
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 8588,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "11c3a459bc79fb96880e6336",
+      "case_id": "oakley-meta-vanguard",
+      "time": 239.5,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 1,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        1.0
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 4732,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "df1b5e05b160f63e834a60c3",
+      "case_id": "oakley-meta-vanguard",
+      "time": 244.0,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 1,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        1.0
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 3861,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "a0ee3653fda3081f46ab821b",
+      "case_id": "rayban-meta-gen2-6mo",
+      "time": 82.5,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        1.0,
+        1.0
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 7362,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    },
+    {
+      "sample_id": "26dcdeb955c1702ef6fb76fe",
+      "case_id": "rayban-meta-gen2-6mo",
+      "time": 226.5,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 0,
+      "state": "no_boxes_or_no_geometry"
+    },
+    {
+      "sample_id": "5ccb3046fafb441786283196",
+      "case_id": "solos-airgo-vision",
+      "time": 73.0,
+      "annotation_status": "needs_review",
+      "semantics": "unconfirmed marked components; not verified camera apertures",
+      "n_marked_objects": 2,
+      "state": "audited",
+      "coverage_per_marked_box": [
+        1.0,
+        1.0
+      ],
+      "all_marked_components_outside": false,
+      "fixed_local_inputs_identical_after_joint_mask": false,
+      "changed_local_channel_values": 8986,
+      "fixed_geometry": true,
+      "global_input_excluded_when_local_valid": true
+    }
+  ],
+  "actual_lens_semantics_verified": false,
+  "scope": "Input-tensor equality under frozen detector geometry. This does not assign camera versus LED identity."
+}

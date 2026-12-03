@@ -1,0 +1,42 @@
+{
+  "all_three_video_reports_reproduced": true,
+  "full": {
+    "valid": true,
+    "images": 7,
+    "excluded": 0,
+    "predictions": 3248,
+    "equal_source_area_verified": true,
+    "no_op_invariance_verified": true,
+    "query_controls_verified": true,
+    "training_epochs": 0,
+    "independent_final_tests": 0,
+    "jetson_validation": "pending"
+  },
+  "zoom2": {
+    "valid": true,
+    "images": 7,
+    "excluded": 0,
+    "predictions": 3248,
+    "equal_source_area_verified": true,
+    "no_op_invariance_verified": true,
+    "query_controls_verified": true,
+    "training_epochs": 0,
+    "independent_final_tests": 0,
+    "jetson_validation": "pending"
+  },
+  "query_mutation_rejected": "Query control changed",
+  "approved_originals_verified": 11,
+  "historical_external_sources_blocked": 19,
+  "relevant_tests_gpu_environment": "43 passed",
+  "camera_only_f1_is_not_claimed": true,
+  "nano_validation": "pending",
+  "publication_label_description": "Canonical video reports inherit the confirmed input manifest description. Model scores and classes are unchanged.",
+  "cross_runtime_loss_roundoff_tolerance": 1e-12,
+  "publication_validation_fixes": [
+    "Include the video predictions required by the full-profile summary hash; no model rerun or numerical change"
+  ],
+  "postprocessing_code_sha256": {
+    "tools/reporting/detr_evidence.py": "77ef4f4c32663a6ec78b7eb371c1a89b7869e92104a711ffc9b1e845f8092a45",
+    "tools/evaluation/score_video_windows.py": "8bf3be7d8dd5178a542e5d1efd3c6d43cc639467516a3093ee02d9d10ae0b4a1"
+  }
+}

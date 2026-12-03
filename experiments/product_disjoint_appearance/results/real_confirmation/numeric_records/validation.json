@@ -1,0 +1,12 @@
+{
+  "valid": true,
+  "method": "prepared_appearance_analysis",
+  "images": 27,
+  "skipped": 6,
+  "predictions": 5940,
+  "complete_coverage": true,
+  "summary_reproduced": true,
+  "training_epochs": 0,
+  "independent_final_tests": 0,
+  "jetson_validation": "pending"
+}

@@ -1,0 +1,101 @@
+{
+  "experiment_id": "owned-appearance-20261203",
+  "dataset_id": "KTH03/camera-glasses-research-20261127",
+  "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+  "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+  "view_cache": "/mnt/data/ai-glasses-research/mobile-views-v1",
+  "part_cache": "/mnt/data/ai-glasses-research/part-views-v1",
+  "teacher_dir": "/home/kth/.cache/huggingface/hub/models--facebook--dinov2-small/snapshots/ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "teacher_revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "teacher_cache": "/mnt/data/ai-glasses-research/pilot-dinov2-tokens-v1.pt",
+  "seed": 42,
+  "epochs": 15,
+  "batch_size": 64,
+  "eval_batch_size": 128,
+  "lr_head": 0.001,
+  "lr_backbone": 0.0001,
+  "image_size": 224,
+  "local_size": 112,
+  "annotation_supervision": "image classes only; no confirmed lens locations",
+  "dinov3_access": "403; do not bypass the model gate",
+  "interpretation": "weakly supervised pilot inspired by staged distillation; not GKD or DisParQ reproduction",
+  "youtube_role": "development only; no training or selection using video labels",
+  "jetson_validation": "pending",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "input_views": [
+    "full_image",
+    "glasses_crop",
+    "local_parts"
+  ],
+  "full_image_cache": "/mnt/data/ai-glasses-research/dino-full-image-tokens-v1.pt",
+  "source_teacher_run": "/mnt/data/ai-glasses-research/runs/evidence-pilot-20261129/dinov2_frozen_mil-s42",
+  "source_cnn_run": "/mnt/data/ai-glasses-research/runs/evidence-pilot-20261129/imagenet_frozen_mil-s42",
+  "video_set": "data_manifests/video/comparison_20261129.json",
+  "occlusion_random_repeats": 10,
+  "occlusion_seed": 20261130,
+  "bootstrap_repeats": 10000,
+  "layouts": [
+    "anatomical",
+    "uniform"
+  ],
+  "matched_source_cache": "/mnt/data/ai-glasses-research/matched-source-features-20261130",
+  "matched_video_cache": "/mnt/data/ai-glasses-research/matched-video-features-20261130",
+  "minimum_effect": 0.03,
+  "required_positive_seeds": 4,
+  "human_annotation_status": "none confirmed; automatic regions are not lens labels",
+  "new_head_kinds": [
+    "mean_prototype",
+    "mean_linear"
+  ],
+  "baseline_runs": "/mnt/data/ai-glasses-research/runs/region-proof-controls-20261130",
+  "first_stage_evidence_sha256": "53ba0845a4e2281b8d245a8e19e2c6aa191a0cb0bf53d1246c463c7aa2db5d94",
+  "first_stage_result": "position claim not established; run the preregistered stable-head follow-up",
+  "first_stage_evidence_file": "/mnt/data/ai-glasses-research/runs/region-proof-first-evaluation-20261130/evidence.json",
+  "method": "prepared_appearance_analysis",
+  "evaluation_only": true,
+  "reference_manifest": "data_manifests/video/lens_candidates_20261202.json",
+  "review_root": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-binary/review",
+  "follow_runs": "/mnt/data/ai-glasses-research/runs/region-stable-heads-20261130",
+  "operators": [
+    "telea",
+    "harmonic_noise"
+  ],
+  "primary_operators": [
+    "telea",
+    "harmonic_noise"
+  ],
+  "control_count": 5,
+  "coverage_tolerance": 0.1,
+  "bootstrap_seed": 20261202,
+  "minimum_video_clusters": 5,
+  "minimum_probability_effect": 0.02,
+  "primary_family_size": 8,
+  "encoder_batch_size": 15,
+  "fixed_geometry": true,
+  "perturbation_space": "original RGB before every crop; same source intervention propagated to all local views",
+  "models": [
+    "max_prototype",
+    "mean_linear"
+  ],
+  "random_head_control": true,
+  "training_performed": false,
+  "previous_results_already_known": true,
+  "plan_frozen_before_new_inference": true,
+  "primary_test": "frontal reference-supported hypothesis: camera versus LED and texture-matched control, both primary fills, five seeds; insufficient if fewer than five videos; physical identity must be independently confirmed before an unconditional lens claim",
+  "no_condition_selected_by_new_scores": true,
+  "grid_points": 5,
+  "patch_fractions": [
+    0.3333333333333333,
+    0.5
+  ],
+  "view_review": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-binary/selection.json",
+  "scan_manifest": "data_manifests/video/owned_region_importance_20261203.json",
+  "exploratory": true,
+  "independent_final_test": false
+}

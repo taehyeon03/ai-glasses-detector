@@ -1,0 +1,906 @@
+{
+  "author": "assistant visual review",
+  "human_confirmed": false,
+  "model_scores_shown": false,
+  "coordinate_system": "112x112 central DINO input; x0,y0,x1,y1, exclusive upper bound",
+  "area_per_region": 144,
+  "selection": "All 38 fixed review frames inspected; use all complete triples for primary comparison",
+  "records": [
+    {
+      "index": 0,
+      "sample_id": "c53c45d860d6b789108188b7",
+      "crop_sha256": "7a0a84241a08af670da12e2a362e34f8852b6eff253b659971a9e67462760bdd",
+      "regions": {
+        "bridge_region": [
+          8,
+          40,
+          20,
+          52
+        ],
+        "rim_region": [
+          40,
+          70,
+          52,
+          82
+        ],
+        "optical_lens_region": [
+          75,
+          55,
+          87,
+          67
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 1,
+      "sample_id": "65793fa56f2e4553018d2578",
+      "crop_sha256": "0371b9054cf6ff81bb950e7ea209939259d3cbf4abb34459f39589eca5034d64",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": [
+          44,
+          14,
+          56,
+          26
+        ],
+        "optical_lens_region": [
+          67,
+          47,
+          79,
+          59
+        ]
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 2,
+      "sample_id": "5ce6e42ebb19867f6c98b801",
+      "crop_sha256": "3c1377b583a14a8abe97fa1af39efb72461a00da5da8ee6df7ca2f92e1bf85b3",
+      "regions": {
+        "bridge_region": [
+          10,
+          29,
+          22,
+          41
+        ],
+        "rim_region": [
+          34,
+          46,
+          46,
+          58
+        ],
+        "optical_lens_region": [
+          78,
+          34,
+          90,
+          46
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 3,
+      "sample_id": "f402a2cd4c1bf3e5e23d0da1",
+      "crop_sha256": "d450dffb8c0ce0b7a516a64d9880f89c9381d1aed30e0358b06b9d58c89f6785",
+      "regions": {
+        "bridge_region": [
+          26,
+          51,
+          38,
+          63
+        ],
+        "rim_region": [
+          67,
+          76,
+          79,
+          88
+        ],
+        "optical_lens_region": [
+          92,
+          73,
+          104,
+          85
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 4,
+      "sample_id": "e1655e584debaae3e6b9fbad",
+      "crop_sha256": "127d3c7c46b08d79abe71c7cd5923624ab7afc710cd3872d7c6c645aa93a1bca",
+      "regions": {
+        "bridge_region": [
+          30,
+          46,
+          42,
+          58
+        ],
+        "rim_region": [
+          62,
+          73,
+          74,
+          85
+        ],
+        "optical_lens_region": [
+          94,
+          66,
+          106,
+          78
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 5,
+      "sample_id": "0c4507a7a6da02e9ac44239c",
+      "crop_sha256": "34fa3d58e04f55be68a544f865a9b2151cacc422b89a53787bec01ed13177130",
+      "regions": {
+        "bridge_region": [
+          27,
+          53,
+          39,
+          65
+        ],
+        "rim_region": [
+          58,
+          78,
+          70,
+          90
+        ],
+        "optical_lens_region": [
+          92,
+          64,
+          104,
+          76
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 6,
+      "sample_id": "8c37d548c979b949d744e707",
+      "crop_sha256": "051eaef7762ec3f066134c214b3eee9f606dd65ec0a109d08158398a538eeb49",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": [
+          30,
+          65,
+          42,
+          77
+        ],
+        "optical_lens_region": [
+          60,
+          39,
+          72,
+          51
+        ]
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 7,
+      "sample_id": "0149e6a4c6b730ae8012fc35",
+      "crop_sha256": "4075e9f44cfb22b74860417d8fda206498b711f439f569764db8795cc9584eb8",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": [
+          26,
+          66,
+          38,
+          78
+        ],
+        "optical_lens_region": [
+          66,
+          64,
+          78,
+          76
+        ]
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 8,
+      "sample_id": "fbf454a97d877cce0d275ec3",
+      "crop_sha256": "f83a953f36660a4b9885b442ca7178aa89a9136c296e7a0edb06a20aac56839b",
+      "regions": {
+        "bridge_region": [
+          43,
+          52,
+          55,
+          64
+        ],
+        "rim_region": [
+          69,
+          78,
+          81,
+          90
+        ],
+        "optical_lens_region": [
+          8,
+          77,
+          20,
+          89
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 9,
+      "sample_id": "fe456a8a42dd0f061c7f31a9",
+      "crop_sha256": "65d8fe13b52f6bc7d768465d3d8dbb41a15d6b2febf43d86f5dd87c7dbecbc8c",
+      "regions": {
+        "bridge_region": [
+          36,
+          51,
+          48,
+          63
+        ],
+        "rim_region": [
+          67,
+          79,
+          79,
+          91
+        ],
+        "optical_lens_region": [
+          10,
+          78,
+          22,
+          90
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 10,
+      "sample_id": "ec6eebf82dc400c2a915e077",
+      "crop_sha256": "33218bda6b9034db9bef3d924af03791e13b22e1714a4c29bf9ef61c3d59de8d",
+      "regions": {
+        "bridge_region": [
+          36,
+          51,
+          48,
+          63
+        ],
+        "rim_region": [
+          72,
+          76,
+          84,
+          88
+        ],
+        "optical_lens_region": [
+          7,
+          83,
+          19,
+          95
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 11,
+      "sample_id": "b18308320bd00583893ddb30",
+      "crop_sha256": "0074e3f2ed2cba16eab7c8d36081a53cf609d91688bb3d113f9bf485753f87f7",
+      "regions": {
+        "bridge_region": [
+          64,
+          62,
+          76,
+          74
+        ],
+        "rim_region": [
+          47,
+          86,
+          59,
+          98
+        ],
+        "optical_lens_region": [
+          9,
+          72,
+          21,
+          84
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 12,
+      "sample_id": "ae9f9e85de38a7b532802a1a",
+      "crop_sha256": "0267c16a6965ba44839925fbc7ae0d9a1f3627bb8aea531ae872d990115ca7dd",
+      "regions": {
+        "bridge_region": [
+          56,
+          39,
+          68,
+          51
+        ],
+        "rim_region": [
+          34,
+          67,
+          46,
+          79
+        ],
+        "optical_lens_region": [
+          13,
+          60,
+          25,
+          72
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 13,
+      "sample_id": "bc6f436321ca91f28e096fc5",
+      "crop_sha256": "54db708f26af352c018291d44305dc29e3f7e4b692f173a0316d66972d759af0",
+      "regions": {
+        "bridge_region": [
+          40,
+          61,
+          52,
+          73
+        ],
+        "rim_region": [
+          75,
+          90,
+          87,
+          102
+        ],
+        "optical_lens_region": [
+          7,
+          89,
+          19,
+          101
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 14,
+      "sample_id": "11c3a459bc79fb96880e6336",
+      "crop_sha256": "ca07549cec2601fe021e441bdf8ca0e96b810792c06b63f41e1033daa73723dd",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": null,
+        "optical_lens_region": null
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 15,
+      "sample_id": "df1b5e05b160f63e834a60c3",
+      "crop_sha256": "b39d20c304cf53d63bbb54f40c219661262de883f827f94249a61133ec0f31e3",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": null,
+        "optical_lens_region": null
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 16,
+      "sample_id": "a0ee3653fda3081f46ab821b",
+      "crop_sha256": "4bc4b31aa291da69307c279bc82c8637d8a37e96dfc5a25be116f5ccb7fb251d",
+      "regions": {
+        "bridge_region": [
+          52,
+          82,
+          64,
+          94
+        ],
+        "rim_region": [
+          21,
+          97,
+          33,
+          109
+        ],
+        "optical_lens_region": [
+          7,
+          85,
+          19,
+          97
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 17,
+      "sample_id": "26dcdeb955c1702ef6fb76fe",
+      "crop_sha256": "279e392fe6c16f55db34d869509441ba56eba5673f5d4beed95540e29ded1ba1",
+      "regions": {
+        "bridge_region": [
+          42,
+          59,
+          54,
+          71
+        ],
+        "rim_region": [
+          74,
+          80,
+          86,
+          92
+        ],
+        "optical_lens_region": [
+          7,
+          87,
+          19,
+          99
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 18,
+      "sample_id": "5ccb3046fafb441786283196",
+      "crop_sha256": "ecccae1a42ef0e82c8a056c9d89e5d705ba1fb72070638c47a4ff2ba0655a512",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": [
+          26,
+          72,
+          38,
+          84
+        ],
+        "optical_lens_region": [
+          82,
+          61,
+          94,
+          73
+        ]
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 19,
+      "sample_id": "7ee93276c2abcfe5f1499030",
+      "crop_sha256": "fa37d81e5a60f63151a0bf6b3c3d8f5ecbd3feead0f1c450eb281a3fc408747b",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": null,
+        "optical_lens_region": null
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 20,
+      "sample_id": "e6e9fc14a9db0a1780044b6f",
+      "crop_sha256": "f6b4d306b2cdd052f9018cbf1c9297049c2be22f2317ce26472baffd421de0cb",
+      "regions": {
+        "bridge_region": [
+          32,
+          59,
+          44,
+          71
+        ],
+        "rim_region": [
+          65,
+          77,
+          77,
+          89
+        ],
+        "optical_lens_region": [
+          8,
+          73,
+          20,
+          85
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 21,
+      "sample_id": "9d8962dd827322a51078a70f",
+      "crop_sha256": "ca916e86cd9924a4583dc2b6e44f5ec2eebc55456dda95bf8b4d53e1b13a8c1d",
+      "regions": {
+        "bridge_region": [
+          38,
+          56,
+          50,
+          68
+        ],
+        "rim_region": [
+          67,
+          76,
+          79,
+          88
+        ],
+        "optical_lens_region": [
+          9,
+          70,
+          21,
+          82
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 22,
+      "sample_id": "a6e45a13e061a7a3d7158654",
+      "crop_sha256": "c88980fe2ef05791257661f280a94bfbc55ee05e6913bc0d26c8a5ab6f3627f5",
+      "regions": {
+        "bridge_region": [
+          38,
+          45,
+          50,
+          57
+        ],
+        "rim_region": [
+          67,
+          68,
+          79,
+          80
+        ],
+        "optical_lens_region": [
+          6,
+          76,
+          18,
+          88
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 23,
+      "sample_id": "9b6a9c8dee4a6ea1549c6926",
+      "crop_sha256": "5302cbede983eacb18c4bae37882f624007ffcbbf8fa56c0398b8ec7f59caec6",
+      "regions": {
+        "bridge_region": [
+          38,
+          47,
+          50,
+          59
+        ],
+        "rim_region": [
+          71,
+          80,
+          83,
+          92
+        ],
+        "optical_lens_region": [
+          7,
+          78,
+          19,
+          90
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 24,
+      "sample_id": "d00e622c1140e3bfe58e7f1c",
+      "crop_sha256": "7bc5d470ea990c665dfddad288b299976ae2e74ed843817bd9f8a450e5d64caf",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": [
+          55,
+          35,
+          67,
+          47
+        ],
+        "optical_lens_region": [
+          83,
+          19,
+          95,
+          31
+        ]
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 25,
+      "sample_id": "7ae538a032c59d20723c2840",
+      "crop_sha256": "7a87429490f728daa8d5216db5dc77c047e71c5c6f5744ba938415431990e898",
+      "regions": {
+        "bridge_region": [
+          42,
+          48,
+          54,
+          60
+        ],
+        "rim_region": [
+          70,
+          66,
+          82,
+          78
+        ],
+        "optical_lens_region": [
+          8,
+          80,
+          20,
+          92
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 26,
+      "sample_id": "d3960ad5ab3dec6ecf15410b",
+      "crop_sha256": "b93118615c00571017a3e0d52d1db9ee726574edf434abaf6a57cce56ad52bda",
+      "regions": {
+        "bridge_region": [
+          34,
+          82,
+          46,
+          94
+        ],
+        "rim_region": [
+          60,
+          94,
+          72,
+          106
+        ],
+        "optical_lens_region": [
+          91,
+          82,
+          103,
+          94
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 27,
+      "sample_id": "8a0f6cef39da5986549745b3",
+      "crop_sha256": "cace11bf618fdb5da9a4f407b2579e484505da43ba43333e98c866c730a779c8",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": null,
+        "optical_lens_region": [
+          85,
+          83,
+          97,
+          95
+        ]
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 28,
+      "sample_id": "020a05448394e763aee1c795",
+      "crop_sha256": null,
+      "regions": {
+        "bridge_region": null,
+        "rim_region": null,
+        "optical_lens_region": null
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 29,
+      "sample_id": "3052f2881d0d267669a0be1e",
+      "crop_sha256": "3a3a0906809298177049bf31d145d3519ce0f7d5881aa56bf2e752daefe99fc5",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": null,
+        "optical_lens_region": null
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 30,
+      "sample_id": "4f34583b7246400630ec8e22",
+      "crop_sha256": "8cbcae8d098d9f335ce70504f5a01e7cdf16bd768553956866e6cd4eb8ed5106",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": [
+          54,
+          74,
+          66,
+          86
+        ],
+        "optical_lens_region": [
+          83,
+          88,
+          95,
+          100
+        ]
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 31,
+      "sample_id": "b5645f77feee34fdd30fcdc5",
+      "crop_sha256": "ca0b7ab4366ffb4f11596592ab70c4f8beaeba26086a7e7753341e6326a46ef1",
+      "regions": {
+        "bridge_region": [
+          53,
+          66,
+          65,
+          78
+        ],
+        "rim_region": [
+          33,
+          85,
+          45,
+          97
+        ],
+        "optical_lens_region": [
+          8,
+          85,
+          20,
+          97
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 32,
+      "sample_id": "b58d16fe69a979b5ae7b1899",
+      "crop_sha256": "eed661cba1784bc74a019eabde04d59525339829c45a7c0741bda94224389e7a",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": [
+          25,
+          70,
+          31,
+          94
+        ],
+        "optical_lens_region": [
+          64,
+          80,
+          76,
+          92
+        ]
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 33,
+      "sample_id": "e0cd7dd3c1aa3a5ddd08c65d",
+      "crop_sha256": "05ba00aeef1156d90030231186c4c8c91f727563a0929c8777e02b1c79bf90bc",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": [
+          34,
+          67,
+          40,
+          91
+        ],
+        "optical_lens_region": [
+          71,
+          84,
+          83,
+          96
+        ]
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 34,
+      "sample_id": "48ce02403fa40065099fc780",
+      "crop_sha256": "9a5d1a3ccc6816385ef728ec17cacf34945f2b9e4ac246bd3cc5ac5368a05e8a",
+      "regions": {
+        "bridge_region": [
+          39,
+          72,
+          51,
+          84
+        ],
+        "rim_region": [
+          83,
+          83,
+          89,
+          107
+        ],
+        "optical_lens_region": [
+          96,
+          88,
+          108,
+          100
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 35,
+      "sample_id": "f4b6879e40baf0e301247ba5",
+      "crop_sha256": "8f90d9c0f20904dee06089606fb96aee37a9612c8e19e527367f8505a7dada3b",
+      "regions": {
+        "bridge_region": [
+          35,
+          75,
+          71,
+          79
+        ],
+        "rim_region": [
+          83,
+          84,
+          89,
+          108
+        ],
+        "optical_lens_region": [
+          96,
+          89,
+          108,
+          101
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 36,
+      "sample_id": "57ef600bd42e96ff87c6768c",
+      "crop_sha256": "879bdfa73d4166455c7cedbac2c9867f0f4b102af0fde0b3ff2139f8f9ce9e6b",
+      "regions": {
+        "bridge_region": [
+          35,
+          59,
+          71,
+          63
+        ],
+        "rim_region": [
+          81,
+          71,
+          87,
+          95
+        ],
+        "optical_lens_region": [
+          95,
+          84,
+          107,
+          96
+        ]
+      },
+      "state": "complete_three_regions",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    },
+    {
+      "index": 37,
+      "sample_id": "831c7832e92ef7c9f0f40bdd",
+      "crop_sha256": "f0790661f294e8d148fa44cd1f7a59a12d8279db7b5cf53449b274255def5986",
+      "regions": {
+        "bridge_region": null,
+        "rim_region": [
+          41,
+          75,
+          47,
+          99
+        ],
+        "optical_lens_region": [
+          76,
+          83,
+          88,
+          95
+        ]
+      },
+      "state": "partial_or_uncertain",
+      "note": "Visible region neighborhoods, not pixel-exact material segmentation. Unclear parts left null."
+    }
+  ]
+}

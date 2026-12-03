@@ -1,0 +1,24 @@
+{
+  "verified_original_sha256": {
+    "provided-20261201-01": "d54eebfa2782e4827cd624610295f51276c3f20faffb705abbf3d4f03c861ec5",
+    "provided-20261201-03": "a0a275d2169accab420e99fabfaa2e8cf932a939e0221018eddf3482885a4a7a",
+    "provided-20261201-04": "73a0bb4adfa93ce9f2a6e40d5cf51c0091b4f39e86c7674d48d14e8b34b1def5",
+    "ordinary-20261201-04": "b94a8653772dcc7773a5781b645c71d1d3dada1addc596e99fbb6b7f8dd8188c",
+    "ordinary-20261201-05": "c97935fa24e36e97bb055ee7fc09906f02090ce68ee61d3657fc27f535081a29",
+    "ordinary-20261201-07": "30bec3306cb0a9a67a557c8180cb92d0d3e853343beb757b52aee8c19ce991b5"
+  },
+  "permission_registry_sha256": "57bc7a7cfc9c01caa5ca766cc6ad44ca9b1ce5fc03c453045808053549afda98",
+  "source_dataset_sha256": {
+    "/mnt/data/ai-glasses-research/provided-videos-20261201/evaluation-frames/dataset.json": "1872b63023bc1d8f9475842b7314d9f3df894e4208381aa77ef23766910bb7b5",
+    "/mnt/data/ai-glasses-research/ordinary-videos-20261201/evaluation-frames/dataset-frontal.json": "889fd440f536edef8f6f186a40ad6f82dd0b4c773ce6699790c451e445926101"
+  },
+  "confirmed_case_manifest_sha256": {
+    "data_manifests/video/provided_wearing_20261201.json": "e68b62e9a33b415ced6f87847f2c444a3f320ca69e92358320c0a4326f3690d4",
+    "data_manifests/video/provided_ordinary_20261201.json": "3c01f7ac37402dbc249d55f2da7b069bb8035be428e3d36730d69d9df26a7d93"
+  },
+  "source_selection_sha256": "ea9584e493e01ee31e9cd1f0a23d8ad6482ac09c537bcc2e394dd8e33ffe91a8",
+  "windows": 7,
+  "frames": 70,
+  "map_images": 7,
+  "source_permissions_checked": true
+}

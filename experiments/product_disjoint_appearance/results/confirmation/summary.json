@@ -1,0 +1,21 @@
+{
+  "n_samples": 1498,
+  "operators": [
+    "original",
+    "identity",
+    "grayscale",
+    "blur_sigma1",
+    "blur_sigma3",
+    "block_shuffle",
+    "tile_rotate"
+  ],
+  "identity_max_error": 0.0,
+  "reference_cache_max_error": 1.9073486328125e-06,
+  "feature_sha256": "8b4a400e5b1760a07ef4ab673d1fc9bc46c03b834db763ae239bf41f0a1a5746",
+  "encoder_updated": false,
+  "training_performed": false,
+  "official_test_evaluations": 1,
+  "independent_final_test": false,
+  "evaluation_split": "test",
+  "physical_component_claim_supported": false
+}

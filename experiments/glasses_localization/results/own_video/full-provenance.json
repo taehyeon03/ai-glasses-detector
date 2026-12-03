@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-02T14:04:19.629925+00:00",
+  "config": {
+    "experiment_id": "owned-binary-detr-evidence-20261202",
+    "dataset_id": "KTH03/camera-glasses-research-20261127",
+    "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+    "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+    "dataset_root": "/home/kth/.local/share/ai-glasses-datasets/20261127-v1",
+    "image_cache": "/mnt/data/ai-glasses-research/cache",
+    "view_cache": "/mnt/data/ai-glasses-research/mobile-views-v1",
+    "image_size": 320,
+    "seeds": [
+      42
+    ],
+    "epochs": 8,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "batch_size": 16,
+    "eval_batch_size": 32,
+    "amp": "bfloat16",
+    "augmentation": "horizontal flip 0.5 with box and mask transformed",
+    "explanation_target": "camera_logit_minus_ordinary_logit",
+    "gradcam_layers": [
+      8,
+      12
+    ],
+    "occlusion_samples": 300,
+    "occlusion_random_repeats": 10,
+    "geometry_review": "pending",
+    "jetson_validation": "pending",
+    "method": "detr_removal_analysis",
+    "seed": 42,
+    "lr_backbone": 1e-05,
+    "prepared_cache": "/mnt/data/ai-glasses-research/detr-inputs-320-v1",
+    "pretrained_model": "facebook/detr-resnet-50",
+    "pretrained_revision": "1d5f47bd3bdd2c4bbfa585418ffe6da5028b4c0b",
+    "box_supervision": "weak automatic face-landmark ROI; human component boxes unavailable",
+    "selection": "validation macro-F1; lower FPR; lower classification CE",
+    "threshold": 0.5,
+    "youtube_role": "development_only",
+    "independent_real_video_test": false,
+    "training_performed": false,
+    "scan_manifest": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-binary/scan-manifest.json",
+    "review_root": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-binary/review",
+    "grid_points": 5,
+    "patch_fractions": [
+      0.3333333333333333,
+      0.5
+    ],
+    "operators": [
+      "telea",
+      "harmonic_noise"
+    ],
+    "coarse_grid_points": 9,
+    "coarse_patch_fraction": 0.16666666666666666,
+    "coarse_operators": [
+      "telea",
+      "mean"
+    ],
+    "video_datasets": [
+      "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-binary/dataset.json"
+    ],
+    "frontal_selection": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-binary/selection.json",
+    "bootstrap_seed": 20261202,
+    "bootstrap_repeats": 10000,
+    "minimum_video_clusters": 5,
+    "primary_family_size": 24,
+    "exploratory": true,
+    "models": [
+      "detr_resnet50"
+    ],
+    "source_policy": "Only verified self-recorded and permitted supplied videos",
+    "region_only": false
+  },
+  "command": [
+    "/mnt/data/ai-glasses-research/repo-detr-evidence-20261202/tools/evaluation/detr_evidence.py",
+    "--checkpoint",
+    "/mnt/data/ai-glasses-research/runs/detr-glasses-20261202/checkpoint.pt",
+    "--config",
+    "configs/experiments/owned_binary_detr_evidence.json",
+    "--output",
+    "/mnt/data/ai-glasses-research/runs/owned-binary-detr-evidence-20261202"
+  ],
+  "git_commit": "6a26fb6a1dae40e322f5000eff69749eb610391b",
+  "git_branch": "",
+  "git_dirty": false,
+  "python": "3.11.17 (main, Oct  1 2026, 20:17:42) [GCC 14.3.0]",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "jetson_validation": "pending",
+  "checkpoint_sha256": "6ee4ad689110e686b0ff243bc35bd8b1ea4b60f1e68e51a41522dbe173e292bd",
+  "selected_training_epoch": 8,
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "video_datasets_sha256": {
+    "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-binary/dataset.json": "3c1a02c7837a4c0dc5d452138ae667cac58f8991f53e189f69efee9a6c680e61"
+  },
+  "frontal_selection_sha256": "954b130b8e63024d6ffd4c9d0e056627608425c40fd9f6ab991bc4a6e2e32eeb",
+  "source_manifest_sha256": "2eeeddbf32a101b26426bbb5c677bcfced4e6eccaa37cd9619acda26bc089ffe"
+}

@@ -1,0 +1,21 @@
+{
+  "identity": {
+    "metadata_sha256": "be33b00d42b86029ea1588e4071740e7b16643dea3dda18db19b3df7be670897",
+    "parts_metadata_sha256": "c456274b93b2f6b1b22139f9f88c3cce185d22cdd2548830e2dba57467cdebad",
+    "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "input_sizes": [
+      224,
+      112
+    ],
+    "grid": 4,
+    "feature_dtype": "float32"
+  },
+  "parameters": 22056576,
+  "shape": [
+    10000,
+    4,
+    16,
+    384
+  ]
+}

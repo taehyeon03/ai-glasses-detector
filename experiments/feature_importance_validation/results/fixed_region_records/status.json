@@ -1,0 +1,9 @@
+{
+  "state": "completed",
+  "finished_at": "2026-12-02T15:22:52.346421+00:00",
+  "analyzed": 27,
+  "skipped": 6,
+  "training_performed": false,
+  "independent_final_test": false,
+  "nano_validation": "pending"
+}

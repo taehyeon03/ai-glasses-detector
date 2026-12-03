@@ -1,0 +1,3385 @@
+{
+  "records": [
+    {
+      "index": 0,
+      "sample_id": "c53c45d860d6b789108188b7",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 94.5,
+      "rgb_sha256": "b12d4c79441080dd13ef65ecb8dd6e40d350006d0aaac191059749a6acea90cc",
+      "view": "oblique",
+      "boxes": [
+        [
+          457,
+          305,
+          477,
+          325
+        ],
+        [
+          676,
+          306,
+          696,
+          326
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 20,
+      "crops": [
+        [
+          451.42857142857144,
+          314.2857142857143,
+          508.5714285714286,
+          382.8571428571429
+        ],
+        [
+          560.0,
+          291.42857142857144,
+          617.1428571428572,
+          365.7142857142857
+        ],
+        [
+          668.5714285714287,
+          314.2857142857143,
+          725.7142857142858,
+          382.8571428571429
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              499,
+              341,
+              519,
+              361
+            ],
+            [
+              498,
+              327,
+              518,
+              347
+            ],
+            [
+              493,
+              309,
+              513,
+              329
+            ],
+            [
+              497,
+              327,
+              517,
+              347
+            ],
+            [
+              498,
+              340,
+              518,
+              360
+            ]
+          ],
+          "texture": [
+            [
+              488,
+              306,
+              508,
+              326
+            ],
+            [
+              487,
+              304,
+              507,
+              324
+            ],
+            [
+              487,
+              305,
+              507,
+              325
+            ],
+            [
+              486,
+              304,
+              506,
+              324
+            ],
+            [
+              490,
+              307,
+              510,
+              327
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.5357142857142861,
+            0.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 400
+        },
+        {
+          "candidate": 1,
+          "random": [
+            [
+              660,
+              344,
+              680,
+              364
+            ],
+            [
+              662,
+              341,
+              682,
+              361
+            ],
+            [
+              660,
+              337,
+              680,
+              357
+            ],
+            [
+              660,
+              330,
+              680,
+              350
+            ],
+            [
+              696,
+              307,
+              716,
+              327
+            ]
+          ],
+          "texture": [
+            [
+              699,
+              306,
+              719,
+              326
+            ],
+            [
+              699,
+              307,
+              719,
+              327
+            ],
+            [
+              701,
+              304,
+              721,
+              324
+            ],
+            [
+              701,
+              306,
+              721,
+              326
+            ],
+            [
+              660,
+              348,
+              680,
+              368
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            0.5857142857142861
+          ],
+          "n_pool": 109,
+          "coverage_tolerance": 0.1,
+          "source_area": 400
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 1,
+      "sample_id": "65793fa56f2e4553018d2578",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 209.5,
+      "rgb_sha256": "bbe1073e4d47132baf64ada49be45279bc21bb6ba8bccbfe2e0647a599de1071",
+      "view": "oblique",
+      "boxes": [
+        [
+          466,
+          364,
+          489,
+          387
+        ],
+        [
+          603,
+          377,
+          626,
+          400
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 23,
+      "crops": [
+        [
+          462.8571428571429,
+          388.5714285714286,
+          508.5714285714286,
+          445.7142857142857
+        ],
+        [
+          554.2857142857143,
+          365.7142857142857,
+          605.7142857142858,
+          428.5714285714286
+        ],
+        [
+          645.7142857142858,
+          382.8571428571429,
+          697.1428571428572,
+          440.0
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [],
+          "texture": [],
+          "target_profile": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "state": "outside_active_inputs"
+        },
+        {
+          "candidate": 1,
+          "random": [
+            [
+              542,
+              423,
+              565,
+              446
+            ],
+            [
+              601,
+              421,
+              624,
+              444
+            ],
+            [
+              594,
+              420,
+              617,
+              443
+            ],
+            [
+              534,
+              378,
+              557,
+              401
+            ],
+            [
+              603,
+              420,
+              626,
+              443
+            ]
+          ],
+          "texture": [
+            [
+              533,
+              391,
+              556,
+              414
+            ],
+            [
+              536,
+              393,
+              559,
+              416
+            ],
+            [
+              533,
+              394,
+              556,
+              417
+            ],
+            [
+              536,
+              389,
+              559,
+              412
+            ],
+            [
+              536,
+              388,
+              559,
+              411
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.11801242236025127,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 529
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 2,
+      "sample_id": "5ce6e42ebb19867f6c98b801",
+      "case_id": "oakley-meta-hstn-review",
+      "time": 29.5,
+      "rgb_sha256": "b8924585f14a7fd2659f09c75b528ade3178073469239d11e324ea5a7929107a",
+      "view": "oblique",
+      "boxes": [
+        [
+          412,
+          289,
+          433,
+          310
+        ],
+        [
+          645,
+          263,
+          666,
+          284
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 21,
+      "crops": [
+        [
+          417.14285714285717,
+          280.0,
+          474.28571428571433,
+          354.28571428571433
+        ],
+        [
+          531.4285714285714,
+          262.8571428571429,
+          594.2857142857143,
+          337.14285714285717
+        ],
+        [
+          651.4285714285714,
+          285.7142857142857,
+          708.5714285714287,
+          360.0
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              457,
+              330,
+              478,
+              351
+            ],
+            [
+              454,
+              337,
+              475,
+              358
+            ],
+            [
+              459,
+              308,
+              480,
+              329
+            ],
+            [
+              458,
+              280,
+              479,
+              301
+            ],
+            [
+              446,
+              338,
+              467,
+              359
+            ]
+          ],
+          "texture": [
+            [
+              437,
+              276,
+              458,
+              297
+            ],
+            [
+              441,
+              275,
+              462,
+              296
+            ],
+            [
+              437,
+              275,
+              458,
+              296
+            ],
+            [
+              434,
+              275,
+              455,
+              296
+            ],
+            [
+              439,
+              276,
+              460,
+              297
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.7551020408163254,
+            0.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 441
+        },
+        {
+          "candidate": 1,
+          "random": [],
+          "texture": [],
+          "target_profile": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "state": "outside_active_inputs"
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 3,
+      "sample_id": "f402a2cd4c1bf3e5e23d0da1",
+      "case_id": "oakley-meta-hstn-review",
+      "time": 257.0,
+      "rgb_sha256": "09523e126f8f8903433c55a4835c2c9c3b18515de61d95938f121a68eab6f9d3",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          505,
+          270,
+          528,
+          293
+        ],
+        [
+          737,
+          270,
+          760,
+          293
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 23,
+      "crops": [
+        [
+          485.7142857142857,
+          268.5714285714286,
+          548.5714285714286,
+          337.14285714285717
+        ],
+        [
+          605.7142857142858,
+          245.71428571428572,
+          662.8571428571429,
+          320.0
+        ],
+        [
+          720.0,
+          268.5714285714286,
+          777.1428571428572,
+          342.8571428571429
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              527,
+              309,
+              550,
+              332
+            ],
+            [
+              510,
+              296,
+              533,
+              319
+            ],
+            [
+              516,
+              302,
+              539,
+              325
+            ],
+            [
+              499,
+              305,
+              522,
+              328
+            ],
+            [
+              513,
+              315,
+              536,
+              338
+            ]
+          ],
+          "texture": [
+            [
+              515,
+              293,
+              538,
+              316
+            ],
+            [
+              522,
+              315,
+              545,
+              338
+            ],
+            [
+              523,
+              314,
+              546,
+              337
+            ],
+            [
+              523,
+              313,
+              546,
+              336
+            ],
+            [
+              525,
+              314,
+              548,
+              337
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 529
+        },
+        {
+          "candidate": 1,
+          "random": [
+            [
+              752,
+              306,
+              775,
+              329
+            ],
+            [
+              751,
+              310,
+              774,
+              333
+            ],
+            [
+              750,
+              303,
+              773,
+              326
+            ],
+            [
+              750,
+              301,
+              773,
+              324
+            ],
+            [
+              728,
+              298,
+              751,
+              321
+            ]
+          ],
+          "texture": [
+            [
+              726,
+              293,
+              749,
+              316
+            ],
+            [
+              724,
+              297,
+              747,
+              320
+            ],
+            [
+              722,
+              299,
+              745,
+              322
+            ],
+            [
+              722,
+              298,
+              745,
+              321
+            ],
+            [
+              723,
+              301,
+              746,
+              324
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 529
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 4,
+      "sample_id": "e1655e584debaae3e6b9fbad",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 50.0,
+      "rgb_sha256": "b61bca165aa0bdfc00a0b22fe0b17b1e574382299d5be02c6bd4ab481252a5b3",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          560,
+          215,
+          584,
+          239
+        ],
+        [
+          751,
+          192,
+          775,
+          216
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 24,
+      "crops": [
+        [
+          577.1428571428572,
+          211.42857142857144,
+          617.1428571428572,
+          262.8571428571429
+        ],
+        [
+          657.1428571428572,
+          194.2857142857143,
+          697.1428571428572,
+          245.71428571428572
+        ],
+        [
+          737.1428571428572,
+          205.71428571428572,
+          777.1428571428572,
+          257.14285714285717
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              601,
+              196,
+              625,
+              220
+            ],
+            [
+              611,
+              217,
+              635,
+              241
+            ],
+            [
+              610,
+              206,
+              634,
+              230
+            ],
+            [
+              609,
+              220,
+              633,
+              244
+            ],
+            [
+              610,
+              215,
+              634,
+              239
+            ]
+          ],
+          "texture": [
+            [
+              607,
+              207,
+              631,
+              231
+            ],
+            [
+              608,
+              207,
+              632,
+              231
+            ],
+            [
+              609,
+              207,
+              633,
+              231
+            ],
+            [
+              611,
+              207,
+              635,
+              231
+            ],
+            [
+              604,
+              204,
+              628,
+              228
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.2857142857142823,
+            0.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 576
+        },
+        {
+          "candidate": 1,
+          "random": [
+            [
+              722,
+              224,
+              746,
+              248
+            ],
+            [
+              726,
+              238,
+              750,
+              262
+            ],
+            [
+              723,
+              206,
+              747,
+              230
+            ],
+            [
+              723,
+              234,
+              747,
+              258
+            ],
+            [
+              724,
+              223,
+              748,
+              247
+            ]
+          ],
+          "texture": [
+            [
+              726,
+              197,
+              750,
+              221
+            ],
+            [
+              726,
+              198,
+              750,
+              222
+            ],
+            [
+              725,
+              199,
+              749,
+              223
+            ],
+            [
+              727,
+              198,
+              751,
+              222
+            ],
+            [
+              726,
+              199,
+              750,
+              223
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            0.4285714285714282
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 576
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 5,
+      "sample_id": "0c4507a7a6da02e9ac44239c",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 230.0,
+      "rgb_sha256": "0f662992625e75618cd0cba55746ae10ac5fd9dba619ded1ff3327853ab77cd4",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          581,
+          221,
+          601,
+          241
+        ],
+        [
+          781,
+          209,
+          801,
+          229
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 20,
+      "crops": [
+        [
+          588.5714285714286,
+          217.14285714285717,
+          634.2857142857143,
+          268.5714285714286
+        ],
+        [
+          674.2857142857143,
+          200.0,
+          720.0,
+          251.42857142857144
+        ],
+        [
+          765.7142857142858,
+          211.42857142857144,
+          811.4285714285714,
+          268.5714285714286
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              603,
+              210,
+              623,
+              230
+            ],
+            [
+              611,
+              211,
+              631,
+              231
+            ],
+            [
+              622,
+              227,
+              642,
+              247
+            ],
+            [
+              621,
+              232,
+              641,
+              252
+            ],
+            [
+              621,
+              220,
+              641,
+              240
+            ]
+          ],
+          "texture": [
+            [
+              621,
+              214,
+              641,
+              234
+            ],
+            [
+              619,
+              213,
+              639,
+              233
+            ],
+            [
+              618,
+              213,
+              638,
+              233
+            ],
+            [
+              622,
+              215,
+              642,
+              235
+            ],
+            [
+              621,
+              215,
+              641,
+              235
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.6214285714285722,
+            0.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 400
+        },
+        {
+          "candidate": 1,
+          "random": [
+            [
+              762,
+              239,
+              782,
+              259
+            ],
+            [
+              792,
+              231,
+              812,
+              251
+            ],
+            [
+              762,
+              230,
+              782,
+              250
+            ],
+            [
+              762,
+              243,
+              782,
+              263
+            ],
+            [
+              765,
+              245,
+              785,
+              265
+            ]
+          ],
+          "texture": [
+            [
+              792,
+              240,
+              812,
+              260
+            ],
+            [
+              792,
+              242,
+              812,
+              262
+            ],
+            [
+              792,
+              238,
+              812,
+              258
+            ],
+            [
+              792,
+              237,
+              812,
+              257
+            ],
+            [
+              792,
+              243,
+              812,
+              263
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            0.8785714285714278
+          ],
+          "n_pool": 82,
+          "coverage_tolerance": 0.1,
+          "source_area": 400
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 6,
+      "sample_id": "8c37d548c979b949d744e707",
+      "case_id": "rayban-meta-2yr",
+      "time": 80.0,
+      "rgb_sha256": "403d191ce7dba0a7f24f9e13fff896a2a498ea38be1f35b1ba9abbacab970829",
+      "view": "oblique",
+      "boxes": [
+        [
+          488,
+          318,
+          504,
+          334
+        ],
+        [
+          689,
+          272,
+          705,
+          288
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 16,
+      "crops": [
+        [
+          520.0,
+          297.14285714285717,
+          560.0,
+          348.5714285714286
+        ],
+        [
+          594.2857142857143,
+          285.7142857142857,
+          640.0,
+          331.42857142857144
+        ],
+        [
+          674.2857142857143,
+          297.14285714285717,
+          714.2857142857143,
+          348.5714285714286
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [],
+          "texture": [],
+          "target_profile": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "state": "outside_active_inputs"
+        },
+        {
+          "candidate": 1,
+          "random": [],
+          "texture": [],
+          "target_profile": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "state": "outside_active_inputs"
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 8,
+      "sample_id": "fbf454a97d877cce0d275ec3",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 58.0,
+      "rgb_sha256": "ef76e0ace35b083000c8053233319b228ccea55bc5734aedca3ce6503a739406",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          520,
+          207,
+          540,
+          227
+        ],
+        [
+          751,
+          199,
+          771,
+          219
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 20,
+      "crops": [
+        [
+          508.5714285714286,
+          205.71428571428572,
+          560.0,
+          274.2857142857143
+        ],
+        [
+          611.4285714285714,
+          182.85714285714286,
+          668.5714285714287,
+          251.42857142857144
+        ],
+        [
+          720.0,
+          200.0,
+          771.4285714285714,
+          262.8571428571429
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              542,
+              209,
+              562,
+              229
+            ],
+            [
+              531,
+              250,
+              551,
+              270
+            ],
+            [
+              508,
+              252,
+              528,
+              272
+            ],
+            [
+              512,
+              245,
+              532,
+              265
+            ],
+            [
+              537,
+              229,
+              557,
+              249
+            ]
+          ],
+          "texture": [
+            [
+              521,
+              228,
+              541,
+              248
+            ],
+            [
+              520,
+              227,
+              540,
+              247
+            ],
+            [
+              522,
+              230,
+              542,
+              250
+            ],
+            [
+              521,
+              232,
+              541,
+              252
+            ],
+            [
+              519,
+              229,
+              539,
+              249
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 400
+        },
+        {
+          "candidate": 1,
+          "random": [
+            [
+              735,
+              233,
+              755,
+              253
+            ],
+            [
+              744,
+              228,
+              764,
+              248
+            ],
+            [
+              736,
+              240,
+              756,
+              260
+            ],
+            [
+              731,
+              236,
+              751,
+              256
+            ],
+            [
+              723,
+              210,
+              743,
+              230
+            ]
+          ],
+          "texture": [
+            [
+              723,
+              204,
+              743,
+              224
+            ],
+            [
+              722,
+              202,
+              742,
+              222
+            ],
+            [
+              739,
+              242,
+              759,
+              262
+            ],
+            [
+              719,
+              204,
+              739,
+              224
+            ],
+            [
+              717,
+              204,
+              737,
+              224
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            0.95
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 400
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 9,
+      "sample_id": "fe456a8a42dd0f061c7f31a9",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 266.5,
+      "rgb_sha256": "aee0e7165afac31dc5c2f71e2ae2394d2da83e8877bcb8a8e7960501ac359f5b",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          484,
+          210,
+          510,
+          236
+        ],
+        [
+          767,
+          198,
+          793,
+          224
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 26,
+      "crops": [
+        [
+          485.7142857142857,
+          205.71428571428572,
+          548.5714285714286,
+          285.7142857142857
+        ],
+        [
+          605.7142857142858,
+          182.85714285714286,
+          668.5714285714287,
+          262.8571428571429
+        ],
+        [
+          731.4285714285714,
+          211.42857142857144,
+          794.2857142857143,
+          285.7142857142857
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              523,
+              220,
+              549,
+              246
+            ],
+            [
+              518,
+              216,
+              544,
+              242
+            ],
+            [
+              526,
+              215,
+              552,
+              241
+            ],
+            [
+              492,
+              239,
+              518,
+              265
+            ],
+            [
+              522,
+              214,
+              548,
+              240
+            ]
+          ],
+          "texture": [
+            [
+              513,
+              205,
+              539,
+              231
+            ],
+            [
+              520,
+              203,
+              546,
+              229
+            ],
+            [
+              513,
+              207,
+              539,
+              233
+            ],
+            [
+              510,
+              210,
+              536,
+              236
+            ],
+            [
+              516,
+              208,
+              542,
+              234
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.9340659340659337,
+            0.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 676
+        },
+        {
+          "candidate": 1,
+          "random": [
+            [
+              716,
+              211,
+              742,
+              237
+            ],
+            [
+              728,
+              202,
+              754,
+              228
+            ],
+            [
+              716,
+              220,
+              742,
+              246
+            ],
+            [
+              718,
+              259,
+              744,
+              285
+            ],
+            [
+              739,
+              200,
+              765,
+              226
+            ]
+          ],
+          "texture": [
+            [
+              741,
+              196,
+              767,
+              222
+            ],
+            [
+              738,
+              196,
+              764,
+              222
+            ],
+            [
+              741,
+              197,
+              767,
+              223
+            ],
+            [
+              733,
+              200,
+              759,
+              226
+            ],
+            [
+              734,
+              200,
+              760,
+              226
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            0.4835164835164829
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 676
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 11,
+      "sample_id": "b18308320bd00583893ddb30",
+      "case_id": "rayban-meta-6mo",
+      "time": 147.0,
+      "rgb_sha256": "5a9ccea70e1d17707580fb25ba3cef06d57f0e441268c7448728362ba28ebf1b",
+      "view": "oblique",
+      "boxes": [
+        [
+          499,
+          152,
+          524,
+          177
+        ],
+        [
+          730,
+          194,
+          755,
+          219
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 25,
+      "crops": [
+        [
+          457.14285714285717,
+          165.71428571428572,
+          520.0,
+          240.00000000000003
+        ],
+        [
+          577.1428571428572,
+          142.85714285714286,
+          640.0,
+          222.85714285714286
+        ],
+        [
+          697.1428571428572,
+          171.42857142857144,
+          760.0,
+          245.71428571428572
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              512,
+              197,
+              537,
+              222
+            ],
+            [
+              509,
+              199,
+              534,
+              224
+            ],
+            [
+              510,
+              214,
+              535,
+              239
+            ],
+            [
+              512,
+              198,
+              537,
+              223
+            ],
+            [
+              512,
+              190,
+              537,
+              215
+            ]
+          ],
+          "texture": [
+            [
+              513,
+              213,
+              538,
+              238
+            ],
+            [
+              513,
+              208,
+              538,
+              233
+            ],
+            [
+              513,
+              214,
+              538,
+              239
+            ],
+            [
+              512,
+              207,
+              537,
+              232
+            ],
+            [
+              509,
+              197,
+              534,
+              222
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.3791999999999997,
+            0.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 625
+        },
+        {
+          "candidate": 1,
+          "random": [
+            [
+              702,
+              182,
+              727,
+              207
+            ],
+            [
+              701,
+              214,
+              726,
+              239
+            ],
+            [
+              695,
+              184,
+              720,
+              209
+            ],
+            [
+              702,
+              220,
+              727,
+              245
+            ],
+            [
+              705,
+              170,
+              730,
+              195
+            ]
+          ],
+          "texture": [
+            [
+              716,
+              220,
+              741,
+              245
+            ],
+            [
+              717,
+              219,
+              742,
+              244
+            ],
+            [
+              715,
+              221,
+              740,
+              246
+            ],
+            [
+              719,
+              221,
+              744,
+              246
+            ],
+            [
+              722,
+              221,
+              747,
+              246
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 625
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 12,
+      "sample_id": "ae9f9e85de38a7b532802a1a",
+      "case_id": "rayban-meta-gen2-week",
+      "time": 86.0,
+      "rgb_sha256": "1842aa1e102658af9048787404204f39a9bd5db5edd6c06e162f2f79b05c9f1b",
+      "view": "oblique",
+      "boxes": [
+        [
+          676,
+          205,
+          697,
+          226
+        ],
+        [
+          849,
+          221,
+          870,
+          242
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 21,
+      "crops": [
+        [
+          680.0,
+          228.57142857142858,
+          720.0,
+          274.2857142857143
+        ],
+        [
+          754.2857142857143,
+          211.42857142857144,
+          794.2857142857143,
+          262.8571428571429
+        ],
+        [
+          828.5714285714287,
+          228.57142857142858,
+          868.5714285714287,
+          274.2857142857143
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [],
+          "texture": [],
+          "target_profile": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "state": "outside_active_inputs"
+        },
+        {
+          "candidate": 1,
+          "random": [
+            [
+              821,
+              246,
+              842,
+              267
+            ],
+            [
+              828,
+              221,
+              849,
+              242
+            ],
+            [
+              822,
+              252,
+              843,
+              273
+            ],
+            [
+              822,
+              234,
+              843,
+              255
+            ],
+            [
+              820,
+              238,
+              841,
+              259
+            ]
+          ],
+          "texture": [
+            [
+              818,
+              239,
+              839,
+              260
+            ],
+            [
+              821,
+              239,
+              842,
+              260
+            ],
+            [
+              820,
+              239,
+              841,
+              260
+            ],
+            [
+              820,
+              240,
+              841,
+              261
+            ],
+            [
+              821,
+              240,
+              842,
+              261
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            0.5959553889583068
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 441
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 13,
+      "sample_id": "bc6f436321ca91f28e096fc5",
+      "case_id": "rayban-meta-gen2-week",
+      "time": 106.0,
+      "rgb_sha256": "627f24c404ce779d511557ff8fd85beffcd7fadc722d081aa9fb1b47c052ac2a",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          566,
+          211,
+          588,
+          233
+        ],
+        [
+          779,
+          201,
+          801,
+          223
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 22,
+      "crops": [
+        [
+          554.2857142857143,
+          205.71428571428572,
+          605.7142857142858,
+          268.5714285714286
+        ],
+        [
+          657.1428571428572,
+          182.85714285714286,
+          708.5714285714287,
+          251.42857142857144
+        ],
+        [
+          760.0,
+          200.0,
+          817.1428571428572,
+          268.5714285714286
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              574,
+              245,
+              596,
+              267
+            ],
+            [
+              579,
+              238,
+              601,
+              260
+            ],
+            [
+              555,
+              237,
+              577,
+              259
+            ],
+            [
+              557,
+              242,
+              579,
+              264
+            ],
+            [
+              561,
+              241,
+              583,
+              263
+            ]
+          ],
+          "texture": [
+            [
+              567,
+              235,
+              589,
+              257
+            ],
+            [
+              568,
+              236,
+              590,
+              258
+            ],
+            [
+              568,
+              237,
+              590,
+              259
+            ],
+            [
+              568,
+              240,
+              590,
+              262
+            ],
+            [
+              570,
+              237,
+              592,
+              259
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 484
+        },
+        {
+          "candidate": 1,
+          "random": [
+            [
+              761,
+              227,
+              783,
+              249
+            ],
+            [
+              770,
+              241,
+              792,
+              263
+            ],
+            [
+              785,
+              223,
+              807,
+              245
+            ],
+            [
+              793,
+              245,
+              815,
+              267
+            ],
+            [
+              760,
+              233,
+              782,
+              255
+            ]
+          ],
+          "texture": [
+            [
+              774,
+              224,
+              796,
+              246
+            ],
+            [
+              778,
+              225,
+              800,
+              247
+            ],
+            [
+              779,
+              224,
+              801,
+              246
+            ],
+            [
+              776,
+              225,
+              798,
+              247
+            ],
+            [
+              779,
+              225,
+              801,
+              247
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 484
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 14,
+      "sample_id": "11c3a459bc79fb96880e6336",
+      "case_id": "oakley-meta-vanguard",
+      "time": 239.5,
+      "rgb_sha256": "3aad91c29a2d62443f1450f7455ab057858b833e33d1e66f810a3ad4e65967e8",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          681,
+          211,
+          698,
+          228
+        ]
+      ],
+      "reference_camera_index": 0,
+      "reference_url": "https://www.meta.com/ai-glasses/oakley-meta-vanguard/",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 17,
+      "crops": [
+        [
+          594.2857142857143,
+          217.14285714285717,
+          640.0,
+          268.5714285714286
+        ],
+        [
+          680.0,
+          200.0,
+          720.0,
+          257.14285714285717
+        ],
+        [
+          760.0,
+          217.14285714285717,
+          805.7142857142858,
+          268.5714285714286
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              682,
+              237,
+              699,
+              254
+            ],
+            [
+              680,
+              232,
+              697,
+              249
+            ],
+            [
+              693,
+              231,
+              710,
+              248
+            ],
+            [
+              704,
+              229,
+              721,
+              246
+            ],
+            [
+              701,
+              239,
+              718,
+              256
+            ]
+          ],
+          "texture": [
+            [
+              688,
+              228,
+              705,
+              245
+            ],
+            [
+              689,
+              228,
+              706,
+              245
+            ],
+            [
+              691,
+              230,
+              708,
+              247
+            ],
+            [
+              691,
+              232,
+              708,
+              249
+            ],
+            [
+              681,
+              228,
+              698,
+              245
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 289
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 15,
+      "sample_id": "df1b5e05b160f63e834a60c3",
+      "case_id": "oakley-meta-vanguard",
+      "time": 244.0,
+      "rgb_sha256": "bbea3feffc82b2dc0c860067ef22bfa601f76424c9fc38c2955233daefe83d2d",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          681,
+          313,
+          700,
+          332
+        ]
+      ],
+      "reference_camera_index": 0,
+      "reference_url": "https://www.meta.com/ai-glasses/oakley-meta-vanguard/",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 19,
+      "crops": [
+        [
+          554.2857142857143,
+          320.0,
+          611.4285714285714,
+          388.5714285714286
+        ],
+        [
+          668.5714285714287,
+          297.14285714285717,
+          725.7142857142858,
+          365.7142857142857
+        ],
+        [
+          777.1428571428572,
+          314.2857142857143,
+          834.2857142857143,
+          382.8571428571429
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              690,
+              346,
+              709,
+              365
+            ],
+            [
+              676,
+              347,
+              695,
+              366
+            ],
+            [
+              701,
+              340,
+              720,
+              359
+            ],
+            [
+              676,
+              335,
+              695,
+              354
+            ],
+            [
+              706,
+              344,
+              725,
+              363
+            ]
+          ],
+          "texture": [
+            [
+              670,
+              337,
+              689,
+              356
+            ],
+            [
+              673,
+              334,
+              692,
+              353
+            ],
+            [
+              691,
+              334,
+              710,
+              353
+            ],
+            [
+              670,
+              341,
+              689,
+              360
+            ],
+            [
+              680,
+              333,
+              699,
+              352
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 361
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 16,
+      "sample_id": "a0ee3653fda3081f46ab821b",
+      "case_id": "rayban-meta-gen2-6mo",
+      "time": 82.5,
+      "rgb_sha256": "8419721e8a139ab1bc3a5c54132de9c5db2636a407bf3d4f8dda23aebc10bbfa",
+      "view": "oblique",
+      "boxes": [
+        [
+          599,
+          210,
+          615,
+          226
+        ],
+        [
+          776,
+          220,
+          792,
+          236
+        ]
+      ],
+      "reference_camera_index": 1,
+      "reference_url": "https://www.ray-ban.com/usa/c/frequently-asked-questions-ray-ban-meta-smart-glasses",
+      "identity_status": "manufacturer-supported hypothesis, conditional on correct family and unmirrored image",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 16,
+      "crops": [
+        [
+          571.4285714285714,
+          205.71428571428572,
+          617.1428571428572,
+          262.8571428571429
+        ],
+        [
+          662.8571428571429,
+          188.57142857142858,
+          708.5714285714287,
+          245.71428571428572
+        ],
+        [
+          748.5714285714287,
+          205.71428571428572,
+          794.2857142857143,
+          262.8571428571429
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              576,
+              207,
+              592,
+              223
+            ],
+            [
+              578,
+              228,
+              594,
+              244
+            ],
+            [
+              591,
+              239,
+              607,
+              255
+            ],
+            [
+              577,
+              226,
+              593,
+              242
+            ],
+            [
+              596,
+              235,
+              612,
+              251
+            ]
+          ],
+          "texture": [
+            [
+              602,
+              226,
+              618,
+              242
+            ],
+            [
+              602,
+              229,
+              618,
+              245
+            ],
+            [
+              597,
+              226,
+              613,
+              242
+            ],
+            [
+              602,
+              236,
+              618,
+              252
+            ],
+            [
+              590,
+              226,
+              606,
+              242
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 256
+        },
+        {
+          "candidate": 1,
+          "random": [
+            [
+              747,
+              235,
+              763,
+              251
+            ],
+            [
+              772,
+              239,
+              788,
+              255
+            ],
+            [
+              760,
+              233,
+              776,
+              249
+            ],
+            [
+              751,
+              206,
+              767,
+              222
+            ],
+            [
+              771,
+              243,
+              787,
+              259
+            ]
+          ],
+          "texture": [
+            [
+              749,
+              233,
+              765,
+              249
+            ],
+            [
+              750,
+              232,
+              766,
+              248
+            ],
+            [
+              748,
+              235,
+              764,
+              251
+            ],
+            [
+              773,
+              243,
+              789,
+              259
+            ],
+            [
+              773,
+              238,
+              789,
+              254
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 256
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 18,
+      "sample_id": "5ccb3046fafb441786283196",
+      "case_id": "solos-airgo-vision",
+      "time": 73.0,
+      "rgb_sha256": "8c2c7175e84b9184258aac5376f755d1f0f69176d048858a35fe1fa29560fb11",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          713,
+          316,
+          742,
+          345
+        ],
+        [
+          401,
+          301,
+          430,
+          330
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 29,
+      "crops": [
+        [
+          388.5714285714286,
+          291.42857142857144,
+          462.8571428571429,
+          377.14285714285717
+        ],
+        [
+          531.4285714285714,
+          262.8571428571429,
+          605.7142857142858,
+          354.28571428571433
+        ],
+        [
+          674.2857142857143,
+          291.42857142857144,
+          742.8571428571429,
+          382.8571428571429
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              701,
+              353,
+              730,
+              382
+            ],
+            [
+              683,
+              342,
+              712,
+              371
+            ],
+            [
+              674,
+              352,
+              703,
+              381
+            ],
+            [
+              703,
+              351,
+              732,
+              380
+            ],
+            [
+              701,
+              352,
+              730,
+              381
+            ]
+          ],
+          "texture": [
+            [
+              678,
+              329,
+              707,
+              358
+            ],
+            [
+              682,
+              328,
+              711,
+              357
+            ],
+            [
+              680,
+              328,
+              709,
+              357
+            ],
+            [
+              684,
+              330,
+              713,
+              359
+            ],
+            [
+              679,
+              328,
+              708,
+              357
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 841
+        },
+        {
+          "candidate": 1,
+          "random": [
+            [
+              393,
+              331,
+              422,
+              360
+            ],
+            [
+              433,
+              293,
+              462,
+              322
+            ],
+            [
+              422,
+              343,
+              451,
+              372
+            ],
+            [
+              431,
+              349,
+              460,
+              378
+            ],
+            [
+              406,
+              342,
+              435,
+              371
+            ]
+          ],
+          "texture": [
+            [
+              432,
+              294,
+              461,
+              323
+            ],
+            [
+              431,
+              302,
+              460,
+              331
+            ],
+            [
+              431,
+              300,
+              460,
+              329
+            ],
+            [
+              432,
+              299,
+              461,
+              328
+            ],
+            [
+              430,
+              298,
+              459,
+              327
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 841
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 19,
+      "sample_id": "7ee93276c2abcfe5f1499030",
+      "case_id": "solos-airgo-vision",
+      "time": 239.5,
+      "rgb_sha256": "1926fcb270f0471e02b3b6decc9e8d8c04d57984fc249a19f8c99aeb54f8107d",
+      "view": "side",
+      "boxes": [
+        [
+          866,
+          326,
+          902,
+          362
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 36,
+      "crops": [
+        [
+          788.5714285714287,
+          314.2857142857143,
+          834.2857142857143,
+          365.7142857142857
+        ],
+        [
+          868.5714285714287,
+          297.14285714285717,
+          908.5714285714287,
+          348.5714285714286
+        ],
+        [
+          942.8571428571429,
+          308.5714285714286,
+          988.5714285714287,
+          360.0
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [],
+          "texture": [],
+          "state": "insufficient_controls",
+          "reason": "Insufficient area-and-crop-coverage matched controls",
+          "target_profile": [
+            0.0,
+            0.5821995464852602,
+            0.0
+          ]
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 20,
+      "sample_id": "e6e9fc14a9db0a1780044b6f",
+      "case_id": "rayban-meta-gen2-nyc",
+      "time": 72.5,
+      "rgb_sha256": "f8dd0d85263150e091a7106d4ed8299627e681f85a9618ef07c26d189100bc69",
+      "view": "oblique",
+      "boxes": [
+        [
+          805,
+          231,
+          829,
+          255
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned: a single marked candidate cannot distinguish camera from LED",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 24,
+      "crops": [
+        [
+          582.8571428571429,
+          222.85714285714286,
+          634.2857142857143,
+          291.42857142857144
+        ],
+        [
+          685.7142857142858,
+          205.71428571428572,
+          737.1428571428572,
+          268.5714285714286
+        ],
+        [
+          782.8571428571429,
+          222.85714285714286,
+          834.2857142857143,
+          291.42857142857144
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              810,
+              259,
+              834,
+              283
+            ],
+            [
+              789,
+              262,
+              813,
+              286
+            ],
+            [
+              801,
+              259,
+              825,
+              283
+            ],
+            [
+              788,
+              266,
+              812,
+              290
+            ],
+            [
+              809,
+              261,
+              833,
+              285
+            ]
+          ],
+          "texture": [
+            [
+              794,
+              261,
+              818,
+              285
+            ],
+            [
+              795,
+              259,
+              819,
+              283
+            ],
+            [
+              796,
+              258,
+              820,
+              282
+            ],
+            [
+              789,
+              265,
+              813,
+              289
+            ],
+            [
+              793,
+              263,
+              817,
+              287
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 576
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 21,
+      "sample_id": "9d8962dd827322a51078a70f",
+      "case_id": "rayban-meta-gen2-nyc",
+      "time": 259.5,
+      "rgb_sha256": "f22ec7bc338f2975094865366f72bfc35afedc958a925ae227895cfabdb8ee2e",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          794,
+          284,
+          827,
+          317
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned: a single marked candidate cannot distinguish camera from LED",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 33,
+      "crops": [
+        [
+          417.14285714285717,
+          268.5714285714286,
+          502.8571428571429,
+          371.42857142857144
+        ],
+        [
+          594.2857142857143,
+          240.00000000000003,
+          674.2857142857143,
+          342.8571428571429
+        ],
+        [
+          765.7142857142858,
+          274.2857142857143,
+          845.7142857142858,
+          382.8571428571429
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              765,
+              320,
+              798,
+              353
+            ],
+            [
+              804,
+              324,
+              837,
+              357
+            ],
+            [
+              767,
+              344,
+              800,
+              377
+            ],
+            [
+              800,
+              342,
+              833,
+              375
+            ],
+            [
+              769,
+              346,
+              802,
+              379
+            ]
+          ],
+          "texture": [
+            [
+              807,
+              317,
+              840,
+              350
+            ],
+            [
+              763,
+              348,
+              796,
+              381
+            ],
+            [
+              808,
+              317,
+              841,
+              350
+            ],
+            [
+              802,
+              317,
+              835,
+              350
+            ],
+            [
+              802,
+              318,
+              835,
+              351
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 1089
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "index": 22,
+      "sample_id": "a6e45a13e061a7a3d7158654",
+      "case_id": "meta-rayban-display-6mo",
+      "time": 47.5,
+      "rgb_sha256": "9940ab614d2729c921a48f1687aa1842751831a6c59f64c207b86a1374b60a7a",
+      "view": "frontal_or_nearfrontal",
+      "boxes": [
+        [
+          452,
+          254,
+          472,
+          274
+        ],
+        [
+          699,
+          265,
+          719,
+          285
+        ]
+      ],
+      "reference_camera_index": null,
+      "reference_url": null,
+      "identity_status": "unassigned candidate identity",
+      "user_confirmed_camera_vs_led": false,
+      "product_and_orientation_independently_confirmed": false,
+      "side": 20,
+      "crops": [
+        [
+          445.7142857142857,
+          262.8571428571429,
+          502.8571428571429,
+          331.42857142857144
+        ],
+        [
+          554.2857142857143,
+          240.00000000000003,
+          611.4285714285714,
+          308.5714285714286
+        ],
+        [
+          668.5714285714287,
+          257.14285714285717,
+          725.7142857142858,
+          331.42857142857144
+        ]
+      ],
+      "controls": [
+        {
+          "candidate": 0,
+          "random": [
+            [
+              488,
+              259,
+              508,
+              279
+            ],
+            [
+              484,
+              255,
+              504,
+              275
+            ],
+            [
+              493,
+              311,
+              513,
+              331
+            ],
+            [
+              492,
+              273,
+              512,
+              293
+            ],
+            [
+              491,
+              307,
+              511,
+              327
+            ]
+          ],
+          "texture": [
+            [
+              472,
+              253,
+              492,
+              273
+            ],
+            [
+              473,
+              252,
+              493,
+              272
+            ],
+            [
+              493,
+              284,
+              513,
+              304
+            ],
+            [
+              473,
+              253,
+              493,
+              273
+            ],
+            [
+              493,
+              286,
+              513,
+              306
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.5571428571428555,
+            0.0,
+            0.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 400
+        },
+        {
+          "candidate": 1,
+          "random": [
+            [
+              706,
+              303,
+              726,
+              323
+            ],
+            [
+              694,
+              309,
+              714,
+              329
+            ],
+            [
+              677,
+              278,
+              697,
+              298
+            ],
+            [
+              692,
+              293,
+              712,
+              313
+            ],
+            [
+              705,
+              292,
+              725,
+              312
+            ]
+          ],
+          "texture": [
+            [
+              678,
+              302,
+              698,
+              322
+            ],
+            [
+              682,
+              310,
+              702,
+              330
+            ],
+            [
+              682,
+              308,
+              702,
+              328
+            ],
+            [
+              681,
+              306,
+              701,
+              326
+            ],
+            [
+              685,
+              296,
+              705,
+              316
+            ]
+          ],
+          "state": "matched",
+          "target_profile": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "n_pool": 128,
+          "coverage_tolerance": 0.1,
+          "source_area": 400
+        }
+      ],
+      "active_local_views": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    }
+  ]
+}
