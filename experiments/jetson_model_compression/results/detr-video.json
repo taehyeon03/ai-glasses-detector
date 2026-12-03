@@ -1,0 +1,32 @@
+{
+  "frames": 70,
+  "scored": {
+    "original": 70,
+    "quantized": 70
+  },
+  "confusion": {
+    "original": [
+      [
+        29,
+        1
+      ],
+      [
+        0,
+        40
+      ]
+    ],
+    "quantized": [
+      [
+        29,
+        1
+      ],
+      [
+        0,
+        40
+      ]
+    ]
+  },
+  "mean_probability_error": 0.005375455225960321,
+  "max_probability_error": 0.01841922904581994,
+  "class_changes": 0
+}
