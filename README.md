@@ -33,6 +33,7 @@ tests/             단위 테스트
 ## 먼저 볼 문서
 
 - [두 접근 방식 비교](docs/approach-comparison.md): 대필이 MobileCLIP 방식과 태현 DINOv2 방식
+- [모델별 가중치와 실행 안내](docs/guides/model_handoff.md): 가중치 받는 곳, 설치, 같은 입력으로 비교하는 기준
 - [Jetson Nano 실행 순서](hw/JETSON.md) · [하드웨어 코드 설명](hw/README.md)
 - [실험 목록](experiments/README.md) · [진행 기록](docs/progress-log.md)
 - [카메라 시험 안내](docs/guides/camera_testing.md) · [공유 영상 평가](docs/guides/shared_video_evaluation.md)
@@ -63,7 +64,7 @@ python -m unittest discover -s tests
 ## 데이터와 가중치
 
 - 학습 자료: [Hugging Face 데이터셋](https://huggingface.co/datasets/KTH03/camera-glasses-research-20261127) (학습 7,000 · 검증 1,500 · 테스트 1,500, 같은 제품이 분할 사이에 등장)
-- 이미지, 얼굴 데이터, 체크포인트는 Git에 올리지 않습니다. 모델별 가중치 위치는 각 `models/*/README.md`에 적었습니다.
+- 이미지, 얼굴 데이터, 체크포인트는 Git에 올리지 않습니다. 가중치를 받는 방법과 설치는 [모델별 가중치와 실행 안내](docs/guides/model_handoff.md)에 있습니다.
 - 평가 영상은 [사용 허가를 확인한 자료](docs/research/authorized_video_sources.md)만 씁니다.
 
 ## 남은 일
