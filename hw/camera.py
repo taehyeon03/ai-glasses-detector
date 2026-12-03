@@ -15,13 +15,29 @@ import threading
 import time
 
 import cv2
+import numpy as np
 
 
-def csi_pipeline(width=1280, height=720, fps=30, flip=0, sensor_id=0):
-    return ("nvarguscamerasrc sensor-id={} ! video/x-raw(memory:NVMM), width={}, height={}, "
+def csi_pipeline(width=1280, height=720, fps=30, flip=0, sensor_id=0, wbmode=None, saturation=None):
+    """`wbmode` and `saturation` are nvarguscamerasrc ISP settings (None keeps the Argus default).
+    wbmode: 0 off, 1 auto, 2 incandescent, 3 fluorescent, 4 warm-fluorescent, 5 daylight,
+    6 cloudy-daylight, 7 twilight, 8 shade, 9 manual. saturation: 0.0 - 2.0 (1.0 = default)."""
+    isp = ""
+    if wbmode is not None:
+        isp += " wbmode={}".format(int(wbmode))
+    if saturation is not None:
+        isp += " saturation={}".format(float(saturation))
+    return ("nvarguscamerasrc sensor-id={}{} ! video/x-raw(memory:NVMM), width={}, height={}, "
             "format=NV12, framerate={}/1 ! nvvidconv flip-method={} ! video/x-raw, format=BGRx ! "
             "videoconvert ! video/x-raw, format=BGR ! appsink drop=true max-buffers=1 sync=false"
-            ).format(sensor_id, width, height, fps, flip)
+            ).format(sensor_id, isp, width, height, fps, flip)
+
+
+def grayworld(image):
+    """Grey-world white balance: scale channels so their means are equal. Works on BGR or RGB uint8."""
+    x = image.astype(np.float32)
+    means = x.reshape(-1, 3).mean(0)
+    return np.clip(x * (means.mean() / np.maximum(means, 1.0)), 0, 255).astype(np.uint8)
 
 
 def gstreamer_available():
@@ -33,7 +49,7 @@ def gstreamer_available():
 
 
 class Camera:
-    def __init__(self, source="csi", width=1280, height=720, fps=30, flip=0):
+    def __init__(self, source="csi", width=1280, height=720, fps=30, flip=0, wbmode=None, saturation=None):
         self.source = source
         self.width, self.height, self.fps = width, height, fps
         self._image = None
@@ -41,7 +57,7 @@ class Camera:
             if not gstreamer_available():
                 raise RuntimeError("This OpenCV has no GStreamer. Use the JetPack python3-opencv, "
                                    "not pip opencv-python.")
-            self.capture = cv2.VideoCapture(csi_pipeline(width, height, fps, flip), cv2.CAP_GSTREAMER)
+            self.capture = cv2.VideoCapture(csi_pipeline(width, height, fps, flip, wbmode=wbmode, saturation=saturation), cv2.CAP_GSTREAMER)
         elif source.startswith("usb:"):
             self.capture = cv2.VideoCapture(int(source.split(":", 1)[1]))
             self.capture.set(cv2.CAP_PROP_FRAME_WIDTH, width)

@@ -109,6 +109,11 @@ def main(argv=None):
     parser.add_argument("--width", type=int, default=1280)
     parser.add_argument("--height", type=int, default=720)
     parser.add_argument("--flip", type=int, default=0, help="nvvidconv flip-method for the CSI camera")
+    parser.add_argument("--wbmode", type=int, default=None,
+                        help="CSI white balance (nvarguscamerasrc wbmode: 1 auto, 5 daylight, 3 fluorescent, ...)")
+    parser.add_argument("--saturation", type=float, default=None, help="CSI ISP saturation 0.0-2.0 (default 1.0)")
+    parser.add_argument("--color-correct", default="none", choices=["none", "grayworld"],
+                        help="per-frame colour correction before the model (grayworld = grey-world white balance)")
     parser.add_argument("--rate", type=float, default=5.0, help="frames per second sent to the model")
     parser.add_argument("--seconds", type=float, default=0)
     parser.add_argument("--minutes", type=float, default=0)
@@ -133,6 +138,7 @@ def main(argv=None):
     runtime = NanoRuntime(args.bundle, args.policy, tuple(args.providers.split(",")), detector=args.detector,
                           engine_cache=Path(args.bundle) / "trt-cache")
     environment["runtime"] = runtime.info
+    environment["color"] = dict(wbmode=args.wbmode, saturation=args.saturation, color_correct=args.color_correct)
     print(json.dumps(runtime.info, indent=2))
     (out / "environment.json").write_text(json.dumps(environment, indent=2, ensure_ascii=False) + "\n")
     benchmark = runtime.benchmark_model()
@@ -142,7 +148,7 @@ def main(argv=None):
         (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
         return 0
 
-    from hw.camera import Camera
+    from hw.camera import Camera, grayworld
     overrides = dict(backend="null") if args.no_speaker else {}
     if args.speaker_device and not args.no_speaker:
         overrides["device"] = args.speaker_device
@@ -165,7 +171,8 @@ def main(argv=None):
     processed = skipped = 0
     started = time.monotonic()
     try:
-        camera = Camera(args.camera, args.width, args.height, flip=args.flip).start()
+        camera = Camera(args.camera, args.width, args.height, flip=args.flip,
+                        wbmode=args.wbmode, saturation=args.saturation).start()
         controller.start()
         last_count, next_due, last_report = None, time.monotonic(), time.monotonic()
         with (out / "frames.jsonl").open("w") as frames:
@@ -178,7 +185,11 @@ def main(argv=None):
                 if last_count is not None:
                     skipped += count - last_count - 1
                 last_count = count
-                prediction = runtime.predict(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+                rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+                if args.color_correct == "grayworld":
+                    rgb = grayworld(rgb)
+                    bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)  # the web view shows what the model sees
+                prediction = runtime.predict(rgb)
                 prediction["frame_received_at"] = captured
                 decision = controller.update(prediction)
                 decided = time.monotonic()
