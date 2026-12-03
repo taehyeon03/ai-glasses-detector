@@ -1,7 +1,7 @@
 """How much do camera-like colour shifts change the bundle's predictions?
 
     python -m tools.evaluation.color_sensitivity --bundle ~/.local/share/ai-glasses-models/pilot-dinov2_frozen_mil-s42 \
-        --dataset DATASET_ROOT --cache DECODE_CACHE --per-class 150 --runs runs
+        --dataset DATASET_ROOT --per-class 150 --runs runs
 
 The same test images are scored once as they are and once per colour shift.
 Shifts mimic what a Jetson CSI camera (IMX219 + Argus ISP) does to colour:
@@ -15,6 +15,7 @@ so they can be compared with the training set. Frames are only read, never copie
 No image is written by this script.
 """
 import argparse
+import io
 import json
 import random
 import subprocess
@@ -86,10 +87,21 @@ def shifts(stats):
     return table
 
 
-def channel_stats(paths, limit=400):
+def read_split(root, split):
+    """Rows (label, sample_id, image bytes) from data/<split>-*.parquet; [] if that split is absent."""
+    import pyarrow.parquet as pq
+    rows = []
+    for file in sorted((Path(root) / "data").glob("{}-*.parquet".format(split))):
+        for batch in pq.ParquetFile(file).iter_batches(batch_size=64, columns=["label", "sample_id", "image"]):
+            for row in batch.to_pylist():
+                rows.append(dict(label=row["label"], sample_id=row["sample_id"], image=row["image"]["bytes"]))
+    return rows
+
+
+def channel_stats(sources, limit=400):
     total, sq, n = np.zeros(3), np.zeros(3), 0
-    for path in paths[:limit]:
-        with Image.open(path) as image:
+    for source in sources[:limit]:
+        with Image.open(io.BytesIO(source) if isinstance(source, bytes) else source) as image:
             x = np.asarray(image.convert("RGB"), np.float64).reshape(-1, 3)
         total += x.sum(0); sq += (x ** 2).sum(0); n += len(x)
     mean = total / n
@@ -106,8 +118,7 @@ def git(*args):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle", required=True)
-    parser.add_argument("--dataset", required=True, help="released dataset root (SHA256SUMS, data/)")
-    parser.add_argument("--cache", required=True, help="decode cache used by pipeline.data.prepare")
+    parser.add_argument("--dataset", required=True, help="dataset root with data/<split>-*.parquet (only the splits used are needed)")
     parser.add_argument("--split", default="test")
     parser.add_argument("--per-class", type=int, default=150)
     parser.add_argument("--geometry", default="letterbox", choices=["letterbox", "stretch"])
@@ -116,7 +127,6 @@ def main():
     parser.add_argument("--runs", default="runs")
     args = parser.parse_args()
 
-    from pipeline.data import prepare
     from camera_glasses.inference.onnx import Runtime
 
     started = datetime.now(timezone.utc)
@@ -131,13 +141,15 @@ def main():
                git_dirty=bool(git("status", "--porcelain")), command=sys.argv, config=config,
                started_at=started.isoformat(), python=sys.version))
 
-    index = prepare(args.dataset, args.cache)
     rng = random.Random(args.seed)
+    test = read_split(args.dataset, args.split)
     rows = []
     for label in (0, 1):
-        pool = [r for r in index["rows"][args.split] if r["label"] == label]
+        pool = [r for r in test if r["label"] == label]
         rows += rng.sample(pool, min(args.per_class, len(pool)))
-    train_stats = channel_stats([r["path"] for r in rng.sample(index["rows"]["train"], 400)])
+    reference = read_split(args.dataset, "train") or test
+    train_stats = channel_stats([r["image"] for r in rng.sample(reference, min(400, len(reference)))])
+    train_stats["source_split"] = "train" if reference is not test else args.split
     print("train RGB stats", train_stats, flush=True)
     frames_stats = None
     if args.frames:
@@ -148,7 +160,7 @@ def main():
     runtime = Runtime(args.bundle, geometry_policy=args.geometry)
     images = []
     for row in rows:
-        with Image.open(row["path"]) as image:
+        with Image.open(io.BytesIO(row["image"])) as image:
             images.append(np.asarray(image.convert("RGB")))
     results, base = {}, None
     for name, transform in shifts(train_stats).items():
