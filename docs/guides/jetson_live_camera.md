@@ -74,13 +74,14 @@ sudo systemctl status camera-glasses.service
 기존 `posture-coach-web.service`가 카메라를 사용하고 있었다.
 안경 검사를 시작하면서 그 서비스를 중지했다.
 두 서비스가 카메라를 동시에 사용하지 않도록 충돌 관계를 설정했다.
-기존 서비스의 부팅 설정은 바꾸지 않았다.
-안경 검사 서비스도 부팅 시 자동 실행하도록 활성화하지 않았다.
-기존 프로그램을 복원하려면 다음 명령을 사용한다.
+Jetson이 켜지면 안경 검사 서비스를 자동으로 시작한다.
+자세 교정 서비스의 자동 시작을 해제했다.
+두 서비스가 같은 카메라를 사용하기 때문이다.
+자세 교정 프로그램을 다시 기본 서비스로 지정하려면 다음 명령을 사용한다.
 
 ```bash
-sudo systemctl stop camera-glasses.service
-sudo systemctl start posture-coach-web.service
+sudo systemctl disable --now camera-glasses.service
+sudo systemctl enable --now posture-coach-web.service
 ```
 
 ## 실행 환경과 기록

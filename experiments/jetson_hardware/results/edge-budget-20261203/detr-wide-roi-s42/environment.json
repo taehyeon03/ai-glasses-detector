@@ -1,0 +1,38 @@
+{
+  "bundle": "../nano-detr-wide-roi-s42",
+  "model_sha256": "13c99c6805244a9bb6a2296f56fab484f17ec70654b6005f6255ad78ee851454",
+  "geometry_policy": "letterbox",
+  "providers_requested": [
+    "cpu"
+  ],
+  "providers_available": [
+    "CPUExecutionProvider"
+  ],
+  "providers_used": [
+    "CPUExecutionProvider"
+  ],
+  "detector": "TensorRT8-direct",
+  "target_policy": "largest_face",
+  "onnxruntime": "1.10.0",
+  "opencv": "3.2.0",
+  "session_load_seconds": 1.84,
+  "inputs": {
+    "global_image": [
+      "tensor(float)",
+      [
+        1,
+        3,
+        320,
+        320
+      ]
+    ],
+    "pixel_mask": [
+      "tensor(int64)",
+      [
+        1,
+        320,
+        320
+      ]
+    ]
+  }
+}

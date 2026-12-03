@@ -6,6 +6,7 @@ from pathlib import Path
 import platform
 import resource
 import time
+import os
 
 from hw.nano_runtime import NanoRuntime
 from hw.nano_runtime import summarize
@@ -58,17 +59,23 @@ def main():
                 raise ValueError('Reference RGB changed')
             for _ in range(3):
                 runtime.predict(rgb)
+            reference_started = time.monotonic()
             rows = [runtime.predict(rgb) for _ in range(20)]
+            reference_finished = time.monotonic()
             write('reference-predictions.json',rows)
             reference_result = dict(frame_id=record['frame_id'],rgb_sha256=record['rgb_sha256'],
                 source_sha256=record['source_sha256'],pipeline_ms=summarize([r['pipeline_ms'] for r in rows]),
                 classifier_ms=summarize([r['inference_ms'] for r in rows if 'inference_ms' in r]),
                 scored=sum(r['camera_probability'] is not None for r in rows),repeats=20,
+                reference_start_monotonic_s=reference_started,
+                reference_end_monotonic_s=reference_finished,
+                throughput_fps=20/(reference_finished-reference_started),
                 scope='Repeated predecoded frame; includes detector and preprocessing; excludes camera and network; not accuracy')
         system = monitor.stop()
         result = dict(state='completed', bundle=str(Path(args.bundle).resolve()), backend=args.backend,
             source_checkpoint_sha256=runtime.metadata.get('source_checkpoint_sha256'),
             model_sha256=runtime.metadata['model_sha256'], model_only_ms=benchmark,
+            model_file_bytes=os.stat(str(Path(args.bundle)/'model.onnx')).st_size,
             model_only_fps=round(1000/benchmark['mean'],3), session_and_detector_load_seconds=round(loaded-started,3),
             total_seconds=round(time.monotonic()-started,3), process_peak_rss_mb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
             board_system=system,memory_after=memory(),warmup=args.warmup,runs=args.runs,
