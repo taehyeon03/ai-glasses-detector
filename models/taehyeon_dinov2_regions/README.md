@@ -54,3 +54,4 @@ DINOv2 계열 중 공개 영상에서 가장 높고, 이미 ONNX → Nano 묶음
 가중치는 Git에 없습니다.
 학습 PC의 `~/.local/share/ai-glasses-models/pilot-dinov2_frozen_mil-s42` 묶음을 사용합니다.
 Nano용 묶음은 `scripts/make_nano_bundle.py`로 만든 `nano-dinov2-s42`입니다.
+받는 방법은 [모델별 가중치와 실행 안내](../../docs/guides/model_handoff.md#태현--yunet과-dinov2mobilenet)에 있습니다.

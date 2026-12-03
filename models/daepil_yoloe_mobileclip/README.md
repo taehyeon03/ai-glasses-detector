@@ -48,7 +48,9 @@ python -m unittest tests.test_two_stage_warning
 
 ## 가중치 위치
 
-가중치는 Git에 없습니다. 대필이의 노트북에 있으며 파일을 따로 전달받아야 합니다.
+가중치는 Git에 없습니다. 대필이에게 팀 공유 파일 `camera-glasses-trained-weights.zip`을 받습니다.
+최종 체크포인트는 `mobileclip_s0_camera_glasses_motion_blur.pt` (SHA-256 `950a6d5a55987f89bdf66484e12a71dbe7e97e1feced985304be50c35564d0e4`)입니다.
+설치와 점검 방법은 [모델별 가중치와 실행 안내](../../docs/guides/model_handoff.md#대필--yoloe와-mobileclip)에 있습니다.
 기반 가중치는 [MobileCLIP-S0](https://huggingface.co/apple/MobileCLIP-S0)와 Ultralytics YOLOE-26n-seg입니다.
 학습 데이터 리비전: `0d8cef1decdbd80bcce5aacd6f36a093c71af3cc`.
 
