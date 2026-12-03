@@ -1,0 +1,39 @@
+{
+  "model": "nano-daepil-test",
+  "environment": {
+    "model_sha256": "f785cecfa77c0ae5a634110adc3a9d5698bbf3860151b77b28df65950dc56810",
+    "detector_sha256": "6363b9e660cfac38164f711b67f1a715c5b3e81331ff249e7aeee032ef4e5c75",
+    "checkpoint_sha256": "950a6d5a55987f89bdf66484e12a71dbe7e97e1feced985304be50c35564d0e4",
+    "providers_used": [
+      "CPUExecutionProvider"
+    ],
+    "detector": "YOLOE-26n-seg"
+  },
+  "pipeline_ms": {
+    "n": 20,
+    "mean": 1736.9,
+    "p50": 1735.93,
+    "p95": 1749.8,
+    "max": 1789.53
+  },
+  "throughput_fps": 0.5756986868402099,
+  "reference_frame_sha256": "d22ca32ec7095d3169aed612e0a8cb5ebe51a35e67b47f435d25aa9210d7c7aa",
+  "scored": 20,
+  "scope": "Reference image replay with MobileNet live server running",
+  "system": {
+    "available": true,
+    "samples": 41,
+    "ram_used_mb_max": 2907,
+    "ram_used_mb_first": 2774,
+    "ram_used_mb_last": 2907,
+    "swap_used_mb_max": 112,
+    "temperature_c_max": {
+      "PLL": 33.0,
+      "CPU": 36.0,
+      "PMIC": 50.0,
+      "GPU": 31.0,
+      "AO": 42.5,
+      "thermal": 33.25
+    }
+  }
+}
