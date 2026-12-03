@@ -48,7 +48,8 @@ python -m unittest tests.test_two_stage_warning
 
 ## 가중치 위치
 
-가중치는 Git에 없습니다. 대필이에게 팀 공유 파일 `camera-glasses-trained-weights.zip`을 받습니다.
+Google Drive 공유 폴더에서 [camera-glasses-trained-weights.zip](https://drive.google.com/file/d/1XkIcNKHNpzTVtjQfkEV2dsDVcjrEgtll/view?usp=drivesdk)을 받습니다. 3초 테스트 클립 11개와 클립 전체 ZIP도 같은 폴더에 있습니다. 링크가 있는 사람은 보기와 다운로드가 가능합니다.
+클립은 일반 안경 7개와 카메라 안경 4개입니다. 기존 원본 영상에서 추출한 별도 비교 입력이므로 위의 원본 영상 성능과 구분합니다.
 최종 체크포인트는 `mobileclip_s0_camera_glasses_motion_blur.pt` (SHA-256 `950a6d5a55987f89bdf66484e12a71dbe7e97e1feced985304be50c35564d0e4`)입니다.
 설치와 점검 방법은 [모델별 가중치와 실행 안내](../../docs/guides/model_handoff.md#대필--yoloe와-mobileclip)에 있습니다.
 기반 가중치는 [MobileCLIP-S0](https://huggingface.co/apple/MobileCLIP-S0)와 Ultralytics YOLOE-26n-seg입니다.
