@@ -21,7 +21,7 @@ class FrameVote:
     """
 
     def __init__(self, window=10, required=7, threshold=0.5, min_confidence=0.6,
-                 reset_after_missing=3, cooldown_s=5.0, clock=time.monotonic):
+                 reset_after_missing=3, cooldown_s=5.0, once_per_target=False, clock=time.monotonic):
         if not 1 <= required <= window:
             raise ValueError("required must be between 1 and window")
         if not 0.5 <= min_confidence <= 1.0:
@@ -36,11 +36,13 @@ class FrameVote:
         self.votes = deque(maxlen=window)
         self.missing = 0
         self.last_alert = None
+        self.once_per_target = once_per_target
+        self.alerted = False
 
     @classmethod
     def from_config(cls, config, **overrides):
         keys = ("window", "required", "threshold", "min_confidence",
-                "reset_after_missing", "cooldown_s")
+                "reset_after_missing", "cooldown_s", "once_per_target")
         values = {key: config[key] for key in keys if key in config}
         values.update(overrides)
         return cls(**values)
@@ -48,6 +50,7 @@ class FrameVote:
     def reset(self):
         self.votes.clear()
         self.missing = 0
+        self.alerted = False
 
     def update(self, prediction):
         """Feed one frame result. Return a small dict that describes the decision."""
@@ -66,9 +69,12 @@ class FrameVote:
         self.votes.append(probability >= self.threshold)
         if sum(self.votes) < self.required:
             return self._result("watching", now, probability)
-        if self.last_alert is not None and now - self.last_alert < self.cooldown_s:
+        if self.once_per_target and self.alerted:
+            return self._result("alerted", now, probability)
+        if not self.once_per_target and self.last_alert is not None and now - self.last_alert < self.cooldown_s:
             return self._result("cooldown", now, probability)
         self.last_alert = now
+        self.alerted = True
         return self._result("alert", now, probability)
 
     def _result(self, state, now, probability):
@@ -145,7 +151,9 @@ class EmaDecision:
     """Alert wrapper around TemporalEMA with the same `update(prediction)` interface as FrameVote."""
 
     def __init__(self, threshold=.5, alpha=.3, fps=5., window_seconds=2., required_frames=10, max_gap=.6,
-                 cooldown_s=5.0, clock=time.monotonic):
+                 cooldown_s=5.0, once_per_target=False, clock=time.monotonic):
+        self.once_per_target = once_per_target
+        self.alerted = False
         self.ema = TemporalEMA(threshold, alpha, fps, window_seconds, required_frames, max_gap)
         self.cooldown_s = cooldown_s
         self.clock = clock
@@ -155,7 +163,8 @@ class EmaDecision:
 
     @classmethod
     def from_config(cls, config, **overrides):
-        keys = ("threshold", "alpha", "fps", "window_seconds", "required_frames", "max_gap", "cooldown_s")
+        keys = ("threshold", "alpha", "fps", "window_seconds", "required_frames", "max_gap", "cooldown_s",
+                "once_per_target")
         values = {key: config[key] for key in keys if key in config}
         values.update(overrides)
         return cls(**values)
@@ -167,14 +176,21 @@ class EmaDecision:
         result = self.ema.update(prediction.get("camera_probability"), timestamp,
                                  prediction.get("estimated_glasses_box"))
         state = result["state"]
+        if result["reset_reason"] is not None:
+            # A new person (face lost, capture gap or a jump of the glasses box) may alert again.
+            self.alerted = False
         if result["reset_reason"] == "missing_prediction":
             state = "reset"
         elif result["state"] == "camera_glasses":
             now = self.clock()
-            if self.last_alert is not None and now - self.last_alert < self.cooldown_s:
+            if self.once_per_target and self.alerted:
+                state = "alerted"
+            elif not self.once_per_target and self.last_alert is not None \
+                    and now - self.last_alert < self.cooldown_s:
                 state = "cooldown"
             else:
                 self.last_alert = now
+                self.alerted = True
                 state = "alert"
         return dict(alert=state == "alert", state=state, ema_score=result["ema_score"],
                     frames=result["n_frames"], camera_votes=result["n_frames"] if state == "alert" else 0,
