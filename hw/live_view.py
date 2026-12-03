@@ -13,6 +13,7 @@ import cv2
 import numpy as np
 
 from hw.csi_capture import CsiCapture
+from hw.daepil_runtime import DaepilRuntime
 from hw.nano_runtime import NanoRuntime
 from pipeline.decision import TemporalEMA
 
@@ -78,7 +79,7 @@ document.querySelector('#stats').textContent=[
 'AI가 분석한 속도: 초당 '+number(s.inference_fps)+'장',
 '영상 표시 속도: 초당 '+number(s.preview_fps)+'장',
 '촬영 후 판정까지: '+number(s.capture_to_decision_ms)+' ms',
-'검사 대상: 가장 크게 보이는 얼굴 · 검출된 얼굴 '+(s.detected_faces||0)+'개',
+(s.model==='daepil-best'?(s.reason==='full_frame_fallback'?'안경 박스를 찾지 못해 전체 화면으로 계산했습니다.':'검사 대상: YOLOE가 가장 높은 점수를 준 안경 영역'):'검사 대상: 가장 크게 보이는 얼굴 · 검출된 얼굴 '+(s.detected_faces||0)+'개'),
 '카메라 안경 점수: '+number(s.camera_probability),
 'EMA 점수: '+number(s.ema_score)+' · 수집: '+(s.n_frames||0)+'/10장',
 s.reason==='geometry_missing'?'정면 얼굴이 보이도록 카메라를 맞춰 주세요.':'',
@@ -130,7 +131,13 @@ def main():
     if (parts/'device-validation.json').is_file():
         models['parts-gate-s44'] = dict(bundle=str(parts), display_name='부위 결합 · parts-gate-s44',
                                       direct_trt=False, detector_trt=args.direct_trt)
-    pending = [dict(key='daepil-best',display_name='대필 · MobileCLIP + YOLOE',available=False,reason='가중치 필요')]
+    daepil = Path(args.bundle).resolve().parent / 'nano-daepil-test'
+    pending = []
+    if all((daepil / name).is_file() for name in ('mobileclip-trained.onnx', 'yoloe-26n-seg.onnx')):
+        models['daepil-best'] = dict(bundle=str(daepil), display_name='대필 · YOLOE + MobileCLIP',
+                                     direct_trt=False, detector_trt=False, daepil=True)
+    else:
+        pending.append(dict(key='daepil-best',display_name='대필 · YOLOE + MobileCLIP',available=False,reason='가중치 필요'))
     for key,folder,title in [('dino-max-s42','nano-dino-max-s42','태현 · DINOv2 최대값'),
                               ('detr-wide-roi-s42','nano-detr-wide-roi-s42','태현 · DETR 넓은 안경 영역')]:
         bundle = Path(args.bundle).resolve().parent/folder
@@ -160,7 +167,7 @@ def main():
                 while not stop.is_set():
                     if stop.wait(max(0, due-time.monotonic())):
                         break
-                    due = max(due + .2, time.monotonic())
+                    due = time.monotonic() + .2
                     with lock:
                         requested = settings['requested_model']
                     if runtime is None or requested != active_model:
@@ -173,8 +180,11 @@ def main():
                             import gc
                             gc.collect()
                         try:
-                            runtime = NanoRuntime(model['bundle'], providers=('cpu',),
-                                direct_trt=model['direct_trt'], detector_trt=model['detector_trt'],target_policy='largest_face')
+                            if model.get('daepil'):
+                                runtime = DaepilRuntime(model['bundle'])
+                            else:
+                                runtime = NanoRuntime(model['bundle'], providers=('cpu',),
+                                    direct_trt=model['direct_trt'], detector_trt=model['detector_trt'],target_policy='largest_face')
                         except Exception as exc:
                             with lock:
                                 state.update(state='error',error=str(exc),camera_probability=None)
@@ -190,7 +200,14 @@ def main():
                         previous_face = None
                         stamps.clear()
                         engine = 'TensorRT 8 FP16 (GPU)' if model['direct_trt'] else 'ONNX Runtime CPU · 얼굴 검출은 GPU'
+                        if model.get('daepil'):
+                            engine = 'ONNX Runtime CPU · YOLOE 안경 검출'
                         with lock:
+                            for key in ('frame', 'reason', 'pipeline_ms', 'capture_to_decision_ms',
+                                        'selected_face_box', 'estimated_glasses_box', 'detected_faces'):
+                                state.pop(key, None)
+                            times['prediction'] = None
+                            state['inference_fps'] = 0.
                             state.update(model=requested, display_name=model['display_name'], engine=engine, state='collecting')
                     try:
                         frame, stamp, count = camera.latest(newer_than=count, timeout=2)
