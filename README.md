@@ -12,6 +12,15 @@
 현재 특정 부위·특징이 가장 중요하다는 결론은 미확정입니다.
 독립적인 실제 제품 평가와 Jetson Nano의 속도·메모리 실측이 남아 있습니다.
 
+## 모델별 실행과 가중치
+
+| 담당 | 실행 경로 | 가중치 받는 방법 |
+| --- | --- | --- |
+| 대필 · YOLOE-26n → MobileCLIP-S0 | PC PyTorch 안경 영역 분류와 2단계 의심·경고 | [최종 체크포인트와 설치 안내](docs/guides/model_handoff.md#대필--yoloe와-mobileclip) |
+| 태현 · YuNet → DINOv2 또는 MobileNet | 노트북 카메라와 Jetson Nano용 ONNX 묶음 | [모델별 묶음과 실행 안내](docs/guides/model_handoff.md#태현--yunet과-dinov2mobilenet) |
+
+[같은 입력으로 비교할 때의 기록 기준](docs/guides/model_handoff.md#같은-입력으로-비교할-때)도 확인할 수 있습니다.
+
 ## 먼저 볼 문서
 
 - [실험 목록](experiments/README.md)에서 비교 목적과 결과를 확인합니다.
