@@ -1,0 +1,2625 @@
+{
+  "results": {
+    "max_prototype/original": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "n": 27,
+          "loss": 0.29275770874039553,
+          "accuracy": 0.8888888888888888,
+          "macro_f1": 0.8712241653418124,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.85,
+              "recall": 1.0,
+              "f1": 0.9189189189189189,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.7,
+              "f1": 0.8235294117647058,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.7,
+          "frame_auc": 0.9764705882352941,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.8541666666666666,
+          "n_videos": 11
+        },
+        {
+          "seed": 43,
+          "n": 27,
+          "loss": 0.3609611989311028,
+          "accuracy": 0.8888888888888888,
+          "macro_f1": 0.8712241653418124,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.85,
+              "recall": 1.0,
+              "f1": 0.9189189189189189,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.7,
+              "f1": 0.8235294117647058,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.7,
+          "frame_auc": 0.9882352941176471,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.8541666666666666,
+          "n_videos": 11
+        },
+        {
+          "seed": 44,
+          "n": 27,
+          "loss": 0.29782005498004077,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 1.0,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 45,
+          "n": 27,
+          "loss": 0.4700147784469724,
+          "accuracy": 0.8518518518518519,
+          "macro_f1": 0.8223684210526315,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.8095238095238095,
+              "recall": 1.0,
+              "f1": 0.8947368421052632,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.7499999999999999,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.6,
+          "frame_auc": 0.9176470588235294,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.8125,
+          "n_videos": 11
+        },
+        {
+          "seed": 46,
+          "n": 27,
+          "loss": 0.28381617257791086,
+          "accuracy": 0.8518518518518519,
+          "macro_f1": 0.8333333333333333,
+          "confusion_matrix": [
+            [
+              16,
+              1
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.8421052631578947,
+              "recall": 0.9411764705882353,
+              "f1": 0.8888888888888888,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 0.875,
+              "recall": 0.7,
+              "f1": 0.7777777777777777,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.058823529411764705,
+          "camera_recall": 0.7,
+          "frame_auc": 0.9705882352941176,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.8184523809523809,
+          "n_videos": 11
+        }
+      ],
+      "mean": {
+        "macro_f1": 0.8334761708600718,
+        "camera_recall": 0.64,
+        "false_positive_rate": 0.011764705882352941,
+        "frame_auc": 0.9705882352941175,
+        "video_mean_score_auc": 1.0,
+        "video_balanced_accuracy": 0.8178571428571427
+      }
+    },
+    "max_prototype/grayscale": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "n": 27,
+          "loss": 0.7532546693757426,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9294117647058824,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 43,
+          "n": 27,
+          "loss": 0.5971463428482763,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9647058823529412,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 44,
+          "n": 27,
+          "loss": 0.7494724847872113,
+          "accuracy": 0.7407407407407407,
+          "macro_f1": 0.6454033771106942,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              7,
+              3
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7083333333333334,
+              "recall": 1.0,
+              "f1": 0.8292682926829268,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615384615384615,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.3,
+          "frame_auc": 0.9529411764705882,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.6458333333333333,
+          "n_videos": 11
+        },
+        {
+          "seed": 45,
+          "n": 27,
+          "loss": 0.7887834740642796,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9058823529411765,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 46,
+          "n": 27,
+          "loss": 1.066516080211246,
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7107142857142857,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7391304347826086,
+              "recall": 1.0,
+              "f1": 0.85,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285715,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.4,
+          "frame_auc": 0.9,
+          "video_mean_score_auc": 0.9285714285714286,
+          "video_balanced_accuracy": 0.6875,
+          "n_videos": 11
+        }
+      ],
+      "mean": {
+        "macro_f1": 0.7327619941034575,
+        "camera_recall": 0.44000000000000006,
+        "false_positive_rate": 0.0,
+        "frame_auc": 0.9305882352941175,
+        "video_mean_score_auc": 0.9857142857142858,
+        "video_balanced_accuracy": 0.7166666666666666
+      }
+    },
+    "max_prototype/blur_sigma1": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "n": 27,
+          "loss": 0.3114401645926839,
+          "accuracy": 0.8888888888888888,
+          "macro_f1": 0.8712241653418124,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.85,
+              "recall": 1.0,
+              "f1": 0.9189189189189189,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.7,
+              "f1": 0.8235294117647058,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.7,
+          "frame_auc": 0.9647058823529412,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.8541666666666666,
+          "n_videos": 11
+        },
+        {
+          "seed": 43,
+          "n": 27,
+          "loss": 0.28961965344216045,
+          "accuracy": 0.8888888888888888,
+          "macro_f1": 0.8712241653418124,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.85,
+              "recall": 1.0,
+              "f1": 0.9189189189189189,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.7,
+              "f1": 0.8235294117647058,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.7,
+          "frame_auc": 0.9823529411764705,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.8541666666666666,
+          "n_videos": 11
+        },
+        {
+          "seed": 44,
+          "n": 27,
+          "loss": 0.3352033635231538,
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7107142857142857,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7391304347826086,
+              "recall": 1.0,
+              "f1": 0.85,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285715,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.4,
+          "frame_auc": 0.9941176470588236,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.7083333333333333,
+          "n_videos": 11
+        },
+        {
+          "seed": 45,
+          "n": 27,
+          "loss": 0.41240847654806806,
+          "accuracy": 0.8888888888888888,
+          "macro_f1": 0.8712241653418124,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.85,
+              "recall": 1.0,
+              "f1": 0.9189189189189189,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.7,
+              "f1": 0.8235294117647058,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.7,
+          "frame_auc": 0.9235294117647059,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.8541666666666666,
+          "n_videos": 11
+        },
+        {
+          "seed": 46,
+          "n": 27,
+          "loss": 0.18470775093933373,
+          "accuracy": 0.9259259259259259,
+          "macro_f1": 0.9166666666666667,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.8947368421052632,
+              "recall": 1.0,
+              "f1": 0.9444444444444444,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.888888888888889,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.8,
+          "frame_auc": 0.9941176470588236,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.8958333333333333,
+          "n_videos": 11
+        }
+      ],
+      "mean": {
+        "macro_f1": 0.8482106896812779,
+        "camera_recall": 0.6599999999999999,
+        "false_positive_rate": 0.0,
+        "frame_auc": 0.9717647058823531,
+        "video_mean_score_auc": 1.0,
+        "video_balanced_accuracy": 0.8333333333333333
+      }
+    },
+    "max_prototype/blur_sigma3": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "n": 27,
+          "loss": 0.2759921093985729,
+          "accuracy": 0.8518518518518519,
+          "macro_f1": 0.8333333333333333,
+          "confusion_matrix": [
+            [
+              16,
+              1
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.8421052631578947,
+              "recall": 0.9411764705882353,
+              "f1": 0.8888888888888888,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 0.875,
+              "recall": 0.7,
+              "f1": 0.7777777777777777,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.058823529411764705,
+          "camera_recall": 0.7,
+          "frame_auc": 0.9588235294117647,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.8184523809523809,
+          "n_videos": 11
+        },
+        {
+          "seed": 43,
+          "n": 27,
+          "loss": 0.33643877138391437,
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7107142857142857,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7391304347826086,
+              "recall": 1.0,
+              "f1": 0.85,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285715,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.4,
+          "frame_auc": 1.0,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.7083333333333333,
+          "n_videos": 11
+        },
+        {
+          "seed": 44,
+          "n": 27,
+          "loss": 0.3257817602879701,
+          "accuracy": 0.8518518518518519,
+          "macro_f1": 0.8223684210526315,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.8095238095238095,
+              "recall": 1.0,
+              "f1": 0.8947368421052632,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.7499999999999999,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.6,
+          "frame_auc": 0.9705882352941176,
+          "video_mean_score_auc": 0.9642857142857143,
+          "video_balanced_accuracy": 0.7916666666666666,
+          "n_videos": 11
+        },
+        {
+          "seed": 45,
+          "n": 27,
+          "loss": 0.47589219509335773,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7969924812030074,
+          "confusion_matrix": [
+            [
+              15,
+              2
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.8333333333333334,
+              "recall": 0.8823529411764706,
+              "f1": 0.8571428571428571,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 0.7777777777777778,
+              "recall": 0.7,
+              "f1": 0.7368421052631577,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.11764705882352941,
+          "camera_recall": 0.7,
+          "frame_auc": 0.8941176470588236,
+          "video_mean_score_auc": 0.8928571428571429,
+          "video_balanced_accuracy": 0.7619047619047619,
+          "n_videos": 11
+        },
+        {
+          "seed": 46,
+          "n": 27,
+          "loss": 0.4961438140096166,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7853736089030205,
+          "confusion_matrix": [
+            [
+              16,
+              1
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.8,
+              "recall": 0.9411764705882353,
+              "f1": 0.8648648648648648,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 0.8571428571428571,
+              "recall": 0.6,
+              "f1": 0.7058823529411764,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.058823529411764705,
+          "camera_recall": 0.6,
+          "frame_auc": 0.9294117647058824,
+          "video_mean_score_auc": 0.9285714285714286,
+          "video_balanced_accuracy": 0.7559523809523809,
+          "n_videos": 11
+        }
+      ],
+      "mean": {
+        "macro_f1": 0.7897564260412556,
+        "camera_recall": 0.6000000000000001,
+        "false_positive_rate": 0.047058823529411764,
+        "frame_auc": 0.9505882352941176,
+        "video_mean_score_auc": 0.9571428571428571,
+        "video_balanced_accuracy": 0.7672619047619047
+      }
+    },
+    "max_prototype/block_shuffle": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "n": 27,
+          "loss": 0.68967487654568,
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7107142857142857,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7391304347826086,
+              "recall": 1.0,
+              "f1": 0.85,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285715,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.4,
+          "frame_auc": 0.8470588235294118,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.7083333333333333,
+          "n_videos": 11
+        },
+        {
+          "seed": 43,
+          "n": 27,
+          "loss": 0.5952994082462794,
+          "accuracy": 0.8518518518518519,
+          "macro_f1": 0.8223684210526315,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.8095238095238095,
+              "recall": 1.0,
+              "f1": 0.8947368421052632,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.7499999999999999,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.6,
+          "frame_auc": 0.9176470588235294,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.8125,
+          "n_videos": 11
+        },
+        {
+          "seed": 44,
+          "n": 27,
+          "loss": 1.3661880191808062,
+          "accuracy": 0.7037037037037037,
+          "macro_f1": 0.5714285714285714,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              8,
+              2
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.68,
+              "recall": 1.0,
+              "f1": 0.8095238095238095,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.33333333333333337,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.2,
+          "frame_auc": 0.8529411764705882,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.5833333333333334,
+          "n_videos": 11
+        },
+        {
+          "seed": 45,
+          "n": 27,
+          "loss": 0.9229767364139315,
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7335526315789473,
+          "confusion_matrix": [
+            [
+              16,
+              1
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7619047619047619,
+              "recall": 0.9411764705882353,
+              "f1": 0.8421052631578947,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 0.8333333333333334,
+              "recall": 0.5,
+              "f1": 0.625,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.058823529411764705,
+          "camera_recall": 0.5,
+          "frame_auc": 0.7235294117647059,
+          "video_mean_score_auc": 0.9285714285714286,
+          "video_balanced_accuracy": 0.7142857142857143,
+          "n_videos": 11
+        },
+        {
+          "seed": 46,
+          "n": 27,
+          "loss": 0.44286016392037314,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9411764705882353,
+          "video_mean_score_auc": 0.9642857142857143,
+          "video_balanced_accuracy": 0.7708333333333333,
+          "n_videos": 11
+        }
+      ],
+      "mean": {
+        "macro_f1": 0.721458935801041,
+        "camera_recall": 0.44000000000000006,
+        "false_positive_rate": 0.011764705882352941,
+        "frame_auc": 0.8564705882352941,
+        "video_mean_score_auc": 0.9785714285714286,
+        "video_balanced_accuracy": 0.7178571428571429
+      }
+    },
+    "max_prototype/tile_rotate": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "n": 27,
+          "loss": 0.5223647968413505,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9176470588235294,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 43,
+          "n": 27,
+          "loss": 0.5712873286734684,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9352941176470588,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 44,
+          "n": 27,
+          "loss": 1.0042024888469974,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.4862579281183933,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.6538461538461539,
+              "recall": 1.0,
+              "f1": 0.7906976744186047,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.1,
+          "frame_auc": 0.9705882352941176,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.5416666666666666,
+          "n_videos": 11
+        },
+        {
+          "seed": 45,
+          "n": 27,
+          "loss": 0.6721232740725734,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.8529411764705882,
+          "video_mean_score_auc": 0.9285714285714286,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 46,
+          "n": 27,
+          "loss": 0.4986690591693758,
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7107142857142857,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7391304347826086,
+              "recall": 1.0,
+              "f1": 0.85,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285715,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.4,
+          "frame_auc": 0.9529411764705882,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.6875,
+          "n_videos": 11
+        }
+      ],
+      "mean": {
+        "macro_f1": 0.7009329043049973,
+        "camera_recall": 0.4,
+        "false_positive_rate": 0.0,
+        "frame_auc": 0.9258823529411766,
+        "video_mean_score_auc": 0.9857142857142858,
+        "video_balanced_accuracy": 0.6958333333333333
+      }
+    },
+    "mean_linear/original": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "n": 27,
+          "loss": 0.41060002276242336,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9764705882352941,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 43,
+          "n": 27,
+          "loss": 0.41644873662444293,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9764705882352941,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 44,
+          "n": 27,
+          "loss": 0.4144546225096376,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9764705882352941,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 45,
+          "n": 27,
+          "loss": 0.4165971584587086,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9764705882352941,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 46,
+          "n": 27,
+          "loss": 0.41632691379685527,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9764705882352941,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        }
+      ],
+      "mean": {
+        "macro_f1": 0.7692307692307692,
+        "camera_recall": 0.5,
+        "false_positive_rate": 0.0,
+        "frame_auc": 0.976470588235294,
+        "video_mean_score_auc": 1.0,
+        "video_balanced_accuracy": 0.75
+      }
+    },
+    "mean_linear/grayscale": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "n": 27,
+          "loss": 0.48773284583636023,
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7107142857142857,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7391304347826086,
+              "recall": 1.0,
+              "f1": 0.85,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285715,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.4,
+          "frame_auc": 0.9529411764705882,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.6875,
+          "n_videos": 11
+        },
+        {
+          "seed": 43,
+          "n": 27,
+          "loss": 0.4944399132166363,
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7107142857142857,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7391304347826086,
+              "recall": 1.0,
+              "f1": 0.85,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285715,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.4,
+          "frame_auc": 0.9470588235294117,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.6875,
+          "n_videos": 11
+        },
+        {
+          "seed": 44,
+          "n": 27,
+          "loss": 0.4924479070758715,
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7107142857142857,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7391304347826086,
+              "recall": 1.0,
+              "f1": 0.85,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285715,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.4,
+          "frame_auc": 0.9529411764705882,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.6875,
+          "n_videos": 11
+        },
+        {
+          "seed": 45,
+          "n": 27,
+          "loss": 0.4952691940691365,
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7107142857142857,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7391304347826086,
+              "recall": 1.0,
+              "f1": 0.85,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285715,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.4,
+          "frame_auc": 0.9411764705882353,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.6875,
+          "n_videos": 11
+        },
+        {
+          "seed": 46,
+          "n": 27,
+          "loss": 0.4979109604965836,
+          "accuracy": 0.7777777777777778,
+          "macro_f1": 0.7107142857142857,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7391304347826086,
+              "recall": 1.0,
+              "f1": 0.85,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285715,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.4,
+          "frame_auc": 0.9411764705882353,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.6875,
+          "n_videos": 11
+        }
+      ],
+      "mean": {
+        "macro_f1": 0.7107142857142857,
+        "camera_recall": 0.4,
+        "false_positive_rate": 0.0,
+        "frame_auc": 0.9470588235294117,
+        "video_mean_score_auc": 1.0,
+        "video_balanced_accuracy": 0.6875
+      }
+    },
+    "mean_linear/blur_sigma1": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "n": 27,
+          "loss": 0.3918818521516537,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9647058823529412,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 43,
+          "n": 27,
+          "loss": 0.3958771068120079,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9588235294117647,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 44,
+          "n": 27,
+          "loss": 0.3945093380433053,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9647058823529412,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 45,
+          "n": 27,
+          "loss": 0.3968422608008227,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9647058823529412,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 46,
+          "n": 27,
+          "loss": 0.3956635516097943,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9647058823529412,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        }
+      ],
+      "mean": {
+        "macro_f1": 0.7692307692307692,
+        "camera_recall": 0.5,
+        "false_positive_rate": 0.0,
+        "frame_auc": 0.9635294117647059,
+        "video_mean_score_auc": 1.0,
+        "video_balanced_accuracy": 0.75
+      }
+    },
+    "mean_linear/blur_sigma3": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "n": 27,
+          "loss": 0.35728485550861,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9764705882352941,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 43,
+          "n": 27,
+          "loss": 0.35931094573606154,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9705882352941176,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 44,
+          "n": 27,
+          "loss": 0.3590667977293513,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9705882352941176,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 45,
+          "n": 27,
+          "loss": 0.3599260398266951,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9705882352941176,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        },
+        {
+          "seed": 46,
+          "n": 27,
+          "loss": 0.3593145354492876,
+          "accuracy": 0.8148148148148148,
+          "macro_f1": 0.7692307692307692,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "f1": 0.8717948717948718,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.5,
+          "frame_auc": 0.9764705882352941,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.75,
+          "n_videos": 11
+        }
+      ],
+      "mean": {
+        "macro_f1": 0.7692307692307692,
+        "camera_recall": 0.5,
+        "false_positive_rate": 0.0,
+        "frame_auc": 0.9729411764705882,
+        "video_mean_score_auc": 1.0,
+        "video_balanced_accuracy": 0.75
+      }
+    },
+    "mean_linear/block_shuffle": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "n": 27,
+          "loss": 0.5554320779297766,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.4862579281183933,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.6538461538461539,
+              "recall": 1.0,
+              "f1": 0.7906976744186047,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.1,
+          "frame_auc": 0.9647058823529412,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.5625,
+          "n_videos": 11
+        },
+        {
+          "seed": 43,
+          "n": 27,
+          "loss": 0.5626817925312054,
+          "accuracy": 0.6296296296296297,
+          "macro_f1": 0.38636363636363635,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.6296296296296297,
+              "recall": 1.0,
+              "f1": 0.7727272727272727,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.0,
+          "frame_auc": 0.9705882352941176,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.5,
+          "n_videos": 11
+        },
+        {
+          "seed": 44,
+          "n": 27,
+          "loss": 0.5663846886624432,
+          "accuracy": 0.6296296296296297,
+          "macro_f1": 0.38636363636363635,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.6296296296296297,
+              "recall": 1.0,
+              "f1": 0.7727272727272727,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.0,
+          "frame_auc": 0.9411764705882353,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.5,
+          "n_videos": 11
+        },
+        {
+          "seed": 45,
+          "n": 27,
+          "loss": 0.5668353241903967,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.4862579281183933,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.6538461538461539,
+              "recall": 1.0,
+              "f1": 0.7906976744186047,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.1,
+          "frame_auc": 0.9294117647058824,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.5625,
+          "n_videos": 11
+        },
+        {
+          "seed": 46,
+          "n": 27,
+          "loss": 0.5662899316290242,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.4862579281183933,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.6538461538461539,
+              "recall": 1.0,
+              "f1": 0.7906976744186047,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.1,
+          "frame_auc": 0.9529411764705882,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.5625,
+          "n_videos": 11
+        }
+      ],
+      "mean": {
+        "macro_f1": 0.44630021141649057,
+        "camera_recall": 0.06000000000000001,
+        "false_positive_rate": 0.0,
+        "frame_auc": 0.951764705882353,
+        "video_mean_score_auc": 1.0,
+        "video_balanced_accuracy": 0.5375
+      }
+    },
+    "mean_linear/tile_rotate": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "n": 27,
+          "loss": 0.539058165769105,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.4862579281183933,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.6538461538461539,
+              "recall": 1.0,
+              "f1": 0.7906976744186047,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.1,
+          "frame_auc": 0.9647058823529412,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.5416666666666666,
+          "n_videos": 11
+        },
+        {
+          "seed": 43,
+          "n": 27,
+          "loss": 0.5510006993069617,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.4862579281183933,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.6538461538461539,
+              "recall": 1.0,
+              "f1": 0.7906976744186047,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.1,
+          "frame_auc": 0.9647058823529412,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.5416666666666666,
+          "n_videos": 11
+        },
+        {
+          "seed": 44,
+          "n": 27,
+          "loss": 0.5505532216100616,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.4862579281183933,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.6538461538461539,
+              "recall": 1.0,
+              "f1": 0.7906976744186047,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.1,
+          "frame_auc": 0.9705882352941176,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.5416666666666666,
+          "n_videos": 11
+        },
+        {
+          "seed": 45,
+          "n": 27,
+          "loss": 0.5539129052834427,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.4862579281183933,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.6538461538461539,
+              "recall": 1.0,
+              "f1": 0.7906976744186047,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.1,
+          "frame_auc": 0.9588235294117647,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.5416666666666666,
+          "n_videos": 11
+        },
+        {
+          "seed": 46,
+          "n": 27,
+          "loss": 0.5505016376048444,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.4862579281183933,
+          "confusion_matrix": [
+            [
+              17,
+              0
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "class_order": [
+            "ordinary_glasses",
+            "camera_glasses"
+          ],
+          "per_class": {
+            "ordinary_glasses": {
+              "precision": 0.6538461538461539,
+              "recall": 1.0,
+              "f1": 0.7906976744186047,
+              "support": 17
+            },
+            "camera_glasses": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182,
+              "support": 10
+            }
+          },
+          "false_positive_rate": 0.0,
+          "camera_recall": 0.1,
+          "frame_auc": 0.9647058823529412,
+          "video_mean_score_auc": 1.0,
+          "video_balanced_accuracy": 0.5416666666666666,
+          "n_videos": 11
+        }
+      ],
+      "mean": {
+        "macro_f1": 0.4862579281183933,
+        "camera_recall": 0.1,
+        "false_positive_rate": 0.0,
+        "frame_auc": 0.9647058823529411,
+        "video_mean_score_auc": 1.0,
+        "video_balanced_accuracy": 0.5416666666666666
+      }
+    }
+  },
+  "validation": {
+    "valid": true,
+    "method": "prepared_appearance_analysis",
+    "images": 27,
+    "skipped": 6,
+    "predictions": 5940,
+    "complete_coverage": true,
+    "summary_reproduced": true,
+    "training_epochs": 0,
+    "independent_final_tests": 0,
+    "jetson_validation": "pending"
+  },
+  "predictions_sha256": "828367ea50d653f25b4661a4454968e78da16551bcc1d780eb384f7c5b96f1fd",
+  "independent_final_test": false,
+  "physical_component_claim_supported": false,
+  "video_is_not_product": true,
+  "interpretation": "Previously used real development frames; known products and people repeat; no population confidence claim"
+}

@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-03T05:11:11Z",
+  "publication_authority": "User explicitly requested updating own work on main; not proof-gate approval",
+  "scientific_proof_complete": false,
+  "tests": {"command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q", "passed": 163},
+  "aggregate_run_validation": {"valid": true, "completed_runs": 105, "official_test_evaluations": 0},
+  "checkpoint_replay": {"checkpoints": 105, "max_probability_error": 0.0},
+  "numeric_archive": {"file": "numeric-run-records.tar.gz", "sha256": "4ce6044bb5dd64c8508aeb9aa5e70b456b303965c659e78bf4565a21177ede1c", "members": 1206, "all_members_byte_identical_to_private_records": true},
+  "excluded_artifacts": ["raw_media", "face_images", "checkpoints", "frozen_features"],
+  "remaining_requirements": ["physical component identity ground truth", "independent real products and captures", "Jetson Nano measurements"]
+}

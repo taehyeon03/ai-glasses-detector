@@ -1,0 +1,169 @@
+{
+  "synthetic_ba_criteria": {
+    "rotation_vs_original": {
+      "mean": 0.1924532076184362,
+      "interval": [
+        0.08027681427982675,
+        0.29362682232424053
+      ],
+      "positive_folds": 5,
+      "positive_seeds": 3,
+      "checks": {
+        "effect_at_least_3pp": true,
+        "conditional_adjusted_lower_positive": true,
+        "at_least_four_positive_folds": true,
+        "at_least_two_positive_seeds": true
+      },
+      "passed": true
+    },
+    "rotation_more_harmful_than_block_shuffle": {
+      "mean": 0.03804270106043331,
+      "interval": [
+        -0.011462166178727898,
+        0.0874107861245042
+      ],
+      "positive_folds": 5,
+      "positive_seeds": 3,
+      "checks": {
+        "effect_at_least_3pp": true,
+        "conditional_adjusted_lower_positive": false,
+        "at_least_four_positive_folds": true,
+        "at_least_two_positive_seeds": true
+      },
+      "passed": false
+    }
+  },
+  "synthetic_product_auc_decrease": {
+    "mean_difference": 0.006810035842293893,
+    "conditional_product_interval95": [
+      -0.05053763440860204,
+      0.07671146953405003
+    ],
+    "conditional_family_adjusted_interval": [
+      -0.08046818996415778,
+      0.12491263440860288
+    ],
+    "by_seed": {
+      "42": -0.005376344086021501,
+      "43": -0.011827956989247324,
+      "44": 0.037634408602150504
+    },
+    "by_fold": {
+      "0": -0.051282051282051246,
+      "1": 0.02564102564102566,
+      "2": -0.02777777777777779,
+      "3": 0.02777777777777779,
+      "4": -0.02777777777777779
+    },
+    "n_products": 77,
+    "unit": "AUC difference of product-mean scores, averaged over training seeds",
+    "joint_product_identity_uncertainty_supported": false
+  },
+  "product_auc_decrease_established": false,
+  "real_observations": {
+    "max_prototype/original": {
+      "macro_f1": 0.8334761708600718,
+      "camera_recall": 0.64,
+      "false_positive_rate": 0.011764705882352941,
+      "frame_auc": 0.9705882352941175,
+      "video_mean_score_auc": 1.0,
+      "video_balanced_accuracy": 0.8178571428571427
+    },
+    "max_prototype/grayscale": {
+      "macro_f1": 0.7327619941034575,
+      "camera_recall": 0.44000000000000006,
+      "false_positive_rate": 0.0,
+      "frame_auc": 0.9305882352941175,
+      "video_mean_score_auc": 0.9857142857142858,
+      "video_balanced_accuracy": 0.7166666666666666
+    },
+    "max_prototype/blur_sigma1": {
+      "macro_f1": 0.8482106896812779,
+      "camera_recall": 0.6599999999999999,
+      "false_positive_rate": 0.0,
+      "frame_auc": 0.9717647058823531,
+      "video_mean_score_auc": 1.0,
+      "video_balanced_accuracy": 0.8333333333333333
+    },
+    "max_prototype/blur_sigma3": {
+      "macro_f1": 0.7897564260412556,
+      "camera_recall": 0.6000000000000001,
+      "false_positive_rate": 0.047058823529411764,
+      "frame_auc": 0.9505882352941176,
+      "video_mean_score_auc": 0.9571428571428571,
+      "video_balanced_accuracy": 0.7672619047619047
+    },
+    "max_prototype/block_shuffle": {
+      "macro_f1": 0.721458935801041,
+      "camera_recall": 0.44000000000000006,
+      "false_positive_rate": 0.011764705882352941,
+      "frame_auc": 0.8564705882352941,
+      "video_mean_score_auc": 0.9785714285714286,
+      "video_balanced_accuracy": 0.7178571428571429
+    },
+    "max_prototype/tile_rotate": {
+      "macro_f1": 0.7009329043049973,
+      "camera_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "frame_auc": 0.9258823529411766,
+      "video_mean_score_auc": 0.9857142857142858,
+      "video_balanced_accuracy": 0.6958333333333333
+    },
+    "mean_linear/original": {
+      "macro_f1": 0.7692307692307692,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "frame_auc": 0.976470588235294,
+      "video_mean_score_auc": 1.0,
+      "video_balanced_accuracy": 0.75
+    },
+    "mean_linear/grayscale": {
+      "macro_f1": 0.7107142857142857,
+      "camera_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "frame_auc": 0.9470588235294117,
+      "video_mean_score_auc": 1.0,
+      "video_balanced_accuracy": 0.6875
+    },
+    "mean_linear/blur_sigma1": {
+      "macro_f1": 0.7692307692307692,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "frame_auc": 0.9635294117647059,
+      "video_mean_score_auc": 1.0,
+      "video_balanced_accuracy": 0.75
+    },
+    "mean_linear/blur_sigma3": {
+      "macro_f1": 0.7692307692307692,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "frame_auc": 0.9729411764705882,
+      "video_mean_score_auc": 1.0,
+      "video_balanced_accuracy": 0.75
+    },
+    "mean_linear/block_shuffle": {
+      "macro_f1": 0.44630021141649057,
+      "camera_recall": 0.06000000000000001,
+      "false_positive_rate": 0.0,
+      "frame_auc": 0.951764705882353,
+      "video_mean_score_auc": 1.0,
+      "video_balanced_accuracy": 0.5375
+    },
+    "mean_linear/tile_rotate": {
+      "macro_f1": 0.4862579281183933,
+      "camera_recall": 0.1,
+      "false_positive_rate": 0.0,
+      "frame_auc": 0.9647058823529411,
+      "video_mean_score_auc": 1.0,
+      "video_balanced_accuracy": 0.5416666666666666
+    }
+  },
+  "real_models_same_as_product_disjoint_probes": false,
+  "real_independent_test": false,
+  "physical_aperture_identity_confirmed": false,
+  "proof_clear": false,
+  "commit_authorized_by_proof_gate": false,
+  "interpretation": "The fixed-threshold effect reproduces, but the stronger relative-feature and discrimination claims are not established. Keep records uncommitted; no new threshold or transformation selection from the confirmation split.",
+  "synthetic_comparison_sha256": "dfa6875827f16b2ab2977ae895c1a7ef0f520c4e6a16ec5dce20d77be9749e03",
+  "real_comparison_sha256": "3fe0667d1885ddb45f6d220bf0897dd8a6c9d20746b939639cb2e6a4b7b84eb5"
+}

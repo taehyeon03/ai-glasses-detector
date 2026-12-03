@@ -4,6 +4,7 @@ from collections import defaultdict
 import hashlib
 import json
 import platform
+import shutil
 from pathlib import Path
 import sys
 
@@ -34,6 +35,9 @@ def apply_transform(chw, operator, permutation):
     elif operator == 'block_shuffle':
         tiles = image.reshape(4, 28, 4, 28, 3).transpose(0, 2, 1, 3, 4).reshape(16, 28, 28, 3)
         image = tiles[permutation].reshape(4, 4, 28, 28, 3).transpose(0, 2, 1, 3, 4).reshape(112, 112, 3)
+    elif operator == 'tile_rotate':
+        tiles = image.reshape(4, 28, 4, 28, 3).transpose(0, 2, 1, 3, 4)
+        image = tiles[:, :, ::-1, ::-1, :].transpose(0, 2, 1, 3, 4).reshape(112, 112, 3)
     else:
         raise ValueError(operator)
     return np.ascontiguousarray(image.transpose(2, 0, 1), dtype=np.float32)
@@ -42,7 +46,7 @@ def apply_transform(chw, operator, permutation):
 def summarize(rows):
     groups = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     for row in rows:
-        if row['operator'] in OPERATORS:
+        if row['operator'] not in ('original', 'identity'):
             key = (row['label'], row['kind'], row['group'], row['operator'])
             groups[key][row['case_id']][row['seed']].append(row)
     results = []
@@ -79,11 +83,16 @@ def summarize(rows):
     return dict(effects=results, selected_frame_baselines=baselines)
 
 
+def check_configuration(root, config, provenance):
+    raw_config = root / 'input-config.json' if (root / 'input-config.json').is_file() else root / 'config.json'
+    if config != provenance['config'] or sha256(raw_config) != provenance['config_sha256'] or json.loads(raw_config.read_text()) != config:
+        raise ValueError('Config changed')
+
+
 def validate_run(root, summary, provenance):
     root = Path(root)
     config = json.loads((root / 'config.json').read_text())
-    if config != provenance['config'] or sha256(root / 'config.json') != provenance['config_sha256']:
-        raise ValueError('Config changed')
+    check_configuration(root, config, provenance)
     if set(provenance['head_sha256']) != {f'{kind}-s{seed}' for kind in config['models'] for seed in config['seeds']}:
         raise ValueError('Missing classifier identity')
     for digest in list(provenance['head_sha256'].values()) + [provenance['encoder_sha256']]:
@@ -108,7 +117,7 @@ def validate_run(root, summary, provenance):
             raise ValueError('Invalid shuffle permutation')
         specs = [('none', 'original'), ('none', 'identity')]
         groups = [f'region_{i}' for i in np.flatnonzero(np.asarray(design['valid']))] + ['all']
-        specs += [(group, operator) for group in groups for operator in OPERATORS]
+        specs += [(group, operator) for group in groups for operator in config.get('appearance_operators', OPERATORS)]
         for kind in config['models']:
             for seed in config['seeds']:
                 expected.update((design['sample_id'], kind, seed, group, operator) for group, operator in specs)
@@ -145,6 +154,12 @@ def validate_run(root, summary, provenance):
         raise ValueError('Summary does not reproduce')
     if any(summary[key] is not False for key in ('training_performed', 'independent_final_test', 'physical_component_claim_supported')):
         raise ValueError('Unsupported claim')
+    if 'local_means_sha256' in summary:
+        if sha256(root / 'local-means.pt') != summary['local_means_sha256']:
+            raise ValueError('Local feature export changed')
+        for filename, digest in json.loads((root / 'source-hashes.json').read_text()).items():
+            if sha256(root / 'source-snapshot' / filename) != digest:
+                raise ValueError('Source snapshot changed')
     return dict(valid=True, method='prepared_appearance_analysis', images=len(designs), skipped=len(skipped),
                 predictions=len(rows), complete_coverage=True, summary_reproduced=True,
                 training_epochs=0, independent_final_tests=0, jetson_validation='pending')
@@ -186,13 +201,21 @@ def main():
                 heads[kind, seed] = head
                 hashes[f'{kind}-s{seed}'] = sha256(checkpoint)
         write_json(root / 'config.json', config)
+        shutil.copy2(args.config, root / 'input-config.json')
         write_json(root / 'source-manifest.json', manifest)
         write_json(root / 'provenance.json', dict(config=config, config_sha256=sha256(args.config),
             manifest_sha256=sha256(config['scan_manifest']), command=sys.argv, started_at=started,
             python=platform.python_version(), torch=torch.__version__, numpy=np.__version__, opencv=cv2.__version__,
             device=torch.cuda.get_device_name(), head_sha256=hashes,
             encoder_sha256=sha256(Path(config['teacher_dir']) / 'model.safetensors'), **git_state()))
-        rows, designs, skipped = [], [], []
+        if config.get('export_local_means'):
+            source_files = ['tools/evaluation/owned_appearance.py', 'tools/evaluation/lens_evidence.py',
+                            'camera_glasses/models/part_prototypes.py', 'camera_glasses/training/mobilenet.py']
+            for filename in source_files:
+                target = root / 'source-snapshot' / filename
+                target.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(filename, target)
+            write_json(root / 'source-hashes.json', {filename: sha256(filename) for filename in source_files})
+        rows, designs, skipped, feature_records, feature_means = [], [], [], [], []
         with (root / 'predictions.jsonl').open('x') as stream:
             for record in manifest['records']:
                 sid = record['sample_id']; meta = metadata[sid]
@@ -210,12 +233,15 @@ def main():
                 specs = [('none', 'original'), ('none', 'identity')]
                 active = np.flatnonzero(valid).tolist()
                 for group, indices in [(f'region_{i}', [i]) for i in active] + [('all', active)]:
-                    for operator in OPERATORS:
+                    for operator in config.get('appearance_operators', OPERATORS):
                         changed = baseline.copy()
                         for index in indices:
                             changed[index] = apply_transform(baseline[index], operator, permutation)
                         inputs.append(changed); specs.append((group, operator))
                 tokens = encode(teacher, inputs, config['encoder_batch_size'])
+                if config.get('export_local_means'):
+                    feature_records.extend(dict(record, group=group, operator=operator) for group, operator in specs)
+                    feature_means.append(tokens[:, 1:].mean(2).cpu())
                 valid_t = torch.from_numpy(valid).cuda().expand(len(inputs), -1)
                 for (kind, head_seed), head in heads.items():
                     logits = head(tokens, valid_t)
@@ -244,6 +270,9 @@ def main():
             cross_group_equal_area_comparison=False, nano_validation='pending', n_predictions=len(rows),
             predictions_sha256=sha256(root / 'predictions.jsonl'), config_sha256=sha256(root / 'config.json'),
             source_manifest_sha256=sha256(root / 'source-manifest.json'))
+        if config.get('export_local_means'):
+            torch.save(dict(records=feature_records, means=torch.cat(feature_means)), root / 'local-means.pt')
+            summary['local_means_sha256'] = sha256(root / 'local-means.pt')
         write_json(root / 'summary.json', summary)
         write_json(root / 'status.json', dict(state='completed', started_at=started, finished_at=now(), analyzed=len(designs), skipped=len(skipped)))
     except BaseException as error:

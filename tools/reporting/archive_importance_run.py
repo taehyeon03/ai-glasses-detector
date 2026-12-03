@@ -16,7 +16,7 @@ def main():
     run, output = Path(args.run), Path(args.output)
     verification = validate(run)
     output.mkdir(parents=True, exist_ok=False)
-    for name in ('config.json', 'provenance.json', 'source-manifest.json', 'design.json',
+    for name in ('config.json', 'input-config.json', 'provenance.json', 'source-manifest.json', 'design.json',
                  'skipped.json', 'summary.json', 'status.json', 'region-effects.json'):
         if (run / name).is_file():
             shutil.copy2(run / name, output / name)

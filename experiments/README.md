@@ -20,6 +20,9 @@
 | [camera_lens_evidence](camera_lens_evidence/README.md) | 촬영용 렌즈 후보를 제거하거나 바꿨을 때 점수가 어떻게 달라지는가? | [원본 개입 대조](../configs/experiments/camera_lens_evidence.json) |
 | [important_regions](important_regions/README.md) | 같은 면적을 가리면 세 입력의 어느 위치에서 점수가 변하는가? | [위치를 훑는 비교](../configs/experiments/important_regions.json) |
 | [glasses_localization](glasses_localization/README.md) | DETR로 안경의 위치와 종류를 예측하면 실제 영상과 부위 검증에서 무엇이 달라지는가? | [학습](../configs/experiments/glasses_detr.json), [가림](../configs/experiments/detr_evidence.json) |
+| [feature_importance_validation](feature_importance_validation/README.md) | 허가된 자체 영상에서 중요한 위치와 특징은 표본·분류기에 따라 달라지는가? | [고정 시점 비교](../configs/experiments/fixed_owned_region_importance.json) |
+| [product_disjoint_regions](product_disjoint_regions/README.md) | 제품과 인물을 분리해도 특정 부위의 예측력이 더 높은가? | [제품 분리 부위 비교](../configs/experiments/product_disjoint_regions.json) |
+| [product_disjoint_appearance](product_disjoint_appearance/README.md) | 색상·흐림·공간 변형의 효과는 점수 이동인가 구별 정보의 손실인가? | [계획과 결과](product_disjoint_appearance/README.md) |
 
 ## 결과를 읽는 방법
 
