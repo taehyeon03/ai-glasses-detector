@@ -1,6 +1,6 @@
 # 모델별 가중치와 실행 안내
 
-대필의 YOLOE·MobileCLIP 실험과 태현의 YuNet·DINOv2/MobileNet 경로는 서로 다른 가중치와 입력 방식을 사용합니다. GitHub에는 실행 코드와 기록이 있습니다. 학습 체크포인트와 모델 묶음은 담당자가 팀 내부에서 전달합니다.
+대필의 YOLOE·MobileCLIP 실험과 태현의 YuNet·DINOv2/MobileNet 경로는 서로 다른 가중치와 입력 방식을 사용합니다. GitHub에는 실행 코드와 기록이 있습니다. 대필의 학습 가중치와 비교 클립은 아래 Google Drive에서 받습니다. 태현의 모델 묶음은 담당자가 팀 내부에서 전달합니다.
 
 ## 대필 · YOLOE와 MobileCLIP
 
@@ -12,7 +12,7 @@ PC PyTorch 실험입니다. YOLOE는 eyeglasses 프롬프트를 사용합니다.
 
 ### 필요한 파일
 
-대필에게 팀 공유 파일 **camera-glasses-trained-weights.zip**을 받아 압축을 풉니다. ZIP에는 최종 모션 블러 체크포인트, YOLOE 프롬프트 벡터, README, SHA-256 목록, PC 점검 스크립트가 있습니다. 두 공식 체크포인트는 아래에서 받아 같은 models 폴더에 둡니다.
+[Google Drive 공유 폴더](https://drive.google.com/drive/folders/1c_cDM195-sRvp_saK3hEcW9QgygUcoVI)에서 [camera-glasses-trained-weights.zip](https://drive.google.com/file/d/1XkIcNKHNpzTVtjQfkEV2dsDVcjrEgtll/view?usp=drivesdk) (42,682,730바이트)을 받아 압축을 풉니다. 링크가 있는 사람은 보기와 다운로드가 가능합니다. ZIP에는 최종 모션 블러 체크포인트, YOLOE 프롬프트 벡터, README, SHA-256 목록, PC 점검 스크립트가 있습니다. 두 공식 체크포인트는 아래에서 받아 같은 models 폴더에 둡니다.
 
 | 파일 | 받는 곳과 역할 |
 | --- | --- |
@@ -38,6 +38,21 @@ PC PyTorch 실험입니다. YOLOE는 eyeglasses 프롬프트를 사용합니다.
     python -m scripts.replay_two_stage_warning models/daepil_yoloe_mobileclip/scores.json replay.json
 
 새 입력 추론에 필요한 모델 로딩은 ZIP의 예제를 참고합니다. 이 모델의 Nano용 ONNX·TensorRT 엔진과 보드 실측은 준비 중입니다.
+
+### 비교용 테스트 클립
+
+[영상 11개 바로 보기](https://drive.google.com/drive/folders/1zuAj-Idos7CGhfl4NWtQXV_pLGu1vj-G) · [전체 ZIP 다운로드](https://drive.google.com/file/d/1506RSvhnKDueQhDtNWA4BRLq_cSBLMZW/view?usp=drivesdk) (42,231,324바이트)
+
+팀 촬영 원본 11개에서 각각 3초를 추출했습니다. 일반 안경 7개와 카메라 안경 4개이며, 각 클립은 30 fps, 90프레임이고 음성은 없습니다. Drive 폴더의 MP4를 열면 개별 영상을 확인할 수 있습니다. 영상 변환이 끝나지 않았다면 원본 MP4를 다운로드합니다.
+
+ZIP의 `clip_manifest.csv`에는 정답, 원본 식별자, 추출 구간과 원본·클립 SHA-256이 있습니다. `sampling.json`에는 seed 42와 중복 원본 제외 기준이 있습니다. 두 모델을 비교할 때 같은 클립과 구간을 사용합니다.
+
+이 3초 클립 묶음은 별도 비교 입력입니다. 기존 문서의 실촬영 11개 원본 영상 성능을 이 클립의 평가 결과로 해석하지 않습니다. 보류 테스트 1,500장과도 별개입니다.
+
+| 패키지 | SHA-256 |
+| --- | --- |
+| camera-glasses-trained-weights.zip | `ba716fdfb76460664c891a354884afb70068059ac5c2bbd53f7823cc2990fe0f` |
+| eyewear-comparison-11-clips.zip | `fb783ad388a4f9f10288779ef2748a56e0b1aeb28ad4b0d636bf059d5dab80d9` |
 
 ## 태현 · YuNet과 DINOv2/MobileNet
 
