@@ -94,6 +94,19 @@ class EmaTests(unittest.TestCase):
         states = [decision.update(dict(camera_probability=0.2, frame_received_at=0.2 * i))["state"] for i in range(30)]
         self.assertNotIn("alert", states)
 
+    def test_once_per_target_until_face_is_lost(self):
+        decision = EmaDecision(once_per_target=True)
+        t = [0.0]
+
+        def step(score):
+            t[0] += 0.2
+            return decision.update(dict(camera_probability=score, frame_received_at=t[0]))["state"]
+        states = [step(0.9) for _ in range(60)]
+        self.assertEqual(states.count("alert"), 1)
+        self.assertEqual(step(None), "reset")
+        states = [step(0.9) for _ in range(10)]
+        self.assertEqual(states.count("alert"), 1)
+
     def test_make_decision(self):
         self.assertIsInstance(make_decision({}), EmaDecision)
         self.assertIsInstance(make_decision({"mode": "vote"}), FrameVote)

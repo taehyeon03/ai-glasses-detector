@@ -126,6 +126,24 @@ USB 카메라는 `--camera usb:0`을 사용한다.
 `achieved_fps`가 5보다 낮으면 EMA가 10장을 모으지 못해 판정이 계속 보류된다.
 이 경우에도 결과를 그대로 기록한다.
 
+## 5-1. 웹 화면으로 보면서 소리 확인
+
+```bash
+python3 -m hw.run_detector --bundle ~/models/nano-dinov2-s42 --camera csi --minutes 30 \
+  --web-port 8765 --speaker-device plughw:CARD=Device,DEV=0
+```
+
+같은 Tailscale 네트워크의 PC에서 `http://<Nano의 Tailscale IP>:8765/`를 연다.
+화면에는 카메라 영상과 안경 영역 상자, 점수, EMA, FPS, 지연이 보인다.
+`브라우저 소리 켜기`를 한 번 누르면 판정 때 브라우저에서도 소리가 난다.
+브라우저는 사용자가 누르기 전에는 소리를 막는다.
+카메라 안경으로 판정되면 Nano 스피커와 브라우저에서 한 번만 소리가 난다.
+같은 사람이 계속 화면에 있으면 다시 울리지 않는다.
+얼굴이 사라지거나 안경 상자가 크게 바뀌면 다음 사람으로 보고 다시 울릴 수 있다.
+매번 울리게 하려면 설정의 `once_per_target`을 `false`로 바꾼다.
+이미 8765 포트를 쓰는 다른 프로그램이 있으면 먼저 끈다.
+영상은 메모리에서만 보여 주고 저장하지 않는다.
+
 ## 6. 결과 정리
 
 `runs/jetson-check-*`와 `runs/nano-*` 폴더를 PC로 가져온다.
