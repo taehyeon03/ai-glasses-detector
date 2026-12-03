@@ -1,0 +1,30 @@
+{
+  "bundle": "../nano-mobilenet-crop-s44",
+  "model_sha256": "fc6c72eee31479c5713208dff271893da81ef92713a9258654986e9bd4e8ca5f",
+  "geometry_policy": "letterbox",
+  "providers_requested": [
+    "cpu"
+  ],
+  "providers_available": [
+    "CPUExecutionProvider"
+  ],
+  "providers_used": [
+    "TensorRT8-direct"
+  ],
+  "detector": "TensorRT8-direct",
+  "target_policy": "largest_face",
+  "onnxruntime": "1.10.0",
+  "opencv": "3.2.0",
+  "session_load_seconds": 5.82,
+  "inputs": {
+    "global_image": [
+      "tensor(float)",
+      [
+        1,
+        3,
+        224,
+        224
+      ]
+    ]
+  }
+}
