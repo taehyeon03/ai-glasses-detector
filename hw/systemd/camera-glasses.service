@@ -1,0 +1,20 @@
+[Unit]
+Description=Camera glasses inspection on Jetson Nano
+After=network-online.target tailscaled.service nvargus-daemon.service
+Wants=network-online.target
+Conflicts=posture-coach-web.service
+
+[Service]
+Type=simple
+User=jetson-nano
+WorkingDirectory=/home/jetson-nano/camera-glasses/live
+Environment=OPENBLAS_CORETYPE=ARMV8
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=LD_LIBRARY_PATH=/usr/local/cuda-10.2/targets/aarch64-linux/lib
+ExecStart=/usr/bin/python3 -u -m hw.live_view --bundle ../nano-mobilenet-crop-s44 --host 100.117.139.13 --log-dir ../logs/live-service --direct-trt
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

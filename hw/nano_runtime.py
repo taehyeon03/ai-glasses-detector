@@ -77,7 +77,7 @@ def make_detector(bundle, size, backend="auto"):
 
 class NanoRuntime:
     def __init__(self, bundle, geometry_policy="letterbox", providers=("trt", "cuda", "cpu"),
-                 ort_threads=4, detector="auto", engine_cache=None, verify=True):
+                 ort_threads=4, detector="auto", engine_cache=None, verify=True, direct_trt=False):
         import onnxruntime as ort
         self.root = Path(bundle)
         self.metadata = json.loads((self.root / "manifest.json").read_text())
@@ -90,11 +90,20 @@ class NanoRuntime:
         options.intra_op_num_threads = ort_threads
         chosen, available = resolve_providers(providers, engine_cache or (self.root / "trt-cache"))
         started = perf_counter()
-        self.session = ort.InferenceSession(str(self.root / "model.onnx"), sess_options=options, providers=chosen)
+        if direct_trt:
+            from hw.tensorrt_session import TensorRTSession
+            self.session = TensorRTSession(self.root / "model.onnx")
+        else:
+            self.session = ort.InferenceSession(str(self.root / "model.onnx"), sess_options=options, providers=chosen)
         self.load_seconds = perf_counter() - started
         self.inputs = self.session.get_inputs()
         size = self.metadata["image_size"]
-        self.detector, self.detector_backend = make_detector(self.root, size, detector)
+        if direct_trt:
+            self.detector = OrtYuNet(self.root / YUNET_224, (size, size),
+                                     session=TensorRTSession(self.root / YUNET_224))
+            self.detector_backend = "TensorRT8-direct"
+        else:
+            self.detector, self.detector_backend = make_detector(self.root, size, detector)
         self.info = dict(bundle=str(self.root), model_sha256=self.metadata.get("model_sha256"),
                          geometry_policy=geometry_policy, providers_requested=list(providers),
                          providers_available=available, providers_used=self.session.get_providers(),
