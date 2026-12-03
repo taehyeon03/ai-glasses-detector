@@ -19,6 +19,14 @@ def validate(root):
         if key not in provenance["config"]:
             raise ValueError(f"Missing data/config identity: {key}")
     config = provenance["config"]
+    if config.get("method") == "product_disjoint_appearance":
+        from tools.evaluation.product_disjoint_appearance import validate_feature_run
+        return validate_feature_run(root, summary, provenance)
+    if config.get("method") == "product_disjoint_regions":
+        from camera_glasses.evaluation.product_disjoint import validate_probe_collection, validate_probe_run
+        if (root / 'folds.json').is_file():
+            return validate_probe_collection(root, summary, provenance)
+        return validate_probe_run(root, summary, provenance)
     if config.get("method") == "prepared_appearance_analysis":
         from tools.evaluation.owned_appearance import validate_run
         return validate_run(root, summary, provenance)

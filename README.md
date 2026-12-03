@@ -4,6 +4,14 @@
 최종 실행 장치는 Jetson Nano 4GB입니다.
 카메라가 있다고 판단한 경우에는 **카메라 안경 의심**을 출력합니다.
 
+## 지금까지 한 일
+
+- **대필(daepil)**: YOLOE로 안경을 찾고 MobileCLIP으로 분류하는 방식을 실험했습니다. 자르기·모션 블러 증강을 비교하고, 서로 다른 프레임으로 의심과 경고를 확인하는 2단계 판정 코드와 재생 결과를 공유했습니다. [모델과 동작 설명](docs/experiments/model-runtime.md)
+- **태현(taehyeon03)**: MobileNet·DINOv2와 안경 위치 탐지 방식을 비교하고, 실제 착용 영상에서 오류를 분석했습니다. 부위 가림과 색상·흐림·공간 변형을 시험했으며, 제품과 인물을 분리한 105개 학습으로 중요한 단서를 검증했습니다. [부위 비교](experiments/product_disjoint_regions/README.md) · [특징 비교](experiments/product_disjoint_appearance/README.md)
+
+현재 특정 부위·특징이 가장 중요하다는 결론은 미확정입니다.
+독립적인 실제 제품 평가와 Jetson Nano의 속도·메모리 실측이 남아 있습니다.
+
 ## 먼저 볼 문서
 
 - [실험 목록](experiments/README.md)에서 비교 목적과 결과를 확인합니다.
@@ -11,6 +19,16 @@
 - [영상 시험 안내](data_manifests/video/README.md)에 유튜브 구간을 평가하는 방법이 있습니다.
 - [실험 규약](docs/guides/experiment_protocol.md)은 모든 실험에 적용됩니다.
 - [폴더와 이름을 정하는 기준](docs/guides/repository_structure.md)을 따라 새 코드를 추가합니다.
+
+## 2026-12-03 중요 부위·특징 검증
+
+현재 특정 위치나 특징이 가장 중요하다는 결론은 확정하지 못했습니다.
+[제품·인물을 분리한 105개 부위 비교](experiments/product_disjoint_regions/README.md)에서는 단일 부위의 우월성 기준을 통과하지 못했습니다.
+[입력 특성의 개발·확인 비교](experiments/product_disjoint_appearance/README.md)에서는 공간 변형에 대한 고정 임계값의 민감도를 재현했습니다.
+그러나 점수 순위의 구별 능력 저하나 특정 물리적 부품의 우월성을 입증하지는 못했습니다.
+불명확한 결과와 제외 및 실패 기록도 공개 수치에 포함합니다.
+공유는 사용자의 main 최신화 요청에 따른 것이며 증명 완료나 배포 승인이 아닙니다.
+실제 부품 위치 정답과 독립 제품의 확인 평가 및 Jetson Nano 실측은 남아 있습니다.
 
 ## 폴더 구조
 

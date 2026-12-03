@@ -1,6 +1,9 @@
 import numpy as np
+import json
+import pytest
 
-from tools.evaluation.owned_appearance import apply_transform, summarize
+from camera_glasses.experiments.records import sha256
+from tools.evaluation.owned_appearance import apply_transform, summarize, check_configuration
 
 
 def test_block_shuffle_preserves_every_pixel_and_moves_tiles():
@@ -52,3 +55,16 @@ def test_equal_video_weight_with_unequal_frame_counts():
     effect = summarize(rows)['effects'][0]
     assert np.isclose(effect['mean_correct_probability_drop'], .5)
     assert np.isclose(effect['leave_one_video_out_correct_probability_drop']['a'], .8)
+
+
+def test_raw_config_hash_is_not_confused_with_canonical_json_formatting(tmp_path):
+    config = {'operators': ['grayscale', 'tile_rotate']}
+    raw = tmp_path / 'input-config.json'
+    raw.write_text(json.dumps(config, separators=(',', ':')))
+    (tmp_path / 'config.json').write_text(json.dumps(config, indent=2))
+    provenance = dict(config=config, config_sha256=sha256(raw))
+    assert sha256(raw) != sha256(tmp_path / 'config.json')
+    check_configuration(tmp_path, config, provenance)
+    raw.write_text(json.dumps({'operators': ['grayscale']}))
+    with pytest.raises(ValueError, match='Config changed'):
+        check_configuration(tmp_path, config, provenance)
