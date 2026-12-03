@@ -1,0 +1,47 @@
+{
+  "method": "temporal_policy_replay",
+  "evaluation_only": true,
+  "dataset_id": "permitted-owned-frontal-development-20261201",
+  "dataset_revision": "frozen-manifest-sha256-recorded-at-run",
+  "seed": 20261203,
+  "fps": 5,
+  "window_seconds": 2,
+  "required_frames": 10,
+  "threshold": 0.5,
+  "alpha": 0.3,
+  "bootstrap_repeats": 2000,
+  "policies": [
+    "single_frame",
+    "mean_10",
+    "ema_10",
+    "vote_6_of_10",
+    "vote_7_of_10",
+    "vote_9_of_10",
+    "two_stage_guarded"
+  ],
+  "scenarios": [
+    "original",
+    "invert_middle_one",
+    "invert_middle_two",
+    "missing_middle_one",
+    "missing_middle_two",
+    "missing_all"
+  ],
+  "manifest": "experiments/glasses_localization/results/own_video/frame-manifest.json",
+  "selection": "data_manifests/video/frontal_wearing_20261201.json",
+  "models": {
+    "mobilenet-s44": "experiments/worn_video_evaluation/results/frontal/mobilenet-s44.predictions.jsonl",
+    "dino-max-s42": "experiments/worn_video_evaluation/results/frontal/dino-max-s42.predictions.jsonl",
+    "dino-mean-s42": "experiments/worn_video_evaluation/results/frontal/dino-mean-s42.predictions.jsonl",
+    "detr-wide-roi-s42": "experiments/glasses_localization/results/own_video/zoom2-predictions.jsonl"
+  },
+  "selection_policy": "Post-hoc development comparison; no final-test claim; no automatic deployment change",
+  "training": "not_applicable; existing checkpoint scores are replayed without training",
+  "primary_metric": "macro-F1 for any warning within the fixed two-second inspection",
+  "primary_population": "all seven selected inspections, including missing predictions",
+  "negative_event": "no warning within the deadline; does not imply a confident ordinary-glasses classification",
+  "gate": "Reset every policy on a missing score, a gap above 0.6s, or a box IoU below 0.2. Warning events already issued remain counted.",
+  "two_stage": "TwoStageWarning unchanged inside common guard; original uses 2-of-4 then 2-of-4 new frames; no artificial waiting to reach ten frames",
+  "clock": "recorded media timestamps; excludes device runtime and encoding/network latency",
+  "stress": "Artificial score inversion or loss; not a new real-video evaluation"
+}

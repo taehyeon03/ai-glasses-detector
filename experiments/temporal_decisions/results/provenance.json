@@ -1,0 +1,82 @@
+{
+  "git_commit": "bb81345c174341a7c1fe08a13972cbed88c3cc18",
+  "git_dirty": true,
+  "command": [
+    "/home/kth/camera-glasses-temporal-comparison/tools/evaluation/compare_temporal_policies.py",
+    "--config",
+    "configs/experiments/temporal_decisions.json",
+    "--out",
+    "runs/temporal-decisions-20261203-01"
+  ],
+  "config": {
+    "method": "temporal_policy_replay",
+    "evaluation_only": true,
+    "dataset_id": "permitted-owned-frontal-development-20261201",
+    "dataset_revision": "frozen-manifest-sha256-recorded-at-run",
+    "seed": 20261203,
+    "fps": 5,
+    "window_seconds": 2,
+    "required_frames": 10,
+    "threshold": 0.5,
+    "alpha": 0.3,
+    "bootstrap_repeats": 2000,
+    "policies": [
+      "single_frame",
+      "mean_10",
+      "ema_10",
+      "vote_6_of_10",
+      "vote_7_of_10",
+      "vote_9_of_10",
+      "two_stage_guarded"
+    ],
+    "scenarios": [
+      "original",
+      "invert_middle_one",
+      "invert_middle_two",
+      "missing_middle_one",
+      "missing_middle_two",
+      "missing_all"
+    ],
+    "manifest": "experiments/glasses_localization/results/own_video/frame-manifest.json",
+    "selection": "data_manifests/video/frontal_wearing_20261201.json",
+    "models": {
+      "mobilenet-s44": "experiments/worn_video_evaluation/results/frontal/mobilenet-s44.predictions.jsonl",
+      "dino-max-s42": "experiments/worn_video_evaluation/results/frontal/dino-max-s42.predictions.jsonl",
+      "dino-mean-s42": "experiments/worn_video_evaluation/results/frontal/dino-mean-s42.predictions.jsonl",
+      "detr-wide-roi-s42": "experiments/glasses_localization/results/own_video/zoom2-predictions.jsonl"
+    },
+    "selection_policy": "Post-hoc development comparison; no final-test claim; no automatic deployment change",
+    "training": "not_applicable; existing checkpoint scores are replayed without training",
+    "primary_metric": "macro-F1 for any warning within the fixed two-second inspection",
+    "primary_population": "all seven selected inspections, including missing predictions",
+    "negative_event": "no warning within the deadline; does not imply a confident ordinary-glasses classification",
+    "gate": "Reset every policy on a missing score, a gap above 0.6s, or a box IoU below 0.2. Warning events already issued remain counted.",
+    "two_stage": "TwoStageWarning unchanged inside common guard; original uses 2-of-4 then 2-of-4 new frames; no artificial waiting to reach ten frames",
+    "clock": "recorded media timestamps; excludes device runtime and encoding/network latency",
+    "stress": "Artificial score inversion or loss; not a new real-video evaluation"
+  },
+  "started_at": "2026-12-03T06:18:48.708526+00:00",
+  "python": "3.13.16 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:24:22) [GCC 14.3.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "input_sha256": {
+    "experiments/glasses_localization/results/own_video/frame-manifest.json": "3c1a02c7837a4c0dc5d452138ae667cac58f8991f53e189f69efee9a6c680e61",
+    "data_manifests/video/frontal_wearing_20261201.json": "ea9584e493e01ee31e9cd1f0a23d8ad6482ac09c537bcc2e394dd8e33ffe91a8",
+    "data_manifests/video/approved_sources_20261202.json": "57bc7a7cfc9c01caa5ca766cc6ad44ca9b1ce5fc03c453045808053549afda98",
+    "experiments/worn_video_evaluation/results/frontal/mobilenet-s44.predictions.jsonl": "951fa6171bb08ee07ec76832523dfa722d13184965faeb0ab1d67b272a58e653",
+    "experiments/worn_video_evaluation/results/frontal/dino-max-s42.predictions.jsonl": "bd3c491aaefaae94ab6e725cfd042ce2068b8cc25e8fdd89ab3a99d0c38bf571",
+    "experiments/worn_video_evaluation/results/frontal/dino-mean-s42.predictions.jsonl": "434c10de64b167e473d12fc91f2263769182d223e2605fd00c7cabcf379e6744",
+    "experiments/glasses_localization/results/own_video/zoom2-predictions.jsonl": "a52c45ea5c37d0ff78069896578014ae4e2ce6b392d87b78de6dac09bbbe6e78"
+  },
+  "code_sha256": {
+    "camera_glasses/evaluation/temporal_policies.py": "6b9d0277927a417fda70cd59850b569ffa4b3f180f64969443437cd0e93f2d75",
+    "camera_glasses/evaluation/temporal_decision.py": "de030a2acca8ea75f30598179dae277dd06dcf77041e9a2f6346f52740648902",
+    "pipeline/two_stage_warning.py": "f346134e1b935362c7c6ee04a3b9247dd8fea3485f8d58c03499e74bf364866f",
+    "tools/evaluation/compare_temporal_policies.py": "5a62d3ad5656d25fa632363515be370a650d4ff1b38443480887fc861ff8c5ff"
+  },
+  "output_sha256": {
+    "comparison.json": "6a07d4d5c64665760df81d19a9100a3bb9bed3e0ba2f8c693a283d994b79b1ee",
+    "outcomes.json": "9805e2888d2e8d2f452361a5efb35a20fceb900e176898b893b06a6fe578dad8",
+    "paired-bootstrap.json": "2e55e98d54cd8117724350a50f07dc74153893dddd4e40f46e9430437dde5121",
+    "summary.json": "609cc6f0c69edb78c2ed5c1974dddf81af9947e87019a65a9063676af9022766"
+  }
+}

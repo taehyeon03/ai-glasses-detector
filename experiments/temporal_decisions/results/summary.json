@@ -1,0 +1,11 @@
+{
+  "method": "temporal_policy_replay",
+  "n_models": 4,
+  "n_policies": 7,
+  "n_scenarios": 6,
+  "n_inspections": 7,
+  "n_videos": 6,
+  "training_metrics": "not_applicable; frozen score replay",
+  "evaluation_role": "post-hoc development",
+  "completed_at": "2026-12-03T06:18:49.726352+00:00"
+}
