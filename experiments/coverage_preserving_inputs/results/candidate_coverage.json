@@ -1,0 +1,605 @@
+{
+  "annotation_snapshot_sha256": "ea83fc852894d30a1b6d939559026e331a57b2acba3409f3fb781e42d17ae57b",
+  "summary": {
+    "local_all": {
+      "n_frames": 20,
+      "n_candidates": 35,
+      "mean_fraction": 0.6830637411333719,
+      "n_fully_included": 17,
+      "n_outside": 5,
+      "n_frames_all_candidates_outside": 1
+    },
+    "context_only": {
+      "n_frames": 20,
+      "n_candidates": 35,
+      "mean_fraction": 0.8523059876631306,
+      "n_fully_included": 21,
+      "n_outside": 1,
+      "n_frames_all_candidates_outside": 0
+    },
+    "context_edges": {
+      "n_frames": 20,
+      "n_candidates": 35,
+      "mean_fraction": 0.9128460574513206,
+      "n_fully_included": 28,
+      "n_outside": 1,
+      "n_frames_all_candidates_outside": 0
+    },
+    "bridge_only": {
+      "n_frames": 20,
+      "n_candidates": 35,
+      "mean_fraction": 0.07912353347135956,
+      "n_fully_included": 2,
+      "n_outside": 31,
+      "n_frames_all_candidates_outside": 16
+    },
+    "context_all": {
+      "n_frames": 20,
+      "n_candidates": 35,
+      "mean_fraction": 0.9128460574513206,
+      "n_fully_included": 28,
+      "n_outside": 1,
+      "n_frames_all_candidates_outside": 0
+    }
+  },
+  "n_bridge_inputs_identical_after_mask": 16,
+  "rows": [
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "c53c45d860d6b789108188b7",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 94.5,
+      "candidate_coverage": {
+        "local_all": [
+          0.5555555555555556,
+          0.5789473684210527
+        ],
+        "context_only": [
+          1.0,
+          1.0
+        ],
+        "context_edges": [
+          1.0,
+          1.0
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          1.0,
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": false,
+      "sample_id": "65793fa56f2e4553018d2578",
+      "case_id": "rayban-meta-gen1-1yr",
+      "time": 209.5,
+      "candidate_coverage": {
+        "local_all": [
+          0.0,
+          0.13043478260869565
+        ],
+        "context_only": [
+          1.0,
+          1.0
+        ],
+        "context_edges": [
+          1.0,
+          1.0
+        ],
+        "bridge_only": [
+          0.0,
+          0.13043478260869565
+        ],
+        "context_all": [
+          1.0,
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "5ce6e42ebb19867f6c98b801",
+      "case_id": "oakley-meta-hstn-review",
+      "time": 29.5,
+      "candidate_coverage": {
+        "local_all": [
+          0.7619047619047619,
+          0.0
+        ],
+        "context_only": [
+          0.47619047619047616,
+          1.0
+        ],
+        "context_edges": [
+          0.7619047619047619,
+          1.0
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          0.7619047619047619,
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "f402a2cd4c1bf3e5e23d0da1",
+      "case_id": "oakley-meta-hstn-review",
+      "time": 257.0,
+      "candidate_coverage": {
+        "local_all": [
+          1.0,
+          1.0
+        ],
+        "context_only": [
+          1.0,
+          1.0
+        ],
+        "context_edges": [
+          1.0,
+          1.0
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          1.0,
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "e1655e584debaae3e6b9fbad",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 50.0,
+      "candidate_coverage": {
+        "local_all": [
+          0.2916666666666667,
+          0.35714285714285715
+        ],
+        "context_only": [
+          0.041666666666666664,
+          0.9444444444444444
+        ],
+        "context_edges": [
+          0.2916666666666667,
+          0.9642857142857143
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          0.2916666666666667,
+          0.9642857142857143
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "0c4507a7a6da02e9ac44239c",
+      "case_id": "xiaomi-ai-3wk",
+      "time": 230.0,
+      "candidate_coverage": {
+        "local_all": [
+          0.6,
+          0.9444444444444444
+        ],
+        "context_only": [
+          0.35,
+          1.0
+        ],
+        "context_edges": [
+          0.6,
+          1.0
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          0.6,
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "8c37d548c979b949d744e707",
+      "case_id": "rayban-meta-2yr",
+      "time": 80.0,
+      "candidate_coverage": {
+        "local_all": [
+          0.0,
+          0.0
+        ],
+        "context_only": [
+          0.0,
+          1.0
+        ],
+        "context_edges": [
+          0.0,
+          1.0
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          0.0,
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "fbf454a97d877cce0d275ec3",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 58.0,
+      "candidate_coverage": {
+        "local_all": [
+          1.0,
+          1.0
+        ],
+        "context_only": [
+          1.0,
+          0.7777777777777778
+        ],
+        "context_edges": [
+          1.0,
+          1.0
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          1.0,
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "fe456a8a42dd0f061c7f31a9",
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "time": 266.5,
+      "candidate_coverage": {
+        "local_all": [
+          1.0,
+          0.5
+        ],
+        "context_only": [
+          0.7727272727272727,
+          0.8461538461538461
+        ],
+        "context_edges": [
+          1.0,
+          0.9230769230769231
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          1.0,
+          0.9230769230769231
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "b18308320bd00583893ddb30",
+      "case_id": "rayban-meta-6mo",
+      "time": 147.0,
+      "candidate_coverage": {
+        "local_all": [
+          0.36666666666666664,
+          1.0
+        ],
+        "context_only": [
+          1.0,
+          0.85
+        ],
+        "context_edges": [
+          1.0,
+          1.0
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          1.0,
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "ae9f9e85de38a7b532802a1a",
+      "case_id": "rayban-meta-gen2-week",
+      "time": 86.0,
+      "candidate_coverage": {
+        "local_all": [
+          0.0,
+          0.631578947368421
+        ],
+        "context_only": [
+          0.5238095238095238,
+          0.6875
+        ],
+        "context_edges": [
+          0.5238095238095238,
+          0.8848684210526315
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          0.5238095238095238,
+          0.8848684210526315
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "bc6f436321ca91f28e096fc5",
+      "case_id": "rayban-meta-gen2-week",
+      "time": 106.0,
+      "candidate_coverage": {
+        "local_all": [
+          1.0,
+          1.0
+        ],
+        "context_only": [
+          1.0,
+          1.0
+        ],
+        "context_edges": [
+          1.0,
+          1.0
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          1.0,
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": false,
+      "sample_id": "11c3a459bc79fb96880e6336",
+      "case_id": "oakley-meta-vanguard",
+      "time": 239.5,
+      "candidate_coverage": {
+        "local_all": [
+          1.0
+        ],
+        "context_only": [
+          1.0
+        ],
+        "context_edges": [
+          1.0
+        ],
+        "bridge_only": [
+          1.0
+        ],
+        "context_all": [
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": false,
+      "sample_id": "df1b5e05b160f63e834a60c3",
+      "case_id": "oakley-meta-vanguard",
+      "time": 244.0,
+      "candidate_coverage": {
+        "local_all": [
+          1.0
+        ],
+        "context_only": [
+          1.0
+        ],
+        "context_edges": [
+          1.0
+        ],
+        "bridge_only": [
+          1.0
+        ],
+        "context_all": [
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "a0ee3653fda3081f46ab821b",
+      "case_id": "rayban-meta-gen2-6mo",
+      "time": 82.5,
+      "candidate_coverage": {
+        "local_all": [
+          1.0,
+          1.0
+        ],
+        "context_only": [
+          1.0,
+          0.8571428571428571
+        ],
+        "context_edges": [
+          1.0,
+          1.0
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          1.0,
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "5ccb3046fafb441786283196",
+      "case_id": "solos-airgo-vision",
+      "time": 73.0,
+      "candidate_coverage": {
+        "local_all": [
+          1.0,
+          1.0
+        ],
+        "context_only": [
+          0.8571428571428571,
+          1.0
+        ],
+        "context_edges": [
+          1.0,
+          1.0
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          1.0,
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": false,
+      "sample_id": "7ee93276c2abcfe5f1499030",
+      "case_id": "solos-airgo-vision",
+      "time": 239.5,
+      "candidate_coverage": {
+        "local_all": [
+          0.6388888888888888
+        ],
+        "context_only": [
+          1.0
+        ],
+        "context_edges": [
+          1.0
+        ],
+        "bridge_only": [
+          0.6388888888888888
+        ],
+        "context_all": [
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "e6e9fc14a9db0a1780044b6f",
+      "case_id": "rayban-meta-gen2-nyc",
+      "time": 72.5,
+      "candidate_coverage": {
+        "local_all": [
+          1.0
+        ],
+        "context_only": [
+          1.0
+        ],
+        "context_edges": [
+          1.0
+        ],
+        "bridge_only": [
+          0.0
+        ],
+        "context_all": [
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "9d8962dd827322a51078a70f",
+      "case_id": "rayban-meta-gen2-nyc",
+      "time": 259.5,
+      "candidate_coverage": {
+        "local_all": [
+          1.0
+        ],
+        "context_only": [
+          1.0
+        ],
+        "context_edges": [
+          1.0
+        ],
+        "bridge_only": [
+          0.0
+        ],
+        "context_all": [
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    },
+    {
+      "bridge_input_identical_after_joint_mask": true,
+      "sample_id": "a6e45a13e061a7a3d7158654",
+      "case_id": "meta-rayban-display-6mo",
+      "time": 47.5,
+      "candidate_coverage": {
+        "local_all": [
+          0.55,
+          1.0
+        ],
+        "context_only": [
+          1.0,
+          0.8461538461538461
+        ],
+        "context_edges": [
+          1.0,
+          1.0
+        ],
+        "bridge_only": [
+          0.0,
+          0.0
+        ],
+        "context_all": [
+          1.0,
+          1.0
+        ]
+      },
+      "annotation_status": "needs_review"
+    }
+  ],
+  "semantics": "unconfirmed component candidates, not verified camera apertures",
+  "no_user_annotations_modified": true
+}

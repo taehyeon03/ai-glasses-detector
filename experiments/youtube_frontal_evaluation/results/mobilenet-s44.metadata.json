@@ -1,0 +1,11 @@
+{
+  "state": "completed",
+  "dataset_sha256": "c46186a17d2b5225f2614d8f9f9e0d0e9c39f821e183a34747520f1c7d5cf95c",
+  "model_sha256": "1faf3ee132cae13f54506ae8d8e60f7d15b91aa2267292c525763cf78aa74ee0",
+  "bundle_name": "mobilenet-crop-s44-laptop",
+  "geometry_policy": "letterbox",
+  "git_commit": "f0b46b06c93641aaeb1000df289549e05620fcee",
+  "git_branch": "",
+  "git_dirty": false,
+  "n_frames": 370
+}

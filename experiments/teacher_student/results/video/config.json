@@ -1,0 +1,147 @@
+{
+  "set_sha256": "6dfb2ce2fade73e57c5bc91c9baf731b76052352ef65f5c8349ba6c56e7d165e",
+  "fps": 2.0,
+  "limit": null,
+  "geometry_policies": [
+    "letterbox"
+  ],
+  "workers": 2,
+  "opencv_threads": 1,
+  "ort_threads": 1,
+  "ort_spinning": false,
+  "models": {
+    "pilot-imagenet_frozen_mil-s42__letterbox": {
+      "format_version": 1,
+      "mode": "pilot_student_mil",
+      "image_size": 224,
+      "local_size": 112,
+      "threshold": 0.5,
+      "class_order": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "source_checkpoint_sha256": "432eec6e3e36cc9d4cfb3af9ee8c2d58dc633871281d4592f1d50167ff6f30cb",
+      "model_sha256": "ea1de95fec2f8d91e041791d187e247e3d3fbebba72483e19b70f344e37f5bd6",
+      "input_names": [
+        "global_image",
+        "parts",
+        "valid"
+      ],
+      "normalization": "inside ONNX graph",
+      "geometry_policy": "letterbox",
+      "opset": 13,
+      "batch_size": 1,
+      "display_name": "imagenet_frozen_mil",
+      "annotation_supervision": "image classes only; no confirmed aperture or observability labels",
+      "teacher_baseline_only": false,
+      "jetson_validation": "pending",
+      "ort_threads": 1
+    },
+    "pilot-imagenet_aug_mil-s42__letterbox": {
+      "format_version": 1,
+      "mode": "pilot_student_mil",
+      "image_size": 224,
+      "local_size": 112,
+      "threshold": 0.5,
+      "class_order": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "source_checkpoint_sha256": "7626d7426bffc70d908e7dee5a6b0cb2919d5bb7bf62f370aae952fecb4608a8",
+      "model_sha256": "6d8c855c9f686fec0f399932392d8ff1b9999f7d4ea5a9efe94662d527dc68c5",
+      "input_names": [
+        "global_image",
+        "parts",
+        "valid"
+      ],
+      "normalization": "inside ONNX graph",
+      "geometry_policy": "letterbox",
+      "opset": 13,
+      "batch_size": 1,
+      "display_name": "imagenet_aug_mil",
+      "annotation_supervision": "image classes only; no confirmed aperture or observability labels",
+      "teacher_baseline_only": false,
+      "jetson_validation": "pending",
+      "ort_threads": 1
+    },
+    "pilot-dinov2_frozen_mil-s42__letterbox": {
+      "format_version": 1,
+      "mode": "pilot_teacher_mil",
+      "image_size": 224,
+      "local_size": 112,
+      "threshold": 0.5,
+      "class_order": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "source_checkpoint_sha256": "0947c6e4d594430089099902bb3c94ca76bb6354d9e63d36d28c0af1a1d5861c",
+      "model_sha256": "9149d9a73a788ed039475864c1ea136ddc4efc2ec92027f4063b066203b63ab2",
+      "input_names": [
+        "global_image",
+        "parts",
+        "valid"
+      ],
+      "normalization": "inside ONNX graph",
+      "geometry_policy": "letterbox",
+      "opset": 13,
+      "batch_size": 1,
+      "display_name": "dinov2_frozen_mil",
+      "annotation_supervision": "image classes only; no confirmed aperture or observability labels",
+      "teacher_baseline_only": true,
+      "jetson_validation": "pending",
+      "ort_threads": 1
+    },
+    "pilot-distilled_frozen_mil-s42__letterbox": {
+      "format_version": 1,
+      "mode": "pilot_student_mil",
+      "image_size": 224,
+      "local_size": 112,
+      "threshold": 0.5,
+      "class_order": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "source_checkpoint_sha256": "81726ed84a891dfafd5c02214bf4168bb21954d8cef32f2b2d7f978a9322889b",
+      "model_sha256": "d5c7299ac2d93037350a651545bd7120b8abd5ac613bb414106ea5bef0bdfa77",
+      "input_names": [
+        "global_image",
+        "parts",
+        "valid"
+      ],
+      "normalization": "inside ONNX graph",
+      "geometry_policy": "letterbox",
+      "opset": 13,
+      "batch_size": 1,
+      "display_name": "distilled_frozen_mil",
+      "annotation_supervision": "image classes only; no confirmed aperture or observability labels",
+      "teacher_baseline_only": false,
+      "jetson_validation": "pending",
+      "ort_threads": 1
+    },
+    "mobileclip-finetune-s42__letterbox": {
+      "format_version": 1,
+      "mode": "mobileclip_finetune",
+      "image_size": 224,
+      "local_size": 112,
+      "threshold": 0.5,
+      "class_order": [
+        "ordinary_glasses",
+        "camera_glasses"
+      ],
+      "source_checkpoint_sha256": "443b9cfb71d552cf6c3e4cf849e0307d7e8eff2e8f93beb79130fe51bda447f1",
+      "model_sha256": "ea6b28debac283eee305670bf123dcc071ed7da64cb4e28105aa2ca184d7df6d",
+      "input_names": [
+        "global_image"
+      ],
+      "normalization": "inside ONNX graph",
+      "geometry_policy": "letterbox",
+      "opset": 13,
+      "batch_size": 1,
+      "jetson_validation": "pending",
+      "ort_threads": 1
+    }
+  },
+  "git_commit": "23b44fa44297d0c8df75f707ff4aab04dcd7b6e3",
+  "git_branch": "codex/evidence-pilot-20261129",
+  "git_dirty": false
+}

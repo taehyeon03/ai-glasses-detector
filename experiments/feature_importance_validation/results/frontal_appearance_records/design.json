@@ -1,0 +1,277 @@
+{
+  "records": [
+    {
+      "sample_id": "cc6190f3b786ebe7ef7f9ade",
+      "case_id": "provided-20261201-01",
+      "source_video_sha256": "d54eebfa2782e4827cd624610295f51276c3f20faffb705abbf3d4f03c861ec5",
+      "time": 5.0,
+      "label": 1,
+      "rgb_sha256": "beda1c7a9298f3fcccd46b4de9fe4a2d4c5b98bb97df6178df9e1fac91473c27",
+      "view": "frontal_or_nearfrontal",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        8,
+        4,
+        6,
+        10,
+        14,
+        2,
+        3,
+        0,
+        11,
+        5,
+        13,
+        1,
+        12,
+        7,
+        9,
+        15
+      ]
+    },
+    {
+      "sample_id": "131b6a1266d8b73a9e1ef344",
+      "case_id": "provided-20261201-03",
+      "source_video_sha256": "a0a275d2169accab420e99fabfaa2e8cf932a939e0221018eddf3482885a4a7a",
+      "time": 5.0,
+      "label": 1,
+      "rgb_sha256": "e591ef0418f4050036f4e85c603e179abdd2c6d333748325c2e62bc110af22ff",
+      "view": "frontal_or_nearfrontal",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        9,
+        10,
+        15,
+        7,
+        11,
+        14,
+        4,
+        13,
+        3,
+        12,
+        8,
+        6,
+        1,
+        5,
+        2,
+        0
+      ]
+    },
+    {
+      "sample_id": "ba535f08742d8c3997f0cbe5",
+      "case_id": "provided-20261201-04",
+      "source_video_sha256": "73a0bb4adfa93ce9f2a6e40d5cf51c0091b4f39e86c7674d48d14e8b34b1def5",
+      "time": 7.0,
+      "label": 1,
+      "rgb_sha256": "b8177561cd23dd841967439dd60144147a5d34eaa185a7f96d1bd4814c5d6a91",
+      "view": "frontal_or_nearfrontal",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        15,
+        5,
+        14,
+        3,
+        0,
+        4,
+        2,
+        12,
+        10,
+        6,
+        13,
+        1,
+        8,
+        9,
+        11,
+        7
+      ]
+    },
+    {
+      "sample_id": "4ac76d9877a9df87484fe448",
+      "case_id": "provided-20261201-04",
+      "source_video_sha256": "73a0bb4adfa93ce9f2a6e40d5cf51c0091b4f39e86c7674d48d14e8b34b1def5",
+      "time": 9.0,
+      "label": 1,
+      "rgb_sha256": "35da4fe2c17fa903692c496fb76cf23a74f9c223b62eb9d86fa0c52cee15ff0b",
+      "view": "frontal_or_nearfrontal",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        13,
+        6,
+        15,
+        14,
+        0,
+        8,
+        4,
+        12,
+        7,
+        11,
+        2,
+        3,
+        9,
+        1,
+        10,
+        5
+      ]
+    },
+    {
+      "sample_id": "8fcf11332fb5fbfb91bd230f",
+      "case_id": "ordinary-20261201-04",
+      "source_video_sha256": "b94a8653772dcc7773a5781b645c71d1d3dada1addc596e99fbb6b7f8dd8188c",
+      "time": 3.0,
+      "label": 0,
+      "rgb_sha256": "77fc15a119c164da027f3e650f524177e30cd94b2396a97cc877d15f7b536ca4",
+      "view": "frontal_or_nearfrontal",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        1,
+        15,
+        0,
+        2,
+        5,
+        8,
+        6,
+        13,
+        14,
+        3,
+        10,
+        4,
+        11,
+        7,
+        12,
+        9
+      ]
+    },
+    {
+      "sample_id": "1a9db4e1fc8480dc18bb8d14",
+      "case_id": "ordinary-20261201-05",
+      "source_video_sha256": "c97935fa24e36e97bb055ee7fc09906f02090ce68ee61d3657fc27f535081a29",
+      "time": 1.0,
+      "label": 0,
+      "rgb_sha256": "9cd8f29627889c172a5fbed904e24734f16622742b7bc1518752168a437c27fe",
+      "view": "frontal_or_nearfrontal",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        9,
+        12,
+        0,
+        6,
+        14,
+        5,
+        2,
+        4,
+        13,
+        3,
+        11,
+        7,
+        10,
+        15,
+        8,
+        1
+      ]
+    },
+    {
+      "sample_id": "423698952c006cabdaa14d68",
+      "case_id": "ordinary-20261201-07",
+      "source_video_sha256": "30bec3306cb0a9a67a557c8180cb92d0d3e853343beb757b52aee8c19ce991b5",
+      "time": 1.0,
+      "label": 0,
+      "rgb_sha256": "09fe9ee0a45e72885e44d424473bdf921f96a2abac3c72f9fca8b7e108e20568",
+      "view": "frontal_or_nearfrontal",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        9,
+        7,
+        0,
+        3,
+        1,
+        13,
+        11,
+        6,
+        5,
+        10,
+        15,
+        12,
+        8,
+        14,
+        4,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "experiment_id": "owned-detr-evidence-20261202",
+  "dataset_id": "KTH03/camera-glasses-research-20261127",
+  "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+  "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+  "dataset_root": "/home/kth/.local/share/ai-glasses-datasets/20261127-v1",
+  "image_cache": "/mnt/data/ai-glasses-research/cache",
+  "view_cache": "/mnt/data/ai-glasses-research/mobile-views-v1",
+  "image_size": 320,
+  "seeds": [
+    42
+  ],
+  "epochs": 8,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "batch_size": 16,
+  "eval_batch_size": 32,
+  "amp": "bfloat16",
+  "augmentation": "horizontal flip 0.5 with box and mask transformed",
+  "explanation_target": "camera_logit_minus_ordinary_logit",
+  "gradcam_layers": [
+    8,
+    12
+  ],
+  "occlusion_samples": 300,
+  "occlusion_random_repeats": 10,
+  "geometry_review": "pending",
+  "jetson_validation": "pending",
+  "method": "detr_removal_analysis",
+  "seed": 42,
+  "lr_backbone": 1e-05,
+  "prepared_cache": "/mnt/data/ai-glasses-research/detr-inputs-320-v1",
+  "pretrained_model": "facebook/detr-resnet-50",
+  "pretrained_revision": "1d5f47bd3bdd2c4bbfa585418ffe6da5028b4c0b",
+  "box_supervision": "weak automatic face-landmark ROI; human component boxes unavailable",
+  "selection": "validation macro-F1; lower FPR; lower classification CE",
+  "threshold": 0.5,
+  "youtube_role": "development_only",
+  "independent_real_video_test": false,
+  "training_performed": false,
+  "scan_manifest": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-retry1/scan-manifest.json",
+  "review_root": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-retry1/review",
+  "grid_points": 5,
+  "patch_fractions": [
+    0.3333333333333333,
+    0.5
+  ],
+  "operators": [
+    "telea",
+    "harmonic_noise"
+  ],
+  "coarse_grid_points": 9,
+  "coarse_patch_fraction": 0.16666666666666666,
+  "coarse_operators": [
+    "telea",
+    "mean"
+  ],
+  "video_datasets": [
+    "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-retry1/dataset.json"
+  ],
+  "frontal_selection": "/mnt/data/ai-glasses-research/owned-video-inputs-20261202-retry1/selection.json",
+  "bootstrap_seed": 20261202,
+  "bootstrap_repeats": 10000,
+  "minimum_video_clusters": 5,
+  "primary_family_size": 24,
+  "exploratory": true,
+  "models": [
+    "detr_resnet50"
+  ],
+  "source_policy": "Only verified self-recorded and permitted supplied videos",
+  "region_only": false
+}

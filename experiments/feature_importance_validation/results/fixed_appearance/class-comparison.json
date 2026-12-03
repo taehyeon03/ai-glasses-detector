@@ -1,0 +1,1513 @@
+{
+  "seed_records": [
+    {
+      "kind": "max_prototype",
+      "seed": 42,
+      "operator": "block_shuffle",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.029429771361589835,
+        "1": 0.2731949435546994
+      },
+      "camera_minus_ordinary_drop": 0.3026247149162893
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 42,
+      "operator": "blur_sigma1",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.7,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.021311481368251232,
+        "1": 0.022620643489062786
+      },
+      "camera_minus_ordinary_drop": 0.043932124857314014
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 42,
+      "operator": "blur_sigma3",
+      "frame_confusion_matrix": [
+        [
+          16,
+          1
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.7,
+      "false_positive_rate": 0.058823529411764705,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.03692341674884249,
+        "1": 0.027395383765300124
+      },
+      "camera_minus_ordinary_drop": 0.06431880051414261
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 42,
+      "operator": "grayscale",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.01769917904554556,
+        "1": 0.22150030018140873
+      },
+      "camera_minus_ordinary_drop": 0.20380112113586318
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 42,
+      "operator": "original",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.7,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "camera_minus_ordinary_drop": 0.0
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 43,
+      "operator": "block_shuffle",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.6,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.03161616453560003,
+        "1": 0.1844863435253501
+      },
+      "camera_minus_ordinary_drop": 0.21610250806095013
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 43,
+      "operator": "blur_sigma1",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.7,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.0011262379458847652,
+        "1": -0.022610217488060396
+      },
+      "camera_minus_ordinary_drop": -0.02148397954217563
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 43,
+      "operator": "blur_sigma3",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.014775617932346427,
+        "1": 0.2019668792684873
+      },
+      "camera_minus_ordinary_drop": 0.21674249720083372
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 43,
+      "operator": "grayscale",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.002890603486905872,
+        "1": 0.2228417326696217
+      },
+      "camera_minus_ordinary_drop": 0.22573233615652757
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 43,
+      "operator": "original",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.7,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "camera_minus_ordinary_drop": 0.0
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 44,
+      "operator": "block_shuffle",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          8,
+          2
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.2,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.004161096373060164,
+        "1": 0.3944371100515127
+      },
+      "camera_minus_ordinary_drop": 0.39027601367845255
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 44,
+      "operator": "blur_sigma1",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.0028431460450519808,
+        "1": 0.0025865000983079298
+      },
+      "camera_minus_ordinary_drop": 0.0054296461433599105
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 44,
+      "operator": "blur_sigma3",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.6,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 0.9642857142857143,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.03959154871647895,
+        "1": 0.03214768568674724
+      },
+      "camera_minus_ordinary_drop": 0.07173923440322619
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 44,
+      "operator": "grayscale",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.3,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.005364670971868606,
+        "1": 0.1909041553735733
+      },
+      "camera_minus_ordinary_drop": 0.1962688263454419
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 44,
+      "operator": "original",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "camera_minus_ordinary_drop": 0.0
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 45,
+      "operator": "block_shuffle",
+      "frame_confusion_matrix": [
+        [
+          16,
+          1
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.058823529411764705,
+      "video_mean_score_auc": 0.9285714285714286,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.029779154390174277,
+        "1": 0.18672694979856413
+      },
+      "camera_minus_ordinary_drop": 0.21650610418873842
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 45,
+      "operator": "blur_sigma1",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.7,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.010303609215562962,
+        "1": -0.03131104144267738
+      },
+      "camera_minus_ordinary_drop": -0.021007432227114417
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 45,
+      "operator": "blur_sigma3",
+      "frame_confusion_matrix": [
+        [
+          15,
+          2
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.7,
+      "false_positive_rate": 0.11764705882352941,
+      "video_mean_score_auc": 0.8928571428571429,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.08820514610574937,
+        "1": 0.09909829869866371
+      },
+      "camera_minus_ordinary_drop": 0.18730344480441308
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 45,
+      "operator": "grayscale",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.05028363799543253,
+        "1": 0.18635176914782883
+      },
+      "camera_minus_ordinary_drop": 0.1360681311523963
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 45,
+      "operator": "original",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.6,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "camera_minus_ordinary_drop": 0.0
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 46,
+      "operator": "block_shuffle",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 0.9642857142857143,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.0027365279273085658,
+        "1": 0.1817083868663758
+      },
+      "camera_minus_ordinary_drop": 0.18444491479368436
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 46,
+      "operator": "blur_sigma1",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.8,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.039477684770428734,
+        "1": -0.013968931821485361
+      },
+      "camera_minus_ordinary_drop": -0.053446616591914096
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 46,
+      "operator": "blur_sigma3",
+      "frame_confusion_matrix": [
+        [
+          16,
+          1
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.6,
+      "false_positive_rate": 0.058823529411764705,
+      "video_mean_score_auc": 0.9285714285714286,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.03434859019857651,
+        "1": 0.13858010526746511
+      },
+      "camera_minus_ordinary_drop": 0.17292869546604162
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 46,
+      "operator": "grayscale",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 0.9285714285714286,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.02508901974509908,
+        "1": 0.32782626625460887
+      },
+      "camera_minus_ordinary_drop": 0.3027372465095098
+    },
+    {
+      "kind": "max_prototype",
+      "seed": 46,
+      "operator": "original",
+      "frame_confusion_matrix": [
+        [
+          16,
+          1
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.7,
+      "false_positive_rate": 0.058823529411764705,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "camera_minus_ordinary_drop": 0.0
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 42,
+      "operator": "block_shuffle",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          9,
+          1
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.1,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.014053609399568467,
+        "1": 0.1782355501006047
+      },
+      "camera_minus_ordinary_drop": 0.16418194070103626
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 42,
+      "operator": "blur_sigma1",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.0006580035246553878,
+        "1": -0.023585211485624313
+      },
+      "camera_minus_ordinary_drop": -0.024243215010279703
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 42,
+      "operator": "blur_sigma3",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.02239610201546124,
+        "1": -0.082377294699351
+      },
+      "camera_minus_ordinary_drop": -0.05998119268388975
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 42,
+      "operator": "grayscale",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.048756532104952,
+        "1": 0.09073517347375552
+      },
+      "camera_minus_ordinary_drop": 0.041978641368803526
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 42,
+      "operator": "original",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "camera_minus_ordinary_drop": 0.0
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 43,
+      "operator": "block_shuffle",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          10,
+          0
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.01851510966107959,
+        "1": 0.17995676957070827
+      },
+      "camera_minus_ordinary_drop": 0.1614416599096287
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 43,
+      "operator": "blur_sigma1",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.0008223154360339749,
+        "1": -0.02506702517469724
+      },
+      "camera_minus_ordinary_drop": -0.025889340610731212
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 43,
+      "operator": "blur_sigma3",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.024843382338682808,
+        "1": -0.08782453586657842
+      },
+      "camera_minus_ordinary_drop": -0.0629811535278956
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 43,
+      "operator": "grayscale",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.051229761115142276,
+        "1": 0.09061654967566331
+      },
+      "camera_minus_ordinary_drop": 0.03938678856052103
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 43,
+      "operator": "original",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "camera_minus_ordinary_drop": 0.0
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 44,
+      "operator": "block_shuffle",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          10,
+          0
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.017749615900573276,
+        "1": 0.18452280821899572
+      },
+      "camera_minus_ordinary_drop": 0.16677319231842244
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 44,
+      "operator": "blur_sigma1",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.001338502126080649,
+        "1": -0.02407479410370191
+      },
+      "camera_minus_ordinary_drop": -0.02541329622978256
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 44,
+      "operator": "blur_sigma3",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.02302671578668413,
+        "1": -0.08362280949950218
+      },
+      "camera_minus_ordinary_drop": -0.06059609371281805
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 44,
+      "operator": "grayscale",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.051771456109625955,
+        "1": 0.09204424917697906
+      },
+      "camera_minus_ordinary_drop": 0.04027279306735311
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 44,
+      "operator": "original",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "camera_minus_ordinary_drop": 0.0
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 45,
+      "operator": "block_shuffle",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          9,
+          1
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.1,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.016668108247575305,
+        "1": 0.18148784649868807
+      },
+      "camera_minus_ordinary_drop": 0.16481973825111276
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 45,
+      "operator": "blur_sigma1",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.001613337901376542,
+        "1": -0.02395416299502055
+      },
+      "camera_minus_ordinary_drop": -0.025567500896397092
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 45,
+      "operator": "blur_sigma3",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.023769752610297432,
+        "1": -0.08504792302846909
+      },
+      "camera_minus_ordinary_drop": -0.06127817041817166
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 45,
+      "operator": "grayscale",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.05120249065969672,
+        "1": 0.09056821030875047
+      },
+      "camera_minus_ordinary_drop": 0.03936571964905375
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 45,
+      "operator": "original",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "camera_minus_ordinary_drop": 0.0
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 46,
+      "operator": "block_shuffle",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          9,
+          1
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.1,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.014372860924119041,
+        "1": 0.17966556114455065
+      },
+      "camera_minus_ordinary_drop": 0.1652927002204316
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 46,
+      "operator": "blur_sigma1",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.0016586079838730033,
+        "1": -0.024365833029150963
+      },
+      "camera_minus_ordinary_drop": -0.026024441013023966
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 46,
+      "operator": "blur_sigma3",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": -0.022391515650919507,
+        "1": -0.08385199370483558
+      },
+      "camera_minus_ordinary_drop": -0.06146047805391607
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 46,
+      "operator": "grayscale",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.04867937158615816,
+        "1": 0.09054739338656267
+      },
+      "camera_minus_ordinary_drop": 0.04186802180040451
+    },
+    {
+      "kind": "mean_linear",
+      "seed": 46,
+      "operator": "original",
+      "frame_confusion_matrix": [
+        [
+          17,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "n_frames": 27,
+      "n_videos": 11,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "video_mean_score_auc": 1.0,
+      "video_weighted_camera_probability_drop_by_label": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "camera_minus_ordinary_drop": 0.0
+    }
+  ],
+  "seed_aggregate": [
+    {
+      "kind": "max_prototype",
+      "operator": "block_shuffle",
+      "camera_recall": {
+        "mean": 0.44000000000000006,
+        "min": 0.2,
+        "max": 0.6
+      },
+      "false_positive_rate": {
+        "mean": 0.011764705882352941,
+        "min": 0.0,
+        "max": 0.058823529411764705
+      },
+      "video_mean_score_auc": {
+        "mean": 0.9785714285714286,
+        "min": 0.9285714285714286,
+        "max": 1.0
+      },
+      "camera_minus_ordinary_drop": {
+        "mean": 0.26199085112762294,
+        "min": 0.18444491479368436,
+        "max": 0.39027601367845255
+      }
+    },
+    {
+      "kind": "max_prototype",
+      "operator": "blur_sigma1",
+      "camera_recall": {
+        "mean": 0.6599999999999999,
+        "min": 0.4,
+        "max": 0.8
+      },
+      "false_positive_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "video_mean_score_auc": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "camera_minus_ordinary_drop": {
+        "mean": -0.009315251472106044,
+        "min": -0.053446616591914096,
+        "max": 0.043932124857314014
+      }
+    },
+    {
+      "kind": "max_prototype",
+      "operator": "blur_sigma3",
+      "camera_recall": {
+        "mean": 0.6000000000000001,
+        "min": 0.4,
+        "max": 0.7
+      },
+      "false_positive_rate": {
+        "mean": 0.047058823529411764,
+        "min": 0.0,
+        "max": 0.11764705882352941
+      },
+      "video_mean_score_auc": {
+        "mean": 0.9571428571428571,
+        "min": 0.8928571428571429,
+        "max": 1.0
+      },
+      "camera_minus_ordinary_drop": {
+        "mean": 0.14260653447773144,
+        "min": 0.06431880051414261,
+        "max": 0.21674249720083372
+      }
+    },
+    {
+      "kind": "max_prototype",
+      "operator": "grayscale",
+      "camera_recall": {
+        "mean": 0.44000000000000006,
+        "min": 0.3,
+        "max": 0.5
+      },
+      "false_positive_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "video_mean_score_auc": {
+        "mean": 0.9857142857142858,
+        "min": 0.9285714285714286,
+        "max": 1.0
+      },
+      "camera_minus_ordinary_drop": {
+        "mean": 0.21292153225994775,
+        "min": 0.1360681311523963,
+        "max": 0.3027372465095098
+      }
+    },
+    {
+      "kind": "max_prototype",
+      "operator": "original",
+      "camera_recall": {
+        "mean": 0.64,
+        "min": 0.5,
+        "max": 0.7
+      },
+      "false_positive_rate": {
+        "mean": 0.011764705882352941,
+        "min": 0.0,
+        "max": 0.058823529411764705
+      },
+      "video_mean_score_auc": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "camera_minus_ordinary_drop": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "kind": "mean_linear",
+      "operator": "block_shuffle",
+      "camera_recall": {
+        "mean": 0.06000000000000001,
+        "min": 0.0,
+        "max": 0.1
+      },
+      "false_positive_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "video_mean_score_auc": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "camera_minus_ordinary_drop": {
+        "mean": 0.16450184628012637,
+        "min": 0.1614416599096287,
+        "max": 0.16677319231842244
+      }
+    },
+    {
+      "kind": "mean_linear",
+      "operator": "blur_sigma1",
+      "camera_recall": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "false_positive_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "video_mean_score_auc": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "camera_minus_ordinary_drop": {
+        "mean": -0.025427558752042907,
+        "min": -0.026024441013023966,
+        "max": -0.024243215010279703
+      }
+    },
+    {
+      "kind": "mean_linear",
+      "operator": "blur_sigma3",
+      "camera_recall": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "false_positive_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "video_mean_score_auc": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "camera_minus_ordinary_drop": {
+        "mean": -0.06125941767933822,
+        "min": -0.0629811535278956,
+        "max": -0.05998119268388975
+      }
+    },
+    {
+      "kind": "mean_linear",
+      "operator": "grayscale",
+      "camera_recall": {
+        "mean": 0.4,
+        "min": 0.4,
+        "max": 0.4
+      },
+      "false_positive_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "video_mean_score_auc": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "camera_minus_ordinary_drop": {
+        "mean": 0.040574392889227186,
+        "min": 0.03936571964905375,
+        "max": 0.041978641368803526
+      }
+    },
+    {
+      "kind": "mean_linear",
+      "operator": "original",
+      "camera_recall": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "false_positive_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "video_mean_score_auc": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "camera_minus_ordinary_drop": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  ],
+  "predictions_sha256": "2b74641a17e6508fb144af4b52e234f728427d282a85a8a08defcb49d20f4c78",
+  "validation": {
+    "valid": true,
+    "method": "prepared_appearance_analysis",
+    "images": 27,
+    "skipped": 6,
+    "predictions": 4860,
+    "complete_coverage": true,
+    "summary_reproduced": true,
+    "training_epochs": 0,
+    "independent_final_tests": 0,
+    "jetson_validation": "pending"
+  },
+  "threshold": 0.5,
+  "no_threshold_selection": true,
+  "product_independent": false,
+  "interpretation": "Frame metrics on available local-geometry subset. Video-mean AUC is exploratory, not EMA or independent-product performance. A common score shift is not by itself evidence of useful class discrimination."
+}

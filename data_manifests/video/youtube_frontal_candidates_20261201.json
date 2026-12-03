@@ -1,0 +1,929 @@
+{
+  "name": "youtube-frontal-candidates-20261201",
+  "version": 1,
+  "created": "2026-12-01",
+  "defaults": {
+    "fps": 5
+  },
+  "description": "First two seconds of each binary segment previously tagged frontal; every candidate still requires blinded review of all ten frames.",
+  "source_manifest_sha256": "6dfb2ce2fade73e57c5bc91c9baf731b76052352ef65f5c8349ba6c56e7d165e",
+  "cases": [
+    {
+      "id": "rayban-meta-gen1-1yr",
+      "url": "[video link removed]",
+      "title": "Ray-Ban Meta Glasses \u2013 1 Year Later: What It's Actually Like!",
+      "product": "Ray-Ban Meta Wayfarer (Gen 1), sunglasses",
+      "training_overlap": "same_family",
+      "training_product_ids": [
+        "b4a5063be62a258da1fb",
+        "47d9e7875aca7c004157",
+        "94f67c39f5b0bf32a366"
+      ],
+      "training_overlap_note": "Gen 1 era video; Gen 2 Wayfarer/Skyler/Headliner are in training",
+      "segments": [
+        {
+          "start": "105.0",
+          "end": "107.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "close-up, camera aperture visible",
+          "source_segment_index": 1,
+          "source_end": "1:50"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "camera aperture visible at hinge in 1:45-1:49 close-up; generation from video title, not verified",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "oakley-meta-hstn-review",
+      "url": "[video link removed]",
+      "title": "Oakley Meta HSTN Smart Glasses Review - What Apple Should\u2019ve Built?",
+      "product": "Oakley Meta HSTN",
+      "training_overlap": "in_training",
+      "training_product_ids": [
+        "750c329908de25383d23"
+      ],
+      "training_overlap_note": "exact product",
+      "segments": [
+        {
+          "start": "28.0",
+          "end": "30.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "selfie, low angle",
+          "source_segment_index": 0,
+          "source_end": "0:31"
+        },
+        {
+          "start": "103.0",
+          "end": "105.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "selfie, outdoor",
+          "source_segment_index": 1,
+          "source_end": "1:47"
+        },
+        {
+          "start": "109.0",
+          "end": "111.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "selfie, indoor",
+          "source_segment_index": 2,
+          "source_end": "1:51"
+        },
+        {
+          "start": "159.0",
+          "end": "161.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "selfie, indoor",
+          "source_segment_index": 3,
+          "source_end": "2:43"
+        },
+        {
+          "start": "175.0",
+          "end": "177.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "phone overlay",
+          "source_segment_index": 4,
+          "source_end": "3:01"
+        },
+        {
+          "start": "215.0",
+          "end": "217.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "phone overlay",
+          "source_segment_index": 5,
+          "source_end": "3:42"
+        },
+        {
+          "start": "230.0",
+          "end": "232.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "phone overlay",
+          "source_segment_index": 6,
+          "source_end": "3:54"
+        },
+        {
+          "start": "256.0",
+          "end": "258.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "selfie, orange lens",
+          "source_segment_index": 7,
+          "source_end": "4:18"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "video title names the product; frame shape matches HSTN",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "xiaomi-ai-3wk",
+      "url": "[video link removed]",
+      "title": "Xiaomi AI Glasses - 3 Weeks Later | Honest Review",
+      "product": "Xiaomi AI Glasses",
+      "training_overlap": "in_training",
+      "training_product_ids": [
+        "07cf0eac710db0fdbecb"
+      ],
+      "training_overlap_note": "exact product",
+      "segments": [
+        {
+          "start": "20.0",
+          "end": "22.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head; inset overlay 0:24-0:28",
+          "source_segment_index": 0,
+          "source_end": "1:20"
+        },
+        {
+          "start": "150.0",
+          "end": "152.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head; inset overlay 2:34-2:46",
+          "source_segment_index": 1,
+          "source_end": "3:30"
+        },
+        {
+          "start": "210.0",
+          "end": "212.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 2,
+          "source_end": "4:10"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "camera aperture at hinge visible in full-resolution crop at 0:40",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "rayban-meta-2yr",
+      "url": "[video link removed]",
+      "title": "I Used Ray-Ban Meta Glasses For 2 Years \u2014 My Honest Review",
+      "product": "Ray-Ban Meta (Gen 1/2) / presenter mostly without glasses",
+      "training_overlap": "same_family",
+      "training_product_ids": [
+        "b4a5063be62a258da1fb",
+        "47d9e7875aca7c004157",
+        "94f67c39f5b0bf32a366"
+      ],
+      "training_overlap_note": "generation not verified",
+      "segments": [
+        {
+          "start": "79.0",
+          "end": "81.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "garden, sunglasses",
+          "source_segment_index": 0,
+          "source_end": "1:23"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "video title only; Wayfarer-shaped sunglasses, generation not verified",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "rayban-meta-fulltime-eyeguy",
+      "url": "[video link removed]",
+      "title": "Should Meta Ray Ban Smart Glasses Be Full-Time Glasses? Review!",
+      "product": "Ray-Ban Meta Wayfarer, clear Rx lens",
+      "training_overlap": "same_family",
+      "training_product_ids": [
+        "b4a5063be62a258da1fb",
+        "47d9e7875aca7c004157",
+        "94f67c39f5b0bf32a366"
+      ],
+      "training_overlap_note": "generation not verified",
+      "segments": [
+        {
+          "start": "53.0",
+          "end": "55.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 0,
+          "source_end": "1:03"
+        },
+        {
+          "start": "73.0",
+          "end": "75.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 1,
+          "source_end": "1:23"
+        },
+        {
+          "start": "96.0",
+          "end": "98.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 2,
+          "source_end": "2:03"
+        },
+        {
+          "start": "180.0",
+          "end": "182.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head, overlays",
+          "source_segment_index": 3,
+          "source_end": "3:23"
+        },
+        {
+          "start": "213.0",
+          "end": "215.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 4,
+          "source_end": "4:06"
+        },
+        {
+          "start": "253.0",
+          "end": "255.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head, overlays",
+          "source_segment_index": 5,
+          "source_end": "4:40"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "camera apertures at both hinges visible in full-resolution crop at 1:48; generation not verified",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "rayban-meta-6mo",
+      "url": "[video link removed]",
+      "title": "Meta Ray-Ban Smart Glasses Review - 6 Months Later",
+      "product": "Ray-Ban Meta Wayfarer (Gen 1), sunglasses",
+      "training_overlap": "same_family",
+      "training_product_ids": [
+        "b4a5063be62a258da1fb",
+        "47d9e7875aca7c004157",
+        "94f67c39f5b0bf32a366"
+      ],
+      "training_overlap_note": "Gen 1",
+      "segments": [
+        {
+          "start": "37.0",
+          "end": "39.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 0,
+          "source_end": "0:46"
+        },
+        {
+          "start": "144.0",
+          "end": "146.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 1,
+          "source_end": "2:30"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "product close-up with camera at 0:46 in the same video",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "rayban-meta-gen2-week",
+      "url": "[video link removed]",
+      "title": "I Wore the Meta Ray-Ban (Gen 2) for a Week - Worth It?",
+      "product": "Ray-Ban Meta (Gen 2), clear lens",
+      "training_overlap": "in_training",
+      "training_product_ids": [
+        "b4a5063be62a258da1fb"
+      ],
+      "training_overlap_note": "Gen 2, Wayfarer shape; style not verified",
+      "segments": [
+        {
+          "start": "76.0",
+          "end": "78.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 0,
+          "source_end": "1:56"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "video title says Gen 2; Ray-Ban logo close-up at 1:14; style not verified",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "oakley-meta-vanguard",
+      "url": "[video link removed]",
+      "title": "Oakley Meta Vanguard In-Depth Review: 17 Things You Need to Know!",
+      "product": "Oakley Meta Vanguard (center camera)",
+      "training_overlap": "in_training",
+      "training_product_ids": [
+        "3fdf0a7d8059d11da27d"
+      ],
+      "training_overlap_note": "exact product",
+      "segments": [
+        {
+          "start": "237.0",
+          "end": "239.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "outdoor, wraparound",
+          "source_segment_index": 0,
+          "source_end": "4:06"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "video title and product unboxing in the same video",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "rayban-meta-gen2-6mo",
+      "url": "[video link removed]",
+      "title": "Meta Ray-Ban (Gen 2) Glasses Review - 6 Months Later",
+      "product": "Ray-Ban Meta (Gen 2), sunglasses",
+      "training_overlap": "in_training",
+      "training_product_ids": [
+        "b4a5063be62a258da1fb"
+      ],
+      "training_overlap_note": "Gen 2, Wayfarer shape; style not verified",
+      "segments": [
+        {
+          "start": "78.0",
+          "end": "80.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 0,
+          "source_end": "1:27"
+        },
+        {
+          "start": "149.0",
+          "end": "151.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 1,
+          "source_end": "2:39"
+        },
+        {
+          "start": "180.0",
+          "end": "182.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 2,
+          "source_end": "3:10"
+        },
+        {
+          "start": "223.0",
+          "end": "225.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 3,
+          "source_end": "3:50"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "video title says Gen 2; style not verified",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "solos-airgo-vision",
+      "url": "[video link removed]",
+      "title": "Solos AirGo Vision Review - The Ultimate AI Smart Glasses with ChatGPT & Live Translation!",
+      "product": "Solos AirGo Vision (camera on temple module)",
+      "training_overlap": "same_family",
+      "training_product_ids": [
+        "976be803d7248665ae27",
+        "afa37c1d653dddea06d9"
+      ],
+      "training_overlap_note": "AirGo Vision; AirGo V/V2 frames are in training",
+      "segments": [
+        {
+          "start": "68.0",
+          "end": "70.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "selfie and desk",
+          "source_segment_index": 0,
+          "source_end": "1:18"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "video title names AirGo Vision; camera module on the frame front visible in product shots",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "meta-rayban-display-6mo",
+      "url": "[video link removed]",
+      "title": "I Wore Meta Ray-Ban Displays for 6 Months\u2026 Here\u2019s the Truth! Worth It In 2026?",
+      "product": "Meta Ray-Ban Display (with Neural Band)",
+      "training_overlap": "ood",
+      "training_product_ids": [],
+      "training_overlap_note": "product line not in training list",
+      "segments": [
+        {
+          "start": "40.0",
+          "end": "42.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "outdoor selfie, tinted",
+          "source_segment_index": 0,
+          "source_end": "0:55"
+        },
+        {
+          "start": "56.0",
+          "end": "58.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 1,
+          "source_end": "1:08"
+        },
+        {
+          "start": "92.0",
+          "end": "94.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 2,
+          "source_end": "1:40"
+        },
+        {
+          "start": "109.0",
+          "end": "111.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 3,
+          "source_end": "2:02"
+        },
+        {
+          "start": "130.0",
+          "end": "132.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 4,
+          "source_end": "2:40"
+        },
+        {
+          "start": "190.0",
+          "end": "192.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 5,
+          "source_end": "3:58"
+        },
+        {
+          "start": "242.0",
+          "end": "244.0",
+          "label": "camera_glasses",
+          "view": "frontal",
+          "note": "talking head",
+          "source_segment_index": 6,
+          "source_end": "4:40"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "video title names Meta Ray-Ban Display; product shots in the same video",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "zeelool-face-shape",
+      "url": "[video link removed]",
+      "title": "Best Glasses for Your Face Shape? \ud83d\udc53 @zeelooloptical  Try-On Haul",
+      "product": "Zeelool frames (try-on)",
+      "training_overlap": "ood",
+      "training_product_ids": [],
+      "training_overlap_note": "product line not in training list",
+      "segments": [
+        {
+          "start": "112.0",
+          "end": "114.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "try-on",
+          "source_segment_index": 0,
+          "source_end": "2:20"
+        },
+        {
+          "start": "144.0",
+          "end": "146.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "close-up",
+          "source_segment_index": 1,
+          "source_end": "2:42"
+        },
+        {
+          "start": "186.0",
+          "end": "188.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "tortoise",
+          "source_segment_index": 2,
+          "source_end": "3:30"
+        },
+        {
+          "start": "216.0",
+          "end": "218.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "clear frame",
+          "source_segment_index": 3,
+          "source_end": "4:00"
+        },
+        {
+          "start": "246.0",
+          "end": "248.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "clear frame",
+          "source_segment_index": 4,
+          "source_end": "4:36"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "brand from video title; no camera module visible on worn frames",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "zeelool-haul",
+      "url": "[video link removed]",
+      "title": "Zeelool glasses try on haul",
+      "product": "Zeelool frames (try-on)",
+      "training_overlap": "ood",
+      "training_product_ids": [],
+      "training_overlap_note": "product line not in training list",
+      "segments": [
+        {
+          "start": "64.0",
+          "end": "66.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "try-on",
+          "source_segment_index": 0,
+          "source_end": "1:19"
+        },
+        {
+          "start": "103.0",
+          "end": "105.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "try-on",
+          "source_segment_index": 1,
+          "source_end": "1:54"
+        },
+        {
+          "start": "221.0",
+          "end": "223.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "thin metal frame",
+          "source_segment_index": 2,
+          "source_end": "4:04"
+        },
+        {
+          "start": "272.0",
+          "end": "274.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "thin metal frame",
+          "source_segment_index": 3,
+          "source_end": "4:40"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "brand from video title; no camera module visible on worn frames",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "warby-parker-try-on",
+      "url": "[video link removed]",
+      "title": "GLASSES TRY-ON | WARBY PARKER",
+      "product": "Warby Parker home try-on",
+      "training_overlap": "ood",
+      "training_product_ids": [],
+      "training_overlap_note": "product line not in training list",
+      "segments": [
+        {
+          "start": "204.0",
+          "end": "206.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "tortoise",
+          "source_segment_index": 0,
+          "source_end": "3:56"
+        },
+        {
+          "start": "240.0",
+          "end": "242.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "tortoise",
+          "source_segment_index": 1,
+          "source_end": "4:16"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "brand from video title; no camera module visible on worn frames",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "warby-parker-haul-7",
+      "url": "[video link removed]",
+      "title": "WARBY PARKER EYEGLASSES HAUL *2025* - 7 PAIRS!\ud83d\udc53\ud83e\udd13",
+      "product": "Warby Parker frames (haul)",
+      "training_overlap": "ood",
+      "training_product_ids": [],
+      "training_overlap_note": "product line not in training list",
+      "segments": [
+        {
+          "start": "20.0",
+          "end": "22.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "try-on",
+          "source_segment_index": 0,
+          "source_end": "0:34"
+        },
+        {
+          "start": "64.0",
+          "end": "66.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "clear frame",
+          "source_segment_index": 1,
+          "source_end": "1:44"
+        },
+        {
+          "start": "158.0",
+          "end": "160.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "dark frame",
+          "source_segment_index": 2,
+          "source_end": "3:02"
+        },
+        {
+          "start": "208.0",
+          "end": "210.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "dark frame",
+          "source_segment_index": 3,
+          "source_end": "3:55"
+        },
+        {
+          "start": "246.0",
+          "end": "248.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "dark frame",
+          "source_segment_index": 4,
+          "source_end": "4:16"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "brand from video title; no camera module visible on worn frames",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "zenni-haul",
+      "url": "[video link removed]",
+      "title": "Zenni Optical Try On Haul\ud83d\udcf8\ud83e\udd13@ZenniOptical",
+      "product": "Zenni frames (try-on)",
+      "training_overlap": "ood",
+      "training_product_ids": [],
+      "training_overlap_note": "product line not in training list",
+      "segments": [
+        {
+          "start": "24.0",
+          "end": "26.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "black frame; case covers mouth 1:40-1:44",
+          "source_segment_index": 0,
+          "source_end": "1:46"
+        },
+        {
+          "start": "124.0",
+          "end": "126.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "half-rim, product inset",
+          "source_segment_index": 1,
+          "source_end": "2:46"
+        },
+        {
+          "start": "188.0",
+          "end": "190.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "tortoise",
+          "source_segment_index": 2,
+          "source_end": "3:52"
+        },
+        {
+          "start": "240.0",
+          "end": "242.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "tortoise, fingers near eyes",
+          "source_segment_index": 3,
+          "source_end": "4:14"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "brand from video title; no camera module visible on worn frames",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    },
+    {
+      "id": "zenni-review-try-on",
+      "url": "[video link removed]",
+      "title": "Affordable Glasses?! Zenni Optical Review and Try On",
+      "product": "Zenni frames (try-on)",
+      "training_overlap": "ood",
+      "training_product_ids": [],
+      "training_overlap_note": "product line not in training list",
+      "segments": [
+        {
+          "start": "25.0",
+          "end": "27.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "metal frame",
+          "source_segment_index": 0,
+          "source_end": "0:38"
+        },
+        {
+          "start": "82.0",
+          "end": "84.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "metal frame",
+          "source_segment_index": 1,
+          "source_end": "1:48"
+        },
+        {
+          "start": "170.0",
+          "end": "172.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "browline",
+          "source_segment_index": 2,
+          "source_end": "3:54"
+        },
+        {
+          "start": "258.0",
+          "end": "260.0",
+          "label": "ordinary_glasses",
+          "view": "frontal",
+          "note": "round frame",
+          "source_segment_index": 3,
+          "source_end": "4:36"
+        }
+      ],
+      "review": {
+        "status": "pending_human_review",
+        "by": "claude-frame-check",
+        "date": "2026-11-28",
+        "method": "every second of every segment inspected on 1 fps strips; segments trimmed to seconds where the labeled state holds",
+        "product_identity": "see product_evidence"
+      },
+      "product_evidence": "brand from video title; no camera module visible on worn frames",
+      "person_group": "unknown",
+      "person_group_basis": ""
+    }
+  ]
+}

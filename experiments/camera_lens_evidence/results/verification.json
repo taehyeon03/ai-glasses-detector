@@ -1,0 +1,92 @@
+{
+  "checked_at": "2026-12-02T06:02:56.529981+00:00",
+  "relevant_tests": "32 passed",
+  "n_original_images": 20,
+  "n_frontal_images": 11,
+  "n_reference_frontal_images": 5,
+  "n_reference_frontal_videos": 3,
+  "n_paired_reference_frontal_images": 3,
+  "n_paired_reference_frontal_videos": 2,
+  "validation": {
+    "valid": true,
+    "method": "lens_intervention_analysis",
+    "analyzed": 20,
+    "skipped": 0,
+    "effect_conditions": 1600,
+    "predictions": 29300,
+    "no_op_invariance_verified": true,
+    "training_epochs": 0,
+    "independent_final_tests": 0,
+    "jetson_validation": "pending"
+  },
+  "physical_identity_not_promoted_to_truth": true,
+  "user_annotations_unchanged": true,
+  "heldout_video_guard": [
+    {
+      "set": "comparison_20261129.json",
+      "reused_sources": 19,
+      "rejected": true
+    },
+    {
+      "set": "provided_wearing_20261201.json",
+      "reused_sources": 4,
+      "rejected": true
+    },
+    {
+      "set": "provided_ordinary_20261201.json",
+      "reused_sources": 7,
+      "rejected": true
+    }
+  ],
+  "mutation_checks": [
+    {
+      "scenario": "source_manifest_changed",
+      "rejected": true,
+      "reason": "Source annotation manifest changed"
+    },
+    {
+      "scenario": "effects_changed",
+      "rejected": true,
+      "reason": "effects changed after summary"
+    },
+    {
+      "scenario": "binary_f1_invented",
+      "rejected": true,
+      "reason": "Positive-only assay must not claim binary macro-F1"
+    },
+    {
+      "scenario": "lens_claim_without_identity",
+      "rejected": true,
+      "reason": "Lens identity was not independently established"
+    }
+  ],
+  "inference_commit": "be9ebd5c11930567bccd37fd3c9e705eef3e82ec",
+  "analysis_environment": {
+    "python": "3.13.16",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  },
+  "aggregation_failure_preserved": {
+    "stage": "first paired diagnostics attempt",
+    "error": "KeyError: candidates",
+    "fix": "Handle identity-free joint contrasts before accessing component-specific keys",
+    "model_predictions_unchanged": true
+  },
+  "independent_review": {
+    "recomputed_effect_conditions": 1600,
+    "recomputed_predictions": 29300,
+    "max_effect_discrepancy": 2.98e-08,
+    "all_recomputable_summary_fields_identical": true
+  },
+  "inference_inputs": "Original RGB and candidate annotations are private. The executed config retains training-dataset identity inherited from the frozen-head config. Evaluation identity is the source-manifest digest and the RGB hashes in that manifest.",
+  "evaluation_source_manifest_sha256": "1fa42cd5be6b561ea633e0c71f92fc927d63708889a6fb752bc6839e0306ad53",
+  "headline_lens_claim": "not established",
+  "nano": "pending",
+  "public_archive_reproduction": {
+    "prediction_sha256_verified": true,
+    "summary_identical": true,
+    "paired_diagnostics_identical": true,
+    "validator_passed": true,
+    "svg_xml_valid": true
+  }
+}

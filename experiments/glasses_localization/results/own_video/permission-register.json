@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "policy": "Require affirmative recorded permission or an applicable public data license. Public availability and code licenses alone are insufficient.",
+  "records": [
+    {
+      "case_id": "provided-20261201-01",
+      "source_sha256": "d54eebfa2782e4827cd624610295f51276c3f20faffb705abbf3d4f03c861ec5",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "User explicitly stated that the four camera-glasses videos were self-recorded and authorized use"
+      },
+      "note": "Research permission does not by itself trigger public media upload",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "provided-20261201-02",
+      "source_sha256": "505a399c8041b2f706843400cfcdd7295d7c60c1083ea4430c5fc77332ae9bbb",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "User explicitly stated that the four camera-glasses videos were self-recorded and authorized use"
+      },
+      "note": "Research permission does not by itself trigger public media upload",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "provided-20261201-03",
+      "source_sha256": "a0a275d2169accab420e99fabfaa2e8cf932a939e0221018eddf3482885a4a7a",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "User explicitly stated that the four camera-glasses videos were self-recorded and authorized use"
+      },
+      "note": "Research permission does not by itself trigger public media upload",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "provided-20261201-04",
+      "source_sha256": "73a0bb4adfa93ce9f2a6e40d5cf51c0091b4f39e86c7674d48d14e8b34b1def5",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "User explicitly stated that the four camera-glasses videos were self-recorded and authorized use"
+      },
+      "note": "Research permission does not by itself trigger public media upload",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "ordinary-20261201-01",
+      "source_sha256": "972dc9d985a3b314cfdd5808d66ba8e21a2c18881e0453e11e731447fb34d828",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "date": "2026-12-02",
+        "record": "User explicitly confirmed that all seven ordinary-glasses videos were self-recorded and permitted for research evaluation"
+      },
+      "note": "Research permission does not by itself trigger public media upload",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "ordinary-20261201-02",
+      "source_sha256": "8080f553c97bcac35114d382ec38b4c9f6e6846a960f381573aa3612d8bd5852",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "date": "2026-12-02",
+        "record": "User explicitly confirmed that all seven ordinary-glasses videos were self-recorded and permitted for research evaluation"
+      },
+      "note": "Research permission does not by itself trigger public media upload",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "ordinary-20261201-03",
+      "source_sha256": "4ad236965839333342a3d6c6434fd6c76302251898d0de4a3a9ad486595f9622",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "date": "2026-12-02",
+        "record": "User explicitly confirmed that all seven ordinary-glasses videos were self-recorded and permitted for research evaluation"
+      },
+      "note": "Research permission does not by itself trigger public media upload",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "ordinary-20261201-04",
+      "source_sha256": "b94a8653772dcc7773a5781b645c71d1d3dada1addc596e99fbb6b7f8dd8188c",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "date": "2026-12-02",
+        "record": "User explicitly confirmed that all seven ordinary-glasses videos were self-recorded and permitted for research evaluation"
+      },
+      "note": "Research permission does not by itself trigger public media upload",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "ordinary-20261201-05",
+      "source_sha256": "c97935fa24e36e97bb055ee7fc09906f02090ce68ee61d3657fc27f535081a29",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "date": "2026-12-02",
+        "record": "User explicitly confirmed that all seven ordinary-glasses videos were self-recorded and permitted for research evaluation"
+      },
+      "note": "Research permission does not by itself trigger public media upload",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "ordinary-20261201-06",
+      "source_sha256": "397d32caae5b2081e731fe98be9a54d034fbd8711a67434caaef49ebe97236a6",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "date": "2026-12-02",
+        "record": "User explicitly confirmed that all seven ordinary-glasses videos were self-recorded and permitted for research evaluation"
+      },
+      "note": "Research permission does not by itself trigger public media upload",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "ordinary-20261201-07",
+      "source_sha256": "30bec3306cb0a9a67a557c8180cb92d0d3e853343beb757b52aee8c19ce991b5",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "date": "2026-12-02",
+        "record": "User explicitly confirmed that all seven ordinary-glasses videos were self-recorded and permitted for research evaluation"
+      },
+      "note": "Research permission does not by itself trigger public media upload",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "rayban-meta-gen1-1yr",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "oakley-meta-hstn-review",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "xiaomi-ai-3wk",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "rayban-meta-2yr",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "rayban-meta-fulltime-eyeguy",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "rayban-meta-6mo",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "rayban-meta-gen2-week",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "oakley-meta-vanguard",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "rayban-meta-gen2-6mo",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "solos-airgo-vision",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "rayban-meta-gen2-nyc",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "meta-rayban-display-6mo",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "brilliant-halo-part3",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "zeelool-face-shape",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "zeelool-haul",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "warby-parker-try-on",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "warby-parker-haul-7",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "zenni-haul",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "zenni-review-try-on",
+      "source_url": "[video link removed]",
+      "approved": false,
+      "usage_basis": "not_confirmed",
+      "allowed_uses": [],
+      "evidence": null,
+      "public_media_upload_performed": false
+    }
+  ]
+}

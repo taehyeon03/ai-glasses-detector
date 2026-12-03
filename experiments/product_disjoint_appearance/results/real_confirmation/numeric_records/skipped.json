@@ -1,0 +1,28 @@
+{
+  "records": [
+    {
+      "sample_id": "ac3986078fb69854c13fb9a4",
+      "reason": "geometry_missing"
+    },
+    {
+      "sample_id": "38ebb4774d06d617fd3de4f3",
+      "reason": "geometry_missing"
+    },
+    {
+      "sample_id": "b06811326ca502ba27254a8c",
+      "reason": "geometry_missing"
+    },
+    {
+      "sample_id": "2c7a363824d3969e3e51fbeb",
+      "reason": "geometry_missing"
+    },
+    {
+      "sample_id": "53abf922499750e006b98418",
+      "reason": "geometry_missing"
+    },
+    {
+      "sample_id": "d2ed994fc7cf2b3fd615b197",
+      "reason": "geometry_missing"
+    }
+  ]
+}

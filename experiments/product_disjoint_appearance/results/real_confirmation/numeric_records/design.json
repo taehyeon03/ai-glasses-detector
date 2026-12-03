@@ -1,0 +1,1084 @@
+{
+  "records": [
+    {
+      "sample_id": "d2f65990e8d4e644395e4e91",
+      "case_id": "provided-20261201-01",
+      "source_video_sha256": "d54eebfa2782e4827cd624610295f51276c3f20faffb705abbf3d4f03c861ec5",
+      "frame_index": 230,
+      "time": 3.831701539201539,
+      "label": 1,
+      "view": "uncertain",
+      "rgb_sha256": "06fc4dbc31153332f4fac1c20886df13014fdc7de3b5e79510f2605ae607b806",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        4,
+        1,
+        14,
+        3,
+        2,
+        7,
+        10,
+        13,
+        12,
+        11,
+        8,
+        9,
+        5,
+        0,
+        15,
+        6
+      ]
+    },
+    {
+      "sample_id": "a50b0c2c862d7d3660bb5dc8",
+      "case_id": "provided-20261201-01",
+      "source_video_sha256": "d54eebfa2782e4827cd624610295f51276c3f20faffb705abbf3d4f03c861ec5",
+      "frame_index": 345,
+      "time": 5.747552308802309,
+      "label": 1,
+      "view": "uncertain",
+      "rgb_sha256": "88427ca1aefa6bbcc05b2c8b6f0821e42807629e001df6bab12f80a31e4c0e92",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        10,
+        11,
+        3,
+        9,
+        4,
+        1,
+        13,
+        0,
+        7,
+        2,
+        15,
+        14,
+        5,
+        6,
+        12,
+        8
+      ]
+    },
+    {
+      "sample_id": "dbc65902046eb90f5f30be7a",
+      "case_id": "provided-20261201-02",
+      "source_video_sha256": "505a399c8041b2f706843400cfcdd7295d7c60c1083ea4430c5fc77332ae9bbb",
+      "frame_index": 138,
+      "time": 2.3070544364508394,
+      "label": 1,
+      "view": "uncertain",
+      "rgb_sha256": "2bcf325d6eb967797a92bc3c731263ee7823dc37dda3e7a1d15ecd546efbf40e",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1080,
+        1920,
+        3
+      ],
+      "permutation": [
+        10,
+        14,
+        11,
+        3,
+        1,
+        5,
+        7,
+        2,
+        15,
+        6,
+        9,
+        13,
+        8,
+        12,
+        4,
+        0
+      ]
+    },
+    {
+      "sample_id": "6c5f7201300fe3c874c3d939",
+      "case_id": "provided-20261201-02",
+      "source_video_sha256": "505a399c8041b2f706843400cfcdd7295d7c60c1083ea4430c5fc77332ae9bbb",
+      "frame_index": 277,
+      "time": 4.630826658673061,
+      "label": 1,
+      "view": "uncertain",
+      "rgb_sha256": "5ff960f1247a9749ee5fc46a25132bdba7a78966188fbddccf49656039d70543",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1080,
+        1920,
+        3
+      ],
+      "permutation": [
+        2,
+        1,
+        0,
+        8,
+        6,
+        15,
+        7,
+        12,
+        3,
+        4,
+        5,
+        10,
+        11,
+        13,
+        14,
+        9
+      ]
+    },
+    {
+      "sample_id": "e6550f66b5f50963e3796a4b",
+      "case_id": "provided-20261201-02",
+      "source_video_sha256": "505a399c8041b2f706843400cfcdd7295d7c60c1083ea4430c5fc77332ae9bbb",
+      "frame_index": 416,
+      "time": 6.954598880895284,
+      "label": 1,
+      "view": "uncertain",
+      "rgb_sha256": "253f917db49738db9a9cfc5a63878f498350ab54d4977f8ef90ee2bdfa89f33d",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1080,
+        1920,
+        3
+      ],
+      "permutation": [
+        11,
+        3,
+        10,
+        5,
+        2,
+        14,
+        15,
+        12,
+        4,
+        7,
+        6,
+        13,
+        8,
+        1,
+        9,
+        0
+      ]
+    },
+    {
+      "sample_id": "d7a31dac19ce0bdaacffc207",
+      "case_id": "provided-20261201-03",
+      "source_video_sha256": "a0a275d2169accab420e99fabfaa2e8cf932a939e0221018eddf3482885a4a7a",
+      "frame_index": 96,
+      "time": 3.2,
+      "label": 1,
+      "view": "uncertain",
+      "rgb_sha256": "1b93050a980bc2f76e341e20b64e96fc1f8ee35cd966b0b66306abb1b36199c5",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        5,
+        15,
+        12,
+        6,
+        7,
+        3,
+        0,
+        13,
+        8,
+        2,
+        11,
+        14,
+        1,
+        10,
+        4,
+        9
+      ]
+    },
+    {
+      "sample_id": "7cc6d293b615a2066a658358",
+      "case_id": "provided-20261201-03",
+      "source_video_sha256": "a0a275d2169accab420e99fabfaa2e8cf932a939e0221018eddf3482885a4a7a",
+      "frame_index": 193,
+      "time": 6.433333333333334,
+      "label": 1,
+      "view": "uncertain",
+      "rgb_sha256": "6a9e11bff059f85a5c77139bbaa87dab1ef4d14c066917390e10a5e797dec674",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        14,
+        3,
+        4,
+        11,
+        1,
+        2,
+        5,
+        7,
+        13,
+        12,
+        0,
+        8,
+        15,
+        9,
+        6,
+        10
+      ]
+    },
+    {
+      "sample_id": "77e138a175d8f3306311c770",
+      "case_id": "provided-20261201-03",
+      "source_video_sha256": "a0a275d2169accab420e99fabfaa2e8cf932a939e0221018eddf3482885a4a7a",
+      "frame_index": 289,
+      "time": 9.633333333333333,
+      "label": 1,
+      "view": "uncertain",
+      "rgb_sha256": "bab31165a2244ded3795bdaed8b2501cd8a539a3f68dc5dab8d48f9ebe46385a",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        8,
+        10,
+        11,
+        1,
+        2,
+        12,
+        0,
+        6,
+        7,
+        15,
+        5,
+        14,
+        3,
+        4,
+        9,
+        13
+      ]
+    },
+    {
+      "sample_id": "65173da06ebe90fd2a384d23",
+      "case_id": "provided-20261201-04",
+      "source_video_sha256": "73a0bb4adfa93ce9f2a6e40d5cf51c0091b4f39e86c7674d48d14e8b34b1def5",
+      "frame_index": 146,
+      "time": 4.866666666666666,
+      "label": 1,
+      "view": "uncertain",
+      "rgb_sha256": "47c9de0bf439eb199572f962acc424d62442d353a5368b1eed63e60ecc24bf9e",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        4,
+        12,
+        7,
+        0,
+        5,
+        10,
+        9,
+        1,
+        15,
+        2,
+        14,
+        8,
+        11,
+        3,
+        6,
+        13
+      ]
+    },
+    {
+      "sample_id": "c7c7b0f3cc8e0096f19d75f0",
+      "case_id": "provided-20261201-04",
+      "source_video_sha256": "73a0bb4adfa93ce9f2a6e40d5cf51c0091b4f39e86c7674d48d14e8b34b1def5",
+      "frame_index": 292,
+      "time": 9.733333333333333,
+      "label": 1,
+      "view": "uncertain",
+      "rgb_sha256": "419be88e2fbd1acac0e96108712467edac332fa05a4c99c6ff6e9c460197d555",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        12,
+        1,
+        11,
+        9,
+        0,
+        8,
+        4,
+        3,
+        15,
+        7,
+        6,
+        14,
+        5,
+        13,
+        2,
+        10
+      ]
+    },
+    {
+      "sample_id": "2340f05576972eac510933d2",
+      "case_id": "ordinary-20261201-01",
+      "source_video_sha256": "972dc9d985a3b314cfdd5808d66ba8e21a2c18881e0453e11e731447fb34d828",
+      "frame_index": 32,
+      "time": 1.0666666666666667,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "9da66f18006390a56c2562f072d21828da2dfd2b2880ee60c62780284804044c",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        9,
+        7,
+        1,
+        12,
+        14,
+        10,
+        13,
+        8,
+        5,
+        6,
+        2,
+        4,
+        0,
+        11,
+        15,
+        3
+      ]
+    },
+    {
+      "sample_id": "a81e7369b35f0eb8b421e036",
+      "case_id": "ordinary-20261201-01",
+      "source_video_sha256": "972dc9d985a3b314cfdd5808d66ba8e21a2c18881e0453e11e731447fb34d828",
+      "frame_index": 64,
+      "time": 2.1333333333333333,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "5116fe5afb534e7643417ec8ead846e8d06f24f8f8c6afd615a9c2dd1e8c51e2",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        15,
+        8,
+        13,
+        2,
+        0,
+        12,
+        4,
+        5,
+        10,
+        6,
+        14,
+        9,
+        11,
+        1,
+        7,
+        3
+      ]
+    },
+    {
+      "sample_id": "a694a9bf55d6d27acf9c88f0",
+      "case_id": "ordinary-20261201-01",
+      "source_video_sha256": "972dc9d985a3b314cfdd5808d66ba8e21a2c18881e0453e11e731447fb34d828",
+      "frame_index": 96,
+      "time": 3.2,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "315e7696c969fdb33ad9e8d57f285e4cfd37a57a5b1e880e00d4474b5f4d81af",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        14,
+        5,
+        13,
+        15,
+        0,
+        6,
+        9,
+        8,
+        4,
+        10,
+        2,
+        3,
+        12,
+        11,
+        1,
+        7
+      ]
+    },
+    {
+      "sample_id": "c06d920ce320af016eab2f4e",
+      "case_id": "ordinary-20261201-02",
+      "source_video_sha256": "8080f553c97bcac35114d382ec38b4c9f6e6846a960f381573aa3612d8bd5852",
+      "frame_index": 42,
+      "time": 1.4,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "bc23072a8173b191a1a2b0f9c662fde90a29a95148407551dc7c32ee3490f862",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        9,
+        1,
+        7,
+        5,
+        6,
+        8,
+        4,
+        14,
+        2,
+        11,
+        13,
+        10,
+        12,
+        0,
+        3,
+        15
+      ]
+    },
+    {
+      "sample_id": "2b2caa2b95c88e7c49a651f6",
+      "case_id": "ordinary-20261201-02",
+      "source_video_sha256": "8080f553c97bcac35114d382ec38b4c9f6e6846a960f381573aa3612d8bd5852",
+      "frame_index": 84,
+      "time": 2.8,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "63b9f3962a43b61a616c0539376b3ec827597ee935f0c0847534b7ae341c3311",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        7,
+        6,
+        2,
+        10,
+        11,
+        1,
+        0,
+        15,
+        13,
+        9,
+        8,
+        3,
+        4,
+        12,
+        5,
+        14
+      ]
+    },
+    {
+      "sample_id": "1f77c2467a575ee8189a8b63",
+      "case_id": "ordinary-20261201-02",
+      "source_video_sha256": "8080f553c97bcac35114d382ec38b4c9f6e6846a960f381573aa3612d8bd5852",
+      "frame_index": 126,
+      "time": 4.2,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "c50639872c28b3e3a381c8316a8a22861950101e346b3faee820b7c04441edf8",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        0,
+        9,
+        2,
+        14,
+        1,
+        10,
+        8,
+        3,
+        6,
+        7,
+        12,
+        15,
+        5,
+        4,
+        11,
+        13
+      ]
+    },
+    {
+      "sample_id": "622df879ad939a0d378fbd09",
+      "case_id": "ordinary-20261201-03",
+      "source_video_sha256": "4ad236965839333342a3d6c6434fd6c76302251898d0de4a3a9ad486595f9622",
+      "frame_index": 38,
+      "time": 1.2666666666666666,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "3f61855881dddc11358c324282948a77169e56e781e38922a9fed076e6469b4b",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        15,
+        3,
+        11,
+        2,
+        9,
+        1,
+        8,
+        13,
+        0,
+        7,
+        4,
+        12,
+        5,
+        10,
+        6,
+        14
+      ]
+    },
+    {
+      "sample_id": "49c7d70dd5606fe55c534a98",
+      "case_id": "ordinary-20261201-03",
+      "source_video_sha256": "4ad236965839333342a3d6c6434fd6c76302251898d0de4a3a9ad486595f9622",
+      "frame_index": 76,
+      "time": 2.533333333333333,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "2b9189425143bb1ba94dc7202a18a5c49e7d81ed63c35752a269488474ced6b9",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        6,
+        5,
+        1,
+        8,
+        2,
+        3,
+        7,
+        15,
+        10,
+        12,
+        13,
+        11,
+        14,
+        0,
+        4,
+        9
+      ]
+    },
+    {
+      "sample_id": "a061f9846de856713f7ad00c",
+      "case_id": "ordinary-20261201-04",
+      "source_video_sha256": "b94a8653772dcc7773a5781b645c71d1d3dada1addc596e99fbb6b7f8dd8188c",
+      "frame_index": 47,
+      "time": 1.5666666666666667,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "c9409e739d00eba9da71fd7f34a214cc53117aea068ab52b77ed4a72e11eac6b",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        5,
+        1,
+        7,
+        8,
+        10,
+        2,
+        12,
+        9,
+        11,
+        4,
+        15,
+        0,
+        13,
+        3,
+        14,
+        6
+      ]
+    },
+    {
+      "sample_id": "0b56606f12f95478df758346",
+      "case_id": "ordinary-20261201-04",
+      "source_video_sha256": "b94a8653772dcc7773a5781b645c71d1d3dada1addc596e99fbb6b7f8dd8188c",
+      "frame_index": 94,
+      "time": 3.1333333333333333,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "9aa7565fbae9a1f216df81e15cb8dd351d441a32f93e7426cbacef99fd394176",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        0,
+        14,
+        2,
+        15,
+        5,
+        11,
+        9,
+        4,
+        10,
+        1,
+        12,
+        7,
+        8,
+        13,
+        6,
+        3
+      ]
+    },
+    {
+      "sample_id": "1a658077d8cd583f6d44e3eb",
+      "case_id": "ordinary-20261201-05",
+      "source_video_sha256": "c97935fa24e36e97bb055ee7fc09906f02090ce68ee61d3657fc27f535081a29",
+      "frame_index": 27,
+      "time": 0.9,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "83d1c1ff0b54584cc048294cf350d5a2abe9d2c8b570043ae98375dcce8599c4",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        14,
+        2,
+        4,
+        11,
+        15,
+        8,
+        9,
+        12,
+        7,
+        10,
+        5,
+        0,
+        13,
+        6,
+        3,
+        1
+      ]
+    },
+    {
+      "sample_id": "e76ce8f6f7338a337c350828",
+      "case_id": "ordinary-20261201-05",
+      "source_video_sha256": "c97935fa24e36e97bb055ee7fc09906f02090ce68ee61d3657fc27f535081a29",
+      "frame_index": 54,
+      "time": 1.8,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "14597a4f17f2b02242f01bc37caf30f71f7295928e861d82938005fa58d7bf2e",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        1,
+        6,
+        0,
+        11,
+        10,
+        3,
+        5,
+        13,
+        7,
+        14,
+        2,
+        15,
+        8,
+        4,
+        9,
+        12
+      ]
+    },
+    {
+      "sample_id": "1a716225a756ff81edfc0f04",
+      "case_id": "ordinary-20261201-06",
+      "source_video_sha256": "397d32caae5b2081e731fe98be9a54d034fbd8711a67434caaef49ebe97236a6",
+      "frame_index": 42,
+      "time": 1.4,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "0731d08603dd4d926fc09d135865cc8fd73e77e3200675f3e48bf98628d30606",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        14,
+        10,
+        12,
+        13,
+        11,
+        15,
+        8,
+        1,
+        3,
+        4,
+        0,
+        6,
+        5,
+        2,
+        7,
+        9
+      ]
+    },
+    {
+      "sample_id": "925748e19349d94b0a3afdd4",
+      "case_id": "ordinary-20261201-06",
+      "source_video_sha256": "397d32caae5b2081e731fe98be9a54d034fbd8711a67434caaef49ebe97236a6",
+      "frame_index": 85,
+      "time": 2.8333333333333335,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "df0c50781735f93bbdc36fdab87082478e49eb3da1ff6d7f8cadd4d6a4855272",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        10,
+        3,
+        8,
+        1,
+        13,
+        6,
+        2,
+        11,
+        9,
+        12,
+        5,
+        0,
+        15,
+        4,
+        14,
+        7
+      ]
+    },
+    {
+      "sample_id": "fd9fa449ef45e2ed741dd9db",
+      "case_id": "ordinary-20261201-07",
+      "source_video_sha256": "30bec3306cb0a9a67a557c8180cb92d0d3e853343beb757b52aee8c19ce991b5",
+      "frame_index": 29,
+      "time": 0.9666666666666667,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "fd6dc0e8729660a9b89363f8eef1b4c692f55e3a1fe0c5856783bd7b8ff4bc5e",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        1,
+        3,
+        12,
+        14,
+        15,
+        10,
+        11,
+        5,
+        6,
+        2,
+        8,
+        7,
+        13,
+        0,
+        9,
+        4
+      ]
+    },
+    {
+      "sample_id": "9668228852f9264f4f5f3e9d",
+      "case_id": "ordinary-20261201-07",
+      "source_video_sha256": "30bec3306cb0a9a67a557c8180cb92d0d3e853343beb757b52aee8c19ce991b5",
+      "frame_index": 58,
+      "time": 1.9333333333333333,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "f2f5c80c3f0d3c4c0b0042905d4f4dccc1cbb952ff5ffc658b96cc06e9055a16",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        12,
+        10,
+        2,
+        11,
+        13,
+        8,
+        3,
+        6,
+        14,
+        4,
+        7,
+        9,
+        0,
+        15,
+        1,
+        5
+      ]
+    },
+    {
+      "sample_id": "6a0c1a4e4d60a495a9393067",
+      "case_id": "ordinary-20261201-07",
+      "source_video_sha256": "30bec3306cb0a9a67a557c8180cb92d0d3e853343beb757b52aee8c19ce991b5",
+      "frame_index": 87,
+      "time": 2.9,
+      "label": 0,
+      "view": "uncertain",
+      "rgb_sha256": "f7476ff20055534aa7bf330bacd470ea062e46f027c03b4190ef660747b1d17f",
+      "valid": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "shape": [
+        1920,
+        1080,
+        3
+      ],
+      "permutation": [
+        1,
+        5,
+        4,
+        7,
+        13,
+        3,
+        12,
+        15,
+        2,
+        11,
+        9,
+        10,
+        0,
+        6,
+        8,
+        14
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "initial_model_loading": {
+    "state": "failed",
+    "training_started": false,
+    "error_type": "TypeError",
+    "error": "DetrForObjectDetection.__init__() got an unexpected keyword argument 'use_pretrained_backbone'",
+    "resolution": "Set backbone options on DetrConfig; successful forward/backward smoke preceded training"
+  },
+  "test_dependency": {
+    "state": "failed",
+    "error": "No module named pytest",
+    "resolution": "Installed pytest==8.4.2 and ran tests in GPU environment"
+  }
+}
