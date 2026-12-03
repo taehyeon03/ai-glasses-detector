@@ -65,6 +65,12 @@ def parity(original, converted, runs=5):
             shape = [d if isinstance(d, int) else 1 for d in item.shape]
             if item.type == "tensor(uint8)":
                 value = rng.integers(0, 256, shape, dtype=np.uint8)
+            elif item.type == "tensor(int64)":
+                value = rng.integers(0, 2, shape, dtype=np.int64)
+            elif item.type == "tensor(int32)":
+                value = rng.integers(0, 2, shape, dtype=np.int32)
+            elif item.type == "tensor(bool)":
+                value = rng.integers(0, 2, shape, dtype=np.int8).astype(bool)
             else:
                 value = rng.random(shape, dtype=np.float32)
             feed_a[item.name] = value
