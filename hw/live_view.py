@@ -42,10 +42,15 @@ img{width:100%;border-radius:12px} pre{white-space:pre-wrap;line-height:1.6} #la
 <script>
 const names={camera_glasses:'카메라 안경 의심',ordinary_glasses:'일반 안경으로 분류',collecting:'판정 자료 수집 중',abstain:'판정 보류',starting:'시작 중',loading_model:'모델 변경 중',error:'장치 오류'};
 const number=(v)=>v==null?'—':Number(v).toFixed(2);
+const video=document.querySelector('.video img');
+let reconnectVideo=false;
+video.addEventListener('error',()=>{reconnectVideo=true});
 fetch('/models.json').then(r=>r.json()).then(models=>{const select=document.querySelector('#model-select');select.replaceChildren();for(const m of models){let option=document.createElement('option');option.value=m.key;option.textContent=m.display_name+(m.available===false?' · '+m.reason:'');option.disabled=m.available===false;select.append(option)}});
 document.querySelector('#model-select').addEventListener('change',async e=>{try{let r=await fetch('/model',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:e.target.value})});if(!r.ok)throw Error();document.querySelector('#model-note').textContent='모델을 변경하고 있습니다. EMA를 초기화합니다.'}catch(e){document.querySelector('#model-note').textContent='모델을 변경하지 못했습니다.'}});
 document.querySelector('#wb').addEventListener('change',async e=>{try{let r=await fetch('/camera',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({wbmode:Number(e.target.value)})}); if(!r.ok)throw Error();document.querySelector('#wb-note').textContent='설정을 적용했습니다. 판정 자료를 다시 수집합니다.'}catch(e){document.querySelector('#wb-note').textContent='설정을 적용하지 못했습니다.'}});
 async function poll(){try{let r=await fetch('/status.json',{cache:'no-store'});let s=await r.json();
+if(s.camera_age_s==null||s.camera_age_s>2){reconnectVideo=true}
+else if(reconnectVideo){reconnectVideo=false;video.src='/stream.mjpg?t='+Date.now()}
 let fresh=s.prediction_age_s!==null&&s.prediction_age_s<1;
 document.querySelector('#label').textContent=s.state==='error'?'장치 오류':fresh?(names[s.state]||s.state):'새로운 판정 대기 중';
 document.querySelector('#model').textContent=s.display_name||s.model;
@@ -73,7 +78,7 @@ document.querySelector('#stats').textContent=[
 s.reason==='geometry_missing'?'정면 얼굴이 보이도록 카메라를 맞춰 주세요.':'',
 s.reason==='multiple_faces'?'한 사람씩 검사해 주세요.':'',s.error||''
 ].filter(Boolean).join('\n');
-}catch(e){document.querySelector('#label').textContent='연결 끊김'}setTimeout(poll,500)}poll();
+}catch(e){reconnectVideo=true;document.querySelector('#label').textContent='연결 끊김'}setTimeout(poll,500)}poll();
 </script></html>'''
 
 
@@ -245,7 +250,7 @@ def main():
                     x0,y0,x1,y1 = [int(v) for v in prediction['selected_face_box']]
                     cv2.rectangle(canvas, (x0,y0), (x1,y1), (0,170,255), 2)
                 if fresh and prediction.get('camera_probability') is not None and prediction.get('estimated_glasses_box'):
-                    x0,y0,x1,y1 = prediction['estimated_glasses_box']
+                    x0,y0,x1,y1 = [int(round(v)) for v in prediction['estimated_glasses_box']]
                     cv2.rectangle(canvas, (x0,y0), (x1,y1), (0,230,160), 2)
                 ok, jpeg = cv2.imencode('.jpg', canvas, [cv2.IMWRITE_JPEG_QUALITY, 80])
                 if not ok:
@@ -257,6 +262,7 @@ def main():
                     times['camera'] = stamp
                     state['preview_fps'] = round((len(stamps)-1)/(stamps[-1]-stamps[0]), 2) if len(stamps)>1 else 0.
         except Exception as exc:
+            print('PREVIEW ERROR: '+str(exc), flush=True)
             with lock:
                 state.update(state='error', error=str(exc))
 
