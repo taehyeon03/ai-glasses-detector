@@ -73,7 +73,7 @@ ROI를 사용한 모델은 전체 이미지를 사용한 모델과 같은 분할
 
 ```bash
 export CUBLAS_WORKSPACE_CONFIG=:4096:8
-python -m pipeline.probe --config configs/dino_vits16_probe.json --run /mnt/data/ai-glasses-research/runs/dino-vits16-probe-20261127-s42
+python -m pipeline.probe --config configs/experiments/dino_vits16_probe.json --run /mnt/data/ai-glasses-research/runs/dino-vits16-probe-20261127-s42
 ```
 
 ## 완료한 실행
