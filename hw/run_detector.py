@@ -117,6 +117,7 @@ def main(argv=None):
     parser.add_argument("--detector", default="auto", choices=["auto", "opencv", "onnxruntime"])
     parser.add_argument("--config", default=str(HERE / "speaker.example.json"))
     parser.add_argument("--no-speaker", action="store_true")
+    parser.add_argument("--speaker-device", help="ALSA device, e.g. plughw:CARD=Device,DEV=0 (default: first USB card)")
     parser.add_argument("--benchmark-only", action="store_true")
     parser.add_argument("--out", default=None)
     args = parser.parse_args(argv)
@@ -141,6 +142,8 @@ def main(argv=None):
 
     from hw.camera import Camera
     overrides = dict(backend="null") if args.no_speaker else {}
+    if args.speaker_device and not args.no_speaker:
+        overrides["device"] = args.speaker_device
     controller = AlertController.from_config_file(args.config, model_version=runtime.info["model_sha256"], **overrides)
     controller.event_log = out / "alerts.jsonl"
     tegra = Tegrastats(out / "tegrastats.log")
