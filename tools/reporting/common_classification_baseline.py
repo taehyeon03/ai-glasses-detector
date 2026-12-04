@@ -5,14 +5,16 @@ from pathlib import Path
 import shutil
 
 from camera_glasses.experiments.records import sha256, write_json
+from camera_glasses.training.common_classification_baseline import MODELS, SPLIT_COUNTS
 from camera_glasses.training.dino_classifier import plot_confusion, plot_history
 from tools.experiments.validate_run import validate
 
 
 def finalize(root):
     collection = json.loads((root / "summary.json").read_text())
-    if any(model["state"] != "completed" for model in collection.values()):
+    if set(collection) != set(MODELS) or any(model["state"] != "completed" for model in collection.values()):
         raise ValueError("The full model comparison has not completed")
+    canonical_ids = {}
     for name, model in collection.items():
         for seed in model["seeds"]:
             run = root / name / f"seed-{seed['seed']}"
@@ -26,8 +28,11 @@ def finalize(root):
             for split, metrics in summary["final"].items():
                 plot_confusion(metrics, run / f"{split}-confusion.png")
                 rows = (run / f"{split}-predictions.jsonl").read_text().splitlines()
-                if len(rows) != metrics["n"]:
+                ids = tuple(json.loads(row)["sample_id"] for row in rows)
+                if len(set(ids)) != SPLIT_COUNTS[split] or len(ids) != metrics["n"]:
                     raise ValueError(f"Incomplete {split} predictions for {run.name}")
+                if ids != canonical_ids.setdefault(split, ids):
+                    raise ValueError(f"The {split} image IDs do not match for {name}/{run.name}")
             plot_history(run)
             write_json(run / "record-validation.json", validate(run))
     print(f"Validated the records for {len(collection)} models", flush=True)
