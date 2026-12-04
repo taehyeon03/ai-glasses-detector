@@ -147,6 +147,84 @@ class TemporalEMA:
         return dict(ema_score=value, n_frames=len(self.frames), state=state, reset_reason=reason)
 
 
+class TemporalVote:
+    """Causal majority vote over one inspection target, with the same `update` interface as TemporalEMA.
+
+    The state is camera_glasses when at least `required` of the last `window` scored frames have
+    score >= threshold, and ordinary_glasses otherwise, once `window` scored frames exist.
+    A frame without a score (no face) is skipped instead of clearing the window, so one missed
+    detection does not throw away two seconds of evidence. `reset_after_missing` missed frames in a
+    row, a gap between frames longer than `max_gap`, or a jump of the glasses box clear the window,
+    so that two different people are never merged into one decision.
+
+    Chosen on 2026-12-03 from the 11 team validation clips (3 s each, 5 fps): 7 of 10 gave no false
+    alarm for DINOv2, DETR and MobileNet, and no miss for DINOv2 and DETR. Four camera clips only.
+    """
+
+    def __init__(self, threshold=.5, window=10, required=7, reset_after_missing=3, max_gap=.6):
+        if not 0 <= threshold <= 1 or window < 1 or not 1 <= required <= window \
+                or reset_after_missing < 1 or max_gap <= 0:
+            raise ValueError("Invalid temporal vote settings")
+        self.threshold = threshold
+        self.window = window
+        self.required = required
+        self.reset_after_missing = reset_after_missing
+        self.max_gap = max_gap
+        self.votes = deque(maxlen=window)
+        self.missing = 0
+        self.last_time = None
+        self.last_box = None
+
+    def reset(self):
+        self.votes.clear()
+        self.missing = 0
+        self.last_time = None
+        self.last_box = None
+
+    overlap = staticmethod(TemporalEMA.overlap)
+
+    def _result(self, reason):
+        n = len(self.votes)
+        count = sum(self.votes)
+        if n < self.window:
+            state = "collecting"
+        else:
+            state = "camera_glasses" if count >= self.required else "ordinary_glasses"
+        return dict(ema_score=None, camera_votes=count, n_frames=n, required=self.required,
+                    window=self.window, state=state, reset_reason=reason)
+
+    def update(self, score, timestamp, box=None):
+        if not math.isfinite(timestamp):
+            raise ValueError("Invalid timestamp")
+        if self.last_time is not None and timestamp <= self.last_time:
+            raise ValueError("Frame timestamps must increase")
+        reason = None
+        if self.last_time is not None and timestamp - self.last_time > self.max_gap:
+            reason = "capture_gap"
+            self.reset()
+        self.last_time = timestamp
+        if score is None:
+            self.missing += 1
+            if self.missing >= self.reset_after_missing:
+                last_time = self.last_time
+                self.reset()
+                self.last_time = last_time
+                return self._result("missing_prediction")
+            return self._result(reason)
+        if not math.isfinite(score) or not 0 <= score <= 1:
+            raise ValueError("Invalid score")
+        self.missing = 0
+        if box is not None and self.last_box is not None and self.overlap(box, self.last_box) < .2:
+            last_time = self.last_time
+            self.reset()
+            self.last_time = last_time
+            reason = "large_box_change"
+        self.votes.append(score >= self.threshold)
+        if box is not None:
+            self.last_box = box
+        return self._result(reason)
+
+
 class EmaDecision:
     """Alert wrapper around TemporalEMA with the same `update(prediction)` interface as FrameVote."""
 

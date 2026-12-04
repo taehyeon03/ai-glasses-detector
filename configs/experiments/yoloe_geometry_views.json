@@ -1,0 +1,12 @@
+{
+  "yunet_view_cache": "/mnt/data/ai-glasses-research/mobile-views-v1",
+  "yunet_prepared_cache": "/mnt/data/ai-glasses-research/detr-inputs-320-v1",
+  "yoloe_boxes": "/mnt/data/ai-glasses-research/clip-view-sources-v1/boxes.json",
+  "calibration": "/mnt/data/ai-glasses-research/clips11-eval-20261203/yoloe-eye-calibration-train.json",
+  "view_cache": "/mnt/data/ai-glasses-research/mobile-views-yoloe-v1",
+  "part_cache": "/mnt/data/ai-glasses-research/part-views-yoloe-v1",
+  "prepared_cache": "/mnt/data/ai-glasses-research/detr-inputs-320-yoloe-v1",
+  "teacher_cache": "/mnt/data/ai-glasses-research/dinov2-tokens-yoloe-v1.pt",
+  "teacher_dir": "/home/kth/.cache/huggingface/hub/models--facebook--dinov2-small/snapshots/ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "workers": 8
+}

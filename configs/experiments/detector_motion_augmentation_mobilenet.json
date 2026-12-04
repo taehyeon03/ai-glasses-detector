@@ -1,0 +1,24 @@
+{
+  "dataset_id": "KTH03/camera-glasses-research-20261127",
+  "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+  "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+  "view_cache": "/mnt/data/ai-glasses-research/mobile-views-v1",
+  "hypothesis": "Training with 대필's crop jitter (center ±5%, side 92-120%) and horizontal motion blur (p 0.5, 0.8-2.5% of crop width) lowers frame-level false alarms on live Nano ordinary glasses without losing clip recall.",
+  "changed_condition": "training augmentation only",
+  "jetson_validation": "pending",
+  "workers": 10,
+  "experiment_id": "detector-motion-augmentation-mobilenet-20261203",
+  "model": "mobilenet",
+  "seeds": [
+    44
+  ],
+  "compared_run": "runs/mobile-evidence-20261127/mobilenet-roi_crop-s44",
+  "epochs": 20,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "batch_size": 128,
+  "eval_batch_size": 256,
+  "amp": true,
+  "previous_augmentation": "none",
+  "augmentation_source_cache": "/mnt/data/ai-glasses-research/augmentation-sources-v1"
+}
