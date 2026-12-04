@@ -100,6 +100,8 @@ python -m camera_glasses.training.single_stage_yolo --config configs/experiments
 | τ_NV에서 N0 FPR / N1 FPR · 경보 시간 | 5.7% / 27.6% · 16.9% |
 | τ_NV에서 P1 Recall · 경보 클립 | 95.0% · 4/4 |
 | τ_NV에서 생성 영상 Recall (김태현 / 처음 보는 사람) | 100.0% / 90.7% |
+| 합성 test FPR / Recall @ τ 합성 | 2.3% / 99.9% |
+| 합성 test FPR / Recall @ τ_NV | 4.5% / 100.0% |
 | 파라미터 (검출기 포함) | 2.60M |
 | ONNX 파일 크기 (검출기 포함) | 11 MB |
 | Nano 프레임당 지연 p50 / p95 | 422 / 457 ms |
