@@ -16,7 +16,7 @@ Google Drive에서 가중치와 테스트 클립 열기 · [가중치 ZIP](https
 | 모델 | 만든 사람 | 대표 성능 |
 | --- | --- | --- |
 | [YOLOE + MobileCLIP (블러 증강, 2단계 경고)](models/daepil_yoloe_mobileclip/README.md) | 대필이 | 실촬영 11영상 2단계 경고 F1 100% |
-| [YuNet 부위 + DINOv2 고정 특징](models/taehyeon_dinov2_regions/README.md) | 태현 | YouTube 72구간 F1 91.11%, Nano 1순위 |
+| [YuNet 부위 + DINOv2 고정 특징](models/taehyeon_dinov2_regions/README.md) | 태현 | 과거 YouTube 개발 평가 72구간 F1 91.11% |
 | [DETR ResNet-50 + 2배 확대 입력](models/taehyeon_detr_glasses/README.md) | 태현 | 자체 정면 7구간 F1 100% |
 
 ## 폴더 구조
@@ -38,6 +38,7 @@ tests/             단위 테스트
 
 ## 먼저 볼 문서
 
+- [같은 영상으로 비교한 최신 모델 결과](experiments/model_comparison/README.md) · 합성 영상 15개와 실촬영 영상 평가
 - [두 접근 방식 비교](docs/approach-comparison.md): 대필이 MobileCLIP 방식과 태현 DINOv2 방식
 - [모델별 가중치와 실행 안내](docs/guides/model_handoff.md): 가중치 받는 곳, 설치, 같은 입력으로 비교하는 기준
 - [Jetson Nano 실행 순서](hw/JETSON.md) · [하드웨어 코드 설명](hw/README.md)
@@ -75,6 +76,7 @@ python -m unittest discover -s tests
 
 ## 남은 일
 
-- Jetson Nano 4GB에서 속도·메모리·30분 연속 동작 실측
+- Jetson Nano 4GB에서 YOLO11n을 검증하고 카메라부터 경보까지의 지연을 측정
+- 실제 카메라를 30분 연속 구동하고 속도와 메모리의 변화를 기록
 - 처음 보는 제품과 독립 촬영분으로 최종 평가
-- 대필이 모델과 DETR 모델의 ONNX 변환
+- 여섯 기본 모델의 학습 조건을 맞추고 검증 기준으로 최종 체크포인트 선택

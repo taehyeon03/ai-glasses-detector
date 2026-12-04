@@ -1,0 +1,1306 @@
+{
+  "policy": "Fixed threshold 0.5; TemporalVote 7 of 10. Train validation threshold recorded separately.",
+  "synthetic_clips": 15,
+  "sampling": "Every fifth frame of 24 fps or sixth frame of 30 fps.",
+  "same_timestamps_verified": true,
+  "actual_ordinary_frames": 1103,
+  "actual_positive_frames": 60,
+  "results": {
+    "A1-mobilenet-motion-aug": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.513715710723192,
+          "abstain": 0,
+          "alerts": 9,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.5946843853820598,
+          "abstain": 0,
+          "alerts": 7,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.27,
+          "abstain": 0,
+          "alerts": 2,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0,
+          "abstain": 20
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.5833333333333334,
+          "abstain": 10
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.006628094276352727,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.773067331670823,
+          "abstain": 0,
+          "alerts": 12,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.8006644518272426,
+          "abstain": 0,
+          "alerts": 9,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.69,
+          "abstain": 0,
+          "alerts": 3,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.2928377153218495,
+          "abstain": 20
+        },
+        "live_false_alarms": 12,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.8,
+          "abstain": 10
+        }
+      }
+    },
+    "A2-detr-motion-aug": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.17955112219451372,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.23255813953488372,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.02,
+          "abstain": 0,
+          "alerts": 0,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0027198549410698096,
+          "abstain": 20
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.03333333333333333,
+          "abstain": 10
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.49835950724844646,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.18453865336658354,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.23920265780730898,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.02,
+          "abstain": 0,
+          "alerts": 0,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0027198549410698096,
+          "abstain": 20
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.03333333333333333,
+          "abstain": 10
+        }
+      }
+    },
+    "A3-dino-motion-aug": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.9625935162094763,
+          "abstain": 0,
+          "alerts": 15,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.9501661129568106,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 1.0,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.7044424297370807,
+          "abstain": 20
+        },
+        "live_false_alarms": 27,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.7666666666666667,
+          "abstain": 10
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.1969951874439119,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.9975062344139651,
+          "abstain": 0,
+          "alerts": 15,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.9966777408637874,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 1.0,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.8304623753399819,
+          "abstain": 20
+        },
+        "live_false_alarms": 8,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.8166666666666667,
+          "abstain": 10
+        }
+      }
+    },
+    "C1-mobilenet-yoloe-motion-aug": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.24937655860349128,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.2591362126245847,
+          "abstain": 0,
+          "alerts": 2,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.22,
+          "abstain": 0,
+          "alerts": 2,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0,
+          "abstain": 2
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.35,
+          "abstain": 22
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 6.213531825105565e-05,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.7107231920199502,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.7807308970099668,
+          "abstain": 0,
+          "alerts": 8,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.5,
+          "abstain": 0,
+          "alerts": 3,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.6890299184043518,
+          "abstain": 2
+        },
+        "live_false_alarms": 27,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.6,
+          "abstain": 22
+        }
+      }
+    },
+    "C2-detr-yoloe-motion-aug": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.47381546134663344,
+          "abstain": 0,
+          "alerts": 8,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.5481727574750831,
+          "abstain": 0,
+          "alerts": 7,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.25,
+          "abstain": 0,
+          "alerts": 1,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0027198549410698096,
+          "abstain": 2
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.6166666666666667,
+          "abstain": 22
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.6074857262868885,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.44139650872817954,
+          "abstain": 0,
+          "alerts": 7,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.5282392026578073,
+          "abstain": 0,
+          "alerts": 6,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.18,
+          "abstain": 0,
+          "alerts": 1,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0027198549410698096,
+          "abstain": 2
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.6,
+          "abstain": 22
+        }
+      }
+    },
+    "C3-dino-yoloe-motion-aug": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.9551122194513716,
+          "abstain": 0,
+          "alerts": 15,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.9401993355481728,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 1.0,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.39981867633726204,
+          "abstain": 2
+        },
+        "live_false_alarms": 22,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.55,
+          "abstain": 22
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.18333303738645518,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.9875311720698254,
+          "abstain": 0,
+          "alerts": 15,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.9833887043189369,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 1.0,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.6128739800543971,
+          "abstain": 2
+        },
+        "live_false_alarms": 22,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.6166666666666667,
+          "abstain": 22
+        }
+      }
+    },
+    "M0-yoloe-mobileclip": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.6159600997506235,
+          "abstain": 0,
+          "alerts": 10,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.5647840531561462,
+          "abstain": 0,
+          "alerts": 6,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.77,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0,
+          "abstain": 0
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.55,
+          "abstain": 0
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.0007069207495078446,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 1.0,
+          "abstain": 0,
+          "alerts": 15,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 1.0,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 1.0,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.9075249320036265,
+          "abstain": 0
+        },
+        "live_false_alarms": 1,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 1.0,
+          "abstain": 0
+        }
+      }
+    },
+    "M0r-yoloe-mobileclip-reproduced": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.7755610972568578,
+          "abstain": 0,
+          "alerts": 13,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.7475083056478405,
+          "abstain": 0,
+          "alerts": 9,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.86,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0,
+          "abstain": 0
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.45,
+          "abstain": 0
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.001253531430847943,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.9975062344139651,
+          "abstain": 0,
+          "alerts": 15,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.9966777408637874,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 1.0,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.9075249320036265,
+          "abstain": 0
+        },
+        "live_false_alarms": 1,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 1.0,
+          "abstain": 0
+        }
+      }
+    },
+    "M1-mobilenet-crop-s44": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.34663341645885287,
+          "abstain": 0,
+          "alerts": 5,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.4418604651162791,
+          "abstain": 0,
+          "alerts": 5,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.06,
+          "abstain": 0,
+          "alerts": 0,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0009066183136899365,
+          "abstain": 20
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.45,
+          "abstain": 10
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.00911633090605235,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.7955112219451371,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.8604651162790697,
+          "abstain": 0,
+          "alerts": 9,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.6,
+          "abstain": 0,
+          "alerts": 2,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.8168631006346329,
+          "abstain": 20
+        },
+        "live_false_alarms": 10,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.7666666666666667,
+          "abstain": 10
+        }
+      }
+    },
+    "M2-detr-wide-roi-s42": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.942643391521197,
+          "abstain": 0,
+          "alerts": 14,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.9235880398671097,
+          "abstain": 0,
+          "alerts": 10,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 1.0,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.1586582048957389,
+          "abstain": 20
+        },
+        "live_false_alarms": 7,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.8,
+          "abstain": 10
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.820116465832683,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.2718204488778055,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.29900332225913623,
+          "abstain": 0,
+          "alerts": 3,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.19,
+          "abstain": 0,
+          "alerts": 1,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0027198549410698096,
+          "abstain": 20
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.4666666666666667,
+          "abstain": 10
+        }
+      }
+    },
+    "M3-dino-max-s42": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.9576059850374065,
+          "abstain": 0,
+          "alerts": 15,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.9501661129568106,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.98,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.5648232094288305,
+          "abstain": 20
+        },
+        "live_false_alarms": 40,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.7166666666666667,
+          "abstain": 10
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.13498832927188437,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.9825436408977556,
+          "abstain": 0,
+          "alerts": 15,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.9800664451827242,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.99,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.7515865820489573,
+          "abstain": 20
+        },
+        "live_false_alarms": 21,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.8,
+          "abstain": 10
+        }
+      }
+    },
+    "M4r4-yolo11n-single-stage-retry4": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.7107231920199502,
+          "abstain": 0,
+          "alerts": 12,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.7375415282392026,
+          "abstain": 0,
+          "alerts": 9,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.63,
+          "abstain": 0,
+          "alerts": 3,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0027198549410698096,
+          "abstain": 0
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.8,
+          "abstain": 0
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.020870292756169743,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.9226932668329177,
+          "abstain": 0,
+          "alerts": 14,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.9800664451827242,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.75,
+          "abstain": 0,
+          "alerts": 3,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.1686310063463282,
+          "abstain": 0
+        },
+        "live_false_alarms": 7,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.95,
+          "abstain": 0
+        }
+      }
+    },
+    "M5-mobileclip-full-image": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.3566084788029925,
+          "abstain": 0,
+          "alerts": 6,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.4019933554817276,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.22,
+          "abstain": 0,
+          "alerts": 2,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0,
+          "abstain": 0
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.18333333333333332,
+          "abstain": 0
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.0009654822060838343,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.8728179551122195,
+          "abstain": 0,
+          "alerts": 13,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.840531561461794,
+          "abstain": 0,
+          "alerts": 9,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.97,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.9057116953762466,
+          "abstain": 0
+        },
+        "live_false_alarms": 1,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 1.0,
+          "abstain": 0
+        }
+      }
+    },
+    "M6-yoloe-clip-b32": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.9476309226932669,
+          "abstain": 0,
+          "alerts": 15,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.9767441860465116,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.86,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.017225747960108794,
+          "abstain": 0
+        },
+        "live_false_alarms": 1,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.9,
+          "abstain": 0
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.7456205487251283,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.8902743142144638,
+          "abstain": 0,
+          "alerts": 14,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.9235880398671097,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.79,
+          "abstain": 0,
+          "alerts": 3,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.003626473254759746,
+          "abstain": 0
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.8166666666666667,
+          "abstain": 0
+        }
+      }
+    },
+    "M6z-yoloe-clip-b32-zero-shot": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.18952618453865336,
+          "abstain": 0,
+          "alerts": 3,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.24916943521594684,
+          "abstain": 0,
+          "alerts": 3,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.01,
+          "abstain": 0,
+          "alerts": 0,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.35811423390752495,
+          "abstain": 0
+        },
+        "live_false_alarms": 20,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.38333333333333336,
+          "abstain": 0
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.5465282797813417,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.1745635910224439,
+          "abstain": 0,
+          "alerts": 3,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.23255813953488372,
+          "abstain": 0,
+          "alerts": 3,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.0,
+          "abstain": 0,
+          "alerts": 0,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.13961922030825022,
+          "abstain": 0
+        },
+        "live_false_alarms": 8,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.26666666666666666,
+          "abstain": 0
+        }
+      }
+    },
+    "Y1-mobilenet-yoloe-geometry": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.0024937655860349127,
+          "abstain": 0,
+          "alerts": 0,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.0033222591362126247,
+          "abstain": 0,
+          "alerts": 0,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.0,
+          "abstain": 0,
+          "alerts": 0,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0,
+          "abstain": 2
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.16666666666666666,
+          "abstain": 22
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.00011924516423393351,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.38403990024937656,
+          "abstain": 0,
+          "alerts": 6,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.3953488372093023,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.35,
+          "abstain": 0,
+          "alerts": 2,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.900271985494107,
+          "abstain": 2
+        },
+        "live_false_alarms": 1,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.4666666666666667,
+          "abstain": 22
+        }
+      }
+    },
+    "Y2-detr-yoloe-geometry": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.5236907730673317,
+          "abstain": 0,
+          "alerts": 8,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.5880398671096345,
+          "abstain": 0,
+          "alerts": 6,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.33,
+          "abstain": 0,
+          "alerts": 2,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0,
+          "abstain": 2
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.48333333333333334,
+          "abstain": 22
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.19048110123952816,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.7281795511221946,
+          "abstain": 0,
+          "alerts": 12,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.7940199335548173,
+          "abstain": 0,
+          "alerts": 9,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.53,
+          "abstain": 0,
+          "alerts": 3,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.0,
+          "abstain": 2
+        },
+        "live_false_alarms": 0,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.48333333333333334,
+          "abstain": 22
+        }
+      }
+    },
+    "Y3-dino-yoloe-geometry": {
+      "at_half": {
+        "threshold": 0.5,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.85785536159601,
+          "abstain": 0,
+          "alerts": 13,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.9069767441860465,
+          "abstain": 0,
+          "alerts": 10,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.71,
+          "abstain": 0,
+          "alerts": 3,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.12511332728921123,
+          "abstain": 2
+        },
+        "live_false_alarms": 3,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.48333333333333334,
+          "abstain": 22
+        }
+      },
+      "at_validation_fpr5": {
+        "threshold": 0.18378517269732159,
+        "generated": {
+          "frames": 401,
+          "positive_rate": 0.9576059850374065,
+          "abstain": 0,
+          "alerts": 15,
+          "clips": 15
+        },
+        "known_product": {
+          "frames": 301,
+          "positive_rate": 0.9700996677740864,
+          "abstain": 0,
+          "alerts": 11,
+          "clips": 11
+        },
+        "ood_product": {
+          "frames": 100,
+          "positive_rate": 0.92,
+          "abstain": 0,
+          "alerts": 4,
+          "clips": 4
+        },
+        "live_ordinary": {
+          "frames": 1103,
+          "positive_rate": 0.3109700815956482,
+          "abstain": 2
+        },
+        "live_false_alarms": 18,
+        "real_positive": {
+          "frames": 60,
+          "positive_rate": 0.5166666666666667,
+          "abstain": 22
+        }
+      }
+    }
+  }
+}

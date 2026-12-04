@@ -1,0 +1,1950 @@
+{
+  "A1-mobilenet-motion-aug": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 10,
+      "negative_frames_without_score": 20,
+      "fpr_at_05": 0.0,
+      "recall_at_05": 0.5833333333333334,
+      "tau_fpr5_from_validation": 0.006628094276352727,
+      "recall_at_fpr5": 0.8,
+      "test_fpr_at_tau": 0.2928377153218495,
+      "auroc_scored_frames": 0.9769713758079409,
+      "negative_score_p99": 0.085593721016526,
+      "positive_score_median": 0.8159757684382487
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 19,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.006628094276352727,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.009523809523809525,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.007874723912719072,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.006628094276352727,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.3226452905811623,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.0866833632248274,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 10,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.5833333333333334,
+        "tau_fpr5_from_validation": 0.006628094276352727,
+        "recall_at_fpr5": 0.8,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.8159757684382487
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 0,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.0,
+      "clip_detection": "2/4",
+      "median_seconds_to_first_alarm": 2.1
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.025795356835769563,
+      "by_set": {
+        "N0": 0.18095238095238095,
+        "P1": 0.16666666666666666,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 0.4756920080594334,
+          "p95": 0.7608397572766988
+        },
+        "t_det_ms": {
+          "mean": 3.4551313837633013,
+          "p95": 9.165410208515818
+        },
+        "t_cls_ms": {
+          "mean": 0.7454942766369862,
+          "p95": 1.026680169161409
+        },
+        "t_total_ms": {
+          "mean": 4.657087377574846,
+          "p95": 10.684393486008046
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "A2-detr-motion-aug": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 10,
+      "negative_frames_without_score": 20,
+      "fpr_at_05": 0.0027198549410698096,
+      "recall_at_05": 0.03333333333333333,
+      "tau_fpr5_from_validation": 0.49835950724844646,
+      "recall_at_fpr5": 0.03333333333333333,
+      "test_fpr_at_tau": 0.0027198549410698096,
+      "auroc_scored_frames": 0.5284764542936288,
+      "negative_score_p99": 0.47660222463856133,
+      "positive_score_median": 0.4067318230479472
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 19,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.49835950724844646,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.0,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.464750567715091,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.003006012024048096,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.49835950724844646,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.003006012024048096,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.47647397480884707,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 10,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.03333333333333333,
+        "tau_fpr5_from_validation": 0.49835950724844646,
+        "recall_at_fpr5": 0.03333333333333333,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.4067318230479472
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 0,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.0,
+      "clip_detection": "0/4",
+      "median_seconds_to_first_alarm": null
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.025795356835769563,
+      "by_set": {
+        "N0": 0.18095238095238095,
+        "P1": 0.16666666666666666,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 0.8917101537260232,
+          "p95": 1.7723586119245733
+        },
+        "t_det_ms": {
+          "mean": 3.1338935030859703,
+          "p95": 7.366846705554049
+        },
+        "t_cls_ms": {
+          "mean": 45.50798845385749,
+          "p95": 47.05115536926314
+        },
+        "t_total_ms": {
+          "mean": 48.35969730962415,
+          "p95": 55.921030748868354
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "A3-dino-motion-aug": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 10,
+      "negative_frames_without_score": 20,
+      "fpr_at_05": 0.7044424297370807,
+      "recall_at_05": 0.7666666666666667,
+      "tau_fpr5_from_validation": 0.1969951874439119,
+      "recall_at_fpr5": 0.8166666666666667,
+      "test_fpr_at_tau": 0.8304623753399819,
+      "auroc_scored_frames": 0.7997599261311172,
+      "negative_score_p99": 0.9954851324706786,
+      "positive_score_median": 0.9911502289872087
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 19,
+        "fpr_at_05": 0.009523809523809525,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.1969951874439119,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.01904761904761905,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.33251431418059607,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.7775551102204409,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.1969951874439119,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.9158316633266533,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.9955484727513946,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 10,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.7666666666666667,
+        "tau_fpr5_from_validation": 0.1969951874439119,
+        "recall_at_fpr5": 0.8166666666666667,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.9911502289872087
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 27,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 7.335952124502891,
+      "clip_detection": "4/4",
+      "median_seconds_to_first_alarm": 2.0
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.025795356835769563,
+      "by_set": {
+        "N0": 0.18095238095238095,
+        "P1": 0.16666666666666666,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 1.1350185367513388,
+          "p95": 1.629387139109894
+        },
+        "t_det_ms": {
+          "mean": 3.3365505886034317,
+          "p95": 7.673020299989729
+        },
+        "t_cls_ms": {
+          "mean": 53.17195046702128,
+          "p95": 54.31281857891008
+        },
+        "t_total_ms": {
+          "mean": 56.27193015642538,
+          "p95": 62.48866076930426
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "C1-mobilenet-yoloe-motion-aug": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 22,
+      "negative_frames_without_score": 2,
+      "fpr_at_05": 0.0,
+      "recall_at_05": 0.35,
+      "tau_fpr5_from_validation": 6.213531825105565e-05,
+      "recall_at_fpr5": 0.6,
+      "test_fpr_at_tau": 0.6890299184043518,
+      "auroc_scored_frames": 0.9432334241598547,
+      "negative_score_p99": 0.012408457492965135,
+      "positive_score_median": 0.7940953422946966
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 6.213531825105565e-05,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.0,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 1.295425180029412e-05,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 6.213531825105565e-05,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.7615230460921844,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.013339029250269354,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 22,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.35,
+        "tau_fpr5_from_validation": 6.213531825105565e-05,
+        "recall_at_fpr5": 0.6,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.7940953422946966
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 0,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.0,
+      "clip_detection": "2/4",
+      "median_seconds_to_first_alarm": 1.8
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.02063628546861565,
+      "by_set": {
+        "N0": 0.009523809523809525,
+        "P1": 0.36666666666666664,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 0.49871400706165714,
+          "p95": 0.7222866755910216
+        },
+        "t_det_ms": {
+          "mean": 45.44547714081994,
+          "p95": 50.51901409751734
+        },
+        "t_cls_ms": {
+          "mean": 0.9469887899636366,
+          "p95": 1.0171631234697998
+        },
+        "t_total_ms": {
+          "mean": 46.87163760683997,
+          "p95": 52.47819232172328
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "C2-detr-yoloe-motion-aug": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 22,
+      "negative_frames_without_score": 2,
+      "fpr_at_05": 0.0027198549410698096,
+      "recall_at_05": 0.6166666666666667,
+      "tau_fpr5_from_validation": 0.6074857262868885,
+      "recall_at_fpr5": 0.6,
+      "test_fpr_at_tau": 0.0027198549410698096,
+      "auroc_scored_frames": 0.9998087862708542,
+      "negative_score_p99": 0.11261330809637385,
+      "positive_score_median": 0.9785592145472106
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.02857142857142857,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.6074857262868885,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.02857142857142857,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.8285742956677569,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.6074857262868885,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.0,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.088590545639625,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 22,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.6166666666666667,
+        "tau_fpr5_from_validation": 0.6074857262868885,
+        "recall_at_fpr5": 0.6,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.9785592145472106
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 0,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.0,
+      "clip_detection": "2/4",
+      "median_seconds_to_first_alarm": 1.8
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.02063628546861565,
+      "by_set": {
+        "N0": 0.009523809523809525,
+        "P1": 0.36666666666666664,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 0.9201564537285188,
+          "p95": 1.9095496158115555
+        },
+        "t_det_ms": {
+          "mean": 46.10363499611586,
+          "p95": 52.34418398467821
+        },
+        "t_cls_ms": {
+          "mean": 41.30818680352127,
+          "p95": 46.725250309100375
+        },
+        "t_total_ms": {
+          "mean": 87.47953071829727,
+          "p95": 97.32311628176826
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "C3-dino-yoloe-motion-aug": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 22,
+      "negative_frames_without_score": 2,
+      "fpr_at_05": 0.39981867633726204,
+      "recall_at_05": 0.55,
+      "tau_fpr5_from_validation": 0.18333303738645518,
+      "recall_at_fpr5": 0.6166666666666667,
+      "test_fpr_at_tau": 0.6128739800543971,
+      "auroc_scored_frames": 0.901262010612362,
+      "negative_score_p99": 0.9902751044452548,
+      "positive_score_median": 0.9943914056129527
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.009523809523809525,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.18333303738645518,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.009523809523809525,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.10015890412324407,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.4408817635270541,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.18333303738645518,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.6763527054108216,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.9909572732985324,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 22,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.55,
+        "tau_fpr5_from_validation": 0.18333303738645518,
+        "recall_at_fpr5": 0.6166666666666667,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.9943914056129527
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 22,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 5.97744247181717,
+      "clip_detection": "2/4",
+      "median_seconds_to_first_alarm": 1.8
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.02063628546861565,
+      "by_set": {
+        "N0": 0.009523809523809525,
+        "P1": 0.36666666666666664,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 1.1238788125631323,
+          "p95": 1.4735959761310362
+        },
+        "t_det_ms": {
+          "mean": 45.923733182028435,
+          "p95": 50.57326688547618
+        },
+        "t_cls_ms": {
+          "mean": 46.879146265068776,
+          "p95": 52.03450170229189
+        },
+        "t_total_ms": {
+          "mean": 92.9593468148094,
+          "p95": 101.3376948190853
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "M0-yoloe-mobileclip": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 0,
+      "negative_frames_without_score": 0,
+      "fpr_at_05": 0.0,
+      "recall_at_05": 0.55,
+      "tau_fpr5_from_validation": 0.0007069207495078446,
+      "recall_at_fpr5": 1.0,
+      "test_fpr_at_tau": 0.9075249320036265,
+      "auroc_scored_frames": 0.8835599879117558,
+      "negative_score_p99": 0.003984771901741626,
+      "positive_score_median": 0.5170417129993439
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.0007069207495078446,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.0380952380952381,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.004301275555044407,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.0007069207495078446,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.998997995991984,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.0038961524842306946,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.55,
+        "tau_fpr5_from_validation": 0.0007069207495078446,
+        "recall_at_fpr5": 1.0,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.5170417129993439
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 0,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.0,
+      "clip_detection": "2/4",
+      "median_seconds_to_first_alarm": 1.8
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.018916595012897677,
+      "by_set": {
+        "N0": 0.0,
+        "P1": 0.35,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 1.1173443453244685,
+          "p95": 2.1889967261813577
+        },
+        "t_det_ms": {
+          "mean": 63.02200410429385,
+          "p95": 77.28659950080325
+        },
+        "t_cls_ms": {
+          "mean": 36.075623301382365,
+          "p95": 48.98539288551546
+        },
+        "t_total_ms": {
+          "mean": 100.21497175100068,
+          "p95": 120.85552238859225
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "M0r-yoloe-mobileclip-reproduced": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 0,
+      "negative_frames_without_score": 0,
+      "fpr_at_05": 0.0,
+      "recall_at_05": 0.45,
+      "tau_fpr5_from_validation": 0.001253531430847943,
+      "recall_at_fpr5": 1.0,
+      "test_fpr_at_tau": 0.9075249320036265,
+      "auroc_scored_frames": 0.8946811725596857,
+      "negative_score_p99": 0.02948765575885773,
+      "positive_score_median": 0.47730620205402374
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.001253531430847943,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.02857142857142857,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.0015400402387604098,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.001253531430847943,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 1.0,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.02992919685319063,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.45,
+        "tau_fpr5_from_validation": 0.001253531430847943,
+        "recall_at_fpr5": 1.0,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.47730620205402374
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 0,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.0,
+      "clip_detection": "2/4",
+      "median_seconds_to_first_alarm": 1.8
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.018916595012897677,
+      "by_set": {
+        "N0": 0.0,
+        "P1": 0.35,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 14.65690831890208,
+          "p95": 20.988131227204576
+        },
+        "t_det_ms": {
+          "mean": 43.583581943546605,
+          "p95": 47.38814527518116
+        },
+        "t_cls_ms": {
+          "mean": 7.169544692954044,
+          "p95": 9.237564814975482
+        },
+        "t_total_ms": {
+          "mean": 65.41003495540272,
+          "p95": 75.15216101310216
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "M1-mobilenet-crop-s44": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 10,
+      "negative_frames_without_score": 20,
+      "fpr_at_05": 0.0009066183136899365,
+      "recall_at_05": 0.45,
+      "tau_fpr5_from_validation": 0.00911633090605235,
+      "recall_at_fpr5": 0.7666666666666667,
+      "test_fpr_at_tau": 0.8168631006346329,
+      "auroc_scored_frames": 0.8717266851338874,
+      "negative_score_p99": 0.2766096253299237,
+      "positive_score_median": 0.5381639351575576
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 19,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.00911633090605235,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.10476190476190476,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.03721644962397758,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.001002004008016032,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.00911633090605235,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.8917835671342685,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.2878593526081776,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 10,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.45,
+        "tau_fpr5_from_validation": 0.00911633090605235,
+        "recall_at_fpr5": 0.7666666666666667,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.5381639351575576
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 0,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.0,
+      "clip_detection": "2/4",
+      "median_seconds_to_first_alarm": 2.1
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.025795356835769563,
+      "by_set": {
+        "N0": 0.18095238095238095,
+        "P1": 0.16666666666666666,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 0.6917712507090392,
+          "p95": 0.936671916861087
+        },
+        "t_det_ms": {
+          "mean": 3.335723850530951,
+          "p95": 7.973113114712758
+        },
+        "t_cls_ms": {
+          "mean": 1.4223176215356914,
+          "p95": 1.5463805757462976
+        },
+        "t_total_ms": {
+          "mean": 5.413123532194366,
+          "p95": 10.309104312909763
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "M2-detr-wide-roi-s42": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 10,
+      "negative_frames_without_score": 20,
+      "fpr_at_05": 0.1586582048957389,
+      "recall_at_05": 0.8,
+      "tau_fpr5_from_validation": 0.820116465832683,
+      "recall_at_fpr5": 0.4666666666666667,
+      "test_fpr_at_tau": 0.0027198549410698096,
+      "auroc_scored_frames": 0.983213296398892,
+      "negative_score_p99": 0.7862320259289264,
+      "positive_score_median": 0.8267861819123206
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 19,
+        "fpr_at_05": 0.14285714285714285,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.820116465832683,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.0,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.727450109249516,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.16032064128256512,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.820116465832683,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.003006012024048096,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.7869598139017844,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 10,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.8,
+        "tau_fpr5_from_validation": 0.820116465832683,
+        "recall_at_fpr5": 0.4666666666666667,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.8267861819123206
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 7,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 1.9019135137600087,
+      "clip_detection": "4/4",
+      "median_seconds_to_first_alarm": 2.0
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.025795356835769563,
+      "by_set": {
+        "N0": 0.18095238095238095,
+        "P1": 0.16666666666666666,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 1.1746880973938305,
+          "p95": 2.110257075401021
+        },
+        "t_det_ms": {
+          "mean": 3.5784028837179425,
+          "p95": 8.275374141521752
+        },
+        "t_cls_ms": {
+          "mean": 49.66058249312839,
+          "p95": 75.30128759099163
+        },
+        "t_total_ms": {
+          "mean": 53.13266102815774,
+          "p95": 79.4432408059947
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "M3-dino-max-s42": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 10,
+      "negative_frames_without_score": 20,
+      "fpr_at_05": 0.5648232094288305,
+      "recall_at_05": 0.7166666666666667,
+      "tau_fpr5_from_validation": 0.13498832927188437,
+      "recall_at_fpr5": 0.8,
+      "test_fpr_at_tau": 0.7515865820489573,
+      "auroc_scored_frames": 0.8080517082179132,
+      "negative_score_p99": 0.9945117439092619,
+      "positive_score_median": 0.9910519550671268
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 19,
+        "fpr_at_05": 0.01904761904761905,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.13498832927188437,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.09523809523809523,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.8878701546858919,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.6222444889779559,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.13498832927188437,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.8206412825651302,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.9947798738788247,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 10,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.7166666666666667,
+        "tau_fpr5_from_validation": 0.13498832927188437,
+        "recall_at_fpr5": 0.8,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.9910519550671268
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 40,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 10.868077221485764,
+      "clip_detection": "4/4",
+      "median_seconds_to_first_alarm": 2.0
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.025795356835769563,
+      "by_set": {
+        "N0": 0.18095238095238095,
+        "P1": 0.16666666666666666,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 1.3430040263228906,
+          "p95": 1.8912105355411764
+        },
+        "t_det_ms": {
+          "mean": 3.5587157123691706,
+          "p95": 8.11543422169052
+        },
+        "t_cls_ms": {
+          "mean": 52.86755989149906,
+          "p95": 62.50923123443496
+        },
+        "t_total_ms": {
+          "mean": 56.40554205775349,
+          "p95": 66.77569382009094
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "M4-yolo11n-single-stage": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 0,
+      "negative_frames_without_score": 0,
+      "fpr_at_05": 0.0027198549410698096,
+      "recall_at_05": 0.8,
+      "tau_fpr5_from_validation": 0.020870292756169743,
+      "recall_at_fpr5": 0.95,
+      "test_fpr_at_tau": 0.1686310063463282,
+      "auroc_scored_frames": 0.978286491387126,
+      "negative_score_p99": 0.2935992891446777,
+      "positive_score_median": 0.9915927652392764
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.020870292756169743,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.02857142857142857,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.057198730203849725,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.003006012024048096,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.020870292756169743,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.18336673346693386,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.3255870920537223,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.8,
+        "tau_fpr5_from_validation": 0.020870292756169743,
+        "recall_at_fpr5": 0.95,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.9915927652392764
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 0,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.0,
+      "clip_detection": "4/4",
+      "median_seconds_to_first_alarm": 1.8
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.2295786758383491,
+      "by_set": {
+        "N0": 0.2571428571428571,
+        "P1": 0.21666666666666667,
+        "N1": 0.22745490981963928
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 1.0321485286062826,
+          "p95": 1.3638714968692507
+        },
+        "t_det_ms": null,
+        "t_cls_ms": {
+          "mean": 22.58902274558452,
+          "p95": 47.6893946994096
+        },
+        "t_total_ms": {
+          "mean": 23.621171274190804,
+          "p95": 49.18710252386516
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "M4r4-yolo11n-single-stage-retry4": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 0,
+      "negative_frames_without_score": 0,
+      "fpr_at_05": 0.0027198549410698096,
+      "recall_at_05": 0.8,
+      "tau_fpr5_from_validation": 0.020870292756169743,
+      "recall_at_fpr5": 0.95,
+      "test_fpr_at_tau": 0.1686310063463282,
+      "auroc_scored_frames": 0.978286491387126,
+      "negative_score_p99": 0.2935992891446777,
+      "positive_score_median": 0.9915927652392764
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.020870292756169743,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.02857142857142857,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.057198730203849725,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.003006012024048096,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.020870292756169743,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.18336673346693386,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.3255870920537223,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.8,
+        "tau_fpr5_from_validation": 0.020870292756169743,
+        "recall_at_fpr5": 0.95,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.9915927652392764
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 0,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.0,
+      "clip_detection": "4/4",
+      "median_seconds_to_first_alarm": 1.8
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.2295786758383491,
+      "by_set": {
+        "N0": 0.2571428571428571,
+        "P1": 0.21666666666666667,
+        "N1": 0.22745490981963928
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 0.8496653256771296,
+          "p95": 1.147763995686546
+        },
+        "t_det_ms": null,
+        "t_cls_ms": {
+          "mean": 16.774950693699797,
+          "p95": 18.521714711096138
+        },
+        "t_total_ms": {
+          "mean": 17.624616019376926,
+          "p95": 19.61326987366192
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "M5-mobileclip-full-image": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 0,
+      "negative_frames_without_score": 0,
+      "fpr_at_05": 0.0,
+      "recall_at_05": 0.18333333333333332,
+      "tau_fpr5_from_validation": 0.0009654822060838343,
+      "recall_at_fpr5": 1.0,
+      "test_fpr_at_tau": 0.9057116953762466,
+      "auroc_scored_frames": 0.7281807192505289,
+      "negative_score_p99": 0.05817372910678392,
+      "positive_score_median": 0.260281577706337
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.0009654822060838343,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.009523809523809525,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.000960990882012993,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.0009654822060838343,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 1.0,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.05994918882846825,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.18333333333333332,
+        "tau_fpr5_from_validation": 0.0009654822060838343,
+        "recall_at_fpr5": 1.0,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.260281577706337
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 0,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.0,
+      "clip_detection": "0/4",
+      "median_seconds_to_first_alarm": null
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.0,
+      "by_set": {
+        "N0": 0.0,
+        "P1": 0.0,
+        "N1": 0.0
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 6.0676124568220615,
+          "p95": 20.476313296239823
+        },
+        "t_det_ms": null,
+        "t_cls_ms": {
+          "mean": 6.957289657540706,
+          "p95": 8.670655102469023
+        },
+        "t_total_ms": {
+          "mean": 13.024902114362767,
+          "p95": 29.24331969115883
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "M6-yoloe-clip-b32": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 0,
+      "negative_frames_without_score": 0,
+      "fpr_at_05": 0.017225747960108794,
+      "recall_at_05": 0.9,
+      "tau_fpr5_from_validation": 0.7456205487251283,
+      "recall_at_fpr5": 0.8166666666666667,
+      "test_fpr_at_tau": 0.003626473254759746,
+      "auroc_scored_frames": 0.911498942278634,
+      "negative_score_p99": 0.5932203006744385,
+      "positive_score_median": 0.9628177881240845
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.0380952380952381,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.7456205487251283,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.0,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.6086874628067014,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.01503006012024048,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.7456205487251283,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.004008016032064128,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.5914652836322783,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.9,
+        "tau_fpr5_from_validation": 0.7456205487251283,
+        "recall_at_fpr5": 0.8166666666666667,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.9628177881240845
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 1,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.2717019305371441,
+      "clip_detection": "4/4",
+      "median_seconds_to_first_alarm": 1.8
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.018916595012897677,
+      "by_set": {
+        "N0": 0.0,
+        "P1": 0.35,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 21.055548800336098,
+          "p95": 28.09438629192299
+        },
+        "t_det_ms": {
+          "mean": 44.62925406416713,
+          "p95": 48.62706296262331
+        },
+        "t_cls_ms": {
+          "mean": 3.785098491023156,
+          "p95": 6.436430296162143
+        },
+        "t_total_ms": {
+          "mean": 69.46990135552639,
+          "p95": 80.16344436910003
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "M6z-yoloe-clip-b32-zero-shot": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 0,
+      "negative_frames_without_score": 0,
+      "fpr_at_05": 0.35811423390752495,
+      "recall_at_05": 0.38333333333333336,
+      "tau_fpr5_from_validation": 0.5465282797813417,
+      "recall_at_fpr5": 0.26666666666666666,
+      "test_fpr_at_tau": 0.13961922030825022,
+      "auroc_scored_frames": 0.4310667875491085,
+      "negative_score_p99": 0.6341598343849182,
+      "positive_score_median": 0.4211795777082443
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.5465282797813417,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.0,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.3508676755428313,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": 0.39579158316633267,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.5465282797813417,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.15430861723446893,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.6343484145402908,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.38333333333333336,
+        "tau_fpr5_from_validation": 0.5465282797813417,
+        "recall_at_fpr5": 0.26666666666666666,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.4211795777082443
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 20,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 5.434038610742882,
+      "clip_detection": "2/4",
+      "median_seconds_to_first_alarm": 2.2
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.018916595012897677,
+      "by_set": {
+        "N0": 0.0,
+        "P1": 0.35,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 22.362025065705108,
+          "p95": 28.63140337867662
+        },
+        "t_det_ms": {
+          "mean": 45.970493267794396,
+          "p95": 47.367364121600986
+        },
+        "t_cls_ms": {
+          "mean": 3.724082721878157,
+          "p95": 6.356245762435719
+        },
+        "t_total_ms": {
+          "mean": 72.05660105537766,
+          "p95": 79.04778012307361
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "Y1-mobilenet-yoloe-geometry": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 22,
+      "negative_frames_without_score": 2,
+      "fpr_at_05": 0.0,
+      "recall_at_05": 0.16666666666666666,
+      "tau_fpr5_from_validation": 0.00011924516423393351,
+      "recall_at_fpr5": 0.4666666666666667,
+      "test_fpr_at_tau": 0.900271985494107,
+      "auroc_scored_frames": 0.6453224341507721,
+      "negative_score_p99": 0.007237063785617505,
+      "positive_score_median": 0.006612904438798304
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.00011924516423393351,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.0,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 4.6397180390613935e-05,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.00011924516423393351,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.9949899799599199,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.007321269271493596,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 22,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.16666666666666666,
+        "tau_fpr5_from_validation": 0.00011924516423393351,
+        "recall_at_fpr5": 0.4666666666666667,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.006612904438798304
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 0,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.0,
+      "clip_detection": "1/4",
+      "median_seconds_to_first_alarm": 2.8
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.02063628546861565,
+      "by_set": {
+        "N0": 0.009523809523809525,
+        "P1": 0.36666666666666664,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 0.550542766891375,
+          "p95": 0.8294395345728841
+        },
+        "t_det_ms": {
+          "mean": 50.20176905725049,
+          "p95": 57.854442391544566
+        },
+        "t_cls_ms": {
+          "mean": 1.052712360245713,
+          "p95": 1.2049921846482903
+        },
+        "t_total_ms": {
+          "mean": 51.78330011160521,
+          "p95": 59.78247041348366
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "Y2-detr-yoloe-geometry": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 22,
+      "negative_frames_without_score": 2,
+      "fpr_at_05": 0.0,
+      "recall_at_05": 0.48333333333333334,
+      "tau_fpr5_from_validation": 0.19048110123952816,
+      "recall_at_fpr5": 0.48333333333333334,
+      "test_fpr_at_tau": 0.0,
+      "auroc_scored_frames": 0.9894593431808404,
+      "negative_score_p99": 0.04817294874464895,
+      "positive_score_median": 0.9151512931141697
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.19048110123952816,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.0,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.024137693450531666,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.19048110123952816,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.0,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.05291630191176052,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 22,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.48333333333333334,
+        "tau_fpr5_from_validation": 0.19048110123952816,
+        "recall_at_fpr5": 0.48333333333333334,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.9151512931141697
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 0,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.0,
+      "clip_detection": "2/4",
+      "median_seconds_to_first_alarm": 1.8
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.02063628546861565,
+      "by_set": {
+        "N0": 0.009523809523809525,
+        "P1": 0.36666666666666664,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 0.912408627077588,
+          "p95": 1.9079419027548268
+        },
+        "t_det_ms": {
+          "mean": 45.65397881367624,
+          "p95": 53.11923839035444
+        },
+        "t_cls_ms": {
+          "mean": 40.35495328432795,
+          "p95": 46.28056777291931
+        },
+        "t_total_ms": {
+          "mean": 86.08856438903373,
+          "p95": 97.44932752219027
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  },
+  "Y3-dino-yoloe-geometry": {
+    "A": {
+      "n_positive_frames": 60,
+      "n_negative_frames": 1103,
+      "positive_frames_without_score": 22,
+      "negative_frames_without_score": 2,
+      "fpr_at_05": 0.12511332728921123,
+      "recall_at_05": 0.48333333333333334,
+      "tau_fpr5_from_validation": 0.18378517269732159,
+      "recall_at_fpr5": 0.5166666666666667,
+      "test_fpr_at_tau": 0.3109700815956482,
+      "auroc_scored_frames": 0.8298675844925666,
+      "negative_score_p99": 0.9009854154453394,
+      "positive_score_median": 0.9453748746147838
+    },
+    "A_by_set": {
+      "N0": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 105,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.0,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.18378517269732159,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.0,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.02669277808454844,
+        "positive_score_median": null
+      },
+      "N1": {
+        "n_positive_frames": 0,
+        "n_negative_frames": 998,
+        "positive_frames_without_score": 0,
+        "negative_frames_without_score": 1,
+        "fpr_at_05": 0.13827655310621242,
+        "recall_at_05": null,
+        "tau_fpr5_from_validation": 0.18378517269732159,
+        "recall_at_fpr5": null,
+        "test_fpr_at_tau": 0.343687374749499,
+        "auroc_scored_frames": null,
+        "negative_score_p99": 0.9030342833451211,
+        "positive_score_median": null
+      },
+      "P1": {
+        "n_positive_frames": 60,
+        "n_negative_frames": 0,
+        "positive_frames_without_score": 22,
+        "negative_frames_without_score": 0,
+        "fpr_at_05": null,
+        "recall_at_05": 0.48333333333333334,
+        "tau_fpr5_from_validation": 0.18378517269732159,
+        "recall_at_fpr5": 0.5166666666666667,
+        "test_fpr_at_tau": null,
+        "auroc_scored_frames": null,
+        "negative_score_p99": null,
+        "positive_score_median": 0.9453748746147838
+      }
+    },
+    "B": {
+      "rule": "TemporalVote: alarm when at least 7 of the last 10 scored frames are >= 0.5",
+      "false_alarm_onsets": 3,
+      "negative_minutes": 3.680503844867937,
+      "false_alarms_per_minute": 0.8151057916114324,
+      "clip_detection": "2/4",
+      "median_seconds_to_first_alarm": 1.8
+    },
+    "C": {
+      "frames": 1163,
+      "glasses_missing_rate": 0.02063628546861565,
+      "by_set": {
+        "N0": 0.009523809523809525,
+        "P1": 0.36666666666666664,
+        "N1": 0.001002004008016032
+      },
+      "crop_quality": "pending: 50 crops per model need a person to check"
+    },
+    "D": {
+      "pc_timings": {
+        "t_pre_ms": {
+          "mean": 1.1776862393240648,
+          "p95": 1.6921301896218206
+        },
+        "t_det_ms": {
+          "mean": 48.195288526240624,
+          "p95": 55.39312310866079
+        },
+        "t_cls_ms": {
+          "mean": 49.356267438065736,
+          "p95": 53.81128215813078
+        },
+        "t_total_ms": {
+          "mean": 97.71071217911316,
+          "p95": 110.323354130378
+        },
+        "device": [
+          "pc-5070ti-cpu"
+        ]
+      },
+      "nano": "pending"
+    },
+    "validation_frames": 1500
+  }
+}
