@@ -1,0 +1,410 @@
+{
+ "skip": {
+  "dino-max-s42": {
+   "단순 평균 (10장)": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 1.0,
+    "missed": [],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 1.8,
+     "clip-07": 2.2,
+     "clip-08": 2.4,
+     "clip-11": 1.8
+    }
+   },
+   "다수결 (10장 중 7장)": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 1.0,
+    "missed": [],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 1.8,
+     "clip-07": 2.2,
+     "clip-08": 2.4,
+     "clip-11": 1.8
+    }
+   },
+   "연속 3장": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 1.0,
+    "missed": [],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 0.4,
+     "clip-07": 0.8,
+     "clip-08": 1.2,
+     "clip-11": 0.4
+    }
+   },
+   "2단계 확인": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 1.0,
+    "missed": [],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 0.6,
+     "clip-07": 1.2,
+     "clip-08": 1.4,
+     "clip-11": 0.6
+    }
+   }
+  },
+  "detr-wide-roi-s42": {
+   "단순 평균 (10장)": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 1.0,
+    "missed": [],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 1.8,
+     "clip-07": 2.2,
+     "clip-08": 2.4,
+     "clip-11": 1.8
+    }
+   },
+   "다수결 (10장 중 7장)": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 1.0,
+    "missed": [],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 1.8,
+     "clip-07": 2.2,
+     "clip-08": 2.4,
+     "clip-11": 1.8
+    }
+   },
+   "연속 3장": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 2,
+    "TN": 5,
+    "macro_f1": 0.8166666666666667,
+    "missed": [],
+    "false_alarms": [
+     "clip-05",
+     "clip-09"
+    ],
+    "alarm_seconds": {
+     "clip-04": 0.4,
+     "clip-07": 0.8,
+     "clip-08": 1.0,
+     "clip-11": 0.4
+    }
+   },
+   "2단계 확인": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 2,
+    "TN": 5,
+    "macro_f1": 0.8166666666666667,
+    "missed": [],
+    "false_alarms": [
+     "clip-05",
+     "clip-10"
+    ],
+    "alarm_seconds": {
+     "clip-04": 0.6,
+     "clip-07": 1.0,
+     "clip-08": 1.2,
+     "clip-11": 0.6
+    }
+   }
+  },
+  "mobilenet-crop-s44": {
+   "단순 평균 (10장)": {
+    "TP": 2,
+    "FN": 2,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 0.7708333333333333,
+    "missed": [
+     "clip-07",
+     "clip-11"
+    ],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 1.8,
+     "clip-07": null,
+     "clip-08": 2.4,
+     "clip-11": null
+    }
+   },
+   "다수결 (10장 중 7장)": {
+    "TP": 2,
+    "FN": 2,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 0.7708333333333333,
+    "missed": [
+     "clip-07",
+     "clip-11"
+    ],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 1.8,
+     "clip-07": null,
+     "clip-08": 2.4,
+     "clip-11": null
+    }
+   },
+   "연속 3장": {
+    "TP": 3,
+    "FN": 1,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 0.8952380952380952,
+    "missed": [
+     "clip-11"
+    ],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 0.4,
+     "clip-07": 2.0,
+     "clip-08": 1.2,
+     "clip-11": null
+    }
+   },
+   "2단계 확인": {
+    "TP": 3,
+    "FN": 1,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 0.8952380952380952,
+    "missed": [
+     "clip-11"
+    ],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 0.6,
+     "clip-07": 2.2,
+     "clip-08": 1.4,
+     "clip-11": null
+    }
+   }
+  }
+ },
+ "negative": {
+  "dino-max-s42": {
+   "단순 평균 (10장)": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 1.0,
+    "missed": [],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 1.8,
+     "clip-07": 1.8,
+     "clip-08": 1.8,
+     "clip-11": 1.8
+    }
+   },
+   "다수결 (10장 중 7장)": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 1.0,
+    "missed": [],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 1.8,
+     "clip-07": 2.0,
+     "clip-08": 2.2,
+     "clip-11": 1.8
+    }
+   },
+   "연속 3장": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 1.0,
+    "missed": [],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 0.4,
+     "clip-07": 0.8,
+     "clip-08": 1.2,
+     "clip-11": 0.4
+    }
+   },
+   "2단계 확인": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 1.0,
+    "missed": [],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 0.6,
+     "clip-07": 1.2,
+     "clip-08": 1.4,
+     "clip-11": 0.6
+    }
+   }
+  },
+  "detr-wide-roi-s42": {
+   "단순 평균 (10장)": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 1.0,
+    "missed": [],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 1.8,
+     "clip-07": 1.8,
+     "clip-08": 1.8,
+     "clip-11": 1.8
+    }
+   },
+   "다수결 (10장 중 7장)": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 1.0,
+    "missed": [],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 1.8,
+     "clip-07": 1.8,
+     "clip-08": 1.8,
+     "clip-11": 1.8
+    }
+   },
+   "연속 3장": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 2,
+    "TN": 5,
+    "macro_f1": 0.8166666666666667,
+    "missed": [],
+    "false_alarms": [
+     "clip-05",
+     "clip-09"
+    ],
+    "alarm_seconds": {
+     "clip-04": 0.4,
+     "clip-07": 0.8,
+     "clip-08": 1.0,
+     "clip-11": 0.4
+    }
+   },
+   "2단계 확인": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 2,
+    "TN": 5,
+    "macro_f1": 0.8166666666666667,
+    "missed": [],
+    "false_alarms": [
+     "clip-05",
+     "clip-10"
+    ],
+    "alarm_seconds": {
+     "clip-04": 0.6,
+     "clip-07": 1.0,
+     "clip-08": 1.2,
+     "clip-11": 0.6
+    }
+   }
+  },
+  "mobilenet-crop-s44": {
+   "단순 평균 (10장)": {
+    "TP": 2,
+    "FN": 2,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 0.7708333333333333,
+    "missed": [
+     "clip-07",
+     "clip-11"
+    ],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 1.8,
+     "clip-07": null,
+     "clip-08": 2.0,
+     "clip-11": null
+    }
+   },
+   "다수결 (10장 중 7장)": {
+    "TP": 2,
+    "FN": 2,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 0.7708333333333333,
+    "missed": [
+     "clip-07",
+     "clip-11"
+    ],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 1.8,
+     "clip-07": null,
+     "clip-08": 2.0,
+     "clip-11": null
+    }
+   },
+   "연속 3장": {
+    "TP": 3,
+    "FN": 1,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 0.8952380952380952,
+    "missed": [
+     "clip-11"
+    ],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 0.4,
+     "clip-07": 2.0,
+     "clip-08": 1.2,
+     "clip-11": null
+    }
+   },
+   "2단계 확인": {
+    "TP": 3,
+    "FN": 1,
+    "FP": 0,
+    "TN": 7,
+    "macro_f1": 0.8952380952380952,
+    "missed": [
+     "clip-11"
+    ],
+    "false_alarms": [],
+    "alarm_seconds": {
+     "clip-04": 0.6,
+     "clip-07": 2.2,
+     "clip-08": 1.4,
+     "clip-11": null
+    }
+   }
+  }
+ }
+}

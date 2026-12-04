@@ -1,0 +1,462 @@
+{
+  "rule": "5 fps sampling of each 3 s clip; Nano TemporalEMA (alpha 0.3, 2 s window, 10 frames, threshold 0.5); clip decision = state at last frame",
+  "created": "2026-12-03T18:12:40+0900",
+  "models": {
+    "dino-max-s42": {
+      "bundle": "/mnt/data/ai-glasses-research/clips11-eval-20261203/bundles/nano-dino-max-s42",
+      "model_sha256": "c74a1fc6b2b7c4e844224ee02e45a008b1f583e852c215ed8be6f1f7b676ed86",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "confusion": {
+        "TN": 4,
+        "FP": 0,
+        "FN": 0,
+        "TP": 3
+      },
+      "abstained": 4,
+      "macro_f1_decided": 1.0,
+      "camera_recall_all": 0.75,
+      "ordinary_false_alarm": 0.0,
+      "cpu_inference_ms_median": 45.90682449634187,
+      "clips": [
+        {
+          "clip": "clip-01.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "ordinary_glasses",
+          "final_ema": 0.00037864996351056436,
+          "n_frames": 15,
+          "n_scored": 13,
+          "mean_score": 0.0035105671813500413,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-02.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "abstain",
+          "final_ema": null,
+          "n_frames": 15,
+          "n_scored": 9,
+          "mean_score": 0.011247451353380197,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": null
+        },
+        {
+          "clip": "clip-03.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "ordinary_glasses",
+          "final_ema": 0.0027704175468585917,
+          "n_frames": 15,
+          "n_scored": 11,
+          "mean_score": 0.0052545376592785156,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-04.mp4",
+          "label": "camera_glasses",
+          "final_state": "camera_glasses",
+          "final_ema": 0.9905408499615275,
+          "n_frames": 15,
+          "n_scored": 15,
+          "mean_score": 0.9744812801519058,
+          "frames_camera_ge_05": 15,
+          "any_camera_decision": true,
+          "first_decision": "camera_glasses"
+        },
+        {
+          "clip": "clip-05.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "abstain",
+          "final_ema": null,
+          "n_frames": 15,
+          "n_scored": 12,
+          "mean_score": 0.23625513874818682,
+          "frames_camera_ge_05": 1,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-06.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "ordinary_glasses",
+          "final_ema": 0.013542014460290365,
+          "n_frames": 15,
+          "n_scored": 14,
+          "mean_score": 0.01605074661462002,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-07.mp4",
+          "label": "camera_glasses",
+          "final_state": "camera_glasses",
+          "final_ema": 0.8654763313981756,
+          "n_frames": 15,
+          "n_scored": 13,
+          "mean_score": 0.759850948067611,
+          "frames_camera_ge_05": 11,
+          "any_camera_decision": true,
+          "first_decision": "camera_glasses"
+        },
+        {
+          "clip": "clip-08.mp4",
+          "label": "camera_glasses",
+          "final_state": "camera_glasses",
+          "final_ema": 0.9696112335321991,
+          "n_frames": 15,
+          "n_scored": 12,
+          "mean_score": 0.8793640334543743,
+          "frames_camera_ge_05": 10,
+          "any_camera_decision": true,
+          "first_decision": "camera_glasses"
+        },
+        {
+          "clip": "clip-09.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "abstain",
+          "final_ema": null,
+          "n_frames": 15,
+          "n_scored": 12,
+          "mean_score": 0.009248921283556522,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-10.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "ordinary_glasses",
+          "final_ema": 0.013345205799123372,
+          "n_frames": 15,
+          "n_scored": 15,
+          "mean_score": 0.10194835480258892,
+          "frames_camera_ge_05": 1,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-11.mp4",
+          "label": "camera_glasses",
+          "final_state": "abstain",
+          "final_ema": null,
+          "n_frames": 15,
+          "n_scored": 10,
+          "mean_score": 0.7251549320457544,
+          "frames_camera_ge_05": 7,
+          "any_camera_decision": false,
+          "first_decision": null
+        }
+      ]
+    },
+    "detr-wide-roi-s42": {
+      "bundle": "/mnt/data/ai-glasses-research/clips11-eval-20261203/bundles/nano-detr-wide-roi-s42",
+      "model_sha256": "13c99c6805244a9bb6a2296f56fab484f17ec70654b6005f6255ad78ee851454",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "confusion": {
+        "TN": 3,
+        "FP": 1,
+        "FN": 0,
+        "TP": 3
+      },
+      "abstained": 4,
+      "macro_f1_decided": 0.8571428571428571,
+      "camera_recall_all": 0.75,
+      "ordinary_false_alarm": 0.14285714285714285,
+      "cpu_inference_ms_median": 38.88261649990454,
+      "clips": [
+        {
+          "clip": "clip-01.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "ordinary_glasses",
+          "final_ema": 0.2681102765147873,
+          "n_frames": 15,
+          "n_scored": 13,
+          "mean_score": 0.2435930632548699,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-02.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "abstain",
+          "final_ema": null,
+          "n_frames": 15,
+          "n_scored": 9,
+          "mean_score": 0.3376867888313702,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": null
+        },
+        {
+          "clip": "clip-03.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "camera_glasses",
+          "final_ema": 0.5160682047905109,
+          "n_frames": 15,
+          "n_scored": 11,
+          "mean_score": 0.45526192047855446,
+          "frames_camera_ge_05": 3,
+          "any_camera_decision": true,
+          "first_decision": "camera_glasses"
+        },
+        {
+          "clip": "clip-04.mp4",
+          "label": "camera_glasses",
+          "final_state": "camera_glasses",
+          "final_ema": 0.8537604828211043,
+          "n_frames": 15,
+          "n_scored": 15,
+          "mean_score": 0.8433657881092481,
+          "frames_camera_ge_05": 15,
+          "any_camera_decision": true,
+          "first_decision": "camera_glasses"
+        },
+        {
+          "clip": "clip-05.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "abstain",
+          "final_ema": null,
+          "n_frames": 15,
+          "n_scored": 12,
+          "mean_score": 0.4269630132798716,
+          "frames_camera_ge_05": 4,
+          "any_camera_decision": true,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-06.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "ordinary_glasses",
+          "final_ema": 0.39736333315317823,
+          "n_frames": 15,
+          "n_scored": 14,
+          "mean_score": 0.331976466080604,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-07.mp4",
+          "label": "camera_glasses",
+          "final_state": "camera_glasses",
+          "final_ema": 0.7353934141419152,
+          "n_frames": 15,
+          "n_scored": 13,
+          "mean_score": 0.7478568070406533,
+          "frames_camera_ge_05": 12,
+          "any_camera_decision": true,
+          "first_decision": "camera_glasses"
+        },
+        {
+          "clip": "clip-08.mp4",
+          "label": "camera_glasses",
+          "final_state": "camera_glasses",
+          "final_ema": 0.8897722126630861,
+          "n_frames": 15,
+          "n_scored": 12,
+          "mean_score": 0.8721480454804432,
+          "frames_camera_ge_05": 12,
+          "any_camera_decision": true,
+          "first_decision": "camera_glasses"
+        },
+        {
+          "clip": "clip-09.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "abstain",
+          "final_ema": null,
+          "n_frames": 15,
+          "n_scored": 12,
+          "mean_score": 0.371126708766871,
+          "frames_camera_ge_05": 4,
+          "any_camera_decision": true,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-10.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "ordinary_glasses",
+          "final_ema": 0.323504500759461,
+          "n_frames": 15,
+          "n_scored": 15,
+          "mean_score": 0.41971223883736963,
+          "frames_camera_ge_05": 4,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-11.mp4",
+          "label": "camera_glasses",
+          "final_state": "abstain",
+          "final_ema": null,
+          "n_frames": 15,
+          "n_scored": 10,
+          "mean_score": 0.6986738690271047,
+          "frames_camera_ge_05": 9,
+          "any_camera_decision": true,
+          "first_decision": "camera_glasses"
+        }
+      ]
+    },
+    "mobilenet-crop-s44": {
+      "bundle": "/mnt/data/ai-glasses-research/clips11-eval-20261203/bundles/nano-mobilenet-crop-s44",
+      "model_sha256": "fc6c72eee31479c5713208dff271893da81ef92713a9258654986e9bd4e8ca5f",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "confusion": {
+        "TN": 4,
+        "FP": 0,
+        "FN": 1,
+        "TP": 2
+      },
+      "abstained": 4,
+      "macro_f1_decided": 0.8444444444444444,
+      "camera_recall_all": 0.5,
+      "ordinary_false_alarm": 0.0,
+      "cpu_inference_ms_median": 1.2664340320043266,
+      "clips": [
+        {
+          "clip": "clip-01.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "ordinary_glasses",
+          "final_ema": 0.0004061612336806015,
+          "n_frames": 15,
+          "n_scored": 13,
+          "mean_score": 0.0003468505149978665,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-02.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "abstain",
+          "final_ema": null,
+          "n_frames": 15,
+          "n_scored": 9,
+          "mean_score": 0.004538439934215887,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": null
+        },
+        {
+          "clip": "clip-03.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "ordinary_glasses",
+          "final_ema": 0.0004444316923907315,
+          "n_frames": 15,
+          "n_scored": 11,
+          "mean_score": 0.0005139886286038901,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-04.mp4",
+          "label": "camera_glasses",
+          "final_state": "camera_glasses",
+          "final_ema": 0.6581577715017424,
+          "n_frames": 15,
+          "n_scored": 15,
+          "mean_score": 0.6028032008899581,
+          "frames_camera_ge_05": 9,
+          "any_camera_decision": true,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-05.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "abstain",
+          "final_ema": null,
+          "n_frames": 15,
+          "n_scored": 12,
+          "mean_score": 0.010234890210695074,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-06.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "ordinary_glasses",
+          "final_ema": 0.008033938712296887,
+          "n_frames": 15,
+          "n_scored": 14,
+          "mean_score": 0.005508962462889456,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-07.mp4",
+          "label": "camera_glasses",
+          "final_state": "ordinary_glasses",
+          "final_ema": 0.3791675073262791,
+          "n_frames": 15,
+          "n_scored": 13,
+          "mean_score": 0.4203131340600002,
+          "frames_camera_ge_05": 5,
+          "any_camera_decision": true,
+          "first_decision": "camera_glasses"
+        },
+        {
+          "clip": "clip-08.mp4",
+          "label": "camera_glasses",
+          "final_state": "camera_glasses",
+          "final_ema": 0.9248613939503543,
+          "n_frames": 15,
+          "n_scored": 12,
+          "mean_score": 0.7759161679323254,
+          "frames_camera_ge_05": 11,
+          "any_camera_decision": true,
+          "first_decision": "camera_glasses"
+        },
+        {
+          "clip": "clip-09.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "abstain",
+          "final_ema": null,
+          "n_frames": 15,
+          "n_scored": 12,
+          "mean_score": 0.0011896167831100051,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-10.mp4",
+          "label": "ordinary_glasses",
+          "final_state": "ordinary_glasses",
+          "final_ema": 0.006867496152310387,
+          "n_frames": 15,
+          "n_scored": 15,
+          "mean_score": 0.00564944113078529,
+          "frames_camera_ge_05": 0,
+          "any_camera_decision": false,
+          "first_decision": "ordinary_glasses"
+        },
+        {
+          "clip": "clip-11.mp4",
+          "label": "camera_glasses",
+          "final_state": "abstain",
+          "final_ema": null,
+          "n_frames": 15,
+          "n_scored": 10,
+          "mean_score": 0.26302416864903944,
+          "frames_camera_ge_05": 2,
+          "any_camera_decision": false,
+          "first_decision": null
+        }
+      ]
+    }
+  }
+}

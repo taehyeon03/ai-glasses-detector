@@ -1,0 +1,14 @@
+{
+  "run_id": "edge-budget-20261203",
+  "camera_web_service": "stopped during measurement",
+  "model_only_measured_runs_requested": 50,
+  "model_only_warmup_runs_requested": 10,
+  "detector_and_classifier_reference_runs_requested": 20,
+  "timeout_seconds_per_model": 150,
+  "outcomes": {
+    "mobilenet-crop-s44": "completed",
+    "detr-wide-roi-s42": "interrupted at timeout; no summary was written",
+    "dino-max-s42": "not started because the sequential runner exited on timeout"
+  },
+  "followup_run_id": "edge-budget-live-20261203"
+}

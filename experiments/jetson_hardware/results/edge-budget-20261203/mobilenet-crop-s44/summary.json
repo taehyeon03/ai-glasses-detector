@@ -1,0 +1,73 @@
+{
+  "state": "completed",
+  "bundle": "/home/jetson-nano/camera-glasses/nano-mobilenet-crop-s44",
+  "backend": "trt",
+  "source_checkpoint_sha256": "a8f9c28f230c9b49c06c58574718635e3338e939c4211de344e65078d3375fae",
+  "model_sha256": "fc6c72eee31479c5713208dff271893da81ef92713a9258654986e9bd4e8ca5f",
+  "model_only_ms": {
+    "n": 8,
+    "mean": 14.4,
+    "p50": 12.66,
+    "p95": 19.1,
+    "max": 20.24
+  },
+  "model_file_bytes": 6098788,
+  "model_only_fps": 69.444,
+  "session_and_detector_load_seconds": 5.973,
+  "total_seconds": 11.75,
+  "process_peak_rss_mb": 1226.42,
+  "board_system": {
+    "available": true,
+    "samples": 11,
+    "ram_used_mb_max": 3492,
+    "ram_used_mb_first": 2669,
+    "ram_used_mb_last": 3466,
+    "swap_used_mb_max": 308,
+    "temperature_c_max": {
+      "PLL": 32.5,
+      "CPU": 34.5,
+      "PMIC": 50.0,
+      "GPU": 31.0,
+      "AO": 42.5,
+      "thermal": 32.75
+    }
+  },
+  "memory_after": {
+    "MemTotal": 4058964,
+    "MemAvailable": 367404,
+    "SwapTotal": 2029472,
+    "SwapFree": 1714528
+  },
+  "warmup": 3,
+  "runs": 8,
+  "input": "fixed-shape synthetic tensors; timing only; not a real accuracy measurement",
+  "timing_scope": "synchronous full classifier graph including output transfer; excludes face detector and camera",
+  "reference_pipeline": {
+    "frame_id": "85a7ee19643cbe63034e32b1",
+    "rgb_sha256": "d22ca32ec7095d3169aed612e0a8cb5ebe51a35e67b47f435d25aa9210d7c7aa",
+    "source_sha256": "d54eebfa2782e4827cd624610295f51276c3f20faffb705abbf3d4f03c861ec5",
+    "pipeline_ms": {
+      "n": 20,
+      "mean": 53.86,
+      "p50": 53.36,
+      "p95": 57.42,
+      "max": 58.94
+    },
+    "classifier_ms": {
+      "n": 20,
+      "mean": 9.17,
+      "p50": 8.9,
+      "p95": 9.99,
+      "max": 12.87
+    },
+    "scored": 20,
+    "repeats": 20,
+    "reference_start_monotonic_s": 823.467898847,
+    "reference_end_monotonic_s": 824.549395201,
+    "throughput_fps": 18.492896370873538,
+    "scope": "Repeated predecoded frame; includes detector and preprocessing; excludes camera and network; not accuracy"
+  },
+  "capture_to_decision": "pending separate camera test",
+  "stability_30_minutes": "pending",
+  "completed_at": "2026-12-03T08:11:31.584417+00:00"
+}

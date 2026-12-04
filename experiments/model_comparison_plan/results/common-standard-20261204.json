@@ -1,0 +1,2791 @@
+{
+ "created": "2026-12-04",
+ "standard": "experiments/model_comparison_plan/evaluation_standard.md",
+ "sources": {
+  "frame_logs": "5070ti model-comparison-20261203/frame-logs",
+  "generated": "5070ti runs/generated-wearing-scoring-20261204 and -kcy-20261204",
+  "synthetic": "each run test-final.json",
+  "nv": "runs/nv-scoring-20261204 (tools.reporting.nv_threshold)",
+  "parameters": "tools.reporting.onnx_parameters on the Nano bundles",
+  "nano": [
+   "nano-pipeline-benchmark-20261204",
+   "nano-pipeline-benchmark-20261204-retry1"
+  ],
+  "synthetic_test_at": "tools.reporting.synthetic_test_at_thresholds on each run test-predictions.jsonl"
+ },
+ "models": {
+  "M0": {
+   "name": "M0-yoloe-mobileclip",
+   "title": "대필 YOLOE + MobileCLIP-S0",
+   "card": "daepil_yoloe_mobileclip/README.md",
+   "tau": 0.0007069207495078446,
+   "synthetic_test": null,
+   "real": {
+    "n0_fpr": 0.0,
+    "n1_fpr": 0.0,
+    "n1_alarms": 0,
+    "p1_recall": 0.55,
+    "p1_clips_alarmed": 2,
+    "real_auroc": 0.8835599879117558,
+    "no_score": 0,
+    "n1_fpr_tau": 0.998997995991984,
+    "p1_recall_tau": 1.0
+   },
+   "generated": {
+    "seen": 0.76,
+    "unseen": 0.5619469026548672
+   },
+   "parameters": 14059368,
+   "file_bytes": 56640285,
+   "nano": {
+    "state": "completed",
+    "run_id": "nano-pipeline-benchmark-20261204-retry1",
+    "pipeline_p50_ms": 1081.8069540018769,
+    "pipeline_p95_ms": 1414.5451388018046,
+    "detector_p50_ms": 569.9541625017446,
+    "classifier_p50_ms": 507.4403894977877,
+    "throughput_fps": 0.9005069854535264,
+    "process_peak_rss_mb": 425.734375,
+    "board_ram_max_mb": 2064,
+    "temperature_max_c": {
+     "PLL": 31.5,
+     "CPU": 35.0,
+     "PMIC": 50.0,
+     "GPU": 33.5,
+     "AO": 40.0,
+     "thermal": 34.5
+    },
+    "power_busy_mw": 5333.518234165067,
+    "power_idle_mw": 1292.175,
+    "energy_per_frame_j": 5.92279495919615,
+    "onnx_threads": 4,
+    "frames": 100,
+    "load_seconds": 0.9466074629999639
+   },
+   "run": null,
+   "selection": null,
+   "best_epoch": null,
+   "nv": {
+    "tau_nv": 0.002833188278600574,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.0,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.55,
+     "validation_seen_person": {
+      "recall": 0.76,
+      "videos_alarmed": 4,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.5619469026548672,
+      "videos_alarmed": 5,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.0,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.002833188278600574,
+     "n1_fpr": 0.12625250501002003,
+     "n1_alarm_events": 5,
+     "real_p1_recall": 0.85,
+     "validation_seen_person": {
+      "recall": 1.0,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.9026548672566371,
+      "videos_alarmed": 7,
+      "videos": 8
+     },
+     "n0_fpr": 0.02857142857142857,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 3,
+     "nv_alarm_time_share": 0.01,
+     "n1_alarm_time_share": 0.02004008016032064,
+     "p1_clips_alarmed": 4,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": null
+  },
+  "M0r": {
+   "name": "M0r-yoloe-mobileclip-reproduced",
+   "title": "YOLOE + MobileCLIP-S0 (우리 재현)",
+   "card": "taehyeon_yoloe_clip_classifiers/README.md",
+   "tau": 0.001253531430847943,
+   "synthetic_test": {
+    "macro_f1": 0.9967,
+    "false_positive_rate": 0.0,
+    "camera_recall": 0.9933
+   },
+   "real": {
+    "n0_fpr": 0.0,
+    "n1_fpr": 0.0,
+    "n1_alarms": 0,
+    "p1_recall": 0.45,
+    "p1_clips_alarmed": 2,
+    "real_auroc": 0.8946811725596857,
+    "no_score": 0,
+    "n1_fpr_tau": 1.0,
+    "p1_recall_tau": 1.0
+   },
+   "generated": {
+    "seen": 0.792,
+    "unseen": 0.827433628318584
+   },
+   "parameters": 14105704,
+   "file_bytes": 56904513,
+   "nano": {
+    "state": "completed",
+    "run_id": "nano-pipeline-benchmark-20261204-retry1",
+    "pipeline_p50_ms": 1114.4236895015638,
+    "pipeline_p95_ms": 1284.4664465003004,
+    "detector_p50_ms": 568.0170629984787,
+    "classifier_p50_ms": 539.8227219993714,
+    "throughput_fps": 0.8798136195754566,
+    "process_peak_rss_mb": 427.08984375,
+    "board_ram_max_mb": 2067,
+    "temperature_max_c": {
+     "PLL": 32.5,
+     "CPU": 36.5,
+     "PMIC": 50.0,
+     "GPU": 34.5,
+     "AO": 41.0,
+     "thermal": 35.25
+    },
+    "power_busy_mw": 5359.890346766635,
+    "power_idle_mw": 1313.025,
+    "energy_per_frame_j": 6.092074761644387,
+    "onnx_threads": 4,
+    "frames": 100,
+    "load_seconds": 0.9061722949991236
+   },
+   "run": "model-comparison-M0r-20261203",
+   "selection": "no checkpoint selection: the last stage is used, as in M0",
+   "best_epoch": 3,
+   "nv": {
+    "tau_nv": 0.012357255443930628,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.0,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.45,
+     "validation_seen_person": {
+      "recall": 0.792,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.827433628318584,
+      "videos_alarmed": 7,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.0,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.012357255443930628,
+     "n1_fpr": 0.25851703406813625,
+     "n1_alarm_events": 19,
+     "real_p1_recall": 0.8666666666666667,
+     "validation_seen_person": {
+      "recall": 1.0,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 1.0,
+      "videos_alarmed": 8,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.13827655310621242,
+     "p1_clips_alarmed": 4,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.0,
+     "camera_recall": 0.9933333333333333,
+     "macro_f1": 0.9966666296292181,
+     "confusion_matrix": [
+      [
+       750,
+       0
+      ],
+      [
+       5,
+       745
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.001253531430847943,
+     "false_positive_rate": 0.04533333333333334,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9773216817173624,
+     "confusion_matrix": [
+      [
+       716,
+       34
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.012357255443930628,
+     "false_positive_rate": 0.012,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9939997839922237,
+     "confusion_matrix": [
+      [
+       741,
+       9
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "M1": {
+   "name": "M1-mobilenet-crop-s44",
+   "title": "YuNet + MobileNetV3-Small",
+   "card": "taehyeon_mobilenet_crop/README.md",
+   "tau": 0.00911633090605235,
+   "synthetic_test": {
+    "macro_f1": 0.9813,
+    "false_positive_rate": 0.0053,
+    "camera_recall": 0.968
+   },
+   "real": {
+    "n0_fpr": 0.0,
+    "n1_fpr": 0.001002004008016032,
+    "n1_alarms": 0,
+    "p1_recall": 0.45,
+    "p1_clips_alarmed": 2,
+    "real_auroc": 0.8717266851338874,
+    "no_score": 30,
+    "n1_fpr_tau": 0.8917835671342685,
+    "p1_recall_tau": 0.7666666666666667
+   },
+   "generated": {
+    "seen": 0.336,
+    "unseen": 0.4247787610619469
+   },
+   "parameters": 1566962,
+   "file_bytes": 6331377,
+   "nano": {
+    "state": "completed",
+    "run_id": "nano-pipeline-benchmark-20261204-retry1",
+    "pipeline_p50_ms": 73.78739700016013,
+    "pipeline_p95_ms": 76.76234764867331,
+    "detector_p50_ms": 37.96938299910835,
+    "classifier_p50_ms": 31.708297999102797,
+    "throughput_fps": 13.399284994617627,
+    "process_peak_rss_mb": 234.578125,
+    "board_ram_max_mb": 1868,
+    "temperature_max_c": {
+     "PLL": 27.5,
+     "CPU": 30.5,
+     "PMIC": 50.0,
+     "GPU": 29.5,
+     "AO": 36.0,
+     "thermal": 30.0
+    },
+    "power_busy_mw": 4414.171428571429,
+    "power_idle_mw": 1429.121951219512,
+    "energy_per_frame_j": 0.32943335635778787,
+    "onnx_threads": 4,
+    "frames": 100,
+    "load_seconds": 0.25671311000041896
+   },
+   "run": "mobile-evidence-20261127/mobilenet-roi_crop-s44",
+   "selection": "validation macro-F1; ties: lower FPR, then lower loss",
+   "best_epoch": 7,
+   "nv": {
+    "tau_nv": 0.008277418439999547,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.001002004008016032,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.45,
+     "validation_seen_person": {
+      "recall": 0.336,
+      "videos_alarmed": 2,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.4247787610619469,
+      "videos_alarmed": 3,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.0,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.008277418439999547,
+     "n1_fpr": 0.9038076152304609,
+     "n1_alarm_events": 10,
+     "real_p1_recall": 0.7833333333333333,
+     "validation_seen_person": {
+      "recall": 0.808,
+      "videos_alarmed": 4,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.8097345132743363,
+      "videos_alarmed": 6,
+      "videos": 8
+     },
+     "n0_fpr": 0.12380952380952381,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 2,
+     "nv_alarm_time_share": 0.004,
+     "n1_alarm_time_share": 0.9008016032064128,
+     "p1_clips_alarmed": 4,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.005333333333333333,
+     "camera_recall": 0.968,
+     "macro_f1": 0.9813300142247511,
+     "confusion_matrix": [
+      [
+       746,
+       4
+      ],
+      [
+       24,
+       726
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.00911633090605235,
+     "false_positive_rate": 0.064,
+     "camera_recall": 0.9773333333333334,
+     "macro_f1": 0.956648150610105,
+     "confusion_matrix": [
+      [
+       702,
+       48
+      ],
+      [
+       17,
+       733
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.008277418439999547,
+     "false_positive_rate": 0.07066666666666667,
+     "camera_recall": 0.9773333333333334,
+     "macro_f1": 0.9533064378415301,
+     "confusion_matrix": [
+      [
+       697,
+       53
+      ],
+      [
+       17,
+       733
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "M2": {
+   "name": "M2-detr-wide-roi-s42",
+   "title": "YuNet + DETR ResNet-50",
+   "card": "taehyeon_detr_glasses/README.md",
+   "tau": 0.820116465832683,
+   "synthetic_test": {
+    "macro_f1": 0.8344,
+    "false_positive_rate": 0.208,
+    "camera_recall": 0.8773
+   },
+   "real": {
+    "n0_fpr": 0.14285714285714285,
+    "n1_fpr": 0.16032064128256512,
+    "n1_alarms": 7,
+    "p1_recall": 0.8,
+    "p1_clips_alarmed": 4,
+    "real_auroc": 0.983213296398892,
+    "no_score": 30,
+    "n1_fpr_tau": 0.003006012024048096,
+    "p1_recall_tau": 0.4666666666666667
+   },
+   "generated": {
+    "seen": 1.0,
+    "unseen": 0.9823008849557522
+   },
+   "parameters": 41608127,
+   "file_bytes": 167158501,
+   "nano": {
+    "state": "completed",
+    "run_id": "nano-pipeline-benchmark-20261204-retry1",
+    "pipeline_p50_ms": 897.0692740003869,
+    "pipeline_p95_ms": 1144.0353233989297,
+    "detector_p50_ms": 37.491498498638975,
+    "classifier_p50_ms": 853.3351175010466,
+    "throughput_fps": 1.0822612625111845,
+    "process_peak_rss_mb": 566.11328125,
+    "board_ram_max_mb": 1990,
+    "temperature_max_c": {
+     "PLL": 33.0,
+     "CPU": 36.5,
+     "PMIC": 50.0,
+     "GPU": 35.0,
+     "AO": 42.0,
+     "thermal": 35.75
+    },
+    "power_busy_mw": 5427.9584775086505,
+    "power_idle_mw": 1308.05,
+    "energy_per_frame_j": 5.015386455682697,
+    "onnx_threads": 4,
+    "frames": 100,
+    "load_seconds": 2.052379845001269
+   },
+   "run": "detr-glasses-20261202",
+   "selection": "validation macro-F1; ties: lower FPR then lower classification loss",
+   "best_epoch": 8,
+   "nv": {
+    "tau_nv": 0.47148467228755647,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.16032064128256512,
+     "n1_alarm_events": 7,
+     "real_p1_recall": 0.8,
+     "validation_seen_person": {
+      "recall": 1.0,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.9823008849557522,
+      "videos_alarmed": 8,
+      "videos": 8
+     },
+     "n0_fpr": 0.14285714285714285,
+     "nv_fpr": 0.03,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.033066132264529056,
+     "p1_clips_alarmed": 4,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.47148467228755647,
+     "n1_fpr": 0.22845691382765532,
+     "n1_alarm_events": 12,
+     "real_p1_recall": 0.8333333333333334,
+     "validation_seen_person": {
+      "recall": 1.0,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.9911504424778761,
+      "videos_alarmed": 8,
+      "videos": 8
+     },
+     "n0_fpr": 0.17142857142857143,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 1,
+     "nv_alarm_time_share": 0.002,
+     "n1_alarm_time_share": 0.10420841683366733,
+     "p1_clips_alarmed": 4,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.208,
+     "camera_recall": 0.8773333333333333,
+     "macro_f1": 0.8343651376016072,
+     "confusion_matrix": [
+      [
+       594,
+       156
+      ],
+      [
+       92,
+       658
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.820116465832683,
+     "false_positive_rate": 0.014666666666666666,
+     "camera_recall": 0.22133333333333333,
+     "macro_f1": 0.5355604575392978,
+     "confusion_matrix": [
+      [
+       739,
+       11
+      ],
+      [
+       584,
+       166
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.47148467228755647,
+     "false_positive_rate": 0.23733333333333334,
+     "camera_recall": 0.9106666666666666,
+     "macro_f1": 0.8357673285578495,
+     "confusion_matrix": [
+      [
+       572,
+       178
+      ],
+      [
+       67,
+       683
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "M3": {
+   "name": "M3-dino-max-s42",
+   "title": "YuNet + DINOv2-S 최대값 헤드",
+   "card": "taehyeon_dinov2_regions/README.md",
+   "tau": 0.13498832927188437,
+   "synthetic_test": {
+    "macro_f1": 0.9707,
+    "false_positive_rate": 0.0147,
+    "camera_recall": 0.956
+   },
+   "real": {
+    "n0_fpr": 0.01904761904761905,
+    "n1_fpr": 0.6222444889779559,
+    "n1_alarms": 40,
+    "p1_recall": 0.7166666666666667,
+    "p1_clips_alarmed": 4,
+    "real_auroc": 0.8080517082179132,
+    "no_score": 30,
+    "n1_fpr_tau": 0.8206412825651302,
+    "p1_recall_tau": 0.8
+   },
+   "generated": {
+    "seen": 0.976,
+    "unseen": 0.9424778761061947
+   },
+   "parameters": 22159619,
+   "file_bytes": 89102119,
+   "nano": {
+    "state": "completed",
+    "run_id": "nano-pipeline-benchmark-20261204-retry1",
+    "pipeline_p50_ms": 1106.6952609999134,
+    "pipeline_p95_ms": 1328.9567846512,
+    "detector_p50_ms": 37.51451399875805,
+    "classifier_p50_ms": 1059.2973379989417,
+    "throughput_fps": 0.8808356752929365,
+    "process_peak_rss_mb": 437.109375,
+    "board_ram_max_mb": 1898,
+    "temperature_max_c": {
+     "PLL": 33.0,
+     "CPU": 37.0,
+     "PMIC": 50.0,
+     "GPU": 35.0,
+     "AO": 41.5,
+     "thermal": 35.75
+    },
+    "power_busy_mw": 5230.154784240151,
+    "power_idle_mw": 1353.2439024390244,
+    "energy_per_frame_j": 5.937719067181033,
+    "onnx_threads": 4,
+    "frames": 100,
+    "load_seconds": 1.8811110319984437
+   },
+   "run": "region-proof-controls-20261130/anatomical-s42",
+   "selection": "validation macro-F1; ties FPR/loss; video labels unused",
+   "best_epoch": 7,
+   "nv": {
+    "tau_nv": 0.9042084913916044,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.6222444889779559,
+     "n1_alarm_events": 40,
+     "real_p1_recall": 0.7166666666666667,
+     "validation_seen_person": {
+      "recall": 0.976,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.9424778761061947,
+      "videos_alarmed": 8,
+      "videos": 8
+     },
+     "n0_fpr": 0.01904761904761905,
+     "nv_fpr": 0.287,
+     "nv_alarm_events": 8,
+     "nv_alarm_time_share": 0.059,
+     "n1_alarm_time_share": 0.501002004008016,
+     "p1_clips_alarmed": 4,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.9042084913916044,
+     "n1_fpr": 0.28557114228456915,
+     "n1_alarm_events": 12,
+     "real_p1_recall": 0.55,
+     "validation_seen_person": {
+      "recall": 0.92,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.8230088495575221,
+      "videos_alarmed": 8,
+      "videos": 8
+     },
+     "n0_fpr": 0.009523809523809525,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 2,
+     "nv_alarm_time_share": 0.013,
+     "n1_alarm_time_share": 0.07214428857715431,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.014666666666666666,
+     "camera_recall": 0.956,
+     "macro_f1": 0.9706603553831135,
+     "confusion_matrix": [
+      [
+       739,
+       11
+      ],
+      [
+       33,
+       717
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.13498832927188437,
+     "false_positive_rate": 0.032,
+     "camera_recall": 0.976,
+     "macro_f1": 0.971999551992832,
+     "confusion_matrix": [
+      [
+       726,
+       24
+      ],
+      [
+       18,
+       732
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.9042084913916044,
+     "false_positive_rate": 0.0026666666666666666,
+     "camera_recall": 0.9213333333333333,
+     "macro_f1": 0.9592745257485142,
+     "confusion_matrix": [
+      [
+       748,
+       2
+      ],
+      [
+       59,
+       691
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "M4": {
+   "name": "M4r4-yolo11n-single-stage-retry4",
+   "title": "YOLO11n 단일 모델",
+   "card": "taehyeon_yolo11n_single_stage/README.md",
+   "tau": 0.020870292756169743,
+   "synthetic_test": {
+    "macro_f1": 0.998,
+    "false_positive_rate": 0.0013,
+    "camera_recall": 0.9973
+   },
+   "real": {
+    "n0_fpr": 0.0,
+    "n1_fpr": 0.003006012024048096,
+    "n1_alarms": 0,
+    "p1_recall": 0.8,
+    "p1_clips_alarmed": 4,
+    "real_auroc": 0.978286491387126,
+    "no_score": 0,
+    "n1_fpr_tau": 0.18336673346693386,
+    "p1_recall_tau": 0.95
+   },
+   "generated": {
+    "seen": 0.728,
+    "unseen": 0.7522123893805309
+   },
+   "parameters": 2597294,
+   "file_bytes": 10624799,
+   "nano": {
+    "state": "completed",
+    "run_id": "nano-pipeline-benchmark-20261204-retry1",
+    "pipeline_p50_ms": 421.5264684999056,
+    "pipeline_p95_ms": 456.78776019867655,
+    "detector_p50_ms": null,
+    "classifier_p50_ms": 410.86511999947106,
+    "throughput_fps": 2.302957766317311,
+    "process_peak_rss_mb": 302.06640625,
+    "board_ram_max_mb": 1937,
+    "temperature_max_c": {
+     "PLL": 29.5,
+     "CPU": 33.5,
+     "PMIC": 50.0,
+     "GPU": 31.5,
+     "AO": 38.0,
+     "thermal": 32.0
+    },
+    "power_busy_mw": 5408.960687960688,
+    "power_idle_mw": 1319.9512195121952,
+    "energy_per_frame_j": 2.348701642327651,
+    "onnx_threads": 4,
+    "frames": 100,
+    "load_seconds": 0.38919388800059096
+   },
+   "run": "model-comparison-M4-20261203-retry4",
+   "selection": "Ultralytics best.pt by validation detection fitness",
+   "best_epoch": 18,
+   "nv": {
+    "tau_nv": 0.01066002645884856,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.003006012024048096,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.8,
+     "validation_seen_person": {
+      "recall": 0.728,
+      "videos_alarmed": 4,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.7522123893805309,
+      "videos_alarmed": 7,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.0,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 4,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.01066002645884856,
+     "n1_fpr": 0.2755511022044088,
+     "n1_alarm_events": 11,
+     "real_p1_recall": 0.95,
+     "validation_seen_person": {
+      "recall": 1.0,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.9070796460176991,
+      "videos_alarmed": 7,
+      "videos": 8
+     },
+     "n0_fpr": 0.05714285714285714,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 1,
+     "nv_alarm_time_share": 0.008,
+     "n1_alarm_time_share": 0.16933867735470942,
+     "p1_clips_alarmed": 4,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.0013333333333333333,
+     "camera_recall": 0.9973333333333333,
+     "macro_f1": 0.9979999991111107,
+     "confusion_matrix": [
+      [
+       749,
+       1
+      ],
+      [
+       2,
+       748
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.020870292756169743,
+     "false_positive_rate": 0.02266666666666667,
+     "camera_recall": 0.9986666666666667,
+     "macro_f1": 0.9879986345113043,
+     "confusion_matrix": [
+      [
+       733,
+       17
+      ],
+      [
+       1,
+       749
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.01066002645884856,
+     "false_positive_rate": 0.04533333333333334,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9773216817173624,
+     "confusion_matrix": [
+      [
+       716,
+       34
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "M5": {
+   "name": "M5-mobileclip-full-image",
+   "title": "MobileCLIP-S0, crop 없음",
+   "card": "taehyeon_yoloe_clip_classifiers/README.md",
+   "tau": 0.0009654822060838343,
+   "synthetic_test": {
+    "macro_f1": 0.9953,
+    "false_positive_rate": 0.0053,
+    "camera_recall": 0.996
+   },
+   "real": {
+    "n0_fpr": 0.0,
+    "n1_fpr": 0.0,
+    "n1_alarms": 0,
+    "p1_recall": 0.18333333333333332,
+    "p1_clips_alarmed": 0,
+    "real_auroc": 0.7281807192505289,
+    "no_score": 0,
+    "n1_fpr_tau": 1.0,
+    "p1_recall_tau": 1.0
+   },
+   "generated": {
+    "seen": 0.4,
+    "unseen": 0.41150442477876104
+   },
+   "parameters": null,
+   "file_bytes": null,
+   "nano": {
+    "state": "not_measured",
+    "reason": "측정 안 함 (실제 성능이 낮아 후보에서 뺌)"
+   },
+   "run": "model-comparison-M5-20261203",
+   "selection": "no checkpoint selection: the last stage is used, as in M0",
+   "best_epoch": 3,
+   "nv": {
+    "tau_nv": 0.007808810099959374,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.0,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.18333333333333332,
+     "validation_seen_person": {
+      "recall": 0.4,
+      "videos_alarmed": 3,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.41150442477876104,
+      "videos_alarmed": 3,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.0,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 0,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.007808810099959374,
+     "n1_fpr": 0.9759519038076152,
+     "n1_alarm_events": 3,
+     "real_p1_recall": 0.7166666666666667,
+     "validation_seen_person": {
+      "recall": 0.848,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.8451327433628318,
+      "videos_alarmed": 8,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 2,
+     "nv_alarm_time_share": 0.014,
+     "n1_alarm_time_share": 0.9649298597194389,
+     "p1_clips_alarmed": 3,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.005333333333333333,
+     "camera_recall": 0.996,
+     "macro_f1": 0.9953333312592583,
+     "confusion_matrix": [
+      [
+       746,
+       4
+      ],
+      [
+       3,
+       747
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.0009654822060838343,
+     "false_positive_rate": 0.042666666666666665,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9786569532089271,
+     "confusion_matrix": [
+      [
+       718,
+       32
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.007808810099959374,
+     "false_positive_rate": 0.016,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9919994879672299,
+     "confusion_matrix": [
+      [
+       738,
+       12
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "M6": {
+   "name": "M6-yoloe-clip-b32",
+   "title": "YOLOE + CLIP ViT-B/32",
+   "card": "taehyeon_yoloe_clip_classifiers/README.md",
+   "tau": 0.7456205487251283,
+   "synthetic_test": {
+    "macro_f1": 0.9647,
+    "false_positive_rate": 0.0507,
+    "camera_recall": 0.98
+   },
+   "real": {
+    "n0_fpr": 0.0380952380952381,
+    "n1_fpr": 0.01503006012024048,
+    "n1_alarms": 1,
+    "p1_recall": 0.9,
+    "p1_clips_alarmed": 4,
+    "real_auroc": 0.911498942278634,
+    "no_score": 0,
+    "n1_fpr_tau": 0.004008016032064128,
+    "p1_recall_tau": 0.8166666666666667
+   },
+   "generated": {
+    "seen": 1.0,
+    "unseen": 0.9070796460176991
+   },
+   "parameters": 90554024,
+   "file_bytes": 362644839,
+   "nano": {
+    "state": "completed",
+    "run_id": "nano-pipeline-benchmark-20261204-retry1",
+    "pipeline_p50_ms": 948.6298319989146,
+    "pipeline_p95_ms": 1263.8755539512204,
+    "detector_p50_ms": 567.6857279995602,
+    "classifier_p50_ms": 374.2506240014336,
+    "throughput_fps": 1.0275456490877743,
+    "process_peak_rss_mb": 900.09375,
+    "board_ram_max_mb": 2187,
+    "temperature_max_c": {
+     "PLL": 33.0,
+     "CPU": 37.0,
+     "PMIC": 50.0,
+     "GPU": 35.0,
+     "AO": 41.5,
+     "thermal": 36.0
+    },
+    "power_busy_mw": 5595.403508771929,
+    "power_idle_mw": 1544.1666666666667,
+    "energy_per_frame_j": 5.4454062588259395,
+    "onnx_threads": 4,
+    "frames": 100,
+    "load_seconds": 2.1846458569998504
+   },
+   "run": "model-comparison-M6-20261203",
+   "selection": "no checkpoint selection: the last stage is used, as in M0",
+   "best_epoch": 3,
+   "nv": {
+    "tau_nv": 0.8909100890159608,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.01503006012024048,
+     "n1_alarm_events": 1,
+     "real_p1_recall": 0.9,
+     "validation_seen_person": {
+      "recall": 1.0,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.9070796460176991,
+      "videos_alarmed": 8,
+      "videos": 8
+     },
+     "n0_fpr": 0.0380952380952381,
+     "nv_fpr": 0.422,
+     "nv_alarm_events": 23,
+     "nv_alarm_time_share": 0.273,
+     "n1_alarm_time_share": 0.003006012024048096,
+     "p1_clips_alarmed": 4,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.8909100890159608,
+     "n1_fpr": 0.0,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.75,
+     "validation_seen_person": {
+      "recall": 1.0,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.4823008849557522,
+      "videos_alarmed": 5,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 2,
+     "nv_alarm_time_share": 0.005,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 4,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.050666666666666665,
+     "camera_recall": 0.98,
+     "macro_f1": 0.9646583574538192,
+     "confusion_matrix": [
+      [
+       712,
+       38
+      ],
+      [
+       15,
+       735
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.7456205487251283,
+     "false_positive_rate": 0.028,
+     "camera_recall": 0.952,
+     "macro_f1": 0.961996199619962,
+     "confusion_matrix": [
+      [
+       729,
+       21
+      ],
+      [
+       36,
+       714
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.8909100890159608,
+     "false_positive_rate": 0.013333333333333334,
+     "camera_recall": 0.8866666666666667,
+     "macro_f1": 0.9365079365079365,
+     "confusion_matrix": [
+      [
+       740,
+       10
+      ],
+      [
+       85,
+       665
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "M6z": {
+   "name": "M6z-yoloe-clip-b32-zero-shot",
+   "title": "YOLOE + CLIP ViT-B/32 학습 없음",
+   "card": "taehyeon_yoloe_clip_classifiers/README.md",
+   "tau": 0.5465282797813417,
+   "synthetic_test": {
+    "macro_f1": 0.6251,
+    "false_positive_rate": 0.0387,
+    "camera_recall": 0.3573
+   },
+   "real": {
+    "n0_fpr": 0.0,
+    "n1_fpr": 0.39579158316633267,
+    "n1_alarms": 20,
+    "p1_recall": 0.38333333333333336,
+    "p1_clips_alarmed": 2,
+    "real_auroc": 0.4310667875491085,
+    "no_score": 0,
+    "n1_fpr_tau": 0.15430861723446893,
+    "p1_recall_tau": 0.26666666666666666
+   },
+   "generated": {
+    "seen": 0.2,
+    "unseen": 0.22566371681415928
+   },
+   "parameters": null,
+   "file_bytes": null,
+   "nano": {
+    "state": "not_measured",
+    "reason": "측정 안 함 (실제 성능이 낮아 후보에서 뺌)"
+   },
+   "run": "model-comparison-M6_zero_shot-20261203-retry2",
+   "selection": "no checkpoint selection: the last stage is used, as in M0",
+   "best_epoch": 0,
+   "nv": {
+    "tau_nv": 0.3810549080371857,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.39579158316633267,
+     "n1_alarm_events": 20,
+     "real_p1_recall": 0.38333333333333336,
+     "validation_seen_person": {
+      "recall": 0.2,
+      "videos_alarmed": 1,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.22566371681415928,
+      "videos_alarmed": 2,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.0,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.23647294589178355,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.3810549080371857,
+     "n1_fpr": 0.9859719438877755,
+     "n1_alarm_events": 2,
+     "real_p1_recall": 0.6166666666666667,
+     "validation_seen_person": {
+      "recall": 0.416,
+      "videos_alarmed": 2,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.33185840707964603,
+      "videos_alarmed": 4,
+      "videos": 8
+     },
+     "n0_fpr": 0.009523809523809525,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 1,
+     "nv_alarm_time_share": 0.001,
+     "n1_alarm_time_share": 0.9789579158316634,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.03866666666666667,
+     "camera_recall": 0.35733333333333334,
+     "macro_f1": 0.6251450637253392,
+     "confusion_matrix": [
+      [
+       721,
+       29
+      ],
+      [
+       482,
+       268
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.5465282797813417,
+     "false_positive_rate": 0.017333333333333333,
+     "camera_recall": 0.292,
+     "macro_f1": 0.5882273388788076,
+     "confusion_matrix": [
+      [
+       737,
+       13
+      ],
+      [
+       531,
+       219
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.3810549080371857,
+     "false_positive_rate": 0.18133333333333335,
+     "camera_recall": 0.5453333333333333,
+     "macro_f1": 0.6759474178829017,
+     "confusion_matrix": [
+      [
+       614,
+       136
+      ],
+      [
+       341,
+       409
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "A1": {
+   "name": "A1-mobilenet-motion-aug",
+   "title": "MobileNet + 대필 증강",
+   "card": "taehyeon_mobilenet_crop/README.md",
+   "tau": 0.006628094276352727,
+   "synthetic_test": {
+    "macro_f1": 0.9867,
+    "false_positive_rate": 0.0053,
+    "camera_recall": 0.9787
+   },
+   "real": {
+    "n0_fpr": 0.0,
+    "n1_fpr": 0.0,
+    "n1_alarms": 0,
+    "p1_recall": 0.5833333333333334,
+    "p1_clips_alarmed": 2,
+    "real_auroc": 0.9769713758079409,
+    "no_score": 30,
+    "n1_fpr_tau": 0.3226452905811623,
+    "p1_recall_tau": 0.8
+   },
+   "generated": {
+    "seen": 0.544,
+    "unseen": 0.6106194690265486
+   },
+   "parameters": 1566962,
+   "file_bytes": 6331377,
+   "nano": {
+    "state": "completed",
+    "run_id": "nano-pipeline-benchmark-20261204-retry1",
+    "pipeline_p50_ms": 74.80975900034537,
+    "pipeline_p95_ms": 86.22451649998766,
+    "detector_p50_ms": 38.24068999983865,
+    "classifier_p50_ms": 32.51586549959029,
+    "throughput_fps": 13.085537268489864,
+    "process_peak_rss_mb": 235.8671875,
+    "board_ram_max_mb": 1871,
+    "temperature_max_c": {
+     "PLL": 28.0,
+     "CPU": 31.0,
+     "PMIC": 50.0,
+     "GPU": 30.0,
+     "AO": 36.5,
+     "thermal": 30.5
+    },
+    "power_busy_mw": 4450.638888888889,
+    "power_idle_mw": 1304.05,
+    "energy_per_frame_j": 0.34011892653472336,
+    "onnx_threads": 4,
+    "frames": 100,
+    "load_seconds": 0.2550907820004795
+   },
+   "run": "detector-motion-augmentation-mobilenet-seeds-20261204/mobilenet-s45",
+   "selection": "validation macro-F1; ties: lower FPR, then lower loss",
+   "best_epoch": 11,
+   "nv": {
+    "tau_nv": 0.005561028566839962,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.0,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.5833333333333334,
+     "validation_seen_person": {
+      "recall": 0.544,
+      "videos_alarmed": 3,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.6106194690265486,
+      "videos_alarmed": 6,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.0,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.005561028566839962,
+     "n1_fpr": 0.3557114228456914,
+     "n1_alarm_events": 10,
+     "real_p1_recall": 0.8166666666666667,
+     "validation_seen_person": {
+      "recall": 0.776,
+      "videos_alarmed": 4,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.8761061946902655,
+      "videos_alarmed": 7,
+      "videos": 8
+     },
+     "n0_fpr": 0.009523809523809525,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 1,
+     "nv_alarm_time_share": 0.005,
+     "n1_alarm_time_share": 0.2685370741482966,
+     "p1_clips_alarmed": 4,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.005333333333333333,
+     "camera_recall": 0.9786666666666667,
+     "macro_f1": 0.9866658132787165,
+     "confusion_matrix": [
+      [
+       746,
+       4
+      ],
+      [
+       16,
+       734
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.006628094276352727,
+     "false_positive_rate": 0.04533333333333334,
+     "camera_recall": 0.9853333333333333,
+     "macro_f1": 0.9699929450079596,
+     "confusion_matrix": [
+      [
+       716,
+       34
+      ],
+      [
+       11,
+       739
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.005561028566839962,
+     "false_positive_rate": 0.04533333333333334,
+     "camera_recall": 0.9853333333333333,
+     "macro_f1": 0.9699929450079596,
+     "confusion_matrix": [
+      [
+       716,
+       34
+      ],
+      [
+       11,
+       739
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "A2": {
+   "name": "A2-detr-motion-aug",
+   "title": "DETR + 대필 증강",
+   "card": "taehyeon_detr_glasses/README.md",
+   "tau": 0.49835950724844646,
+   "synthetic_test": {
+    "macro_f1": 0.7546,
+    "false_positive_rate": 0.2627,
+    "camera_recall": 0.772
+   },
+   "real": {
+    "n0_fpr": 0.0,
+    "n1_fpr": 0.003006012024048096,
+    "n1_alarms": 0,
+    "p1_recall": 0.03333333333333333,
+    "p1_clips_alarmed": 0,
+    "real_auroc": 0.5284764542936288,
+    "no_score": 30,
+    "n1_fpr_tau": 0.003006012024048096,
+    "p1_recall_tau": 0.03333333333333333
+   },
+   "generated": {
+    "seen": 0.144,
+    "unseen": 0.18584070796460178
+   },
+   "parameters": 41608127,
+   "file_bytes": 167158501,
+   "nano": {
+    "state": "not_measured",
+    "reason": "측정 안 함 (실제 성능이 낮아 후보에서 뺌)"
+   },
+   "run": "detector-motion-augmentation-detr-20261203/detr-s42",
+   "selection": "validation macro-F1; ties: lower FPR, then lower loss",
+   "best_epoch": 8,
+   "nv": {
+    "tau_nv": 0.48003796399735804,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.003006012024048096,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.03333333333333333,
+     "validation_seen_person": {
+      "recall": 0.144,
+      "videos_alarmed": 1,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.18584070796460178,
+      "videos_alarmed": 2,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.015,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 0,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.48003796399735804,
+     "n1_fpr": 0.008016032064128256,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.06666666666666667,
+     "validation_seen_person": {
+      "recall": 0.256,
+      "videos_alarmed": 1,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.3495575221238938,
+      "videos_alarmed": 3,
+      "videos": 8
+     },
+     "n0_fpr": 0.009523809523809525,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 1,
+     "nv_alarm_time_share": 0.011,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 0,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.26266666666666666,
+     "camera_recall": 0.772,
+     "macro_f1": 0.7545929354775035,
+     "confusion_matrix": [
+      [
+       553,
+       197
+      ],
+      [
+       171,
+       579
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.49835950724844646,
+     "false_positive_rate": 0.26266666666666666,
+     "camera_recall": 0.772,
+     "macro_f1": 0.7545929354775035,
+     "confusion_matrix": [
+      [
+       553,
+       197
+      ],
+      [
+       171,
+       579
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.48003796399735804,
+     "false_positive_rate": 0.39866666666666667,
+     "camera_recall": 0.8613333333333333,
+     "macro_f1": 0.7267148136846031,
+     "confusion_matrix": [
+      [
+       451,
+       299
+      ],
+      [
+       104,
+       646
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "A3": {
+   "name": "A3-dino-motion-aug",
+   "title": "DINO + 대필 증강",
+   "card": "taehyeon_dinov2_regions/README.md",
+   "tau": 0.1969951874439119,
+   "synthetic_test": {
+    "macro_f1": 0.9767,
+    "false_positive_rate": 0.0133,
+    "camera_recall": 0.9667
+   },
+   "real": {
+    "n0_fpr": 0.009523809523809525,
+    "n1_fpr": 0.7775551102204409,
+    "n1_alarms": 27,
+    "p1_recall": 0.7666666666666667,
+    "p1_clips_alarmed": 4,
+    "real_auroc": 0.7997599261311172,
+    "no_score": 30,
+    "n1_fpr_tau": 0.9158316633266533,
+    "p1_recall_tau": 0.8166666666666667
+   },
+   "generated": {
+    "seen": 0.976,
+    "unseen": 0.9469026548672567
+   },
+   "parameters": 22159619,
+   "file_bytes": 89102119,
+   "nano": {
+    "state": "not_measured",
+    "reason": "측정 안 함 (실제 성능이 낮아 후보에서 뺌)"
+   },
+   "run": "detector-motion-augmentation-dino-20261203-retry1/dino-s42",
+   "selection": "validation macro-F1; ties: lower FPR, then lower loss",
+   "best_epoch": 11,
+   "nv": {
+    "tau_nv": 0.9235491996098468,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.7775551102204409,
+     "n1_alarm_events": 27,
+     "real_p1_recall": 0.7666666666666667,
+     "validation_seen_person": {
+      "recall": 0.976,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.9469026548672567,
+      "videos_alarmed": 8,
+      "videos": 8
+     },
+     "n0_fpr": 0.009523809523809525,
+     "nv_fpr": 0.353,
+     "nv_alarm_events": 16,
+     "nv_alarm_time_share": 0.099,
+     "n1_alarm_time_share": 0.7274549098196392,
+     "p1_clips_alarmed": 4,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.9235491996098468,
+     "n1_fpr": 0.32965931863727455,
+     "n1_alarm_events": 20,
+     "real_p1_recall": 0.6166666666666667,
+     "validation_seen_person": {
+      "recall": 0.896,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.8407079646017699,
+      "videos_alarmed": 8,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.1312625250501002,
+     "p1_clips_alarmed": 3,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.013333333333333334,
+     "camera_recall": 0.9666666666666667,
+     "macro_f1": 0.9766643330999767,
+     "confusion_matrix": [
+      [
+       740,
+       10
+      ],
+      [
+       25,
+       725
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.1969951874439119,
+     "false_positive_rate": 0.028,
+     "camera_recall": 0.9866666666666667,
+     "macro_f1": 0.9793322218661537,
+     "confusion_matrix": [
+      [
+       729,
+       21
+      ],
+      [
+       10,
+       740
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.9235491996098468,
+     "false_positive_rate": 0.0,
+     "camera_recall": 0.9173333333333333,
+     "macro_f1": 0.9585959301134916,
+     "confusion_matrix": [
+      [
+       750,
+       0
+      ],
+      [
+       62,
+       688
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "Y1": {
+   "name": "Y1-mobilenet-yoloe-geometry",
+   "title": "YOLOE 영역 MobileNet",
+   "card": "taehyeon_mobilenet_crop/README.md",
+   "tau": 0.00011924516423393351,
+   "synthetic_test": {
+    "macro_f1": 0.996,
+    "false_positive_rate": 0.0027,
+    "camera_recall": 0.9947
+   },
+   "real": {
+    "n0_fpr": 0.0,
+    "n1_fpr": 0.0,
+    "n1_alarms": 0,
+    "p1_recall": 0.16666666666666666,
+    "p1_clips_alarmed": 1,
+    "real_auroc": 0.6453224341507721,
+    "no_score": 24,
+    "n1_fpr_tau": 0.9949899799599199,
+    "p1_recall_tau": 0.4666666666666667
+   },
+   "generated": {
+    "seen": 0.0,
+    "unseen": 0.004424778761061947
+   },
+   "parameters": 4217633,
+   "file_bytes": 17173162,
+   "nano": {
+    "state": "not_measured",
+    "reason": "측정 안 함 (실제 성능이 낮아 후보에서 뺌)"
+   },
+   "run": "yoloe-geometry-training-mobilenet-seeds-20261204/mobilenet-s45",
+   "selection": "validation macro-F1; ties: lower FPR, then lower loss",
+   "best_epoch": 9,
+   "nv": {
+    "tau_nv": 5.580328486570544e-05,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.0,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.16666666666666666,
+     "validation_seen_person": {
+      "recall": 0.0,
+      "videos_alarmed": 0,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.004424778761061947,
+      "videos_alarmed": 0,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.0,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 1,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 5.580328486570544e-05,
+     "n1_fpr": 0.998997995991984,
+     "n1_alarm_events": 1,
+     "real_p1_recall": 0.48333333333333334,
+     "validation_seen_person": {
+      "recall": 0.408,
+      "videos_alarmed": 2,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.5132743362831859,
+      "videos_alarmed": 4,
+      "videos": 8
+     },
+     "n0_fpr": 0.009523809523809525,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 1,
+     "nv_alarm_time_share": 0.001,
+     "n1_alarm_time_share": 0.9909819639278558,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.0026666666666666666,
+     "camera_recall": 0.9946666666666667,
+     "macro_f1": 0.9959999928888762,
+     "confusion_matrix": [
+      [
+       748,
+       2
+      ],
+      [
+       4,
+       746
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.00011924516423393351,
+     "false_positive_rate": 0.05466666666666667,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9726462303614389,
+     "confusion_matrix": [
+      [
+       709,
+       41
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 5.580328486570544e-05,
+     "false_positive_rate": 0.06533333333333333,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9672984371322464,
+     "confusion_matrix": [
+      [
+       701,
+       49
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "Y2": {
+   "name": "Y2-detr-yoloe-geometry",
+   "title": "YOLOE 영역 DETR",
+   "card": "taehyeon_detr_glasses/README.md",
+   "tau": 0.19048110123952816,
+   "synthetic_test": {
+    "macro_f1": 0.9893,
+    "false_positive_rate": 0.0133,
+    "camera_recall": 0.992
+   },
+   "real": {
+    "n0_fpr": 0.0,
+    "n1_fpr": 0.0,
+    "n1_alarms": 0,
+    "p1_recall": 0.48333333333333334,
+    "p1_clips_alarmed": 2,
+    "real_auroc": 0.9894593431808404,
+    "no_score": 24,
+    "n1_fpr_tau": 0.0,
+    "p1_recall_tau": 0.48333333333333334
+   },
+   "generated": {
+    "seen": 0.528,
+    "unseen": 0.5929203539823009
+   },
+   "parameters": 44258798,
+   "file_bytes": 178000286,
+   "nano": {
+    "state": "completed",
+    "run_id": "nano-pipeline-benchmark-20261204-retry1",
+    "pipeline_p50_ms": 1448.2736630016007,
+    "pipeline_p95_ms": 1830.5103224001869,
+    "detector_p50_ms": 568.2307474999106,
+    "classifier_p50_ms": 873.2395009992615,
+    "throughput_fps": 0.6661895556924106,
+    "process_peak_rss_mb": 625.07421875,
+    "board_ram_max_mb": 2089,
+    "temperature_max_c": {
+     "PLL": 34.0,
+     "CPU": 38.0,
+     "PMIC": 50.0,
+     "GPU": 36.0,
+     "AO": 42.5,
+     "thermal": 36.75
+    },
+    "power_busy_mw": 5493.849217638692,
+    "power_idle_mw": 1456.325,
+    "energy_per_frame_j": 8.246675695671343,
+    "onnx_threads": 4,
+    "frames": 100,
+    "load_seconds": 2.4451977419994364
+   },
+   "run": "yoloe-geometry-training-detr-20261203/detr-s42",
+   "selection": "validation macro-F1; ties: lower FPR, then lower loss",
+   "best_epoch": 8,
+   "nv": {
+    "tau_nv": 0.004828964915418538,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.0,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.48333333333333334,
+     "validation_seen_person": {
+      "recall": 0.528,
+      "videos_alarmed": 3,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.5929203539823009,
+      "videos_alarmed": 5,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.0,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.004828964915418538,
+     "n1_fpr": 0.38577154308617234,
+     "n1_alarm_events": 15,
+     "real_p1_recall": 0.6333333333333333,
+     "validation_seen_person": {
+      "recall": 1.0,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.9690265486725663,
+      "videos_alarmed": 8,
+      "videos": 8
+     },
+     "n0_fpr": 0.18095238095238095,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.2985971943887776,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 1
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.013333333333333334,
+     "camera_recall": 0.992,
+     "macro_f1": 0.9893332574809421,
+     "confusion_matrix": [
+      [
+       740,
+       10
+      ],
+      [
+       6,
+       744
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.19048110123952816,
+     "false_positive_rate": 0.02266666666666667,
+     "camera_recall": 0.9986666666666667,
+     "macro_f1": 0.9879986345113043,
+     "confusion_matrix": [
+      [
+       733,
+       17
+      ],
+      [
+       1,
+       749
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.004828964915418538,
+     "false_positive_rate": 0.37733333333333335,
+     "camera_recall": 1.0,
+     "macro_f1": 0.8043698566438899,
+     "confusion_matrix": [
+      [
+       467,
+       283
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "Y3": {
+   "name": "Y3-dino-yoloe-geometry",
+   "title": "YOLOE 영역 DINO",
+   "card": "taehyeon_dinov2_regions/README.md",
+   "tau": 0.18378517269732159,
+   "synthetic_test": {
+    "macro_f1": 0.9827,
+    "false_positive_rate": 0.0227,
+    "camera_recall": 0.988
+   },
+   "real": {
+    "n0_fpr": 0.0,
+    "n1_fpr": 0.13827655310621242,
+    "n1_alarms": 3,
+    "p1_recall": 0.48333333333333334,
+    "p1_clips_alarmed": 2,
+    "real_auroc": 0.8298675844925666,
+    "no_score": 24,
+    "n1_fpr_tau": 0.343687374749499,
+    "p1_recall_tau": 0.5166666666666667
+   },
+   "generated": {
+    "seen": 0.76,
+    "unseen": 0.9070796460176991
+   },
+   "parameters": 24810290,
+   "file_bytes": 99943904,
+   "nano": {
+    "state": "not_measured",
+    "reason": "측정 안 함 (실제 성능이 낮아 후보에서 뺌)"
+   },
+   "run": "yoloe-geometry-training-dino-seeds-20261204/dino-s43",
+   "selection": "validation macro-F1; ties: lower FPR, then lower loss",
+   "best_epoch": 9,
+   "nv": {
+    "tau_nv": 0.5351217970587263,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.13827655310621242,
+     "n1_alarm_events": 3,
+     "real_p1_recall": 0.48333333333333334,
+     "validation_seen_person": {
+      "recall": 0.76,
+      "videos_alarmed": 3,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.9070796460176991,
+      "videos_alarmed": 8,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.059,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.012024048096192385,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.5351217970587263,
+     "n1_fpr": 0.12625250501002003,
+     "n1_alarm_events": 2,
+     "real_p1_recall": 0.48333333333333334,
+     "validation_seen_person": {
+      "recall": 0.752,
+      "videos_alarmed": 3,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.9026548672566371,
+      "videos_alarmed": 7,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.009018036072144289,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.02266666666666667,
+     "camera_recall": 0.988,
+     "macro_f1": 0.982666173615605,
+     "confusion_matrix": [
+      [
+       733,
+       17
+      ],
+      [
+       9,
+       741
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.18378517269732159,
+     "false_positive_rate": 0.048,
+     "camera_recall": 0.9973333333333333,
+     "macro_f1": 0.9746536442723461,
+     "confusion_matrix": [
+      [
+       714,
+       36
+      ],
+      [
+       2,
+       748
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.5351217970587263,
+     "false_positive_rate": 0.02,
+     "camera_recall": 0.9866666666666667,
+     "macro_f1": 0.9833331481460905,
+     "confusion_matrix": [
+      [
+       735,
+       15
+      ],
+      [
+       10,
+       740
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "C1": {
+   "name": "C1-mobilenet-yoloe-motion-aug",
+   "title": "YOLOE 영역 + 증강 MobileNet",
+   "card": "taehyeon_mobilenet_crop/README.md",
+   "tau": 6.213531825105565e-05,
+   "synthetic_test": {
+    "macro_f1": 0.9987,
+    "false_positive_rate": 0.0,
+    "camera_recall": 0.9973
+   },
+   "real": {
+    "n0_fpr": 0.0,
+    "n1_fpr": 0.0,
+    "n1_alarms": 0,
+    "p1_recall": 0.35,
+    "p1_clips_alarmed": 2,
+    "real_auroc": 0.9432334241598547,
+    "no_score": 24,
+    "n1_fpr_tau": 0.7615230460921844,
+    "p1_recall_tau": 0.6
+   },
+   "generated": {
+    "seen": 0.184,
+    "unseen": 0.3407079646017699
+   },
+   "parameters": 4217633,
+   "file_bytes": 17173162,
+   "nano": {
+    "state": "not_measured",
+    "reason": "측정 안 함 (실제 성능이 낮아 후보에서 뺌)"
+   },
+   "run": "yoloe-crop-motion-augmentation-mobilenet-20261204/mobilenet-s46",
+   "selection": "validation macro-F1; ties: lower FPR, then lower loss",
+   "best_epoch": 16,
+   "nv": {
+    "tau_nv": 2.4316966503245504e-05,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.0,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.35,
+     "validation_seen_person": {
+      "recall": 0.184,
+      "videos_alarmed": 1,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.3407079646017699,
+      "videos_alarmed": 3,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.0,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 2.4316966503245504e-05,
+     "n1_fpr": 0.935871743486974,
+     "n1_alarm_events": 10,
+     "real_p1_recall": 0.6166666666666667,
+     "validation_seen_person": {
+      "recall": 0.688,
+      "videos_alarmed": 4,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.8716814159292036,
+      "videos_alarmed": 7,
+      "videos": 8
+     },
+     "n0_fpr": 0.009523809523809525,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 2,
+     "nv_alarm_time_share": 0.007,
+     "n1_alarm_time_share": 0.9378757515030061,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.0,
+     "camera_recall": 0.9973333333333333,
+     "macro_f1": 0.998666664296292,
+     "confusion_matrix": [
+      [
+       750,
+       0
+      ],
+      [
+       2,
+       748
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 6.213531825105565e-05,
+     "false_positive_rate": 0.037333333333333336,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9813268267698612,
+     "confusion_matrix": [
+      [
+       722,
+       28
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 2.4316966503245504e-05,
+     "false_positive_rate": 0.050666666666666665,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9746503978553347,
+     "confusion_matrix": [
+      [
+       712,
+       38
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "C2": {
+   "name": "C2-detr-yoloe-motion-aug",
+   "title": "YOLOE 영역 + 증강 DETR",
+   "card": "taehyeon_detr_glasses/README.md",
+   "tau": 0.6074857262868885,
+   "synthetic_test": {
+    "macro_f1": 0.9653,
+    "false_positive_rate": 0.016,
+    "camera_recall": 0.9467
+   },
+   "real": {
+    "n0_fpr": 0.02857142857142857,
+    "n1_fpr": 0.0,
+    "n1_alarms": 0,
+    "p1_recall": 0.6166666666666667,
+    "p1_clips_alarmed": 2,
+    "real_auroc": 0.9998087862708542,
+    "no_score": 24,
+    "n1_fpr_tau": 0.0,
+    "p1_recall_tau": 0.6
+   },
+   "generated": {
+    "seen": 0.656,
+    "unseen": 0.4469026548672566
+   },
+   "parameters": 44258798,
+   "file_bytes": 178000286,
+   "nano": {
+    "state": "completed",
+    "run_id": "nano-pipeline-benchmark-20261204-retry1",
+    "pipeline_p50_ms": 1435.0401340016106,
+    "pipeline_p95_ms": 1767.9200957491046,
+    "detector_p50_ms": 570.7148309993499,
+    "classifier_p50_ms": 858.9626049997605,
+    "throughput_fps": 0.6791376867871691,
+    "process_peak_rss_mb": 625.83203125,
+    "board_ram_max_mb": 2083,
+    "temperature_max_c": {
+     "PLL": 33.5,
+     "CPU": 38.0,
+     "PMIC": 50.0,
+     "GPU": 35.5,
+     "AO": 42.0,
+     "thermal": 36.75
+    },
+    "power_busy_mw": 5515.688856729378,
+    "power_idle_mw": 1322.2820512820513,
+    "energy_per_frame_j": 8.121606213347878,
+    "onnx_threads": 4,
+    "frames": 100,
+    "load_seconds": 2.4128927669989935
+   },
+   "run": "yoloe-crop-motion-augmentation-detr-20261204/detr-s42",
+   "selection": "validation macro-F1; ties: lower FPR, then lower loss",
+   "best_epoch": 8,
+   "nv": {
+    "tau_nv": 0.050161938209745405,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.0,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.6166666666666667,
+     "validation_seen_person": {
+      "recall": 0.656,
+      "videos_alarmed": 3,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.4469026548672566,
+      "videos_alarmed": 4,
+      "videos": 8
+     },
+     "n0_fpr": 0.02857142857142857,
+     "nv_fpr": 0.0,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.050161938209745405,
+     "n1_fpr": 0.061122244488977955,
+     "n1_alarm_events": 1,
+     "real_p1_recall": 0.6333333333333333,
+     "validation_seen_person": {
+      "recall": 0.976,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.8495575221238938,
+      "videos_alarmed": 7,
+      "videos": 8
+     },
+     "n0_fpr": 0.12380952380952381,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.011022044088176353,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 1
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.016,
+     "camera_recall": 0.9466666666666667,
+     "macro_f1": 0.9653212497154564,
+     "confusion_matrix": [
+      [
+       738,
+       12
+      ],
+      [
+       40,
+       710
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.6074857262868885,
+     "false_positive_rate": 0.016,
+     "camera_recall": 0.9026666666666666,
+     "macro_f1": 0.9432394640202753,
+     "confusion_matrix": [
+      [
+       738,
+       12
+      ],
+      [
+       73,
+       677
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.050161938209745405,
+     "false_positive_rate": 0.13066666666666665,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9343865995118721,
+     "confusion_matrix": [
+      [
+       652,
+       98
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  },
+  "C3": {
+   "name": "C3-dino-yoloe-motion-aug",
+   "title": "YOLOE 영역 + 증강 DINO",
+   "card": "taehyeon_dinov2_regions/README.md",
+   "tau": 0.18333303738645518,
+   "synthetic_test": {
+    "macro_f1": 0.98,
+    "false_positive_rate": 0.0093,
+    "camera_recall": 0.9693
+   },
+   "real": {
+    "n0_fpr": 0.009523809523809525,
+    "n1_fpr": 0.4408817635270541,
+    "n1_alarms": 22,
+    "p1_recall": 0.55,
+    "p1_clips_alarmed": 2,
+    "real_auroc": 0.901262010612362,
+    "no_score": 24,
+    "n1_fpr_tau": 0.6763527054108216,
+    "p1_recall_tau": 0.6166666666666667
+   },
+   "generated": {
+    "seen": 0.92,
+    "unseen": 0.9690265486725663
+   },
+   "parameters": 24810290,
+   "file_bytes": 99943904,
+   "nano": {
+    "state": "not_measured",
+    "reason": "측정 안 함 (실제 성능이 낮아 후보에서 뺌)"
+   },
+   "run": "yoloe-crop-motion-augmentation-dino-20261204/dino-s44",
+   "selection": "validation macro-F1; ties: lower FPR, then lower loss",
+   "best_epoch": 8,
+   "nv": {
+    "tau_nv": 0.9628810887288677,
+    "at_05": {
+     "threshold": 0.5,
+     "n1_fpr": 0.4408817635270541,
+     "n1_alarm_events": 22,
+     "real_p1_recall": 0.55,
+     "validation_seen_person": {
+      "recall": 0.92,
+      "videos_alarmed": 5,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.9690265486725663,
+      "videos_alarmed": 8,
+      "videos": 8
+     },
+     "n0_fpr": 0.009523809523809525,
+     "nv_fpr": 0.432,
+     "nv_alarm_events": 25,
+     "nv_alarm_time_share": 0.217,
+     "n1_alarm_time_share": 0.2875751503006012,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+     "threshold": 0.9628810887288677,
+     "n1_fpr": 0.07715430861723446,
+     "n1_alarm_events": 0,
+     "real_p1_recall": 0.4666666666666667,
+     "validation_seen_person": {
+      "recall": 0.488,
+      "videos_alarmed": 3,
+      "videos": 5
+     },
+     "test_unseen_person": {
+      "recall": 0.7212389380530974,
+      "videos_alarmed": 6,
+      "videos": 8
+     },
+     "n0_fpr": 0.0,
+     "nv_fpr": 0.05,
+     "nv_alarm_events": 0,
+     "nv_alarm_time_share": 0.0,
+     "n1_alarm_time_share": 0.0,
+     "p1_clips_alarmed": 2,
+     "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.009333333333333334,
+     "camera_recall": 0.9693333333333334,
+     "macro_f1": 0.9799977241855073,
+     "confusion_matrix": [
+      [
+       743,
+       7
+      ],
+      [
+       23,
+       727
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.18333303738645518,
+     "false_positive_rate": 0.032,
+     "camera_recall": 0.9946666666666667,
+     "macro_f1": 0.9813300142247511,
+     "confusion_matrix": [
+      [
+       726,
+       24
+      ],
+      [
+       4,
+       746
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.9628810887288677,
+     "false_positive_rate": 0.0,
+     "camera_recall": 0.8466666666666667,
+     "macro_f1": 0.9228800393423567,
+     "confusion_matrix": [
+      [
+       750,
+       0
+      ],
+      [
+       115,
+       635
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
+   }
+  }
+ }
+}

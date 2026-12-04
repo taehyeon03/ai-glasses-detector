@@ -72,11 +72,11 @@ class OrtYuNet:
     """Drop-in replacement for the parts of cv2.FaceDetectorYN that the runtime uses."""
 
     def __init__(self, path, input_size=(224, 224), score_threshold=0.6, nms_threshold=0.3,
-                 top_k=5000, providers=None, threads=1):
+                 top_k=5000, providers=None, threads=1, session=None):
         import onnxruntime as ort
         options = ort.SessionOptions()
         options.intra_op_num_threads = threads
-        self.session = ort.InferenceSession(str(path), sess_options=options,
+        self.session = session if session is not None else ort.InferenceSession(str(path), sess_options=options,
                                             providers=providers or ["CPUExecutionProvider"])
         self.input = self.session.get_inputs()[0]
         shape = self.input.shape

@@ -1,0 +1,1352 @@
+{
+  "A1-mobilenet-motion-aug": {
+    "tau_nv": 0.005561028566839962,
+    "tau_synthetic": 0.006628094276352727,
+    "nv_frames": 1000,
+    "nv_without_score": 0,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.0,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.5833333333333334,
+      "validation_seen_person": {
+        "recall": 0.544,
+        "videos_alarmed": 3,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.6106194690265486,
+        "videos_alarmed": 6,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.006628094276352727,
+      "n1_fpr": 0.3226452905811623,
+      "n1_alarm_events": 12,
+      "real_p1_recall": 0.8,
+      "validation_seen_person": {
+        "recall": 0.768,
+        "videos_alarmed": 4,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.8716814159292036,
+        "videos_alarmed": 7,
+        "videos": 8
+      },
+      "n0_fpr": 0.009523809523809525,
+      "nv_fpr": 0.046,
+      "nv_alarm_events": 1,
+      "nv_alarm_time_share": 0.005,
+      "n1_alarm_time_share": 0.22545090180360722,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.005561028566839962,
+      "n1_fpr": 0.3557114228456914,
+      "n1_alarm_events": 10,
+      "real_p1_recall": 0.8166666666666667,
+      "validation_seen_person": {
+        "recall": 0.776,
+        "videos_alarmed": 4,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.8761061946902655,
+        "videos_alarmed": 7,
+        "videos": 8
+      },
+      "n0_fpr": 0.009523809523809525,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 1,
+      "nv_alarm_time_share": 0.005,
+      "n1_alarm_time_share": 0.2685370741482966,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "A2-detr-motion-aug": {
+    "tau_nv": 0.48003796399735804,
+    "tau_synthetic": 0.49835950724844646,
+    "nv_frames": 1000,
+    "nv_without_score": 0,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.003006012024048096,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.03333333333333333,
+      "validation_seen_person": {
+        "recall": 0.144,
+        "videos_alarmed": 1,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.18584070796460178,
+        "videos_alarmed": 2,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.015,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 0,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.49835950724844646,
+      "n1_fpr": 0.003006012024048096,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.03333333333333333,
+      "validation_seen_person": {
+        "recall": 0.144,
+        "videos_alarmed": 1,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.19469026548672566,
+        "videos_alarmed": 2,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.019,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 0,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.48003796399735804,
+      "n1_fpr": 0.008016032064128256,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.06666666666666667,
+      "validation_seen_person": {
+        "recall": 0.256,
+        "videos_alarmed": 1,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.3495575221238938,
+        "videos_alarmed": 3,
+        "videos": 8
+      },
+      "n0_fpr": 0.009523809523809525,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 1,
+      "nv_alarm_time_share": 0.011,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 0,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "A3-dino-motion-aug": {
+    "tau_nv": 0.9235491996098468,
+    "tau_synthetic": 0.1969951874439119,
+    "nv_frames": 1000,
+    "nv_without_score": 0,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.7775551102204409,
+      "n1_alarm_events": 27,
+      "real_p1_recall": 0.7666666666666667,
+      "validation_seen_person": {
+        "recall": 0.976,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9469026548672567,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.009523809523809525,
+      "nv_fpr": 0.353,
+      "nv_alarm_events": 16,
+      "nv_alarm_time_share": 0.099,
+      "n1_alarm_time_share": 0.7274549098196392,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.1969951874439119,
+      "n1_fpr": 0.9158316633266533,
+      "n1_alarm_events": 8,
+      "real_p1_recall": 0.8166666666666667,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.995575221238938,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.01904761904761905,
+      "nv_fpr": 0.598,
+      "nv_alarm_events": 43,
+      "nv_alarm_time_share": 0.427,
+      "n1_alarm_time_share": 0.9268537074148296,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.9235491996098468,
+      "n1_fpr": 0.32965931863727455,
+      "n1_alarm_events": 20,
+      "real_p1_recall": 0.6166666666666667,
+      "validation_seen_person": {
+        "recall": 0.896,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.8407079646017699,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.1312625250501002,
+      "p1_clips_alarmed": 3,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "C1-mobilenet-yoloe-motion-aug": {
+    "tau_nv": 2.4316966503245504e-05,
+    "tau_synthetic": 6.213531825105565e-05,
+    "nv_frames": 1000,
+    "nv_without_score": 8,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.0,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.35,
+      "validation_seen_person": {
+        "recall": 0.184,
+        "videos_alarmed": 1,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.3407079646017699,
+        "videos_alarmed": 3,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 6.213531825105565e-05,
+      "n1_fpr": 0.7615230460921844,
+      "n1_alarm_events": 27,
+      "real_p1_recall": 0.6,
+      "validation_seen_person": {
+        "recall": 0.664,
+        "videos_alarmed": 4,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.8407079646017699,
+        "videos_alarmed": 7,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.01,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.7144288577154309,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 2.4316966503245504e-05,
+      "n1_fpr": 0.935871743486974,
+      "n1_alarm_events": 10,
+      "real_p1_recall": 0.6166666666666667,
+      "validation_seen_person": {
+        "recall": 0.688,
+        "videos_alarmed": 4,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.8716814159292036,
+        "videos_alarmed": 7,
+        "videos": 8
+      },
+      "n0_fpr": 0.009523809523809525,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 2,
+      "nv_alarm_time_share": 0.007,
+      "n1_alarm_time_share": 0.9378757515030061,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "C2-detr-yoloe-motion-aug": {
+    "tau_nv": 0.050161938209745405,
+    "tau_synthetic": 0.6074857262868885,
+    "nv_frames": 1000,
+    "nv_without_score": 8,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.0,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.6166666666666667,
+      "validation_seen_person": {
+        "recall": 0.656,
+        "videos_alarmed": 3,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.4469026548672566,
+        "videos_alarmed": 4,
+        "videos": 8
+      },
+      "n0_fpr": 0.02857142857142857,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.6074857262868885,
+      "n1_fpr": 0.0,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.6,
+      "validation_seen_person": {
+        "recall": 0.6,
+        "videos_alarmed": 3,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.4247787610619469,
+        "videos_alarmed": 4,
+        "videos": 8
+      },
+      "n0_fpr": 0.02857142857142857,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.050161938209745405,
+      "n1_fpr": 0.061122244488977955,
+      "n1_alarm_events": 1,
+      "real_p1_recall": 0.6333333333333333,
+      "validation_seen_person": {
+        "recall": 0.976,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.8495575221238938,
+        "videos_alarmed": 7,
+        "videos": 8
+      },
+      "n0_fpr": 0.12380952380952381,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.011022044088176353,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 1
+    }
+  },
+  "C3-dino-yoloe-motion-aug": {
+    "tau_nv": 0.9628810887288677,
+    "tau_synthetic": 0.18333303738645518,
+    "nv_frames": 1000,
+    "nv_without_score": 8,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.4408817635270541,
+      "n1_alarm_events": 22,
+      "real_p1_recall": 0.55,
+      "validation_seen_person": {
+        "recall": 0.92,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9690265486725663,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.009523809523809525,
+      "nv_fpr": 0.432,
+      "nv_alarm_events": 25,
+      "nv_alarm_time_share": 0.217,
+      "n1_alarm_time_share": 0.2875751503006012,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.18333303738645518,
+      "n1_fpr": 0.6763527054108216,
+      "n1_alarm_events": 22,
+      "real_p1_recall": 0.6166666666666667,
+      "validation_seen_person": {
+        "recall": 0.992,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9823008849557522,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.009523809523809525,
+      "nv_fpr": 0.669,
+      "nv_alarm_events": 34,
+      "nv_alarm_time_share": 0.556,
+      "n1_alarm_time_share": 0.5771543086172345,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.9628810887288677,
+      "n1_fpr": 0.07715430861723446,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.4666666666666667,
+      "validation_seen_person": {
+        "recall": 0.488,
+        "videos_alarmed": 3,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.7212389380530974,
+        "videos_alarmed": 6,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "M0-yoloe-mobileclip": {
+    "tau_nv": 0.002833188278600574,
+    "tau_synthetic": 0.0007069207495078446,
+    "nv_frames": 1000,
+    "nv_without_score": 0,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.0,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.55,
+      "validation_seen_person": {
+        "recall": 0.76,
+        "videos_alarmed": 4,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.5619469026548672,
+        "videos_alarmed": 5,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.0007069207495078446,
+      "n1_fpr": 0.998997995991984,
+      "n1_alarm_events": 1,
+      "real_p1_recall": 1.0,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.0380952380952381,
+      "nv_fpr": 0.995,
+      "nv_alarm_events": 2,
+      "nv_alarm_time_share": 0.984,
+      "n1_alarm_time_share": 0.9909819639278558,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.002833188278600574,
+      "n1_fpr": 0.12625250501002003,
+      "n1_alarm_events": 5,
+      "real_p1_recall": 0.85,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9026548672566371,
+        "videos_alarmed": 7,
+        "videos": 8
+      },
+      "n0_fpr": 0.02857142857142857,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 3,
+      "nv_alarm_time_share": 0.01,
+      "n1_alarm_time_share": 0.02004008016032064,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "M0r-yoloe-mobileclip-reproduced": {
+    "tau_nv": 0.012357255443930628,
+    "tau_synthetic": 0.001253531430847943,
+    "nv_frames": 1000,
+    "nv_without_score": 0,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.0,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.45,
+      "validation_seen_person": {
+        "recall": 0.792,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.827433628318584,
+        "videos_alarmed": 7,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.001253531430847943,
+      "n1_fpr": 1.0,
+      "n1_alarm_events": 1,
+      "real_p1_recall": 1.0,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.02857142857142857,
+      "nv_fpr": 0.994,
+      "nv_alarm_events": 2,
+      "nv_alarm_time_share": 0.986,
+      "n1_alarm_time_share": 0.9909819639278558,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.012357255443930628,
+      "n1_fpr": 0.25851703406813625,
+      "n1_alarm_events": 19,
+      "real_p1_recall": 0.8666666666666667,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.13827655310621242,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "M1-mobilenet-crop-s44": {
+    "tau_nv": 0.008277418439999547,
+    "tau_synthetic": 0.00911633090605235,
+    "nv_frames": 1000,
+    "nv_without_score": 0,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.001002004008016032,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.45,
+      "validation_seen_person": {
+        "recall": 0.336,
+        "videos_alarmed": 2,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.4247787610619469,
+        "videos_alarmed": 3,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.00911633090605235,
+      "n1_fpr": 0.8917835671342685,
+      "n1_alarm_events": 10,
+      "real_p1_recall": 0.7666666666666667,
+      "validation_seen_person": {
+        "recall": 0.8,
+        "videos_alarmed": 4,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.8097345132743363,
+        "videos_alarmed": 6,
+        "videos": 8
+      },
+      "n0_fpr": 0.10476190476190476,
+      "nv_fpr": 0.042,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.8817635270541082,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.008277418439999547,
+      "n1_fpr": 0.9038076152304609,
+      "n1_alarm_events": 10,
+      "real_p1_recall": 0.7833333333333333,
+      "validation_seen_person": {
+        "recall": 0.808,
+        "videos_alarmed": 4,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.8097345132743363,
+        "videos_alarmed": 6,
+        "videos": 8
+      },
+      "n0_fpr": 0.12380952380952381,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 2,
+      "nv_alarm_time_share": 0.004,
+      "n1_alarm_time_share": 0.9008016032064128,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "M2-detr-wide-roi-s42": {
+    "tau_nv": 0.47148467228755647,
+    "tau_synthetic": 0.820116465832683,
+    "nv_frames": 1000,
+    "nv_without_score": 0,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.16032064128256512,
+      "n1_alarm_events": 7,
+      "real_p1_recall": 0.8,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9823008849557522,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.14285714285714285,
+      "nv_fpr": 0.03,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.033066132264529056,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.820116465832683,
+      "n1_fpr": 0.003006012024048096,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.4666666666666667,
+      "validation_seen_person": {
+        "recall": 0.4,
+        "videos_alarmed": 2,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.22123893805309736,
+        "videos_alarmed": 2,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.47148467228755647,
+      "n1_fpr": 0.22845691382765532,
+      "n1_alarm_events": 12,
+      "real_p1_recall": 0.8333333333333334,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9911504424778761,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.17142857142857143,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 1,
+      "nv_alarm_time_share": 0.002,
+      "n1_alarm_time_share": 0.10420841683366733,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "M3-dino-max-s42": {
+    "tau_nv": 0.9042084913916044,
+    "tau_synthetic": 0.13498832927188437,
+    "nv_frames": 1000,
+    "nv_without_score": 0,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.6222444889779559,
+      "n1_alarm_events": 40,
+      "real_p1_recall": 0.7166666666666667,
+      "validation_seen_person": {
+        "recall": 0.976,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9424778761061947,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.01904761904761905,
+      "nv_fpr": 0.287,
+      "nv_alarm_events": 8,
+      "nv_alarm_time_share": 0.059,
+      "n1_alarm_time_share": 0.501002004008016,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.13498832927188437,
+      "n1_fpr": 0.8206412825651302,
+      "n1_alarm_events": 20,
+      "real_p1_recall": 0.8,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9690265486725663,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.09523809523809523,
+      "nv_fpr": 0.583,
+      "nv_alarm_events": 38,
+      "nv_alarm_time_share": 0.411,
+      "n1_alarm_time_share": 0.8296593186372746,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 1
+    },
+    "at_tau_nv": {
+      "threshold": 0.9042084913916044,
+      "n1_fpr": 0.28557114228456915,
+      "n1_alarm_events": 12,
+      "real_p1_recall": 0.55,
+      "validation_seen_person": {
+        "recall": 0.92,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.8230088495575221,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.009523809523809525,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 2,
+      "nv_alarm_time_share": 0.013,
+      "n1_alarm_time_share": 0.07214428857715431,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "M4r4-yolo11n-single-stage-retry4": {
+    "tau_nv": 0.01066002645884856,
+    "tau_synthetic": 0.020870292756169743,
+    "nv_frames": 1000,
+    "nv_without_score": 0,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.003006012024048096,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.8,
+      "validation_seen_person": {
+        "recall": 0.728,
+        "videos_alarmed": 4,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.7522123893805309,
+        "videos_alarmed": 7,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.020870292756169743,
+      "n1_fpr": 0.18336673346693386,
+      "n1_alarm_events": 7,
+      "real_p1_recall": 0.95,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.8893805309734514,
+        "videos_alarmed": 7,
+        "videos": 8
+      },
+      "n0_fpr": 0.02857142857142857,
+      "nv_fpr": 0.002,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.10220440881763528,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.01066002645884856,
+      "n1_fpr": 0.2755511022044088,
+      "n1_alarm_events": 11,
+      "real_p1_recall": 0.95,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9070796460176991,
+        "videos_alarmed": 7,
+        "videos": 8
+      },
+      "n0_fpr": 0.05714285714285714,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 1,
+      "nv_alarm_time_share": 0.008,
+      "n1_alarm_time_share": 0.16933867735470942,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "M5-mobileclip-full-image": {
+    "tau_nv": 0.007808810099959374,
+    "tau_synthetic": 0.0009654822060838343,
+    "nv_frames": 1000,
+    "nv_without_score": 0,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.0,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.18333333333333332,
+      "validation_seen_person": {
+        "recall": 0.4,
+        "videos_alarmed": 3,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.41150442477876104,
+        "videos_alarmed": 3,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 0,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.0009654822060838343,
+      "n1_fpr": 1.0,
+      "n1_alarm_events": 1,
+      "real_p1_recall": 1.0,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9867256637168141,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.009523809523809525,
+      "nv_fpr": 1.0,
+      "nv_alarm_events": 1,
+      "nv_alarm_time_share": 0.991,
+      "n1_alarm_time_share": 0.9909819639278558,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.007808810099959374,
+      "n1_fpr": 0.9759519038076152,
+      "n1_alarm_events": 3,
+      "real_p1_recall": 0.7166666666666667,
+      "validation_seen_person": {
+        "recall": 0.848,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.8451327433628318,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 2,
+      "nv_alarm_time_share": 0.014,
+      "n1_alarm_time_share": 0.9649298597194389,
+      "p1_clips_alarmed": 3,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "M6-yoloe-clip-b32": {
+    "tau_nv": 0.8909100890159608,
+    "tau_synthetic": 0.7456205487251283,
+    "nv_frames": 1000,
+    "nv_without_score": 0,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.01503006012024048,
+      "n1_alarm_events": 1,
+      "real_p1_recall": 0.9,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9070796460176991,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.0380952380952381,
+      "nv_fpr": 0.422,
+      "nv_alarm_events": 23,
+      "nv_alarm_time_share": 0.273,
+      "n1_alarm_time_share": 0.003006012024048096,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.7456205487251283,
+      "n1_fpr": 0.004008016032064128,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.8166666666666667,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.8053097345132744,
+        "videos_alarmed": 7,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.171,
+      "nv_alarm_events": 10,
+      "nv_alarm_time_share": 0.06,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.8909100890159608,
+      "n1_fpr": 0.0,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.75,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.4823008849557522,
+        "videos_alarmed": 5,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 2,
+      "nv_alarm_time_share": 0.005,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 4,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "M6z-yoloe-clip-b32-zero-shot": {
+    "tau_nv": 0.3810549080371857,
+    "tau_synthetic": 0.5465282797813417,
+    "nv_frames": 1000,
+    "nv_without_score": 0,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.39579158316633267,
+      "n1_alarm_events": 20,
+      "real_p1_recall": 0.38333333333333336,
+      "validation_seen_person": {
+        "recall": 0.2,
+        "videos_alarmed": 1,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.22566371681415928,
+        "videos_alarmed": 2,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.23647294589178355,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.5465282797813417,
+      "n1_fpr": 0.15430861723446893,
+      "n1_alarm_events": 8,
+      "real_p1_recall": 0.26666666666666666,
+      "validation_seen_person": {
+        "recall": 0.192,
+        "videos_alarmed": 1,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.20353982300884957,
+        "videos_alarmed": 2,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.09118236472945891,
+      "p1_clips_alarmed": 0,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.3810549080371857,
+      "n1_fpr": 0.9859719438877755,
+      "n1_alarm_events": 2,
+      "real_p1_recall": 0.6166666666666667,
+      "validation_seen_person": {
+        "recall": 0.416,
+        "videos_alarmed": 2,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.33185840707964603,
+        "videos_alarmed": 4,
+        "videos": 8
+      },
+      "n0_fpr": 0.009523809523809525,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 1,
+      "nv_alarm_time_share": 0.001,
+      "n1_alarm_time_share": 0.9789579158316634,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "Y1-mobilenet-yoloe-geometry": {
+    "tau_nv": 5.580328486570544e-05,
+    "tau_synthetic": 0.00011924516423393351,
+    "nv_frames": 1000,
+    "nv_without_score": 8,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.0,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.16666666666666666,
+      "validation_seen_person": {
+        "recall": 0.0,
+        "videos_alarmed": 0,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.004424778761061947,
+        "videos_alarmed": 0,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 1,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.00011924516423393351,
+      "n1_fpr": 0.9949899799599199,
+      "n1_alarm_events": 1,
+      "real_p1_recall": 0.4666666666666667,
+      "validation_seen_person": {
+        "recall": 0.368,
+        "videos_alarmed": 2,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.4778761061946903,
+        "videos_alarmed": 4,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.001,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.9909819639278558,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 5.580328486570544e-05,
+      "n1_fpr": 0.998997995991984,
+      "n1_alarm_events": 1,
+      "real_p1_recall": 0.48333333333333334,
+      "validation_seen_person": {
+        "recall": 0.408,
+        "videos_alarmed": 2,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.5132743362831859,
+        "videos_alarmed": 4,
+        "videos": 8
+      },
+      "n0_fpr": 0.009523809523809525,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 1,
+      "nv_alarm_time_share": 0.001,
+      "n1_alarm_time_share": 0.9909819639278558,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    }
+  },
+  "Y2-detr-yoloe-geometry": {
+    "tau_nv": 0.004828964915418538,
+    "tau_synthetic": 0.19048110123952816,
+    "nv_frames": 1000,
+    "nv_without_score": 8,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.0,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.48333333333333334,
+      "validation_seen_person": {
+        "recall": 0.528,
+        "videos_alarmed": 3,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.5929203539823009,
+        "videos_alarmed": 5,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.19048110123952816,
+      "n1_fpr": 0.0,
+      "n1_alarm_events": 0,
+      "real_p1_recall": 0.48333333333333334,
+      "validation_seen_person": {
+        "recall": 0.76,
+        "videos_alarmed": 4,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.7831858407079646,
+        "videos_alarmed": 7,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.0,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.0,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.004828964915418538,
+      "n1_fpr": 0.38577154308617234,
+      "n1_alarm_events": 15,
+      "real_p1_recall": 0.6333333333333333,
+      "validation_seen_person": {
+        "recall": 1.0,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9690265486725663,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.18095238095238095,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.2985971943887776,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 1
+    }
+  },
+  "Y3-dino-yoloe-geometry": {
+    "tau_nv": 0.5351217970587263,
+    "tau_synthetic": 0.18378517269732159,
+    "nv_frames": 1000,
+    "nv_without_score": 8,
+    "at_05": {
+      "threshold": 0.5,
+      "n1_fpr": 0.13827655310621242,
+      "n1_alarm_events": 3,
+      "real_p1_recall": 0.48333333333333334,
+      "validation_seen_person": {
+        "recall": 0.76,
+        "videos_alarmed": 3,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9070796460176991,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.059,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.012024048096192385,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_synthetic": {
+      "threshold": 0.18378517269732159,
+      "n1_fpr": 0.343687374749499,
+      "n1_alarm_events": 18,
+      "real_p1_recall": 0.5166666666666667,
+      "validation_seen_person": {
+        "recall": 0.92,
+        "videos_alarmed": 5,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9778761061946902,
+        "videos_alarmed": 8,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.161,
+      "nv_alarm_events": 3,
+      "nv_alarm_time_share": 0.021,
+      "n1_alarm_time_share": 0.13026052104208416,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    },
+    "at_tau_nv": {
+      "threshold": 0.5351217970587263,
+      "n1_fpr": 0.12625250501002003,
+      "n1_alarm_events": 2,
+      "real_p1_recall": 0.48333333333333334,
+      "validation_seen_person": {
+        "recall": 0.752,
+        "videos_alarmed": 3,
+        "videos": 5
+      },
+      "test_unseen_person": {
+        "recall": 0.9026548672566371,
+        "videos_alarmed": 7,
+        "videos": 8
+      },
+      "n0_fpr": 0.0,
+      "nv_fpr": 0.05,
+      "nv_alarm_events": 0,
+      "nv_alarm_time_share": 0.0,
+      "n1_alarm_time_share": 0.009018036072144289,
+      "p1_clips_alarmed": 2,
+      "n0_clips_alarmed": 0
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "dataset_id": "KTH03/camera-glasses-research-20261127",
+  "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+  "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+  "view_cache": "/mnt/data/ai-glasses-research/mobile-views-yoloe-v1",
+  "hypothesis": "Training on the same YOLOE-derived regions that deployment uses restores the clip recall that the YOLOE crop lost, and keeps the coverage gain of YOLOE.",
+  "changed_condition": "crop source only: YOLOE box with train-split eye calibration instead of YuNet landmarks; no new augmentation",
+  "jetson_validation": "pending",
+  "workers": 10,
+  "experiment_id": "yoloe-geometry-training-detr-20261203",
+  "model": "detr",
+  "seeds": [
+    42
+  ],
+  "compared_run": "runs/detr-glasses-20261202",
+  "image_size": 320,
+  "epochs": 8,
+  "lr": 0.0001,
+  "lr_backbone": 1e-05,
+  "weight_decay": 0.0001,
+  "batch_size": 16,
+  "eval_batch_size": 32,
+  "prepared_cache": "/mnt/data/ai-glasses-research/detr-inputs-320-yoloe-v1",
+  "pretrained_model": "facebook/detr-resnet-50",
+  "pretrained_revision": "1d5f47bd3bdd2c4bbfa585418ffe6da5028b4c0b",
+  "box_supervision": "weak automatic face-landmark ROI; human component boxes unavailable",
+  "augmentation_source_cache": "/mnt/data/ai-glasses-research/augmentation-sources-yoloe-v1",
+  "augment": false
+}
