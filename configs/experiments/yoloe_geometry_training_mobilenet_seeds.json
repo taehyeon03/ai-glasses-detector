@@ -1,0 +1,25 @@
+{
+  "dataset_id": "KTH03/camera-glasses-research-20261127",
+  "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+  "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+  "view_cache": "/mnt/data/ai-glasses-research/mobile-views-yoloe-v1",
+  "hypothesis": "Training on the same YOLOE-derived regions that deployment uses restores the clip recall that the YOLOE crop lost, and keeps the coverage gain of YOLOE. Extra seeds measure how much of the difference is seed noise.",
+  "changed_condition": "seed only, relative to yoloe-geometry-training-mobilenet-20261203",
+  "jetson_validation": "pending",
+  "workers": 10,
+  "experiment_id": "yoloe-geometry-training-mobilenet-seeds-20261204",
+  "model": "mobilenet",
+  "seeds": [
+    45,
+    46
+  ],
+  "compared_run": "runs/mobile-evidence-20261127/mobilenet-roi_crop-s44",
+  "epochs": 20,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "batch_size": 128,
+  "eval_batch_size": 256,
+  "amp": true,
+  "augmentation_source_cache": "/mnt/data/ai-glasses-research/augmentation-sources-yoloe-v1",
+  "augment": false
+}

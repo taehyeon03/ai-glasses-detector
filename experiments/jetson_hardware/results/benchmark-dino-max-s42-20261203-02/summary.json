@@ -1,0 +1,47 @@
+{
+  "state": "completed",
+  "bundle": "/home/jetson-nano/camera-glasses/nano-dino-max-s42",
+  "backend": "hybrid",
+  "source_checkpoint_sha256": "e3e67780b197c5049c9287342de6c4fecae54aea98571ff8c9f593cf3412b258",
+  "model_sha256": "c74a1fc6b2b7c4e844224ee02e45a008b1f583e852c215ed8be6f1f7b676ed86",
+  "model_only_ms": {
+    "n": 50,
+    "mean": 1042.86,
+    "p50": 1035.27,
+    "p95": 1076.9,
+    "max": 1250.27
+  },
+  "model_only_fps": 0.959,
+  "session_and_detector_load_seconds": 7.173,
+  "total_seconds": 69.701,
+  "process_peak_rss_mb": 1263.8,
+  "board_system": {
+    "available": true,
+    "samples": 69,
+    "ram_used_mb_max": 2576,
+    "ram_used_mb_first": 1819,
+    "ram_used_mb_last": 2575,
+    "swap_used_mb_max": 200,
+    "temperature_c_max": {
+      "PLL": 31.0,
+      "CPU": 34.5,
+      "PMIC": 50.0,
+      "GPU": 33.0,
+      "AO": 39.5,
+      "thermal": 33.5
+    }
+  },
+  "memory_after": {
+    "MemTotal": 4050768,
+    "MemAvailable": 1464504,
+    "SwapTotal": 2025376,
+    "SwapFree": 1820888
+  },
+  "warmup": 10,
+  "runs": 50,
+  "input": "fixed-shape synthetic tensors; timing only; not a real accuracy measurement",
+  "timing_scope": "synchronous full classifier graph including output transfer; excludes face detector and camera",
+  "capture_to_decision": "pending separate camera test",
+  "stability_30_minutes": "pending",
+  "completed_at": "2026-12-03T07:00:22.924296+00:00"
+}

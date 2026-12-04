@@ -75,7 +75,7 @@ def audit_splits(rows):
 
 def provenance(config):
     def git(*args):
-        return subprocess.check_output(["git", *args], text=True).strip()
+        return subprocess.check_output(["git", *args], text=True, cwd=Path(__file__).resolve().parents[2]).strip()
     return dict(schema_version=1, started_at=datetime.now(timezone.utc).isoformat(),
                 config=config, command=sys.argv, git_commit=git("rev-parse", "HEAD"),
                 git_branch=git("branch", "--show-current"),

@@ -1,0 +1,11 @@
+{
+  "parsed": false,
+  "model_sha256": "13c99c6805244a9bb6a2296f56fab484f17ec70654b6005f6255ad78ee851454",
+  "source_checkpoint_sha256": "6ee4ad689110e686b0ff243bc35bd8b1ea4b60f1e68e51a41522dbe173e292bd",
+  "tensorrt": "8.2.1.9",
+  "errors": [
+    "In node 245 (importGather): UNSUPPORTED_NODE: Assertion failed: (data.getType() != nvinfer1::DataType::kBOOL) && \"This version of TensorRT does not support BOOL input type for the Gather operator.\""
+  ],
+  "engine_built": false,
+  "measurement": "parser only; no claim of inference compatibility or speed"
+}

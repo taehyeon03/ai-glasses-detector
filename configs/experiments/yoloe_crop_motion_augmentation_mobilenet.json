@@ -1,0 +1,30 @@
+{
+  "dataset_id": "KTH03/camera-glasses-research-20261127",
+  "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+  "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+  "view_cache": "/mnt/data/ai-glasses-research/mobile-views-yoloe-v1",
+  "hypothesis": "Training on YOLOE-derived regions together with 대필's crop jitter and motion blur, as 대필's M0 recipe does, lowers live ordinary-glasses alarms more than either change alone, and keeps clip recall.",
+  "changed_condition": "both changes at once: YOLOE-derived crop geometry (yoloe_geometry_training) plus crop jitter and motion blur (detector_motion_augmentation)",
+  "jetson_validation": "pending",
+  "workers": 10,
+  "experiment_id": "yoloe-crop-motion-augmentation-mobilenet-20261204",
+  "model": "mobilenet",
+  "seeds": [
+    44,
+    45,
+    46
+  ],
+  "epochs": 20,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "batch_size": 128,
+  "eval_batch_size": 256,
+  "amp": true,
+  "augmentation_source_cache": "/mnt/data/ai-glasses-research/augmentation-sources-yoloe-v1",
+  "augment": true,
+  "compared_runs": [
+    "runs/yoloe-geometry-training-mobilenet-20261203",
+    "runs/detector-motion-augmentation-mobilenet-20261203",
+    "runs/mobile-evidence-20261127/mobilenet-roi_crop-s44"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "live_server_baseline": {
+    "window_s": 6,
+    "avg_w": 3.366725268694173,
+    "scope": "Camera web service running without a separate benchmark process"
+  },
+  "mobilenet-crop-s44": {
+    "backend": "trt",
+    "classifier_ms": {
+      "n": 8,
+      "mean": 14.4,
+      "p50": 12.66,
+      "p95": 19.1,
+      "max": 20.24
+    },
+    "model_bytes": 6098788,
+    "pipeline_ms": {
+      "n": 20,
+      "mean": 53.86,
+      "p50": 53.36,
+      "p95": 57.42,
+      "max": 58.94
+    },
+    "throughput_fps": 18.492896370873538,
+    "process_peak_rss_mb": 1226.42,
+    "board_system": {
+      "available": true,
+      "samples": 11,
+      "ram_used_mb_max": 3492,
+      "ram_used_mb_first": 2669,
+      "ram_used_mb_last": 3466,
+      "swap_used_mb_max": 308,
+      "temperature_c_max": {
+        "PLL": 32.5,
+        "CPU": 34.5,
+        "PMIC": 50.0,
+        "GPU": 31.0,
+        "AO": 42.5,
+        "thermal": 32.75
+      }
+    },
+    "power": {
+      "avg_w": 4.620153706085005,
+      "peak_sampled_w": 4.836,
+      "energy_j": 4.996679388050629,
+      "samples_inside": 11,
+      "joules_per_frame": 0.24983396940253147
+    },
+    "model_sha256": "fc6c72eee31479c5713208dff271893da81ef92713a9258654986e9bd4e8ca5f"
+  },
+  "detr-wide-roi-s42": {
+    "backend": "hybrid",
+    "classifier_ms": {
+      "n": 8,
+      "mean": 2391.93,
+      "p50": 2399.12,
+      "p95": 2434.22,
+      "max": 2436.64
+    },
+    "model_bytes": 166925912,
+    "pipeline_ms": {
+      "n": 20,
+      "mean": 2402.94,
+      "p50": 2415.24,
+      "p95": 2662.11,
+      "max": 2695.87
+    },
+    "throughput_fps": 0.41580258381756385,
+    "process_peak_rss_mb": 1295.56,
+    "board_system": {
+      "available": true,
+      "samples": 90,
+      "ram_used_mb_max": 3248,
+      "ram_used_mb_first": 2607,
+      "ram_used_mb_last": 3244,
+      "swap_used_mb_max": 521,
+      "temperature_c_max": {
+        "PLL": 34.5,
+        "CPU": 37.5,
+        "PMIC": 50.0,
+        "GPU": 32.0,
+        "AO": 43.5,
+        "thermal": 34.25
+      }
+    },
+    "power": {
+      "avg_w": 5.079420466461801,
+      "peak_sampled_w": 5.5,
+      "energy_j": 244.31885053847716,
+      "samples_inside": 454,
+      "joules_per_frame": 12.215942526923858
+    },
+    "model_sha256": "13c99c6805244a9bb6a2296f56fab484f17ec70654b6005f6255ad78ee851454"
+  },
+  "dino-max-s42": {
+    "backend": "hybrid",
+    "classifier_ms": {
+      "n": 8,
+      "mean": 2868.77,
+      "p50": 2889.12,
+      "p95": 3030.67,
+      "max": 3082.61
+    },
+    "model_bytes": 88869530,
+    "pipeline_ms": {
+      "n": 20,
+      "mean": 2918.22,
+      "p50": 2923.29,
+      "p95": 3075.65,
+      "max": 3218.5
+    },
+    "throughput_fps": 0.3425899654530206,
+    "process_peak_rss_mb": 1279.5,
+    "board_system": {
+      "available": true,
+      "samples": 106,
+      "ram_used_mb_max": 3131,
+      "ram_used_mb_first": 2457,
+      "ram_used_mb_last": 3126,
+      "swap_used_mb_max": 712,
+      "temperature_c_max": {
+        "PLL": 35.0,
+        "CPU": 38.0,
+        "PMIC": 50.0,
+        "GPU": 32.5,
+        "AO": 44.0,
+        "thermal": 35.25
+      }
+    },
+    "power": {
+      "avg_w": 5.079360621172384,
+      "peak_sampled_w": 5.46,
+      "energy_j": 296.5271101537221,
+      "samples_inside": 553,
+      "joules_per_frame": 14.826355507686106
+    },
+    "model_sha256": "c74a1fc6b2b7c4e844224ee02e45a008b1f583e852c215ed8be6f1f7b676ed86"
+  },
+  "daepil-yoloe-mobileclip": {
+    "state": "blocked",
+    "reason": "Team archive with exact checkpoint and YOLOE prompt was not available",
+    "expected_archive": "camera-glasses-trained-weights.zip",
+    "expected_checkpoint_sha256": "950a6d5a55987f89bdf66484e12a71dbe7e97e1feced985304be50c35564d0e4"
+  }
+}

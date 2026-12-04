@@ -1,0 +1,47 @@
+{
+  "bundle": "../nano-dino-max-s42",
+  "model_sha256": "c74a1fc6b2b7c4e844224ee02e45a008b1f583e852c215ed8be6f1f7b676ed86",
+  "geometry_policy": "letterbox",
+  "providers_requested": [
+    "cpu"
+  ],
+  "providers_available": [
+    "CPUExecutionProvider"
+  ],
+  "providers_used": [
+    "CPUExecutionProvider"
+  ],
+  "detector": "TensorRT8-direct",
+  "target_policy": "largest_face",
+  "onnxruntime": "1.10.0",
+  "opencv": "3.2.0",
+  "session_load_seconds": 2.01,
+  "inputs": {
+    "global_image": [
+      "tensor(float)",
+      [
+        1,
+        3,
+        224,
+        224
+      ]
+    ],
+    "parts": [
+      "tensor(float)",
+      [
+        1,
+        3,
+        3,
+        112,
+        112
+      ]
+    ],
+    "valid": [
+      "tensor(float)",
+      [
+        1,
+        3
+      ]
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "state": "completed",
+  "bundle": "/home/jetson-nano/camera-glasses/nano-dino-max-s42",
+  "backend": "hybrid",
+  "source_checkpoint_sha256": "e3e67780b197c5049c9287342de6c4fecae54aea98571ff8c9f593cf3412b258",
+  "model_sha256": "c74a1fc6b2b7c4e844224ee02e45a008b1f583e852c215ed8be6f1f7b676ed86",
+  "model_only_ms": {
+    "n": 5,
+    "mean": 1010.94,
+    "p50": 1010.28,
+    "p95": 1013.96,
+    "max": 1014.76
+  },
+  "model_only_fps": 0.989,
+  "session_and_detector_load_seconds": 7.756,
+  "total_seconds": 42.846,
+  "process_peak_rss_mb": 1288.33,
+  "board_system": {
+    "available": true,
+    "samples": 42,
+    "ram_used_mb_max": 2508,
+    "ram_used_mb_first": 1727,
+    "ram_used_mb_last": 2508,
+    "swap_used_mb_max": 29,
+    "temperature_c_max": {
+      "PLL": 30.5,
+      "CPU": 34.0,
+      "PMIC": 50.0,
+      "GPU": 32.5,
+      "AO": 39.0,
+      "thermal": 33.0
+    }
+  },
+  "memory_after": {
+    "MemTotal": 4058964,
+    "MemAvailable": 1407140,
+    "SwapTotal": 2029472,
+    "SwapFree": 2000336
+  },
+  "warmup": 3,
+  "runs": 5,
+  "input": "fixed-shape synthetic tensors; timing only; not a real accuracy measurement",
+  "timing_scope": "synchronous full classifier graph including output transfer; excludes face detector and camera",
+  "reference_pipeline": {
+    "frame_id": "85a7ee19643cbe63034e32b1",
+    "rgb_sha256": "d22ca32ec7095d3169aed612e0a8cb5ebe51a35e67b47f435d25aa9210d7c7aa",
+    "source_sha256": "d54eebfa2782e4827cd624610295f51276c3f20faffb705abbf3d4f03c861ec5",
+    "pipeline_ms": {
+      "n": 20,
+      "mean": 1152.93,
+      "p50": 1107.59,
+      "p95": 1337.22,
+      "max": 1569.28
+    },
+    "classifier_ms": {
+      "n": 20,
+      "mean": 1068.01,
+      "p50": 1022.67,
+      "p95": 1252.34,
+      "max": 1483.48
+    },
+    "scored": 20,
+    "repeats": 20,
+    "scope": "Repeated predecoded frame; includes detector and preprocessing; excludes camera and network; not accuracy"
+  },
+  "capture_to_decision": "pending separate camera test",
+  "stability_30_minutes": "pending",
+  "completed_at": "2026-12-03T08:03:18.136890+00:00"
+}

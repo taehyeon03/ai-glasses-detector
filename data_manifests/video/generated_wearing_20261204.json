@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "created": "2026-12-04",
+  "drive_folder": "1g_1F4ccyGVR9wvy2XR0Pp3kpFGJLz1NL (AI안경) and 1zZghteA1DsjsU7mwn7Aan3pFOdIIVK9J (OOD)",
+  "private_location": "5070ti:/mnt/data/ai-glasses-research/generated-wearing-20261204/originals",
+  "kind": "AI-generated wearing videos with team faces; not real recordings",
+  "role_rule": "Persons in the training data (only 김태현) are validation. Every other person is test. Fixed before scoring.",
+  "product_note": "Meizu StarV Snap was placed in the OOD folder by the user; its absence from the training products is not checked against the hashed product IDs. Tecno AI Glasses Pro (김찬영, added 2026-12-04) is in the OOD folder; its absence from training is not checked either.",
+  "ordinary_videos": "none yet: false-positive rate cannot be measured on this set",
+  "videos": [
+    {
+      "video": "dp__meizu-starv-snap.mp4",
+      "source_sha256": "7c357d2392e5a23fec8bd09b1779b5c88b84466cbc5a2e3539ab65700c89542e",
+      "drive_file_id": "10m4Pd2_VP0yUNs13iDVcH6BrbK8QVq2C",
+      "label": "camera_glasses",
+      "person_group": "person-dp",
+      "person_in_training": false,
+      "product": "meizu-starv-snap",
+      "product_in_training": null,
+      "role": "test_unseen_person"
+    },
+    {
+      "video": "dp__mentra-live.mp4",
+      "source_sha256": "b89f62c3e380fc648b2dfff33dd28670a0428a61937b6cf669ed3b7eb1475f47",
+      "drive_file_id": "1LqjaBXftwn3XglgX2G4SurpoTse-BxMM",
+      "label": "camera_glasses",
+      "person_group": "person-dp",
+      "person_in_training": false,
+      "product": "mentra-live",
+      "product_in_training": true,
+      "role": "test_unseen_person"
+    },
+    {
+      "video": "dp__oakley-meta-hstn.mp4",
+      "source_sha256": "fff57a0228c9fe6d5b00d269bab135e1ecf9666d0b1cbceb288ad84ff18895b0",
+      "drive_file_id": "1agAwMfLdMgi9ixNnenFJDtcU1r4os-X_",
+      "label": "camera_glasses",
+      "person_group": "person-dp",
+      "person_in_training": false,
+      "product": "oakley-meta-hstn",
+      "product_in_training": true,
+      "role": "test_unseen_person"
+    },
+    {
+      "video": "dp__oakley-meta-vanguard.mp4",
+      "source_sha256": "1283cfe1074abcdf15b1d192492f3d7c878eef9a4fa9f6663189a72594a64bd8",
+      "drive_file_id": "1h4GbIwfKF0SwCXc4UC4cXn_NOMI42UW_",
+      "label": "camera_glasses",
+      "person_group": "person-dp",
+      "person_in_training": false,
+      "product": "oakley-meta-vanguard",
+      "product_in_training": true,
+      "role": "test_unseen_person"
+    },
+    {
+      "video": "kth__meizu-starv-snap.mp4",
+      "source_sha256": "eeddc5f547c5be79ae4d13dcaf42eca90444f61335d1d879ce685881d234f572",
+      "drive_file_id": "1V1QkThX-oEABqJvQWB0g9SRolZH0FKjF",
+      "label": "camera_glasses",
+      "person_group": "person-kth",
+      "person_in_training": true,
+      "product": "meizu-starv-snap",
+      "product_in_training": null,
+      "role": "validation_seen_person"
+    },
+    {
+      "video": "kth__mentra-live.mp4",
+      "source_sha256": "f9feb903991dfe976171cca2b03361c5bf607e7e527c57ae18f3ccef5ebbf7b5",
+      "drive_file_id": "1fa8-Y4gU1EP7iwLV3FHZQnTdCRtG6N6_",
+      "label": "camera_glasses",
+      "person_group": "person-kth",
+      "person_in_training": true,
+      "product": "mentra-live",
+      "product_in_training": true,
+      "role": "validation_seen_person"
+    },
+    {
+      "video": "kth__oakley-meta-hstn.mp4",
+      "source_sha256": "5db3e9b353de84f603436d60e2615e1adb63cdb5fa025a98695a9c8c2ba33528",
+      "drive_file_id": "1k15ja4Fz1WDoGo5CxHSmBV0wV7aRKiew",
+      "label": "camera_glasses",
+      "person_group": "person-kth",
+      "person_in_training": true,
+      "product": "oakley-meta-hstn",
+      "product_in_training": true,
+      "role": "validation_seen_person"
+    },
+    {
+      "video": "kth__oakley-meta-vanguard.mp4",
+      "source_sha256": "d889d898b7126291235593b9e4fe890441c639e044bdf68e979414563402b69e",
+      "drive_file_id": "1fq7oWAFZRM4waLqNZHln8kX3hd-CaF25",
+      "label": "camera_glasses",
+      "person_group": "person-kth",
+      "person_in_training": true,
+      "product": "oakley-meta-vanguard",
+      "product_in_training": true,
+      "role": "validation_seen_person"
+    },
+    {
+      "video": "kth__xiaomi-ai-glasses.mp4",
+      "source_sha256": "94ed996f1b90fc0c308361ffb688ba75ba157b1a83b8db75c01b91c84fa51680",
+      "drive_file_id": "1sYtCvNCEB9V5pX3grnNWsIPcqhURuXCm",
+      "label": "camera_glasses",
+      "person_group": "person-kth",
+      "person_in_training": true,
+      "product": "xiaomi-ai-glasses",
+      "product_in_training": true,
+      "role": "validation_seen_person"
+    },
+    {
+      "video": "kcy__tecno-ai-glasses-pro.mp4",
+      "source_sha256": "561d0e4a44672e62d423d58c180b741b1f1f804786d501da9e3a55cf35d56ee9",
+      "drive_file_id": "1ou1npmBJuqLJnaQ5MGi8LyMjo5pCId2r",
+      "label": "camera_glasses",
+      "person_group": "person-kcy",
+      "person_in_training": false,
+      "product": "tecno-ai-glasses-pro",
+      "product_in_training": null,
+      "role": "test_unseen_person"
+    },
+    {
+      "video": "kcy__oakley-meta-vanguard.mp4",
+      "source_sha256": "59a19867f41968a0b858beccff84535841441dd9b7d0ebbc3fdb9c8b4fc1bba8",
+      "drive_file_id": "1eICLTyHCBwlsb8lF-GJtCyuY6jy_PlPF",
+      "label": "camera_glasses",
+      "person_group": "person-kcy",
+      "person_in_training": false,
+      "product": "oakley-meta-vanguard",
+      "product_in_training": true,
+      "role": "test_unseen_person"
+    },
+    {
+      "video": "kcy__oakley-meta-hstn.mp4",
+      "source_sha256": "83e32bf83bed7594dab61c8a69a95a181c1e22e476575120eabc27324f300103",
+      "drive_file_id": "1-GIGnmSZgDa9-u8AfWe1oxFesOgwOLLO",
+      "label": "camera_glasses",
+      "person_group": "person-kcy",
+      "person_in_training": false,
+      "product": "oakley-meta-hstn",
+      "product_in_training": true,
+      "role": "test_unseen_person"
+    },
+    {
+      "video": "kcy__meizu-starv-snap.mp4",
+      "source_sha256": "917bd54fb95e80dae9407aac12d575d7917da2b8e0ec57e66f1a83e8246e1a0a",
+      "drive_file_id": "1v8x6bvGAGlqsqNq-lftVX7tWB-c3jJCF",
+      "label": "camera_glasses",
+      "person_group": "person-kcy",
+      "person_in_training": false,
+      "product": "meizu-starv-snap",
+      "product_in_training": null,
+      "role": "test_unseen_person"
+    }
+  ]
+}
