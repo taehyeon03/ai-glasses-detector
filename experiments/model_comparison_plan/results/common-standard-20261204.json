@@ -10,7 +10,8 @@
   "nano": [
    "nano-pipeline-benchmark-20261204",
    "nano-pipeline-benchmark-20261204-retry1"
-  ]
+  ],
+  "synthetic_test_at": "tools.reporting.synthetic_test_at_thresholds on each run test-predictions.jsonl"
  },
  "models": {
   "M0": {
@@ -112,7 +113,8 @@
      "p1_clips_alarmed": 4,
      "n0_clips_alarmed": 0
     }
-   }
+   },
+   "synthetic_test_at": null
   },
   "M0r": {
    "name": "M0r-yoloe-mobileclip-reproduced",
@@ -216,6 +218,68 @@
      "n1_alarm_time_share": 0.13827655310621242,
      "p1_clips_alarmed": 4,
      "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.0,
+     "camera_recall": 0.9933333333333333,
+     "macro_f1": 0.9966666296292181,
+     "confusion_matrix": [
+      [
+       750,
+       0
+      ],
+      [
+       5,
+       745
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.001253531430847943,
+     "false_positive_rate": 0.04533333333333334,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9773216817173624,
+     "confusion_matrix": [
+      [
+       716,
+       34
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.012357255443930628,
+     "false_positive_rate": 0.012,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9939997839922237,
+     "confusion_matrix": [
+      [
+       741,
+       9
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
     }
    }
   },
@@ -322,6 +386,68 @@
      "p1_clips_alarmed": 4,
      "n0_clips_alarmed": 0
     }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.005333333333333333,
+     "camera_recall": 0.968,
+     "macro_f1": 0.9813300142247511,
+     "confusion_matrix": [
+      [
+       746,
+       4
+      ],
+      [
+       24,
+       726
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.00911633090605235,
+     "false_positive_rate": 0.064,
+     "camera_recall": 0.9773333333333334,
+     "macro_f1": 0.956648150610105,
+     "confusion_matrix": [
+      [
+       702,
+       48
+      ],
+      [
+       17,
+       733
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.008277418439999547,
+     "false_positive_rate": 0.07066666666666667,
+     "camera_recall": 0.9773333333333334,
+     "macro_f1": 0.9533064378415301,
+     "confusion_matrix": [
+      [
+       697,
+       53
+      ],
+      [
+       17,
+       733
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
    }
   },
   "M2": {
@@ -426,6 +552,68 @@
      "n1_alarm_time_share": 0.10420841683366733,
      "p1_clips_alarmed": 4,
      "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.208,
+     "camera_recall": 0.8773333333333333,
+     "macro_f1": 0.8343651376016072,
+     "confusion_matrix": [
+      [
+       594,
+       156
+      ],
+      [
+       92,
+       658
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.820116465832683,
+     "false_positive_rate": 0.014666666666666666,
+     "camera_recall": 0.22133333333333333,
+     "macro_f1": 0.5355604575392978,
+     "confusion_matrix": [
+      [
+       739,
+       11
+      ],
+      [
+       584,
+       166
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.47148467228755647,
+     "false_positive_rate": 0.23733333333333334,
+     "camera_recall": 0.9106666666666666,
+     "macro_f1": 0.8357673285578495,
+     "confusion_matrix": [
+      [
+       572,
+       178
+      ],
+      [
+       67,
+       683
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
     }
    }
   },
@@ -532,6 +720,68 @@
      "p1_clips_alarmed": 2,
      "n0_clips_alarmed": 0
     }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.014666666666666666,
+     "camera_recall": 0.956,
+     "macro_f1": 0.9706603553831135,
+     "confusion_matrix": [
+      [
+       739,
+       11
+      ],
+      [
+       33,
+       717
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.13498832927188437,
+     "false_positive_rate": 0.032,
+     "camera_recall": 0.976,
+     "macro_f1": 0.971999551992832,
+     "confusion_matrix": [
+      [
+       726,
+       24
+      ],
+      [
+       18,
+       732
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.9042084913916044,
+     "false_positive_rate": 0.0026666666666666666,
+     "camera_recall": 0.9213333333333333,
+     "macro_f1": 0.9592745257485142,
+     "confusion_matrix": [
+      [
+       748,
+       2
+      ],
+      [
+       59,
+       691
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
    }
   },
   "M4": {
@@ -637,6 +887,68 @@
      "p1_clips_alarmed": 4,
      "n0_clips_alarmed": 0
     }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.0013333333333333333,
+     "camera_recall": 0.9973333333333333,
+     "macro_f1": 0.9979999991111107,
+     "confusion_matrix": [
+      [
+       749,
+       1
+      ],
+      [
+       2,
+       748
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.020870292756169743,
+     "false_positive_rate": 0.02266666666666667,
+     "camera_recall": 0.9986666666666667,
+     "macro_f1": 0.9879986345113043,
+     "confusion_matrix": [
+      [
+       733,
+       17
+      ],
+      [
+       1,
+       749
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.01066002645884856,
+     "false_positive_rate": 0.04533333333333334,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9773216817173624,
+     "confusion_matrix": [
+      [
+       716,
+       34
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
    }
   },
   "M5": {
@@ -720,6 +1032,68 @@
      "n1_alarm_time_share": 0.9649298597194389,
      "p1_clips_alarmed": 3,
      "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.005333333333333333,
+     "camera_recall": 0.996,
+     "macro_f1": 0.9953333312592583,
+     "confusion_matrix": [
+      [
+       746,
+       4
+      ],
+      [
+       3,
+       747
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.0009654822060838343,
+     "false_positive_rate": 0.042666666666666665,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9786569532089271,
+     "confusion_matrix": [
+      [
+       718,
+       32
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.007808810099959374,
+     "false_positive_rate": 0.016,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9919994879672299,
+     "confusion_matrix": [
+      [
+       738,
+       12
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
     }
    }
   },
@@ -826,6 +1200,68 @@
      "p1_clips_alarmed": 4,
      "n0_clips_alarmed": 0
     }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.050666666666666665,
+     "camera_recall": 0.98,
+     "macro_f1": 0.9646583574538192,
+     "confusion_matrix": [
+      [
+       712,
+       38
+      ],
+      [
+       15,
+       735
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.7456205487251283,
+     "false_positive_rate": 0.028,
+     "camera_recall": 0.952,
+     "macro_f1": 0.961996199619962,
+     "confusion_matrix": [
+      [
+       729,
+       21
+      ],
+      [
+       36,
+       714
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.8909100890159608,
+     "false_positive_rate": 0.013333333333333334,
+     "camera_recall": 0.8866666666666667,
+     "macro_f1": 0.9365079365079365,
+     "confusion_matrix": [
+      [
+       740,
+       10
+      ],
+      [
+       85,
+       665
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
    }
   },
   "M6z": {
@@ -909,6 +1345,68 @@
      "n1_alarm_time_share": 0.9789579158316634,
      "p1_clips_alarmed": 2,
      "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.03866666666666667,
+     "camera_recall": 0.35733333333333334,
+     "macro_f1": 0.6251450637253392,
+     "confusion_matrix": [
+      [
+       721,
+       29
+      ],
+      [
+       482,
+       268
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.5465282797813417,
+     "false_positive_rate": 0.017333333333333333,
+     "camera_recall": 0.292,
+     "macro_f1": 0.5882273388788076,
+     "confusion_matrix": [
+      [
+       737,
+       13
+      ],
+      [
+       531,
+       219
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.3810549080371857,
+     "false_positive_rate": 0.18133333333333335,
+     "camera_recall": 0.5453333333333333,
+     "macro_f1": 0.6759474178829017,
+     "confusion_matrix": [
+      [
+       614,
+       136
+      ],
+      [
+       341,
+       409
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
     }
    }
   },
@@ -1015,6 +1513,68 @@
      "p1_clips_alarmed": 4,
      "n0_clips_alarmed": 0
     }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.005333333333333333,
+     "camera_recall": 0.9786666666666667,
+     "macro_f1": 0.9866658132787165,
+     "confusion_matrix": [
+      [
+       746,
+       4
+      ],
+      [
+       16,
+       734
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.006628094276352727,
+     "false_positive_rate": 0.04533333333333334,
+     "camera_recall": 0.9853333333333333,
+     "macro_f1": 0.9699929450079596,
+     "confusion_matrix": [
+      [
+       716,
+       34
+      ],
+      [
+       11,
+       739
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.005561028566839962,
+     "false_positive_rate": 0.04533333333333334,
+     "camera_recall": 0.9853333333333333,
+     "macro_f1": 0.9699929450079596,
+     "confusion_matrix": [
+      [
+       716,
+       34
+      ],
+      [
+       11,
+       739
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
    }
   },
   "A2": {
@@ -1098,6 +1658,68 @@
      "n1_alarm_time_share": 0.0,
      "p1_clips_alarmed": 0,
      "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.26266666666666666,
+     "camera_recall": 0.772,
+     "macro_f1": 0.7545929354775035,
+     "confusion_matrix": [
+      [
+       553,
+       197
+      ],
+      [
+       171,
+       579
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.49835950724844646,
+     "false_positive_rate": 0.26266666666666666,
+     "camera_recall": 0.772,
+     "macro_f1": 0.7545929354775035,
+     "confusion_matrix": [
+      [
+       553,
+       197
+      ],
+      [
+       171,
+       579
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.48003796399735804,
+     "false_positive_rate": 0.39866666666666667,
+     "camera_recall": 0.8613333333333333,
+     "macro_f1": 0.7267148136846031,
+     "confusion_matrix": [
+      [
+       451,
+       299
+      ],
+      [
+       104,
+       646
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
     }
    }
   },
@@ -1183,6 +1805,68 @@
      "p1_clips_alarmed": 3,
      "n0_clips_alarmed": 0
     }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.013333333333333334,
+     "camera_recall": 0.9666666666666667,
+     "macro_f1": 0.9766643330999767,
+     "confusion_matrix": [
+      [
+       740,
+       10
+      ],
+      [
+       25,
+       725
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.1969951874439119,
+     "false_positive_rate": 0.028,
+     "camera_recall": 0.9866666666666667,
+     "macro_f1": 0.9793322218661537,
+     "confusion_matrix": [
+      [
+       729,
+       21
+      ],
+      [
+       10,
+       740
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.9235491996098468,
+     "false_positive_rate": 0.0,
+     "camera_recall": 0.9173333333333333,
+     "macro_f1": 0.9585959301134916,
+     "confusion_matrix": [
+      [
+       750,
+       0
+      ],
+      [
+       62,
+       688
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
    }
   },
   "Y1": {
@@ -1266,6 +1950,68 @@
      "n1_alarm_time_share": 0.9909819639278558,
      "p1_clips_alarmed": 2,
      "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.0026666666666666666,
+     "camera_recall": 0.9946666666666667,
+     "macro_f1": 0.9959999928888762,
+     "confusion_matrix": [
+      [
+       748,
+       2
+      ],
+      [
+       4,
+       746
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.00011924516423393351,
+     "false_positive_rate": 0.05466666666666667,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9726462303614389,
+     "confusion_matrix": [
+      [
+       709,
+       41
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 5.580328486570544e-05,
+     "false_positive_rate": 0.06533333333333333,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9672984371322464,
+     "confusion_matrix": [
+      [
+       701,
+       49
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
     }
    }
   },
@@ -1372,6 +2118,68 @@
      "p1_clips_alarmed": 2,
      "n0_clips_alarmed": 1
     }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.013333333333333334,
+     "camera_recall": 0.992,
+     "macro_f1": 0.9893332574809421,
+     "confusion_matrix": [
+      [
+       740,
+       10
+      ],
+      [
+       6,
+       744
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.19048110123952816,
+     "false_positive_rate": 0.02266666666666667,
+     "camera_recall": 0.9986666666666667,
+     "macro_f1": 0.9879986345113043,
+     "confusion_matrix": [
+      [
+       733,
+       17
+      ],
+      [
+       1,
+       749
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.004828964915418538,
+     "false_positive_rate": 0.37733333333333335,
+     "camera_recall": 1.0,
+     "macro_f1": 0.8043698566438899,
+     "confusion_matrix": [
+      [
+       467,
+       283
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
    }
   },
   "Y3": {
@@ -1456,6 +2264,68 @@
      "p1_clips_alarmed": 2,
      "n0_clips_alarmed": 0
     }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.02266666666666667,
+     "camera_recall": 0.988,
+     "macro_f1": 0.982666173615605,
+     "confusion_matrix": [
+      [
+       733,
+       17
+      ],
+      [
+       9,
+       741
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.18378517269732159,
+     "false_positive_rate": 0.048,
+     "camera_recall": 0.9973333333333333,
+     "macro_f1": 0.9746536442723461,
+     "confusion_matrix": [
+      [
+       714,
+       36
+      ],
+      [
+       2,
+       748
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.5351217970587263,
+     "false_positive_rate": 0.02,
+     "camera_recall": 0.9866666666666667,
+     "macro_f1": 0.9833331481460905,
+     "confusion_matrix": [
+      [
+       735,
+       15
+      ],
+      [
+       10,
+       740
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
    }
   },
   "C1": {
@@ -1539,6 +2409,68 @@
      "n1_alarm_time_share": 0.9378757515030061,
      "p1_clips_alarmed": 2,
      "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.0,
+     "camera_recall": 0.9973333333333333,
+     "macro_f1": 0.998666664296292,
+     "confusion_matrix": [
+      [
+       750,
+       0
+      ],
+      [
+       2,
+       748
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 6.213531825105565e-05,
+     "false_positive_rate": 0.037333333333333336,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9813268267698612,
+     "confusion_matrix": [
+      [
+       722,
+       28
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 2.4316966503245504e-05,
+     "false_positive_rate": 0.050666666666666665,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9746503978553347,
+     "confusion_matrix": [
+      [
+       712,
+       38
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
     }
    }
   },
@@ -1645,6 +2577,68 @@
      "p1_clips_alarmed": 2,
      "n0_clips_alarmed": 1
     }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.016,
+     "camera_recall": 0.9466666666666667,
+     "macro_f1": 0.9653212497154564,
+     "confusion_matrix": [
+      [
+       738,
+       12
+      ],
+      [
+       40,
+       710
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.6074857262868885,
+     "false_positive_rate": 0.016,
+     "camera_recall": 0.9026666666666666,
+     "macro_f1": 0.9432394640202753,
+     "confusion_matrix": [
+      [
+       738,
+       12
+      ],
+      [
+       73,
+       677
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.050161938209745405,
+     "false_positive_rate": 0.13066666666666665,
+     "camera_recall": 1.0,
+     "macro_f1": 0.9343865995118721,
+     "confusion_matrix": [
+      [
+       652,
+       98
+      ],
+      [
+       0,
+       750
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    }
    }
   },
   "C3": {
@@ -1728,6 +2722,68 @@
      "n1_alarm_time_share": 0.0,
      "p1_clips_alarmed": 2,
      "n0_clips_alarmed": 0
+    }
+   },
+   "synthetic_test_at": {
+    "at_05": {
+     "threshold": 0.5,
+     "false_positive_rate": 0.009333333333333334,
+     "camera_recall": 0.9693333333333334,
+     "macro_f1": 0.9799977241855073,
+     "confusion_matrix": [
+      [
+       743,
+       7
+      ],
+      [
+       23,
+       727
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_synthetic": {
+     "threshold": 0.18333303738645518,
+     "false_positive_rate": 0.032,
+     "camera_recall": 0.9946666666666667,
+     "macro_f1": 0.9813300142247511,
+     "confusion_matrix": [
+      [
+       726,
+       24
+      ],
+      [
+       4,
+       746
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
+    },
+    "at_tau_nv": {
+     "threshold": 0.9628810887288677,
+     "false_positive_rate": 0.0,
+     "camera_recall": 0.8466666666666667,
+     "macro_f1": 0.9228800393423567,
+     "confusion_matrix": [
+      [
+       750,
+       0
+      ],
+      [
+       115,
+       635
+      ]
+     ],
+     "class_order": [
+      "ordinary_glasses",
+      "camera_glasses"
+     ]
     }
    }
   }

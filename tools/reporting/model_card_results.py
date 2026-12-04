@@ -77,6 +77,15 @@ def nv_rows(v):
     ]
 
 
+def synthetic_rows(v):
+    """The synthetic test split at the three thresholds (tools.reporting.synthetic_test_at_thresholds)."""
+    if not v:
+        return [('합성 test FPR / Recall (τ 합성 · τ_NV)', 'pending')]
+    cell = lambda m: 'pending' if not m else f"{pct(m['false_positive_rate'])} / {pct(m['camera_recall'])}"
+    return [('합성 test FPR / Recall @ τ 합성', cell(v['at_tau_synthetic'])),
+            ('합성 test FPR / Recall @ τ_NV', cell(v['at_tau_nv']))]
+
+
 def table(model_id, r):
     s, real, g = r.get('synthetic_test') or {}, r['real'], r.get('generated') or {}
     rows = [
@@ -91,7 +100,7 @@ def table(model_id, r):
         ('생성 영상 Recall@0.5 (김태현 / 처음 보는 사람)', f"{pct(g.get('seen'))} / {pct(g.get('unseen'))}"),
         ('τ (합성 validation FPR 5%)', num(r['tau'], '{:.3g}')),
         ('τ에서 N1 FPR / P1 Recall', f"{pct(real['n1_fpr_tau'])} / {pct(real['p1_recall_tau'])}"),
-    ] + nv_rows(r.get('nv')) + [
+    ] + nv_rows(r.get('nv')) + synthetic_rows(r.get('synthetic_test_at')) + [
         ('파라미터 (검출기 포함)', num(r.get('parameters') and r['parameters'] / 1e6, '{:.2f}M')),
         ('ONNX 파일 크기 (검출기 포함)', num(r.get('file_bytes') and r['file_bytes'] / 1e6, '{:.0f} MB')),
     ] + nano_rows(r.get('nano'))

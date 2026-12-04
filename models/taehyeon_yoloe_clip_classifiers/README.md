@@ -134,6 +134,8 @@ python -m tools.export.clip_comparison_onnx --run /mnt/data/ai-glasses-research/
 | τ_NV에서 N0 FPR / N1 FPR · 경보 시간 | 0.0% / 25.9% · 13.8% |
 | τ_NV에서 P1 Recall · 경보 클립 | 86.7% · 4/4 |
 | τ_NV에서 생성 영상 Recall (김태현 / 처음 보는 사람) | 100.0% / 100.0% |
+| 합성 test FPR / Recall @ τ 합성 | 4.5% / 100.0% |
+| 합성 test FPR / Recall @ τ_NV | 1.2% / 100.0% |
 | 파라미터 (검출기 포함) | 14.11M |
 | ONNX 파일 크기 (검출기 포함) | 57 MB |
 | Nano 프레임당 지연 p50 / p95 | 1114 / 1284 ms |
@@ -179,6 +181,8 @@ python -m tools.export.clip_comparison_onnx --run /mnt/data/ai-glasses-research/
 | τ_NV에서 N0 FPR / N1 FPR · 경보 시간 | 0.0% / 97.6% · 96.5% |
 | τ_NV에서 P1 Recall · 경보 클립 | 71.7% · 3/4 |
 | τ_NV에서 생성 영상 Recall (김태현 / 처음 보는 사람) | 84.8% / 84.5% |
+| 합성 test FPR / Recall @ τ 합성 | 4.3% / 100.0% |
+| 합성 test FPR / Recall @ τ_NV | 1.6% / 100.0% |
 | 파라미터 (검출기 포함) | pending |
 | ONNX 파일 크기 (검출기 포함) | pending |
 | Nano 측정 | 측정 안 함 (실제 성능이 낮아 후보에서 뺌) |
@@ -223,6 +227,8 @@ python -m tools.export.clip_comparison_onnx --run /mnt/data/ai-glasses-research/
 | τ_NV에서 N0 FPR / N1 FPR · 경보 시간 | 0.0% / 0.0% · 0.0% |
 | τ_NV에서 P1 Recall · 경보 클립 | 75.0% · 4/4 |
 | τ_NV에서 생성 영상 Recall (김태현 / 처음 보는 사람) | 100.0% / 48.2% |
+| 합성 test FPR / Recall @ τ 합성 | 2.8% / 95.2% |
+| 합성 test FPR / Recall @ τ_NV | 1.3% / 88.7% |
 | 파라미터 (검출기 포함) | 90.55M |
 | ONNX 파일 크기 (검출기 포함) | 363 MB |
 | Nano 프레임당 지연 p50 / p95 | 949 / 1264 ms |
@@ -266,6 +272,8 @@ python -m tools.export.clip_comparison_onnx --run /mnt/data/ai-glasses-research/
 | τ_NV에서 N0 FPR / N1 FPR · 경보 시간 | 1.0% / 98.6% · 97.9% |
 | τ_NV에서 P1 Recall · 경보 클립 | 61.7% · 2/4 |
 | τ_NV에서 생성 영상 Recall (김태현 / 처음 보는 사람) | 41.6% / 33.2% |
+| 합성 test FPR / Recall @ τ 합성 | 1.7% / 29.2% |
+| 합성 test FPR / Recall @ τ_NV | 18.1% / 54.5% |
 | 파라미터 (검출기 포함) | pending |
 | ONNX 파일 크기 (검출기 포함) | pending |
 | Nano 측정 | 측정 안 함 (실제 성능이 낮아 후보에서 뺌) |

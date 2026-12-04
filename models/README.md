@@ -91,6 +91,7 @@ ID의 뜻은 아래와 같다.
 - 많은 모델에서 τ_NV가 0.01 아래였다. 이런 모델은 N1에서 오탐이 13–90%로 커졌다.
 - 그래서 한 세션으로 정한 τ는 다른 세션으로 옮겨지지 않았다. 지금은 주 판정을 0.5로 둔다.
 - 결과 전체는 [nv-threshold.md](../experiments/model_comparison_plan/results/nv-threshold-20261204/nv-threshold.md)에 있다.
+- 0.5, τ 합성, τ_NV를 합성 test와 실제 자료에 모두 적용한 교차표는 [threshold-domains.md](../experiments/model_comparison_plan/results/nv-threshold-20261204/threshold-domains.md)에 있다.
 
 **남은 한계**
 - 실제 카메라 안경은 클립 4개뿐이다. M6(90.0%, 구간 79.9–95.3)과 M4(80.0%, 구간 68.2–88.2)의 재현율 구간은 겹친다.
