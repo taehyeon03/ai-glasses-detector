@@ -1,0 +1,19 @@
+{
+  "dataset_id": "KTH03/camera-glasses-research-20261127",
+  "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+  "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+  "view_cache": "/mnt/data/ai-glasses-research/mobile-views-v1",
+  "source_cache": "/mnt/data/ai-glasses-research/clip-view-sources-v1",
+  "yoloe_onnx": "/mnt/data/ai-glasses-research/clips11-eval-20261203/bundles/nano-daepil/yoloe-26n-seg.onnx",
+  "mobileclip_weights": "/mnt/data/ai-glasses-research/daepil-verified-20261203/models/mobileclip_s0.pt",
+  "clip_dir": "/home/kth/.cache/huggingface/hub/models--openai--clip-vit-base-patch32/snapshots/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "seed": 42,
+  "batch_size": 24,
+  "workers": 8,
+  "jetson_validation": "pending",
+  "plan": "모델비교_실험계획_평가기준표.pdf (2026-12-03)",
+  "experiment_id": "model-comparison-M0r-yoloe-mobileclip-20261203",
+  "encoder": "mobileclip_s0",
+  "view": "yoloe_crop",
+  "hypothesis": "Our code reproduces 대필's M0 recipe; this run is the reference that M5 and M6 change by one factor."
+}

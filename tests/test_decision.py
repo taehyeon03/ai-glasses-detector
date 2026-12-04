@@ -1,6 +1,6 @@
 import unittest
 
-from pipeline.decision import EmaDecision, FrameVote, TemporalEMA, make_decision
+from pipeline.decision import EmaDecision, FrameVote, TemporalEMA, TemporalVote, make_decision
 
 
 class Clock:
@@ -110,6 +110,59 @@ class EmaTests(unittest.TestCase):
     def test_make_decision(self):
         self.assertIsInstance(make_decision({}), EmaDecision)
         self.assertIsInstance(make_decision({"mode": "vote"}), FrameVote)
+
+
+class TemporalVoteTests(unittest.TestCase):
+    def feed(self, vote, scores, step=0.2):
+        return [vote.update(s, step * (i + 1)) for i, s in enumerate(scores)]
+
+    def test_seven_of_ten(self):
+        vote = TemporalVote()
+        states = [r["state"] for r in self.feed(vote, [0.9] * 6 + [0.1] * 3 + [0.9])]
+        self.assertEqual(states[:9], ["collecting"] * 9)
+        self.assertEqual(states[9], "camera_glasses")
+        vote = TemporalVote()
+        self.assertEqual(self.feed(vote, [0.9] * 6 + [0.1] * 4)[-1]["state"], "ordinary_glasses")
+
+    def test_one_outlier_does_not_flip(self):
+        # A single 0.99 frame moves EMA (alpha 0.3) from 0.2 to about 0.44; the vote moves by one.
+        vote = TemporalVote()
+        results = self.feed(vote, [0.2] * 10 + [0.99] + [0.2] * 3)
+        self.assertTrue(all(r["state"] == "ordinary_glasses" for r in results[9:]))
+        self.assertEqual(results[10]["camera_votes"], 1)
+
+    def test_missing_frame_is_skipped(self):
+        vote = TemporalVote()
+        results = self.feed(vote, [0.9] * 5 + [None, None] + [0.9] * 5)
+        self.assertEqual(results[6]["n_frames"], 5)
+        self.assertEqual(results[-1]["state"], "camera_glasses")
+
+    def test_three_missing_frames_reset(self):
+        vote = TemporalVote()
+        results = self.feed(vote, [0.9] * 10 + [None] * 3)
+        self.assertEqual(results[-1]["reset_reason"], "missing_prediction")
+        self.assertEqual(results[-1]["n_frames"], 0)
+        self.assertEqual(results[-1]["state"], "collecting")
+
+    def test_gap_and_box_jump_reset(self):
+        vote = TemporalVote()
+        self.feed(vote, [0.9] * 9)
+        self.assertEqual(vote.update(0.9, 5.0)["reset_reason"], "capture_gap")
+        vote = TemporalVote()
+        vote.update(0.9, 0.2, [0, 0, 10, 10])
+        result = vote.update(0.9, 0.4, [100, 100, 110, 110])
+        self.assertEqual(result["reset_reason"], "large_box_change")
+        self.assertEqual(result["n_frames"], 1)
+
+    def test_invalid_input(self):
+        with self.assertRaises(ValueError):
+            TemporalVote(window=5, required=6)
+        vote = TemporalVote()
+        vote.update(0.5, 1.0)
+        with self.assertRaises(ValueError):
+            vote.update(0.5, 1.0)
+        with self.assertRaises(ValueError):
+            vote.update(float("nan"), 1.2)
 
 
 if __name__ == "__main__":
