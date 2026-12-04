@@ -14,6 +14,7 @@ import torch
 
 from camera_glasses.models.part_prototypes import TeacherForInference
 from camera_glasses.models.glasses_detr import build_model, normalized
+from camera_glasses.models.stable_region_heads import create_head
 
 
 def digest(path):
@@ -40,6 +41,10 @@ def main():
     parser.add_argument('--checkpoint', required=True)
     parser.add_argument('--expected-sha256', required=True)
     parser.add_argument('--out', required=True)
+    parser.add_argument('--head-kind', default='max_prototype',
+                        help='DINO pooling head; the deployed comparator uses max_prototype')
+    parser.add_argument('--detector-source', help='folder with face_detection_yunet_2023mar.onnx when the view cache has none '
+                        '(YOLOE-geometry caches); the bundle still needs YuNet for the YuNet runtime')
     args = parser.parse_args()
     root = Path(args.out)
     root.mkdir(parents=True, exist_ok=False)
@@ -53,6 +58,8 @@ def main():
     config = state['config']
     if args.kind == 'dino':
         model = TeacherForInference(config).eval()
+        if args.head_kind != 'max_prototype':
+            model.head = create_head(args.head_kind)
         model.head.load_state_dict(state['model'])
         metadata = json.loads((Path(config['view_cache'])/'metadata.json').read_text())
         indices = [i for i,row in enumerate(metadata['rows']) if row['split']=='validation'][:5]
@@ -62,7 +69,8 @@ def main():
                       valid=np.load(Path(config['part_cache'])/'valid.npy', mmap_mode='r'))
         names = ['global_image', 'parts', 'quality', 'valid']
         out_names = ['logits']
-        kind, size, local = 'dino-max', 224, 112
+        kind = 'dino-max' if args.head_kind == 'max_prototype' else 'dino-' + args.head_kind.replace('_', '-')
+        size, local = 224, 112
         encoder_path = Path(config['teacher_dir'])/'model.safetensors'
         encoder_sha = digest(encoder_path)
         if encoder_sha != 'ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1':
@@ -111,14 +119,16 @@ def main():
     if any(max(row['max_abs_errors']) > .005 for row in checks):
         save(root/'parity.json', dict(passed=False, cases=checks))
         raise ValueError('ONNX parity tolerance exceeded')
-    detector_path = Path(config['view_cache'])/'face_detection_yunet_2023mar.onnx'
+    detector_path = Path(args.detector_source or config['view_cache'])/'face_detection_yunet_2023mar.onnx'
     shutil.copy2(detector_path, root/detector_path.name)
     save(root/'manifest.json', dict(format_version=1, mode=kind, image_size=size, detector_size=224,
           local_size=local, threshold=.5, class_order=['ordinary_glasses','camera_glasses'],
           model_sha256=digest(root/'model.onnx'), source_checkpoint_sha256=args.expected_sha256,
           encoder_sha256=encoder_sha, input_names=used, opset=13, batch_size=1,
           normalization='inside ONNX graph', roi_expansion=2. if args.kind=='detr' else 1.,
-          display_name='태현 · DINOv2 최대값' if args.kind=='dino' else '태현 · DETR 넓은 안경 영역',
+          head_kind=args.head_kind if args.kind=='dino' else None,
+          display_name=('태현 · DINOv2 최대값' if args.head_kind=='max_prototype' else f'태현 · DINOv2 {args.head_kind}') if args.kind=='dino' else '태현 · DETR 넓은 안경 영역',
+          crop_source='yoloe' if 'yoloe' in config['view_cache'] else 'yunet', source_run_config=config.get('experiment_id'),
           jetson_validation='pending', model_selection='existing frontal development result; not a SOTA claim'))
     save(root/'parity.json', dict(passed=True, cases=checks, scope='PC FP32; five validation inputs',
                                 pixel_mask_preserved=True, global_and_local_branches_preserved=True))

@@ -29,11 +29,15 @@ def main():
     parser.add_argument("--run", required=True)
     parser.add_argument("--view-cache", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--detector-source", help="folder with the YuNet ONNX when the view cache has none")
+    parser.add_argument("--display-name", default="MobileNetV3-Small / glasses crop / seed 44")
+    parser.add_argument("--selection", default="seed 44 selected by validation F1 in the completed crop baseline study")
     args = parser.parse_args()
     run, cache, output = map(Path, [args.run, args.view_cache, args.output])
     validate(run)
     saved = torch.load(run / "checkpoint.pt", map_location="cpu", weights_only=True)
-    if saved["config"]["view"] != "roi_crop":
+    # Runs from camera_glasses.training.detector_motion_augmentation always train on roi_crop and store no view key.
+    if saved["config"].get("view", "roi_crop") != "roi_crop":
         raise ValueError("This laptop runtime requires the original-image crop baseline")
     output.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(4)
@@ -62,12 +66,12 @@ def main():
     if not passed:
         raise ValueError("ONNX parity failed")
     detector = "face_detection_yunet_2023mar.onnx"
-    shutil.copy2(cache / detector, output / detector)
+    shutil.copy2(Path(args.detector_source or cache) / detector, output / detector)
     write_json(output / "manifest.json", dict(format_version=1, mode="mobilenet-roi_crop",
-        display_name="MobileNetV3-Small / glasses crop / seed 44", image_size=224, local_size=112,
+        display_name=args.display_name, image_size=224, local_size=112,
         threshold=.5, class_order=["ordinary_glasses", "camera_glasses"], batch_size=1, opset=13,
         source_checkpoint_sha256=sha256(run / "checkpoint.pt"), model_sha256=sha256(output / "model.onnx"),
-        selection="seed 44 selected by validation F1 in the completed crop baseline study",
+        selection=args.selection, crop_source="yoloe" if "yoloe" in str(cache) else "yunet",
         input_names=["global_image"], normalization="inside ONNX graph", jetson_validation="pending"))
     print(json.dumps(dict(output=str(output), parity=checks)))
 

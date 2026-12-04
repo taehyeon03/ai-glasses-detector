@@ -18,3 +18,23 @@ TensorRT 8.2는 DETR 원본 그래프에서 불리언 입력의 Gather를 지원
 대필의 PR #3에는 2단계 경고 코드와 저장된 점수가 있다. 기록된 체크포인트 SHA-256은 `950a6d5a55987f89bdf66484e12a71dbe7e97e1feced985304be50c35564d0e4`다. 팀 저장소의 Git 이력과 릴리스 및 작업 첨부 파일에서 이 가중치를 찾지 못했다. 공개 포크와 작성자의 공개 저장소에서도 찾지 못했다. 웹에 해당 항목을 `가중치 필요`로 표시했다.
 
 실행 명령과 환경 및 수치와 종료 상태는 [results](results/)에 남겼다. 기준 사진과 모델 파일은 저장소 밖에 둔다. 새 학습은 실행하지 않았다.
+
+## 2026-12-04 공통 기준 측정
+
+위 2026-12-03 측정은 서비스를 켠 상태에서 사진 한 장을 반복했다. 그래서 2026-12-04에 측정 조건을 다시 정했다. 조건은 [공통 평가 기준](../model_comparison_plan/evaluation_standard.md)의 1.5절에 있다.
+
+| 단계 | 실행 ID | 조건 | 상태 |
+|---|---|---|---|
+| 1단계 첫 측정 | `nano-pipeline-benchmark-20261204` | 서비스 정지, N1 100장, ONNX CPU, `jetson_clocks` 없음 | 완료 (A1과 C2는 YuNet 파일이 없어 실패) |
+| 1단계 재측정 | `nano-pipeline-benchmark-20261204-retry1` | 위와 같음, 모든 세션 4 스레드, YuNet 파일 보충, root 전력 기록 | 완료 (10개 모델 모두 종료 코드 0, 2026-12-04 18:45–19:07) |
+| 클럭 비교 (선택) | `nano-pipeline-benchmark-20261204-retry1-clocks` | 재측정과 같고 `jetson_clocks`로 주파수 고정 | pending (선택) |
+| 2단계 서비스 측정 | `live-service-measurement-20261204` | 서비스 동작 중, 웹 API로 모델 선택, M6와 M4는 30분 | pending (카메라 앞에 일반 안경을 쓴 사람 필요) |
+
+- 1단계 스크립트: [run_pipeline_benchmark_20261204.sh](run_pipeline_benchmark_20261204.sh), [run_pipeline_benchmark_20261204_retry1.sh](run_pipeline_benchmark_20261204_retry1.sh)
+- 2단계 스크립트: [run_live_service_measurement_20261204.sh](run_live_service_measurement_20261204.sh), 도구는 `hw/measure_live_service.py`
+- 2단계 도구의 시험 실행은 `live-measure/tool-smoke-test-20261204`에 남겼다. 카메라 앞에 사람이 없어서 151회의 판정이 모두 `geometry_missing`이었다. 이 실행의 지연은 측정값으로 쓰지 않는다.
+- 공통 표의 Nano 값은 재측정의 값이다.
+- 첫 측정에서 M0는 YOLOE와 분류기 세션이 2 스레드여서 p50이 1,564 ms였다. 재측정에서 4 스레드로 맞추자 1,082 ms가 됐다.
+- 재측정의 평균 전력은 측정 중 4.4–5.6 W, 대기 1.3–1.5 W였다(POM_5V_IN, root 기록).
+- 모델별 결과는 [models/README.md](../../models/README.md)의 표와 각 모델 카드에 있다.
+- M4, M6, M0r 번들에는 첫 측정의 결과로 `device-validation.json`을 썼다. 웹 화면은 서비스를 다시 시작한 뒤에 이 모델들을 보여 준다.
