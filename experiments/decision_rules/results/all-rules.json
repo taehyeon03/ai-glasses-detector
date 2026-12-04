@@ -1,0 +1,522 @@
+{
+ "threshold": 0.5,
+ "note": "post-hoc comparison on 11 development clips; no threshold tuning",
+ "results": {
+  "dino-max-s42": {
+   "current: EMA reset on miss (Nano)": {
+    "TP": 3,
+    "FN": 0,
+    "FP": 0,
+    "TN": 4,
+    "abstain": 4,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": []
+   },
+   "clip end: mean of scored frames": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": []
+   },
+   "clip end: EMA a=0.3, skip misses": {
+    "TP": 3,
+    "FN": 1,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 0.8952380952380952,
+    "wrong": [
+     "clip-11"
+    ],
+    "camera_alarm_seconds": []
+   },
+   "clip end: EMA a=0.1, skip misses": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": []
+   },
+   "clip end: majority (>=50% frames)": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": []
+   },
+   "clip end: >=70% frames": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": []
+   },
+   "alarm: any single frame": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 2,
+    "TN": 5,
+    "abstain": 0,
+    "macro_f1": 0.8166666666666667,
+    "wrong": [
+     "clip-05",
+     "clip-10"
+    ],
+    "camera_alarm_seconds": [
+     0.0,
+     0.4,
+     0.8,
+     0.0
+    ]
+   },
+   "alarm: sliding EMA 10 (skip misses)": {
+    "TP": 3,
+    "FN": 1,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 0.8952380952380952,
+    "wrong": [
+     "clip-11"
+    ],
+    "camera_alarm_seconds": [
+     1.8,
+     2.2,
+     2.4,
+     null
+    ]
+   },
+   "alarm: 6 of last 10": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": [
+     1.8,
+     2.2,
+     2.4,
+     1.8
+    ]
+   },
+   "alarm: 7 of last 10": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": [
+     1.8,
+     2.2,
+     2.4,
+     1.8
+    ]
+   },
+   "alarm: 3 of last 5": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": [
+     0.8,
+     1.2,
+     1.4,
+     0.8
+    ]
+   },
+   "alarm: 2-stage (대필 rule)": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": [
+     0.6,
+     1.2,
+     1.4,
+     0.6
+    ]
+   }
+  },
+  "detr-wide-roi-s42": {
+   "current: EMA reset on miss (Nano)": {
+    "TP": 3,
+    "FN": 0,
+    "FP": 1,
+    "TN": 3,
+    "abstain": 4,
+    "macro_f1": 0.8571428571428571,
+    "wrong": [
+     "clip-03"
+    ],
+    "camera_alarm_seconds": []
+   },
+   "clip end: mean of scored frames": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": []
+   },
+   "clip end: EMA a=0.3, skip misses": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 3,
+    "TN": 4,
+    "abstain": 0,
+    "macro_f1": 0.7272727272727273,
+    "wrong": [
+     "clip-03",
+     "clip-05",
+     "clip-09"
+    ],
+    "camera_alarm_seconds": []
+   },
+   "clip end: EMA a=0.1, skip misses": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": []
+   },
+   "clip end: majority (>=50% frames)": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": []
+   },
+   "clip end: >=70% frames": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": []
+   },
+   "alarm: any single frame": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 4,
+    "TN": 3,
+    "abstain": 0,
+    "macro_f1": 0.6333333333333333,
+    "wrong": [
+     "clip-03",
+     "clip-05",
+     "clip-09",
+     "clip-10"
+    ],
+    "camera_alarm_seconds": [
+     0.0,
+     0.4,
+     0.6,
+     0.0
+    ]
+   },
+   "alarm: sliding EMA 10 (skip misses)": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 3,
+    "TN": 4,
+    "abstain": 0,
+    "macro_f1": 0.7272727272727273,
+    "wrong": [
+     "clip-03",
+     "clip-05",
+     "clip-09"
+    ],
+    "camera_alarm_seconds": [
+     1.8,
+     2.2,
+     2.4,
+     1.8
+    ]
+   },
+   "alarm: 6 of last 10": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": [
+     1.8,
+     2.2,
+     2.4,
+     1.8
+    ]
+   },
+   "alarm: 7 of last 10": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": [
+     1.8,
+     2.2,
+     2.4,
+     1.8
+    ]
+   },
+   "alarm: 3 of last 5": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 4,
+    "TN": 3,
+    "abstain": 0,
+    "macro_f1": 0.6333333333333333,
+    "wrong": [
+     "clip-03",
+     "clip-05",
+     "clip-09",
+     "clip-10"
+    ],
+    "camera_alarm_seconds": [
+     0.8,
+     1.2,
+     1.4,
+     0.8
+    ]
+   },
+   "alarm: 2-stage (대필 rule)": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 2,
+    "TN": 5,
+    "abstain": 0,
+    "macro_f1": 0.8166666666666667,
+    "wrong": [
+     "clip-05",
+     "clip-10"
+    ],
+    "camera_alarm_seconds": [
+     0.6,
+     1.0,
+     1.2,
+     0.6
+    ]
+   }
+  },
+  "mobilenet-crop-s44": {
+   "current: EMA reset on miss (Nano)": {
+    "TP": 2,
+    "FN": 1,
+    "FP": 0,
+    "TN": 4,
+    "abstain": 4,
+    "macro_f1": 0.8444444444444444,
+    "wrong": [
+     "clip-07"
+    ],
+    "camera_alarm_seconds": []
+   },
+   "clip end: mean of scored frames": {
+    "TP": 2,
+    "FN": 2,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 0.7708333333333333,
+    "wrong": [
+     "clip-07",
+     "clip-11"
+    ],
+    "camera_alarm_seconds": []
+   },
+   "clip end: EMA a=0.3, skip misses": {
+    "TP": 2,
+    "FN": 2,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 0.7708333333333333,
+    "wrong": [
+     "clip-07",
+     "clip-11"
+    ],
+    "camera_alarm_seconds": []
+   },
+   "clip end: EMA a=0.1, skip misses": {
+    "TP": 2,
+    "FN": 2,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 0.7708333333333333,
+    "wrong": [
+     "clip-07",
+     "clip-11"
+    ],
+    "camera_alarm_seconds": []
+   },
+   "clip end: majority (>=50% frames)": {
+    "TP": 2,
+    "FN": 2,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 0.7708333333333333,
+    "wrong": [
+     "clip-07",
+     "clip-11"
+    ],
+    "camera_alarm_seconds": []
+   },
+   "clip end: >=70% frames": {
+    "TP": 1,
+    "FN": 3,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 0.611764705882353,
+    "wrong": [
+     "clip-04",
+     "clip-07",
+     "clip-11"
+    ],
+    "camera_alarm_seconds": []
+   },
+   "alarm: any single frame": {
+    "TP": 4,
+    "FN": 0,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 1.0,
+    "wrong": [],
+    "camera_alarm_seconds": [
+     0.0,
+     0.6,
+     0.8,
+     0.4
+    ]
+   },
+   "alarm: sliding EMA 10 (skip misses)": {
+    "TP": 3,
+    "FN": 1,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 0.8952380952380952,
+    "wrong": [
+     "clip-11"
+    ],
+    "camera_alarm_seconds": [
+     2.6,
+     2.2,
+     2.4,
+     null
+    ]
+   },
+   "alarm: 6 of last 10": {
+    "TP": 2,
+    "FN": 2,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 0.7708333333333333,
+    "wrong": [
+     "clip-07",
+     "clip-11"
+    ],
+    "camera_alarm_seconds": [
+     1.8,
+     null,
+     2.4,
+     null
+    ]
+   },
+   "alarm: 7 of last 10": {
+    "TP": 2,
+    "FN": 2,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 0.7708333333333333,
+    "wrong": [
+     "clip-07",
+     "clip-11"
+    ],
+    "camera_alarm_seconds": [
+     1.8,
+     null,
+     2.4,
+     null
+    ]
+   },
+   "alarm: 3 of last 5": {
+    "TP": 3,
+    "FN": 1,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 0.8952380952380952,
+    "wrong": [
+     "clip-11"
+    ],
+    "camera_alarm_seconds": [
+     0.8,
+     2.0,
+     1.4,
+     null
+    ]
+   },
+   "alarm: 2-stage (대필 rule)": {
+    "TP": 3,
+    "FN": 1,
+    "FP": 0,
+    "TN": 7,
+    "abstain": 0,
+    "macro_f1": 0.8952380952380952,
+    "wrong": [
+     "clip-11"
+    ],
+    "camera_alarm_seconds": [
+     0.6,
+     2.2,
+     1.4,
+     null
+    ]
+   }
+  }
+ }
+}

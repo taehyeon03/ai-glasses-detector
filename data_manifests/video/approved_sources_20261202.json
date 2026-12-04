@@ -355,6 +355,262 @@
       "allowed_uses": [],
       "evidence": null,
       "public_media_upload_performed": false
+    },
+    {
+      "case_id": "nano-live-ordinary-20261203",
+      "source_sha256": "fb98f58d03db54d9d7655748f36715a653f7afaf779dc4249eedce1d5663bcf1",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user stated that the 998 Nano live ordinary-glasses frames may be used (\"998은 허락해 써도됨\")"
+      },
+      "note": "Fingerprint covers the PNG frame set; per-frame hashes are in data_manifests/video/nano_live_ordinary_20261203.json",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "clip11-source-124214700",
+      "source_sha256": "81b9ba941c88449f680e733d9eb2c2d3d37d04b65004a8aca1dd65b7da8b940d",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04, after seeing clips 04 and 11, the user stated that the first one may be used (\"첫번쨰는 사용해도 될듯\"). The first one is read as clip 04."
+      },
+      "note": "Source of clip-04.mp4 (camera_glasses, 1920x1080). Team-recorded development video from the set '테스트 클립 - 3초 영상 11개'; the teammate who recorded it is not confirmed. Clip 11 (source 6a094561...) stays unapproved.",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "generated-wearing-20261204-dp__meizu-starv-snap",
+      "source_sha256": "7c357d2392e5a23fec8bd09b1779b5c88b84466cbc5a2e3539ab65700c89542e",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked to test the models on the generated videos that 김태현 and 대필 made (\"일단 김태현과 대필이가 만든 합성 영상으로 테스트해보자\")."
+      },
+      "note": "AI-generated wearing video made by the team from a team member face. Face: 대필 (teammate abscbn11112), who made and shared the video in the team folder; separate written consent is not recorded.",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "generated-wearing-20261204-dp__mentra-live",
+      "source_sha256": "b89f62c3e380fc648b2dfff33dd28670a0428a61937b6cf669ed3b7eb1475f47",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked to test the models on the generated videos that 김태현 and 대필 made (\"일단 김태현과 대필이가 만든 합성 영상으로 테스트해보자\")."
+      },
+      "note": "AI-generated wearing video made by the team from a team member face. Face: 대필 (teammate abscbn11112), who made and shared the video in the team folder; separate written consent is not recorded.",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "generated-wearing-20261204-dp__oakley-meta-hstn",
+      "source_sha256": "fff57a0228c9fe6d5b00d269bab135e1ecf9666d0b1cbceb288ad84ff18895b0",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked to test the models on the generated videos that 김태현 and 대필 made (\"일단 김태현과 대필이가 만든 합성 영상으로 테스트해보자\")."
+      },
+      "note": "AI-generated wearing video made by the team from a team member face. Face: 대필 (teammate abscbn11112), who made and shared the video in the team folder; separate written consent is not recorded.",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "generated-wearing-20261204-dp__oakley-meta-vanguard",
+      "source_sha256": "1283cfe1074abcdf15b1d192492f3d7c878eef9a4fa9f6663189a72594a64bd8",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked to test the models on the generated videos that 김태현 and 대필 made (\"일단 김태현과 대필이가 만든 합성 영상으로 테스트해보자\")."
+      },
+      "note": "AI-generated wearing video made by the team from a team member face. Face: 대필 (teammate abscbn11112), who made and shared the video in the team folder; separate written consent is not recorded.",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "generated-wearing-20261204-kth__meizu-starv-snap",
+      "source_sha256": "eeddc5f547c5be79ae4d13dcaf42eca90444f61335d1d879ce685881d234f572",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked to test the models on the generated videos that 김태현 and 대필 made (\"일단 김태현과 대필이가 만든 합성 영상으로 테스트해보자\")."
+      },
+      "note": "AI-generated wearing video made by the team from a team member face. Face: 김태현 (the user).",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "generated-wearing-20261204-kth__mentra-live",
+      "source_sha256": "f9feb903991dfe976171cca2b03361c5bf607e7e527c57ae18f3ccef5ebbf7b5",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked to test the models on the generated videos that 김태현 and 대필 made (\"일단 김태현과 대필이가 만든 합성 영상으로 테스트해보자\")."
+      },
+      "note": "AI-generated wearing video made by the team from a team member face. Face: 김태현 (the user).",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "generated-wearing-20261204-kth__oakley-meta-hstn",
+      "source_sha256": "5db3e9b353de84f603436d60e2615e1adb63cdb5fa025a98695a9c8c2ba33528",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked to test the models on the generated videos that 김태현 and 대필 made (\"일단 김태현과 대필이가 만든 합성 영상으로 테스트해보자\")."
+      },
+      "note": "AI-generated wearing video made by the team from a team member face. Face: 김태현 (the user).",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "generated-wearing-20261204-kth__oakley-meta-vanguard",
+      "source_sha256": "d889d898b7126291235593b9e4fe890441c639e044bdf68e979414563402b69e",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked to test the models on the generated videos that 김태현 and 대필 made (\"일단 김태현과 대필이가 만든 합성 영상으로 테스트해보자\")."
+      },
+      "note": "AI-generated wearing video made by the team from a team member face. Face: 김태현 (the user).",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "generated-wearing-20261204-kth__xiaomi-ai-glasses",
+      "source_sha256": "94ed996f1b90fc0c308361ffb688ba75ba157b1a83b8db75c01b91c84fa51680",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked to test the models on the generated videos that 김태현 and 대필 made (\"일단 김태현과 대필이가 만든 합성 영상으로 테스트해보자\")."
+      },
+      "note": "AI-generated wearing video made by the team from a team member face. Face: 김태현 (the user).",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "generated-wearing-20261204-kcy__tecno-ai-glasses-pro",
+      "source_sha256": "561d0e4a44672e62d423d58c180b741b1f1f804786d501da9e3a55cf35d56ee9",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked to test the models on the generated videos in Drive folder 1oVX-HWZcrfWJaAgfleQ_8ovvi8rOZbrG (\"이 영상들이랑 내가 어제 촬여한 998 프레임으로 테스트 해서 알려줘\")."
+      },
+      "note": "AI-generated wearing video made by the team from a team member face. Face: 김찬영. A separate written consent from 김찬영 is not recorded. The video was uploaded to the team folder by its owner account.",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "generated-wearing-20261204-kcy__oakley-meta-vanguard",
+      "source_sha256": "59a19867f41968a0b858beccff84535841441dd9b7d0ebbc3fdb9c8b4fc1bba8",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked to test the models on the generated videos in Drive folder 1oVX-HWZcrfWJaAgfleQ_8ovvi8rOZbrG (\"이 영상들이랑 내가 어제 촬여한 998 프레임으로 테스트 해서 알려줘\")."
+      },
+      "note": "AI-generated wearing video made by the team from a team member face. Face: 김찬영. A separate written consent from 김찬영 is not recorded. The video was uploaded to the team folder by its owner account.",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "generated-wearing-20261204-kcy__oakley-meta-hstn",
+      "source_sha256": "83e32bf83bed7594dab61c8a69a95a181c1e22e476575120eabc27324f300103",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked to test the models on the generated videos in Drive folder 1oVX-HWZcrfWJaAgfleQ_8ovvi8rOZbrG (\"이 영상들이랑 내가 어제 촬여한 998 프레임으로 테스트 해서 알려줘\")."
+      },
+      "note": "AI-generated wearing video made by the team from a team member face. Face: 김찬영. A separate written consent from 김찬영 is not recorded. The video was uploaded to the team folder by its owner account.",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "generated-wearing-20261204-kcy__meizu-starv-snap",
+      "source_sha256": "917bd54fb95e80dae9407aac12d575d7917da2b8e0ec57e66f1a83e8246e1a0a",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation",
+        "region_analysis"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked to test the models on the generated videos in Drive folder 1oVX-HWZcrfWJaAgfleQ_8ovvi8rOZbrG (\"이 영상들이랑 내가 어제 촬여한 998 프레임으로 테스트 해서 알려줘\")."
+      },
+      "note": "AI-generated wearing video made by the team from a team member face. Face: 김찬영. A separate written consent from 김찬영 is not recorded. The video was uploaded to the team folder by its owner account.",
+      "public_media_upload_performed": false
+    },
+    {
+      "case_id": "nano-live-ordinary-nv-20261204",
+      "source_sha256": "9c96c05a724f7a2a03c959d78f6853b1bab3e60266aee6f41a7f06251775ffe9",
+      "approved": true,
+      "usage_basis": "self_recorded_user_authorized",
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "evidence": {
+        "kind": "user_chat",
+        "record": "On 2026-12-04 the user asked for a web button to record about 1000 ordinary-glasses frames for τ calibration (NV), recorded them with it, and reported \"촬영함\". The user then stated that the person in the frames is 김찬영 (\"NV아까 찍은 거 찬여잉야\", then \"김찬영\"). Asked whether 김찬영 agreed to the use of the NV frames for research evaluation, the user answered \"동의했어\" on 2026-12-04; 김찬영's consent is recorded through this user statement, not as a separate written form."
+      },
+      "note": "Fingerprint covers the PNG frame set; per-frame hashes are in data_manifests/video/nano_live_ordinary_nv_20261204.json. Role: τ calibration only.",
+      "public_media_upload_performed": false,
+      "person_group": "person-kcy"
     }
   ]
 }
