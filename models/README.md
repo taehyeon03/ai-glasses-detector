@@ -4,6 +4,7 @@
 2026-12-04부터 모든 모델을 하나의 [공통 평가 기준](../experiments/model_comparison_plan/evaluation_standard.md)으로 채점한다.
 과거 문서의 숫자는 평가 자료와 판정 규칙이 서로 달랐다.
 그 차이는 공통 기준 문서의 2절에 정리했다.
+2026-12-04 논의에서 정한 핵심은 [decisions_20261204.md](../experiments/model_comparison_plan/decisions_20261204.md)에 있다.
 가중치(`.pt`, `.onnx`)는 Git에 올리지 않는다.
 
 ## 읽는 규칙 (사람과 LLM 모두)
