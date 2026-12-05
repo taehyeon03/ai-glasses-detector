@@ -19,7 +19,7 @@
 | 9. 실측과 한계 | 2초 판정을 하려면 프레임당 200 ms 예산이 필요하다. 실제 입력의 색과 크기 차이가 남아 있다. | [Nano 실측과 τ](decision-and-limitations.md) |
 | 부록 | 각 실험이 무엇을 고정했고 어떤 지표로 판단했는지 찾을 수 있다. | [실험별 판단 기준](experiment-index.md) |
 
-[모델 이름과 기존 실험 ID](model-names.md) · [PPT용 영상과 어텐션 그림](media/README.md) · [추가 평가 결과](additional-evaluation.md)
+[모델 이름과 기존 실험 ID](model-names.md) · [PPT용 영상과 어텐션 그림](media/README.md) · [추가 평가 결과](additional-evaluation.md) · [테스트별 어텐션과 가림 표](region-evidence-table.md) · [발표 흐름](presentation-outline.md)
 
 ## PPT 담당자가 바로 쓸 파일
 
