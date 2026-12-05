@@ -65,6 +65,6 @@ NV는 한 사람의 일반 안경 한 세션이다.
 
 - **거리와 해상도.** Nano NV의 실제 캡처는 640×480이다. 검수한 100장에서 눈 사이 거리의 중앙값은 45.7 px였다. 합성 원본은 영상별 중앙값을 모으면 134.6 px였다. 재현본에서 다시 잰 중앙값은 46.8 px였다. 회색 여백은 중앙값 65.4%로 전체 입력 모델에 영향을 줄 수 있다. [보정 수치](../../experiments/video_quality_evaluation/results/profile.json)
 - **색과 노이즈.** 공간 재현에서는 추가 블러와 센서 노이즈 및 색편차를 반영하지 않았다. 웹의 색 보정은 미리보기 경로에 적용된다. 카메라 화이트밸런스는 캡처 설정에서 관리한다. 모델 입력 보정의 효과는 동일한 실제 영상에서 추가로 비교해야 한다. [웹 경로](../../hw/live_view.py), [캡처 설정](../../hw/csi_capture.py), [색 실험 도구](../../tools/evaluation/color_sensitivity.py)
-- **속도.** CPU 벤치마크에서 안경 영역 MobileNet의 p95는 76.8 ms였다. 세 부위 DINOv2의 p95는 약 1,329 ms였다. 5 fps에는 프레임당 약 200 ms가 필요하다. 이 수치는 캡처와 웹 전송을 제외한다. [보드 원본](../../experiments/model_comparison_plan/results/common-standard-20261204.json), [경량화 결과](../../experiments/jetson_model_compression/README.md)
+- **속도.** CPU 벤치마크에서 안경 영역 MobileNet의 p95는 76.8 ms였다. 세 부위 DINOv2의 p95는 약 1,329 ms였다. 5 fps에는 프레임당 약 200 ms가 필요하다. 이 수치는 캡처와 웹 전송을 제외한다. [기존 CPU 벤치마크](../../experiments/model_comparison_plan/results/common-standard-20261204.json) · [최신 GPU 비교](nano-gpu-results.md) · [경량화 결과](../../experiments/jetson_model_compression/README.md)
 - **표본.** 실제 카메라 안경 제품군은 하나다. 합성 영상에서는 반사와 테 모양이 생성 과정의 영향을 받는다. 새 제품과 다른 착용자 및 거리에서 추론을 더 확인해야 한다. [영상 보고서](../../experiments/video_quality_evaluation/README.md)
 - **분류 근거.** 촬영용 렌즈를 독립적으로 식별한 위치 정답이 부족하다. 렌즈와 표시등을 따로 가릴 수 있는 실물 대조가 필요하다. [가림 결과](../../experiments/camera_lens_evidence/README.md)

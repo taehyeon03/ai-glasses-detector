@@ -1,0 +1,6 @@
+{
+  "input_sha256": "b204763aa179c2a3a65b059fb75028dbe850011e6014556117b849333b964f96",
+  "folded_sha256": "e4fd9b6b5a6218e04dc22a297ada4f223b69b38c7ff676a3579b0889eab0134c",
+  "cases": 6,
+  "max_output_abs_error": 6.616115570068359e-06
+}
