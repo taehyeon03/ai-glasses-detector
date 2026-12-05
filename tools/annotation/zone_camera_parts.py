@@ -8,6 +8,10 @@ The zones come from the automatic YuNet glasses geometry of each image (224-pixe
   centre between the two lenses (bridge)
   height from half a frame height above the ROI top to --max-depth of the ROI height below it
          (nose pads sit lower than the bridge and the hinges)
+Shape rule (from the 2026-12-05 Claude audit): wrong boxes in the side zones were mostly tall temple
+blocks and nose pads, while camera openings are close to square. A box whose height/width is above
+--max-tall is dropped. Wide boxes are allowed only in the centre zone (bridge camera modules are wide;
+side-zone wide boxes were printed logos).
 One box is kept per zone (highest score) and at most --max-parts boxes per image.
 The prior is an assumption about products, not a fact: a camera in another place would be lost.
 AGENTS.md forbids assuming the camera is always on the outside, so the centre zone is part of the prior.
@@ -92,6 +96,8 @@ def main():
                         help='clip_kept: only boxes CLIP read as camera; all_agreed: also boxes CLIP dropped')
     parser.add_argument('--sheets')
     parser.add_argument('--sheet-images', type=int, default=64)
+    parser.add_argument('--max-tall', type=float, default=1.3)
+    parser.add_argument('--max-wide-side', type=float, default=1.6)
     args = parser.parse_args()
     meta = json.loads(Path(args.metadata).read_text())
     rows_by_id = {r['sample_id']: r for r in meta['rows']}
@@ -105,6 +111,10 @@ def main():
         best = {}
         for b in candidates:
             name = zone_of(b['box_in_original'], z)
+            x0, y0, x1, y1 = b['box_in_original']
+            tall = (y1 - y0) / (x1 - x0)
+            if tall > args.max_tall or (name != 'centre' and 1 / tall > args.max_wide_side):
+                continue
             if name and (name not in best or score(b, True) > score(best[name], True)):
                 best[name] = dict(b, zone=name)
         kept = sorted(best.values(), key=lambda b: -score(b, True))[:args.max_parts]
