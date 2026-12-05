@@ -130,21 +130,26 @@ def main():
             crop = image.crop(cb)
             f = config['crop_long_side'] / max(crop.size)
             crop = crop.resize((round(crop.size[0] * f), round(crop.size[1] * f)), Image.BICUBIC)
-            draw = ImageDraw.Draw(crop)
+            overlay_boxes = {}
             for name, detector in detectors.items():
                 found = [b for b in detector(crop) if (b['box'][2] - b['box'][0]) < config['max_box_fraction'] * crop.size[0]]
                 top = nms(found, config['top_k'])
-                for i, b in enumerate(top):
+                for b in top:
                     b['box_in_original'] = [cb[0] + b['box'][0] / f, cb[1] + b['box'][1] / f,
                                             cb[0] + b['box'][2] / f, cb[1] + b['box'][3] / f]
-                    if i < config['draw_k']:
-                        draw.rectangle(b['box'], outline=COLORS[name], width=3)
-                        draw.text((b['box'][0] + 2, b['box'][1] - 12), f"{name[0]}{i + 1}", fill=COLORS[name])
+                overlay_boxes[name] = top[:config['draw_k']]
                 append_jsonl(out / 'proposals.jsonl', dict(sample_id=r['sample_id'], product_id=r['product_id'],
                                                            split=r['split'], crop_in_original=cb, crop_scale=f,
                                                            detector=name, boxes=top, truth='automatic estimate, not reviewed'))
             if n < config.get('overlay_limit', len(chosen)):
-                crop.save(out / 'overlays' / f'{n:03d}-{r["product_id"][:8]}-{r["sample_id"][:8]}.jpg', quality=92)
+                overlay = crop.copy()
+                draw = ImageDraw.Draw(overlay)
+                for name, boxes in overlay_boxes.items():
+                    for i, box in enumerate(boxes, start=1):
+                        draw.rectangle(box['box'], outline=COLORS[name], width=3)
+                        x0, y0 = box['box'][:2]
+                        draw.text((x0 + 2, y0 - 12), f"{name[0]}{i}", fill=COLORS[name])
+                overlay.save(out / 'overlays' / f'{n:03d}-{r["product_id"][:8]}-{r["sample_id"][:8]}.jpg', quality=92)
             if (n + 1) % 100 == 0 or n + 1 == len(chosen):
                 print(n + 1, len(chosen), flush=True)
         without_geometry = sum(1 for r in meta['rows'] if r['label'] in config.get('labels', [1]) and not r.get('geometry'))
