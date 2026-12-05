@@ -19,6 +19,33 @@ def validate(root):
         if key not in provenance["config"]:
             raise ValueError(f"Missing data/config identity: {key}")
     config = provenance["config"]
+    if config.get("method") == "paired_video_quality":
+        metrics = summary["metrics"]
+        models = set(config["models"])
+        expected = {(model, condition, rule, domain) for model in models
+                    for condition in ("original", "nano_spatial_proxy")
+                    for rule in ("vote", "ema") for domain in ("all", "seen", "ood")}
+        actual = {(r["model"], r["condition"], r["rule"], r["domain"]) for r in metrics}
+        if actual != expected or len(metrics) != len(expected):
+            raise ValueError("Expected one result for each model, condition, rule and domain")
+        if summary["class_order"] != ["ordinary_glasses", "camera_glasses"] or (
+                summary["prediction_order"] != summary["class_order"] + ["abstain"]):
+            raise ValueError("Class or prediction order changed")
+        for row in metrics:
+            cm = row["confusion_matrix"]
+            expected_n = {"all": 40, "seen": 32, "ood": 8}[row["domain"]]
+            if row["n"] != expected_n or len(cm) != 2 or any(
+                    len(counts) != 3 or sum(counts) != expected_n // 2 for counts in cm):
+                raise ValueError("Invalid video confusion matrix")
+            for key in ("accuracy", "macro_f1", "camera_recall", "false_positive_rate", "coverage"):
+                if not 0 <= row[key] <= 1:
+                    raise ValueError(f"Invalid video metric: {key}")
+        for name in ("metrics.csv", "profile.json", "models.json"):
+            if not (root / name).is_file():
+                raise ValueError(f"Missing video run artifact: {name}")
+        if set(json.loads((root / "models.json").read_text())) != models:
+            raise ValueError("Missing model fingerprint metadata")
+        return dict(valid=True, models=len(models), clips=40, metric_rows=len(metrics))
     if config.get("method") == "product_disjoint_appearance":
         from tools.evaluation.product_disjoint_appearance import validate_feature_run
         return validate_feature_run(root, summary, provenance)

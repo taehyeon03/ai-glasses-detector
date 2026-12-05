@@ -1,0 +1,3121 @@
+{
+  "class_order": [
+    "ordinary_glasses",
+    "camera_glasses"
+  ],
+  "prediction_order": [
+    "ordinary_glasses",
+    "camera_glasses",
+    "abstain"
+  ],
+  "metrics": [
+    {
+      "model": "M0-daepil",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.75,
+      "macro_f1": 0.7333333333333334,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          10,
+          10,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M0-daepil",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.71875,
+      "macro_f1": 0.694591728525981,
+      "camera_recall": 0.4375,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          9,
+          7,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.64,
+          "recall": 1.0,
+          "f1": 0.7804878048780488
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.4375,
+          "f1": 0.6086956521739131
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M0-daepil",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.875,
+      "macro_f1": 0.873015873015873,
+      "camera_recall": 0.75,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M0-daepil",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.75,
+      "macro_f1": 0.7333333333333334,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          10,
+          10,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M0-daepil",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.71875,
+      "macro_f1": 0.694591728525981,
+      "camera_recall": 0.4375,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          9,
+          7,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.64,
+          "recall": 1.0,
+          "f1": 0.7804878048780488
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.4375,
+          "f1": 0.6086956521739131
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M0-daepil",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.875,
+      "macro_f1": 0.873015873015873,
+      "camera_recall": 0.75,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M0-daepil",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.65,
+      "macro_f1": 0.6011396011396011,
+      "camera_recall": 0.3,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          14,
+          6,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5882352941176471,
+          "recall": 1.0,
+          "f1": 0.7407407407407407
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.46153846153846156
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M0-daepil",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.625,
+      "macro_f1": 0.5636363636363637,
+      "camera_recall": 0.25,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          12,
+          4,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M0-daepil",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.75,
+      "macro_f1": 0.7333333333333334,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M0-daepil",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.7,
+      "macro_f1": 0.6703296703296704,
+      "camera_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          12,
+          8,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.625,
+          "recall": 1.0,
+          "f1": 0.7692307692307693
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M0-daepil",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.65625,
+      "macro_f1": 0.6101882613510521,
+      "camera_recall": 0.3125,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          11,
+          5,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5925925925925926,
+          "recall": 1.0,
+          "f1": 0.7441860465116279
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.3125,
+          "f1": 0.47619047619047616
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M0-daepil",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.875,
+      "macro_f1": 0.873015873015873,
+      "camera_recall": 0.75,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M1-mobilenet",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.625,
+      "macro_f1": 0.5636363636363637,
+      "camera_recall": 0.25,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          15,
+          5,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M1-mobilenet",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.65625,
+      "macro_f1": 0.6101882613510521,
+      "camera_recall": 0.3125,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          11,
+          5,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5925925925925926,
+          "recall": 1.0,
+          "f1": 0.7441860465116279
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.3125,
+          "f1": 0.47619047619047616
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M1-mobilenet",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M1-mobilenet",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.65,
+      "macro_f1": 0.6011396011396011,
+      "camera_recall": 0.3,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          14,
+          6,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5882352941176471,
+          "recall": 1.0,
+          "f1": 0.7407407407407407
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.46153846153846156
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M1-mobilenet",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.6875,
+      "macro_f1": 0.6536796536796536,
+      "camera_recall": 0.375,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          10,
+          6,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.6153846153846154,
+          "recall": 1.0,
+          "f1": 0.7619047619047619
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5454545454545454
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M1-mobilenet",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M1-mobilenet",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.625,
+      "macro_f1": 0.5636363636363637,
+      "camera_recall": 0.25,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          15,
+          5,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M1-mobilenet",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.65625,
+      "macro_f1": 0.6101882613510521,
+      "camera_recall": 0.3125,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          11,
+          5,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5925925925925926,
+          "recall": 1.0,
+          "f1": 0.7441860465116279
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.3125,
+          "f1": 0.47619047619047616
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M1-mobilenet",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M1-mobilenet",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.625,
+      "macro_f1": 0.5636363636363637,
+      "camera_recall": 0.25,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          15,
+          5,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M1-mobilenet",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.65625,
+      "macro_f1": 0.6101882613510521,
+      "camera_recall": 0.3125,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          11,
+          5,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5925925925925926,
+          "recall": 1.0,
+          "f1": 0.7441860465116279
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.3125,
+          "f1": 0.47619047619047616
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M1-mobilenet",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M2-detr",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.725,
+      "macro_f1": 0.7103357472021066,
+      "camera_recall": 0.95,
+      "false_positive_rate": 0.5,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          10,
+          10,
+          0
+        ],
+        [
+          1,
+          19,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.9090909090909091,
+          "recall": 0.5,
+          "f1": 0.6451612903225806
+        },
+        "camera_glasses": {
+          "precision": 0.6551724137931034,
+          "recall": 0.95,
+          "f1": 0.7755102040816326
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M2-detr",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.78125,
+      "macro_f1": 0.7702564102564102,
+      "camera_recall": 1.0,
+      "false_positive_rate": 0.4375,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          9,
+          7,
+          0
+        ],
+        [
+          0,
+          16,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 1.0,
+          "recall": 0.5625,
+          "f1": 0.72
+        },
+        "camera_glasses": {
+          "precision": 0.6956521739130435,
+          "recall": 1.0,
+          "f1": 0.8205128205128205
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M2-detr",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.4666666666666667,
+      "camera_recall": 0.75,
+      "false_positive_rate": 0.75,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333333333333333
+        },
+        "camera_glasses": {
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M2-detr",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.675,
+      "macro_f1": 0.6484110885733604,
+      "camera_recall": 0.95,
+      "false_positive_rate": 0.6,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          12,
+          0
+        ],
+        [
+          1,
+          19,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8888888888888888,
+          "recall": 0.4,
+          "f1": 0.5517241379310345
+        },
+        "camera_glasses": {
+          "precision": 0.6129032258064516,
+          "recall": 0.95,
+          "f1": 0.7450980392156863
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M2-detr",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.75,
+      "macro_f1": 0.7333333333333334,
+      "camera_recall": 1.0,
+      "false_positive_rate": 0.5,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          8,
+          0
+        ],
+        [
+          0,
+          16,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M2-detr",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.375,
+      "macro_f1": 0.2727272727272727,
+      "camera_recall": 0.75,
+      "false_positive_rate": 1.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "camera_glasses": {
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "f1": 0.5454545454545454
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M2-detr",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.725,
+      "macro_f1": 0.7163120567375887,
+      "camera_recall": 0.9,
+      "false_positive_rate": 0.45,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          11,
+          9,
+          0
+        ],
+        [
+          2,
+          18,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8461538461538461,
+          "recall": 0.55,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.6666666666666666,
+          "recall": 0.9,
+          "f1": 0.7659574468085106
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M2-detr",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.78125,
+      "macro_f1": 0.7702564102564102,
+      "camera_recall": 1.0,
+      "false_positive_rate": 0.4375,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          9,
+          7,
+          0
+        ],
+        [
+          0,
+          16,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 1.0,
+          "recall": 0.5625,
+          "f1": 0.72
+        },
+        "camera_glasses": {
+          "precision": 0.6956521739130435,
+          "recall": 1.0,
+          "f1": 0.8205128205128205
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M2-detr",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.5,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.5,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "camera_glasses": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M2-detr",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.725,
+      "macro_f1": 0.7163120567375887,
+      "camera_recall": 0.9,
+      "false_positive_rate": 0.45,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          11,
+          9,
+          0
+        ],
+        [
+          2,
+          18,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8461538461538461,
+          "recall": 0.55,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.6666666666666666,
+          "recall": 0.9,
+          "f1": 0.7659574468085106
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M2-detr",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.8125,
+      "macro_f1": 0.8056680161943319,
+      "camera_recall": 1.0,
+      "false_positive_rate": 0.375,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          10,
+          6,
+          0
+        ],
+        [
+          0,
+          16,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.7692307692307693
+        },
+        "camera_glasses": {
+          "precision": 0.7272727272727273,
+          "recall": 1.0,
+          "f1": 0.8421052631578947
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M2-detr",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.375,
+      "macro_f1": 0.36507936507936506,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.75,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.3333333333333333,
+          "recall": 0.25,
+          "f1": 0.2857142857142857
+        },
+        "camera_glasses": {
+          "precision": 0.4,
+          "recall": 0.5,
+          "f1": 0.4444444444444444
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M3-dino",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "camera_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          20,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M3-dino",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "camera_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M3-dino",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "camera_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M3-dino",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "camera_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          20,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M3-dino",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "camera_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M3-dino",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "camera_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M3-dino",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.775,
+      "macro_f1": 0.7737272155876807,
+      "camera_recall": 0.7,
+      "false_positive_rate": 0.15,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          17,
+          3,
+          0
+        ],
+        [
+          6,
+          14,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.7391304347826086,
+          "recall": 0.85,
+          "f1": 0.7906976744186046
+        },
+        "camera_glasses": {
+          "precision": 0.8235294117647058,
+          "recall": 0.7,
+          "f1": 0.7567567567567568
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M3-dino",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.84375,
+      "macro_f1": 0.8435972629521017,
+      "camera_recall": 0.875,
+      "false_positive_rate": 0.1875,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          13,
+          3,
+          0
+        ],
+        [
+          2,
+          14,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8666666666666667,
+          "recall": 0.8125,
+          "f1": 0.8387096774193549
+        },
+        "camera_glasses": {
+          "precision": 0.8235294117647058,
+          "recall": 0.875,
+          "f1": 0.8484848484848485
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M3-dino",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M3-dino",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.775,
+      "macro_f1": 0.7737272155876807,
+      "camera_recall": 0.85,
+      "false_positive_rate": 0.3,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          14,
+          6,
+          0
+        ],
+        [
+          3,
+          17,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8235294117647058,
+          "recall": 0.7,
+          "f1": 0.7567567567567568
+        },
+        "camera_glasses": {
+          "precision": 0.7391304347826086,
+          "recall": 0.85,
+          "f1": 0.7906976744186046
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M3-dino",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.84375,
+      "macro_f1": 0.8423645320197044,
+      "camera_recall": 0.9375,
+      "false_positive_rate": 0.25,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          12,
+          4,
+          0
+        ],
+        [
+          1,
+          15,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.9230769230769231,
+          "recall": 0.75,
+          "f1": 0.8275862068965517
+        },
+        "camera_glasses": {
+          "precision": 0.7894736842105263,
+          "recall": 0.9375,
+          "f1": 0.8571428571428571
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M3-dino",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.5,
+      "camera_recall": 0.5,
+      "false_positive_rate": 0.5,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "camera_glasses": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M4-yolo11n",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.875,
+      "macro_f1": 0.873015873015873,
+      "camera_recall": 0.75,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          5,
+          15,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M4-yolo11n",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.875,
+      "macro_f1": 0.873015873015873,
+      "camera_recall": 0.75,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          4,
+          12,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M4-yolo11n",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.875,
+      "macro_f1": 0.873015873015873,
+      "camera_recall": 0.75,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M4-yolo11n",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.875,
+      "macro_f1": 0.873015873015873,
+      "camera_recall": 0.75,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          5,
+          15,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M4-yolo11n",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.875,
+      "macro_f1": 0.873015873015873,
+      "camera_recall": 0.75,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          4,
+          12,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M4-yolo11n",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.875,
+      "macro_f1": 0.873015873015873,
+      "camera_recall": 0.75,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M4-yolo11n",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.575,
+      "macro_f1": 0.4813119755911518,
+      "camera_recall": 0.15,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          17,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5405405405405406,
+          "recall": 1.0,
+          "f1": 0.7017543859649122
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.15,
+          "f1": 0.2608695652173913
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M4-yolo11n",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.59375,
+      "macro_f1": 0.5134502923976608,
+      "camera_recall": 0.1875,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          13,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5517241379310345,
+          "recall": 1.0,
+          "f1": 0.7111111111111111
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.1875,
+          "f1": 0.3157894736842105
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M4-yolo11n",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M4-yolo11n",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.575,
+      "macro_f1": 0.4813119755911518,
+      "camera_recall": 0.15,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          17,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5405405405405406,
+          "recall": 1.0,
+          "f1": 0.7017543859649122
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.15,
+          "f1": 0.2608695652173913
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M4-yolo11n",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.59375,
+      "macro_f1": 0.5134502923976608,
+      "camera_recall": 0.1875,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          13,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5517241379310345,
+          "recall": 1.0,
+          "f1": 0.7111111111111111
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.1875,
+          "f1": 0.3157894736842105
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M4-yolo11n",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M5-mobileclip",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.625,
+      "macro_f1": 0.5636363636363637,
+      "camera_recall": 0.25,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          15,
+          5,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M5-mobileclip",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.65625,
+      "macro_f1": 0.6101882613510521,
+      "camera_recall": 0.3125,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          11,
+          5,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5925925925925926,
+          "recall": 1.0,
+          "f1": 0.7441860465116279
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.3125,
+          "f1": 0.47619047619047616
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M5-mobileclip",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M5-mobileclip",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.7,
+      "macro_f1": 0.6703296703296704,
+      "camera_recall": 0.4,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          12,
+          8,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.625,
+          "recall": 1.0,
+          "f1": 0.7692307692307693
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M5-mobileclip",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.71875,
+      "macro_f1": 0.694591728525981,
+      "camera_recall": 0.4375,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          9,
+          7,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.64,
+          "recall": 1.0,
+          "f1": 0.7804878048780488
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.4375,
+          "f1": 0.6086956521739131
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M5-mobileclip",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.625,
+      "macro_f1": 0.5636363636363637,
+      "camera_recall": 0.25,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          3,
+          1,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273
+        },
+        "camera_glasses": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M5-mobileclip",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M5-mobileclip",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M5-mobileclip",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M5-mobileclip",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M5-mobileclip",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M5-mobileclip",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "camera_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M6-yoloe-clip",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.825,
+      "macro_f1": 0.8222222222222222,
+      "camera_recall": 0.95,
+      "false_positive_rate": 0.3,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          14,
+          6,
+          0
+        ],
+        [
+          1,
+          19,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.9333333333333333,
+          "recall": 0.7,
+          "f1": 0.8
+        },
+        "camera_glasses": {
+          "precision": 0.76,
+          "recall": 0.95,
+          "f1": 0.8444444444444444
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M6-yoloe-clip",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.875,
+      "macro_f1": 0.8745098039215686,
+      "camera_recall": 0.9375,
+      "false_positive_rate": 0.1875,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          13,
+          3,
+          0
+        ],
+        [
+          1,
+          15,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.9285714285714286,
+          "recall": 0.8125,
+          "f1": 0.8666666666666667
+        },
+        "camera_glasses": {
+          "precision": 0.8333333333333334,
+          "recall": 0.9375,
+          "f1": 0.8823529411764706
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M6-yoloe-clip",
+      "condition": "original",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.625,
+      "macro_f1": 0.5636363636363637,
+      "camera_recall": 1.0,
+      "false_positive_rate": 0.75,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        "camera_glasses": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M6-yoloe-clip",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.8,
+      "macro_f1": 0.797979797979798,
+      "camera_recall": 0.9,
+      "false_positive_rate": 0.3,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          14,
+          6,
+          0
+        ],
+        [
+          2,
+          18,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.875,
+          "recall": 0.7,
+          "f1": 0.7777777777777778
+        },
+        "camera_glasses": {
+          "precision": 0.75,
+          "recall": 0.9,
+          "f1": 0.8181818181818182
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M6-yoloe-clip",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.875,
+      "macro_f1": 0.8745098039215686,
+      "camera_recall": 0.9375,
+      "false_positive_rate": 0.1875,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          13,
+          3,
+          0
+        ],
+        [
+          1,
+          15,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.9285714285714286,
+          "recall": 0.8125,
+          "f1": 0.8666666666666667
+        },
+        "camera_glasses": {
+          "precision": 0.8333333333333334,
+          "recall": 0.9375,
+          "f1": 0.8823529411764706
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M6-yoloe-clip",
+      "condition": "original",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.4666666666666667,
+      "camera_recall": 0.75,
+      "false_positive_rate": 0.75,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333333333333333
+        },
+        "camera_glasses": {
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M6-yoloe-clip",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.775,
+      "macro_f1": 0.7714285714285715,
+      "camera_recall": 0.9,
+      "false_positive_rate": 0.35,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          13,
+          7,
+          0
+        ],
+        [
+          2,
+          18,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8666666666666667,
+          "recall": 0.65,
+          "f1": 0.7428571428571429
+        },
+        "camera_glasses": {
+          "precision": 0.72,
+          "recall": 0.9,
+          "f1": 0.8
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M6-yoloe-clip",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.84375,
+      "macro_f1": 0.8435972629521017,
+      "camera_recall": 0.875,
+      "false_positive_rate": 0.1875,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          13,
+          3,
+          0
+        ],
+        [
+          2,
+          14,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8666666666666667,
+          "recall": 0.8125,
+          "f1": 0.8387096774193549
+        },
+        "camera_glasses": {
+          "precision": 0.8235294117647058,
+          "recall": 0.875,
+          "f1": 0.8484848484848485
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M6-yoloe-clip",
+      "condition": "nano_spatial_proxy",
+      "rule": "vote",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "camera_recall": 1.0,
+      "false_positive_rate": 1.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "camera_glasses": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M6-yoloe-clip",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "all",
+      "n": 40,
+      "accuracy": 0.75,
+      "macro_f1": 0.7474747474747474,
+      "camera_recall": 0.85,
+      "false_positive_rate": 0.35,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          13,
+          7,
+          0
+        ],
+        [
+          3,
+          17,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8125,
+          "recall": 0.65,
+          "f1": 0.7222222222222222
+        },
+        "camera_glasses": {
+          "precision": 0.7083333333333334,
+          "recall": 0.85,
+          "f1": 0.7727272727272727
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M6-yoloe-clip",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "seen",
+      "n": 32,
+      "accuracy": 0.84375,
+      "macro_f1": 0.8435972629521017,
+      "camera_recall": 0.875,
+      "false_positive_rate": 0.1875,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          13,
+          3,
+          0
+        ],
+        [
+          2,
+          14,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.8666666666666667,
+          "recall": 0.8125,
+          "f1": 0.8387096774193549
+        },
+        "camera_glasses": {
+          "precision": 0.8235294117647058,
+          "recall": 0.875,
+          "f1": 0.8484848484848485
+        }
+      },
+      "loss": null
+    },
+    {
+      "model": "M6-yoloe-clip",
+      "condition": "nano_spatial_proxy",
+      "rule": "ema",
+      "domain": "ood",
+      "n": 8,
+      "accuracy": 0.375,
+      "macro_f1": 0.2727272727272727,
+      "camera_recall": 0.75,
+      "false_positive_rate": 1.0,
+      "coverage": 1.0,
+      "confusion_matrix": [
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "per_class": {
+        "ordinary_glasses": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "camera_glasses": {
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "f1": 0.5454545454545454
+        }
+      },
+      "loss": null
+    }
+  ]
+}
