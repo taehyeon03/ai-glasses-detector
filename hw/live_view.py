@@ -30,7 +30,7 @@ img{width:100%;border-radius:12px} pre{white-space:pre-wrap;line-height:1.6} #la
 .muted{font-size:14px;color:#a9bacd} select{font:inherit;background:#273c50;color:white;padding:6px;border-radius:6px}
 .video{position:relative}.video img{display:block}.overlay{position:absolute;left:2%;top:2%;padding:8px 12px;background:#07111ddd;color:#fff;border-radius:8px;pointer-events:none;font-size:clamp(12px,2.8vw,20px);white-space:pre-line}
 </style><h1>Jetson 안경 검사</h1><div class="card"><div class="muted">현재 실행 중인 모델</div>
-<p id="model">MobileNet · mobilenet-crop-s44</p><label for="model-select">모델 선택 </label><select id="model-select"><option value="mobilenet-crop-s44">MobileNet · 안경 영역</option></select><p id="model-note" class="muted">Nano에서 실행을 확인한 모델만 선택할 수 있습니다.</p><div id="engine" class="muted">실행 방식 확인 중</div></div>
+<p id="model">MobileNet · mobilenet-crop-s44</p><label for="model-select">모델 선택 </label><select id="model-select"><option value="mobilenet-crop-s44">안경 영역 MobileNet</option></select><p id="model-note" class="muted">Nano에서 실행을 확인한 모델만 선택할 수 있습니다.</p><div id="engine" class="muted">실행 방식 확인 중</div></div>
 <p>화면을 보는 용도입니다. 영상은 저장하지 않습니다.</p>
 <div class="video"><img src="/stream.mjpg" alt="Jetson 카메라"><div id="video-score" class="overlay">판정 준비 중</div></div><p id="label">시작 중</p>
 <div class="card"><div class="row"><span>AI 안경 · 촬영용 카메라가 있는 안경</span><strong id="camera-p">—</strong></div>
@@ -158,21 +158,21 @@ def main():
     # A recording stops at its time limit or, when 'target' is set, after that many saved frames.
     recording = dict(until=None, folder=None, n=0, target=None)
     state['preview_color'] = True
-    models = {'mobilenet-crop-s44': dict(bundle=args.bundle, display_name='MobileNet · 안경 영역',
+    models = {'mobilenet-crop-s44': dict(bundle=args.bundle, display_name='안경 영역 MobileNet',
                                        direct_trt=args.direct_trt, detector_trt=args.direct_trt)}
     parts = Path(args.bundle).resolve().parent/'nano-parts-gate-s44'
     if (parts/'device-validation.json').is_file():
-        models['parts-gate-s44'] = dict(bundle=str(parts), display_name='부위 결합 · parts-gate-s44',
+        models['parts-gate-s44'] = dict(bundle=str(parts), display_name='전체 안경과 부위를 결합한 MobileNet',
                                       direct_trt=False, detector_trt=args.direct_trt)
     daepil = Path(args.bundle).resolve().parent / 'nano-daepil-test'
     pending = []
     if all((daepil / name).is_file() for name in ('mobileclip-trained.onnx', 'yoloe-26n-seg.onnx')):
-        models['daepil-best'] = dict(bundle=str(daepil), display_name='대필 · YOLOE + MobileCLIP',
+        models['daepil-best'] = dict(bundle=str(daepil), display_name='대필의 YOLOE + MobileCLIP',
                                      direct_trt=False, detector_trt=False, daepil=True)
     else:
-        pending.append(dict(key='daepil-best',display_name='대필 · YOLOE + MobileCLIP',available=False,reason='가중치 필요'))
-    for key,folder,title in [('dino-max-s42','nano-dino-max-s42','태현 · DINOv2 최대값'),
-                              ('detr-wide-roi-s42','nano-detr-wide-roi-s42','태현 · DETR 넓은 안경 영역')]:
+        pending.append(dict(key='daepil-best',display_name='대필의 YOLOE + MobileCLIP',available=False,reason='가중치 필요'))
+    for key,folder,title in [('dino-max-s42','nano-dino-max-s42','세 부위 DINOv2 (최댓값)'),
+                              ('detr-wide-roi-s42','nano-detr-wide-roi-s42','넓은 안경 영역 DETR')]:
         bundle = Path(args.bundle).resolve().parent/folder
         proof = bundle/'device-validation.json'
         if proof.is_file() and (bundle/'manifest.json').is_file():
@@ -185,9 +185,9 @@ def main():
         pending.append(dict(key=key,display_name=title,available=False,reason='Nano 측정 중'))
     # Comparison models that run without YuNet (2026-12-04). A model is offered only after its Nano benchmark
     # wrote device-validation.json with the same model hash as the bundle.
-    for key,folder,title,kind in [('m4-yolo11n','nano-m4-yolo11n','M4 · YOLO11n 단일 모델','single_stage'),
-                                  ('m6-clip-b32','nano-m6-clip-b32','M6 · YOLOE + CLIP B/32','clip_crop'),
-                                  ('m0r-mobileclip','nano-m0r-mobileclip','M0r · YOLOE + MobileCLIP 재현','clip_crop')]:
+    for key,folder,title,kind in [('m4-yolo11n','nano-m4-yolo11n','전체 화면 YOLO11n','single_stage'),
+                                  ('m6-clip-b32','nano-m6-clip-b32','YOLOE + CLIP ViT-B/32','clip_crop'),
+                                  ('m0r-mobileclip','nano-m0r-mobileclip','재학습한 YOLOE + MobileCLIP','clip_crop')]:
         bundle = Path(args.bundle).resolve().parent/folder
         proof = bundle/'device-validation.json'
         if proof.is_file():
