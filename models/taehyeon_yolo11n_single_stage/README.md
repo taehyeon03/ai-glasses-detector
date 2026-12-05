@@ -78,7 +78,7 @@ python -m camera_glasses.training.single_stage_yolo --config configs/experiments
 - 실제 N1 프레임 100장에서 PC 점수와의 차이는 0.0이었다.
 - 카메라 화면 서비스에서 "M4 · YOLO11n 단일 모델"로 고를 수 있다.
 - Nano 번들: `~/camera-glasses/nano-m4-yolo11n` (`model.onnx`, `config.json`)
-- TensorRT FP16으로 바꾸면 훨씬 빨라질 수 있다. 아직 시험하지 않았다.
+- 저장 프레임 57장으로 TensorRT FP16을 검증했다. 전체 처리 p50은 CPU 415.3ms에서 GPU 73.2ms로 줄었다. [GPU 측정 원본](https://github.com/taehyeon03/ai-glasses-detector/blob/d14bd20/experiments/efficient_part_evaluation/results/nano-gpu-matrix/m4.json)
 
 <!-- RESULTS:M4 -->
 공통 기준 결과 (M4)
@@ -117,6 +117,18 @@ python -m camera_glasses.training.single_stage_yolo --config configs/experiments
 구간은 프레임을 서로 독립으로 본 95% Wilson 구간이다.
 같은 클립의 프레임은 서로 닮았으므로 실제 불확실성은 이 구간보다 크다.
 <!-- /RESULTS -->
+
+## Nano 카메라 연속 구동 (12월 5일)
+
+| 항목 | 실제 카메라 · ONNX Runtime CPU |
+| --- | --- |
+| 프레임 수신 → 결과 갱신 | p50 664ms · p95 729ms |
+| 30분 연속 동작 | 결과 2,801회 · 서비스 재시작 0회 |
+| 최고 온도 | CPU 32.5°C · GPU 31.0°C |
+| 전력 모드 | MAXN |
+| 보드 입력 전력 | 4.64~5.64 W · 중앙값 5.20 W |
+
+지연은 CSI 프레임을 앱이 받은 시점부터 프레임 판정을 갱신하기까지다. UI 전송 시간과 여러 프레임을 모아 최종 알림을 내는 시간은 별도로 재야 한다. 착용 정답이 없는 연속 입력으로 실행 안정성을 확인했다. [측정 기록](../../docs/presentation/data/m4-live-nano-30min-20261205.json) · [PPT용 표](../../docs/presentation/figures/M4-nano-cpu-measurements.png)
 
 ## 해석과 알려진 문제
 
