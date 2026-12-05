@@ -1,0 +1,10 @@
+{
+  "nodes": [
+    "/model/model/Flatten",
+    "/model/model/encoder/Flatten"
+  ],
+  "parity_cases": 6,
+  "max_error": 0.0,
+  "input_sha256": "e4fd9b6b5a6218e04dc22a297ada4f223b69b38c7ff676a3579b0889eab0134c",
+  "output_sha256": "a98e8a8770e88e11b4ffc21581f81ad026c8050b083117546c6cf95a030acbf6"
+}
