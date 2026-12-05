@@ -1,0 +1,20 @@
+{
+  "parsed": false,
+  "sha256": "db5a5394da5fac3f53964ed7df8b571038fad580cf9b993dd3b04adcb3e2f288",
+  "tensorrt": "8.2.1.9",
+  "errors": [
+    "In node -1 (importInput): UNSUPPORTED_NODE: Assertion failed: convertDtype(onnxDtype.elem_type(), &trtDtype) && \"Failed to convert ONNX date type to TensorRT data type.\""
+  ],
+  "inputs": [
+    {
+      "name": "global_image",
+      "shape": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "dtype": "DataType.FLOAT"
+    }
+  ]
+}

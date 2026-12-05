@@ -87,3 +87,5 @@ Nano에 설치된 TensorRT 8.2.1과 같은 버전의 `trtexec`를 작업 폴더�
 - MobileNet의 세 학습 기록은 `tools.experiments.validate_run`을 통과했다. YOLO는 물체 검출 손실과 검증 mAP를 epoch별로 기록했다. 두 클래스 분류 지표는 고정 테스트의 최종 평가에 기록했다.
 - 벤치마크를 종료한 뒤 카메라 서비스의 자동 시작 설정과 MJPEG 스트림을 확인했다. 상태 응답은 HTTP 200이었고 서로 다른 JPEG 프레임 두 장을 받았다.
 - 30분 동안의 실시간 시험과 전력 검증은 보류했다. 직접 촬영한 카메라 안경은 3편이므로 새 환경의 재현율을 추정하기에는 표본이 작다.
+
+후속 GPU 확인에서 A1과 증류 모델은 원본 uint8 입력을 읽는 단계에서 중단됐다. float32 입력으로 바꾼 버전은 CPU 출력이 원본과 일치했다. [Nano 파서 결과와 후속 시도](results/nano-gpu-parser/README.md)
