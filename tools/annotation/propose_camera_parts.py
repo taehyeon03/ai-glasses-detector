@@ -70,7 +70,7 @@ class Owl:
         with self.torch.no_grad():
             out = self.model(**inputs)
         side = max(image.size)  # OWLv2 pads the image to a square
-        res = self.processor.post_process_object_detection(out, threshold=0., target_sizes=[(side, side)])[0]
+        res = self.processor.post_process_grounded_object_detection(out, threshold=0., target_sizes=[(side, side)])[0]
         return [dict(box=[float(v) for v in b], score=float(s), query=self.queries[int(l)])
                 for b, s, l in zip(res['boxes'], res['scores'], res['labels'])]
 
