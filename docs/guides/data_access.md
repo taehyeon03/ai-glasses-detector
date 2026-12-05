@@ -31,6 +31,19 @@ Drive에는 영상이 `v01.mp4`부터 `v40.mp4`까지 있다. 파일명과 SHA-2
 
 ## Nano에서 수집한 참고 프레임
 
-12월 3일 N1은 일반 안경에서 발생하는 오탐을 별도로 확인한 998장이다. 12월 4일 NV는 임계값을 정하는 데 쓴 검증용 1,000장이다. Seedance 실험은 NV의 일부를 뽑아 안경이 화면에서 차지하는 크기를 맞췄다. [N1 프레임 목록](../../data_manifests/video/nano_live_ordinary_20261203.json) · [NV 프레임 목록](../../data_manifests/video/nano_live_ordinary_nv_20261204.json)
+12월 3일 N1은 일반 안경에서 발생하는 오탐을 별도로 확인한 998장이다. [Drive에서 N1 받기](https://drive.google.com/drive/folders/1ccZcStt8j4I-PEZWybDqgETDRwQPdN5g) · [N1 프레임 목록](../../data_manifests/video/nano_live_ordinary_20261203.json)
+
+12월 4일 NV는 임계값을 정하는 데 쓴 검증용 1,000장이다. Seedance 실험은 NV의 일부를 뽑아 안경이 화면에서 차지하는 크기를 맞췄다. [Drive에서 NV 받기](https://drive.google.com/drive/folders/1m6KzRILAseMTeH0sND8baxUhQj0b1cgY) · [NV 프레임 목록](../../data_manifests/video/nano_live_ordinary_nv_20261204.json)
+
+각 Drive 폴더에서 `part-00`부터 `part-04`까지 모두 받는다. 두 묶음은 각기 다른 폴더에 푼다. [압축 파일 체크섬](../../data_manifests/video/nano-frame-archives.sha256)
+
+```bash
+cat nano-test-998.tar.part-{00,01,02,03,04} > nano-test-998.tar
+cat nano-validation-1000.tar.part-{00,01,02,03,04} > nano-validation-1000.tar
+sha256sum -c /path/to/ai-glasses-detector/data_manifests/video/nano-frame-archives.sha256
+mkdir -p nano-test nano-validation
+tar -xf nano-test-998.tar -C nano-test
+tar -xf nano-validation-1000.tar -C nano-validation
+```
 
 세 평가의 결과와 사용한 단위는 [발표용 결과표](../presentation/evaluation.md)에 있다.
