@@ -26,6 +26,11 @@ PROMPTS = {
 }
 
 
+def features(output):
+    """transformers 5 returns an output object whose pooler_output holds the projected embedding."""
+    return output if torch.is_tensor(output) else output.pooler_output
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--agreed', required=True)
@@ -41,7 +46,7 @@ def main():
     processor = CLIPProcessor.from_pretrained(args.clip)
     kinds, texts = zip(*[(k, t) for k, ts in PROMPTS.items() for t in ts])
     with torch.no_grad():
-        t = model.get_text_features(**processor(text=list(texts), return_tensors='pt', padding=True).to(device))
+        t = features(model.get_text_features(**processor(text=list(texts), return_tensors='pt', padding=True).to(device)))
         t = t / t.norm(dim=-1, keepdim=True)
     paths = {r['sample_id']: r['path'] for r in json.loads(Path(args.metadata).read_text())['rows']}
     crops = {}
@@ -59,7 +64,7 @@ def main():
             cx, cy, s = (x0 + x1) / 2, (y0 + y1) / 2, max(x1 - x0, y1 - y0) * args.context / 2
             patch = image.crop((int(cx - s), int(cy - s), int(cx + s), int(cy + s)))
             with torch.no_grad():
-                v = model.get_image_features(**processor(images=patch, return_tensors='pt').to(device))
+                v = features(model.get_image_features(**processor(images=patch, return_tensors='pt').to(device)))
                 v = v / v.norm(dim=-1, keepdim=True)
                 p = (100 * v @ t.T).softmax(-1)[0].tolist()
             by_kind = {}
