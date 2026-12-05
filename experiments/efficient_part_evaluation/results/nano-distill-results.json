@@ -1,0 +1,90 @@
+{
+  "initial": {
+    "info": {
+      "bundle": "initial",
+      "model_sha256": "870e7dfab0cc84bc3a8caa888c98c3710ea0e2f50c2a18311353e5a06aa96346",
+      "geometry_policy": "letterbox",
+      "providers_requested": [
+        "cpu"
+      ],
+      "providers_available": [
+        "CPUExecutionProvider"
+      ],
+      "providers_used": [
+        "CPUExecutionProvider"
+      ],
+      "detector": "onnxruntime",
+      "target_policy": "largest_face",
+      "onnxruntime": "1.10.0",
+      "opencv": "3.2.0",
+      "session_load_seconds": 0.1,
+      "inputs": {
+        "global_image": [
+          "tensor(uint8)",
+          [
+            1,
+            3,
+            224,
+            224
+          ]
+        ]
+      }
+    },
+    "timings": {
+      "count": 57,
+      "p50": 82.30071600701194,
+      "mean": 84.09457521057655,
+      "p95": 100.42630259413272
+    },
+    "inference": {
+      "count": 52,
+      "p50": 31.852816500759218,
+      "mean": 33.23051269091173,
+      "p95": 39.216943196515786
+    }
+  },
+  "distilled": {
+    "info": {
+      "bundle": "distilled",
+      "model_sha256": "2f2684294f9cd5338acdc4d27992f823dd4b1a73693354235c6c1a497747b9ad",
+      "geometry_policy": "letterbox",
+      "providers_requested": [
+        "cpu"
+      ],
+      "providers_available": [
+        "CPUExecutionProvider"
+      ],
+      "providers_used": [
+        "CPUExecutionProvider"
+      ],
+      "detector": "onnxruntime",
+      "target_policy": "largest_face",
+      "onnxruntime": "1.10.0",
+      "opencv": "3.2.0",
+      "session_load_seconds": 0.08,
+      "inputs": {
+        "global_image": [
+          "tensor(uint8)",
+          [
+            1,
+            3,
+            224,
+            224
+          ]
+        ]
+      }
+    },
+    "timings": {
+      "count": 57,
+      "p50": 81.57539200328756,
+      "mean": 83.58625768507186,
+      "p95": 99.68796840403229
+    },
+    "inference": {
+      "count": 52,
+      "p50": 31.97198550333269,
+      "mean": 33.1892019242402,
+      "p95": 39.41641445635469
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "train": 1536,
+  "train_part_boxes": 1579,
+  "val_part_boxes": 397,
+  "val": 384,
+  "val_no_glasses_box": 21,
+  "test": 1500,
+  "test_no_glasses_box": 2
+}

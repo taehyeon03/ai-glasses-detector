@@ -1,0 +1,1934 @@
+[
+  {
+    "dataset": "direct",
+    "method": "baseline_yolo",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        88,
+        17
+      ],
+      [
+        10,
+        35
+      ]
+    ],
+    "missing": 0,
+    "n": 150,
+    "accuracy": 0.82,
+    "macro_f1": 0.794322279213854,
+    "camera_recall": 0.7777777777777778,
+    "false_positive_rate": 0.1619047619047619,
+    "confusion_matrix": [
+      [
+        88,
+        17
+      ],
+      [
+        10,
+        35
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.8979591836734694,
+        "recall": 0.8380952380952381,
+        "f1": 0.8669950738916257
+      },
+      "camera_glasses": {
+        "precision": 0.6730769230769231,
+        "recall": 0.7777777777777778,
+        "f1": 0.7216494845360825
+      }
+    }
+  },
+  {
+    "dataset": "direct",
+    "method": "baseline_yolo",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        104,
+        1
+      ],
+      [
+        15,
+        30
+      ]
+    ],
+    "missing": 0,
+    "n": 150,
+    "accuracy": 0.8933333333333333,
+    "macro_f1": 0.8590225563909775,
+    "camera_recall": 0.6666666666666666,
+    "false_positive_rate": 0.009523809523809525,
+    "confusion_matrix": [
+      [
+        104,
+        1
+      ],
+      [
+        15,
+        30
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.8739495798319328,
+        "recall": 0.9904761904761905,
+        "f1": 0.9285714285714286
+      },
+      "camera_glasses": {
+        "precision": 0.967741935483871,
+        "recall": 0.6666666666666666,
+        "f1": 0.7894736842105263
+      }
+    }
+  },
+  {
+    "dataset": "direct",
+    "method": "joint_part_gated",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        105,
+        0
+      ],
+      [
+        40,
+        5
+      ]
+    ],
+    "missing": 0,
+    "n": 150,
+    "accuracy": 0.7333333333333333,
+    "macro_f1": 0.52,
+    "camera_recall": 0.1111111111111111,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        105,
+        0
+      ],
+      [
+        40,
+        5
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.7241379310344828,
+        "recall": 1.0,
+        "f1": 0.84
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 0.1111111111111111,
+        "f1": 0.2
+      }
+    }
+  },
+  {
+    "dataset": "direct",
+    "method": "joint_part_gated",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        105,
+        0
+      ],
+      [
+        40,
+        5
+      ]
+    ],
+    "missing": 0,
+    "n": 150,
+    "accuracy": 0.7333333333333333,
+    "macro_f1": 0.52,
+    "camera_recall": 0.1111111111111111,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        105,
+        0
+      ],
+      [
+        40,
+        5
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.7241379310344828,
+        "recall": 1.0,
+        "f1": 0.84
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 0.1111111111111111,
+        "f1": 0.2
+      }
+    }
+  },
+  {
+    "dataset": "direct",
+    "method": "joint_yolo",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        93,
+        12
+      ],
+      [
+        7,
+        38
+      ]
+    ],
+    "missing": 0,
+    "n": 150,
+    "accuracy": 0.8733333333333333,
+    "macro_f1": 0.853658536585366,
+    "camera_recall": 0.8444444444444444,
+    "false_positive_rate": 0.11428571428571428,
+    "confusion_matrix": [
+      [
+        93,
+        12
+      ],
+      [
+        7,
+        38
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.93,
+        "recall": 0.8857142857142857,
+        "f1": 0.9073170731707317
+      },
+      "camera_glasses": {
+        "precision": 0.76,
+        "recall": 0.8444444444444444,
+        "f1": 0.8
+      }
+    }
+  },
+  {
+    "dataset": "direct",
+    "method": "joint_yolo",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        97,
+        8
+      ],
+      [
+        9,
+        36
+      ]
+    ],
+    "missing": 0,
+    "n": 150,
+    "accuracy": 0.8866666666666667,
+    "macro_f1": 0.8642100218328984,
+    "camera_recall": 0.8,
+    "false_positive_rate": 0.0761904761904762,
+    "confusion_matrix": [
+      [
+        97,
+        8
+      ],
+      [
+        9,
+        36
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.9150943396226415,
+        "recall": 0.9238095238095239,
+        "f1": 0.919431279620853
+      },
+      "camera_glasses": {
+        "precision": 0.8181818181818182,
+        "recall": 0.8,
+        "f1": 0.8089887640449438
+      }
+    }
+  },
+  {
+    "dataset": "nano_ordinary",
+    "method": "baseline_yolo",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        936,
+        62
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "missing": 0
+  },
+  {
+    "dataset": "nano_ordinary",
+    "method": "baseline_yolo",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        995,
+        3
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "missing": 0
+  },
+  {
+    "dataset": "nano_ordinary",
+    "method": "joint_part_gated",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        998,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "missing": 0
+  },
+  {
+    "dataset": "nano_ordinary",
+    "method": "joint_part_gated",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        998,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "missing": 0
+  },
+  {
+    "dataset": "nano_ordinary",
+    "method": "joint_yolo",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        990,
+        8
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "missing": 0
+  },
+  {
+    "dataset": "nano_ordinary",
+    "method": "joint_yolo",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        998,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "missing": 0
+  },
+  {
+    "dataset": "seedance_nano_spatial_proxy",
+    "method": "baseline_yolo",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        119,
+        81
+      ],
+      [
+        133,
+        67
+      ]
+    ],
+    "missing": 0,
+    "n": 400,
+    "accuracy": 0.465,
+    "macro_f1": 0.45580307191536973,
+    "camera_recall": 0.335,
+    "false_positive_rate": 0.405,
+    "confusion_matrix": [
+      [
+        119,
+        81
+      ],
+      [
+        133,
+        67
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.4722222222222222,
+        "recall": 0.595,
+        "f1": 0.5265486725663717
+      },
+      "camera_glasses": {
+        "precision": 0.4527027027027027,
+        "recall": 0.335,
+        "f1": 0.3850574712643678
+      }
+    }
+  },
+  {
+    "dataset": "seedance_nano_spatial_proxy",
+    "method": "baseline_yolo",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        134,
+        66
+      ],
+      [
+        159,
+        41
+      ]
+    ],
+    "missing": 0,
+    "n": 400,
+    "accuracy": 0.4375,
+    "macro_f1": 0.40535576243301996,
+    "camera_recall": 0.205,
+    "false_positive_rate": 0.33,
+    "confusion_matrix": [
+      [
+        134,
+        66
+      ],
+      [
+        159,
+        41
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.45733788395904434,
+        "recall": 0.67,
+        "f1": 0.5436105476673428
+      },
+      "camera_glasses": {
+        "precision": 0.38317757009345793,
+        "recall": 0.205,
+        "f1": 0.2671009771986971
+      }
+    }
+  },
+  {
+    "dataset": "seedance_nano_spatial_proxy",
+    "method": "joint_part_gated",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        200,
+        0
+      ],
+      [
+        200,
+        0
+      ]
+    ],
+    "missing": 0,
+    "n": 400,
+    "accuracy": 0.5,
+    "macro_f1": 0.3333333333333333,
+    "camera_recall": 0.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        200,
+        0
+      ],
+      [
+        200,
+        0
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      },
+      "camera_glasses": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "seedance_nano_spatial_proxy",
+    "method": "joint_part_gated",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        200,
+        0
+      ],
+      [
+        200,
+        0
+      ]
+    ],
+    "missing": 0,
+    "n": 400,
+    "accuracy": 0.5,
+    "macro_f1": 0.3333333333333333,
+    "camera_recall": 0.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        200,
+        0
+      ],
+      [
+        200,
+        0
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      },
+      "camera_glasses": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "seedance_nano_spatial_proxy",
+    "method": "joint_yolo",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        140,
+        60
+      ],
+      [
+        120,
+        80
+      ]
+    ],
+    "missing": 0,
+    "n": 400,
+    "accuracy": 0.55,
+    "macro_f1": 0.5396419437340154,
+    "camera_recall": 0.4,
+    "false_positive_rate": 0.3,
+    "confusion_matrix": [
+      [
+        140,
+        60
+      ],
+      [
+        120,
+        80
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5384615384615384,
+        "recall": 0.7,
+        "f1": 0.6086956521739131
+      },
+      "camera_glasses": {
+        "precision": 0.5714285714285714,
+        "recall": 0.4,
+        "f1": 0.47058823529411764
+      }
+    }
+  },
+  {
+    "dataset": "seedance_nano_spatial_proxy",
+    "method": "joint_yolo",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        159,
+        41
+      ],
+      [
+        139,
+        61
+      ]
+    ],
+    "missing": 0,
+    "n": 400,
+    "accuracy": 0.55,
+    "macro_f1": 0.5212638634006224,
+    "camera_recall": 0.305,
+    "false_positive_rate": 0.205,
+    "confusion_matrix": [
+      [
+        159,
+        41
+      ],
+      [
+        139,
+        61
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5335570469798657,
+        "recall": 0.795,
+        "f1": 0.6385542168674698
+      },
+      "camera_glasses": {
+        "precision": 0.5980392156862745,
+        "recall": 0.305,
+        "f1": 0.40397350993377484
+      }
+    }
+  },
+  {
+    "dataset": "seedance_original",
+    "method": "baseline_yolo",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        193,
+        7
+      ],
+      [
+        106,
+        94
+      ]
+    ],
+    "missing": 0,
+    "n": 400,
+    "accuracy": 0.7175,
+    "macro_f1": 0.6990659058981751,
+    "camera_recall": 0.47,
+    "false_positive_rate": 0.035,
+    "confusion_matrix": [
+      [
+        193,
+        7
+      ],
+      [
+        106,
+        94
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.6454849498327759,
+        "recall": 0.965,
+        "f1": 0.7735470941883767
+      },
+      "camera_glasses": {
+        "precision": 0.9306930693069307,
+        "recall": 0.47,
+        "f1": 0.6245847176079734
+      }
+    }
+  },
+  {
+    "dataset": "seedance_original",
+    "method": "baseline_yolo",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        200,
+        0
+      ],
+      [
+        123,
+        77
+      ]
+    ],
+    "missing": 0,
+    "n": 400,
+    "accuracy": 0.6925,
+    "macro_f1": 0.6603875171704482,
+    "camera_recall": 0.385,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        200,
+        0
+      ],
+      [
+        123,
+        77
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.6191950464396285,
+        "recall": 1.0,
+        "f1": 0.7648183556405354
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 0.385,
+        "f1": 0.555956678700361
+      }
+    }
+  },
+  {
+    "dataset": "seedance_original",
+    "method": "joint_part_gated",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        200,
+        0
+      ],
+      [
+        196,
+        4
+      ]
+    ],
+    "missing": 0,
+    "n": 400,
+    "accuracy": 0.51,
+    "macro_f1": 0.3551783129359126,
+    "camera_recall": 0.02,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        200,
+        0
+      ],
+      [
+        196,
+        4
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5050505050505051,
+        "recall": 1.0,
+        "f1": 0.6711409395973155
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 0.02,
+        "f1": 0.0392156862745098
+      }
+    }
+  },
+  {
+    "dataset": "seedance_original",
+    "method": "joint_part_gated",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        200,
+        0
+      ],
+      [
+        198,
+        2
+      ]
+    ],
+    "missing": 0,
+    "n": 400,
+    "accuracy": 0.505,
+    "macro_f1": 0.34434915063412697,
+    "camera_recall": 0.01,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        200,
+        0
+      ],
+      [
+        198,
+        2
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5025125628140703,
+        "recall": 1.0,
+        "f1": 0.6688963210702341
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 0.01,
+        "f1": 0.019801980198019802
+      }
+    }
+  },
+  {
+    "dataset": "seedance_original",
+    "method": "joint_yolo",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        196,
+        4
+      ],
+      [
+        127,
+        73
+      ]
+    ],
+    "missing": 0,
+    "n": 400,
+    "accuracy": 0.6725,
+    "macro_f1": 0.6382989004010464,
+    "camera_recall": 0.365,
+    "false_positive_rate": 0.02,
+    "confusion_matrix": [
+      [
+        196,
+        4
+      ],
+      [
+        127,
+        73
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.6068111455108359,
+        "recall": 0.98,
+        "f1": 0.7495219885277247
+      },
+      "camera_glasses": {
+        "precision": 0.948051948051948,
+        "recall": 0.365,
+        "f1": 0.5270758122743683
+      }
+    }
+  },
+  {
+    "dataset": "seedance_original",
+    "method": "joint_yolo",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        198,
+        2
+      ],
+      [
+        139,
+        61
+      ]
+    ],
+    "missing": 0,
+    "n": 400,
+    "accuracy": 0.6475,
+    "macro_f1": 0.6006542472969816,
+    "camera_recall": 0.305,
+    "false_positive_rate": 0.01,
+    "confusion_matrix": [
+      [
+        198,
+        2
+      ],
+      [
+        139,
+        61
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5875370919881305,
+        "recall": 0.99,
+        "f1": 0.7374301675977654
+      },
+      "camera_glasses": {
+        "precision": 0.9682539682539683,
+        "recall": 0.305,
+        "f1": 0.46387832699619774
+      }
+    }
+  },
+  {
+    "dataset": "synthetic_test",
+    "method": "baseline_yolo",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        749,
+        1
+      ],
+      [
+        1,
+        749
+      ]
+    ],
+    "missing": 0,
+    "n": 1500,
+    "accuracy": 0.9986666666666667,
+    "macro_f1": 0.9986666666666667,
+    "camera_recall": 0.9986666666666667,
+    "false_positive_rate": 0.0013333333333333333,
+    "confusion_matrix": [
+      [
+        749,
+        1
+      ],
+      [
+        1,
+        749
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.9986666666666667,
+        "recall": 0.9986666666666667,
+        "f1": 0.9986666666666667
+      },
+      "camera_glasses": {
+        "precision": 0.9986666666666667,
+        "recall": 0.9986666666666667,
+        "f1": 0.9986666666666667
+      }
+    }
+  },
+  {
+    "dataset": "synthetic_test",
+    "method": "baseline_yolo",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        749,
+        1
+      ],
+      [
+        2,
+        748
+      ]
+    ],
+    "missing": 0,
+    "n": 1500,
+    "accuracy": 0.998,
+    "macro_f1": 0.9979999991111107,
+    "camera_recall": 0.9973333333333333,
+    "false_positive_rate": 0.0013333333333333333,
+    "confusion_matrix": [
+      [
+        749,
+        1
+      ],
+      [
+        2,
+        748
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.9973368841544608,
+        "recall": 0.9986666666666667,
+        "f1": 0.9980013324450366
+      },
+      "camera_glasses": {
+        "precision": 0.9986648865153538,
+        "recall": 0.9973333333333333,
+        "f1": 0.9979986657771848
+      }
+    }
+  },
+  {
+    "dataset": "synthetic_test",
+    "method": "joint_part_gated",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        750,
+        0
+      ],
+      [
+        62,
+        688
+      ]
+    ],
+    "missing": 0,
+    "n": 1500,
+    "accuracy": 0.9586666666666667,
+    "macro_f1": 0.9585959301134916,
+    "camera_recall": 0.9173333333333333,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        750,
+        0
+      ],
+      [
+        62,
+        688
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.9236453201970444,
+        "recall": 1.0,
+        "f1": 0.9603072983354674
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 0.9173333333333333,
+        "f1": 0.9568845618915159
+      }
+    }
+  },
+  {
+    "dataset": "synthetic_test",
+    "method": "joint_part_gated",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        750,
+        0
+      ],
+      [
+        62,
+        688
+      ]
+    ],
+    "missing": 0,
+    "n": 1500,
+    "accuracy": 0.9586666666666667,
+    "macro_f1": 0.9585959301134916,
+    "camera_recall": 0.9173333333333333,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        750,
+        0
+      ],
+      [
+        62,
+        688
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.9236453201970444,
+        "recall": 1.0,
+        "f1": 0.9603072983354674
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 0.9173333333333333,
+        "f1": 0.9568845618915159
+      }
+    }
+  },
+  {
+    "dataset": "synthetic_test",
+    "method": "joint_yolo",
+    "tau": 0.2,
+    "unit": "frame",
+    "matrix": [
+      [
+        749,
+        1
+      ],
+      [
+        1,
+        749
+      ]
+    ],
+    "missing": 0,
+    "n": 1500,
+    "accuracy": 0.9986666666666667,
+    "macro_f1": 0.9986666666666667,
+    "camera_recall": 0.9986666666666667,
+    "false_positive_rate": 0.0013333333333333333,
+    "confusion_matrix": [
+      [
+        749,
+        1
+      ],
+      [
+        1,
+        749
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.9986666666666667,
+        "recall": 0.9986666666666667,
+        "f1": 0.9986666666666667
+      },
+      "camera_glasses": {
+        "precision": 0.9986666666666667,
+        "recall": 0.9986666666666667,
+        "f1": 0.9986666666666667
+      }
+    }
+  },
+  {
+    "dataset": "synthetic_test",
+    "method": "joint_yolo",
+    "tau": 0.5,
+    "unit": "frame",
+    "matrix": [
+      [
+        750,
+        0
+      ],
+      [
+        3,
+        747
+      ]
+    ],
+    "missing": 0,
+    "n": 1500,
+    "accuracy": 0.998,
+    "macro_f1": 0.997999991999968,
+    "camera_recall": 0.996,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        750,
+        0
+      ],
+      [
+        3,
+        747
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.9960159362549801,
+        "recall": 1.0,
+        "f1": 0.998003992015968
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 0.996,
+        "f1": 0.9979959919839679
+      }
+    }
+  },
+  {
+    "dataset": "direct",
+    "method": "baseline_yolo",
+    "tau": 0.2,
+    "unit": "clip",
+    "matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "n": 10,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "camera_recall": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  {
+    "dataset": "direct",
+    "method": "baseline_yolo",
+    "tau": 0.5,
+    "unit": "clip",
+    "matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "n": 10,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "camera_recall": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  {
+    "dataset": "direct",
+    "method": "joint_part_gated",
+    "tau": 0.2,
+    "unit": "clip",
+    "matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "n": 10,
+    "accuracy": 0.7,
+    "macro_f1": 0.4117647058823529,
+    "camera_recall": 0.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.8235294117647058
+      },
+      "camera_glasses": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "direct",
+    "method": "joint_part_gated",
+    "tau": 0.5,
+    "unit": "clip",
+    "matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "n": 10,
+    "accuracy": 0.7,
+    "macro_f1": 0.4117647058823529,
+    "camera_recall": 0.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.8235294117647058
+      },
+      "camera_glasses": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "direct",
+    "method": "joint_yolo",
+    "tau": 0.2,
+    "unit": "clip",
+    "matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "n": 10,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "camera_recall": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  {
+    "dataset": "direct",
+    "method": "joint_yolo",
+    "tau": 0.5,
+    "unit": "clip",
+    "matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "n": 10,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "camera_recall": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  {
+    "dataset": "seedance_nano_spatial_proxy",
+    "method": "baseline_yolo",
+    "tau": 0.2,
+    "unit": "clip",
+    "matrix": [
+      [
+        13,
+        7
+      ],
+      [
+        14,
+        6
+      ]
+    ],
+    "n": 40,
+    "accuracy": 0.475,
+    "macro_f1": 0.4584139264990329,
+    "camera_recall": 0.3,
+    "false_positive_rate": 0.35,
+    "confusion_matrix": [
+      [
+        13,
+        7
+      ],
+      [
+        14,
+        6
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.48148148148148145,
+        "recall": 0.65,
+        "f1": 0.5531914893617021
+      },
+      "camera_glasses": {
+        "precision": 0.46153846153846156,
+        "recall": 0.3,
+        "f1": 0.36363636363636365
+      }
+    }
+  },
+  {
+    "dataset": "seedance_nano_spatial_proxy",
+    "method": "baseline_yolo",
+    "tau": 0.5,
+    "unit": "clip",
+    "matrix": [
+      [
+        14,
+        6
+      ],
+      [
+        17,
+        3
+      ]
+    ],
+    "n": 40,
+    "accuracy": 0.425,
+    "macro_f1": 0.3779580797836376,
+    "camera_recall": 0.15,
+    "false_positive_rate": 0.3,
+    "confusion_matrix": [
+      [
+        14,
+        6
+      ],
+      [
+        17,
+        3
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.45161290322580644,
+        "recall": 0.7,
+        "f1": 0.5490196078431373
+      },
+      "camera_glasses": {
+        "precision": 0.3333333333333333,
+        "recall": 0.15,
+        "f1": 0.20689655172413793
+      }
+    }
+  },
+  {
+    "dataset": "seedance_nano_spatial_proxy",
+    "method": "joint_part_gated",
+    "tau": 0.2,
+    "unit": "clip",
+    "matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "n": 40,
+    "accuracy": 0.5,
+    "macro_f1": 0.3333333333333333,
+    "camera_recall": 0.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      },
+      "camera_glasses": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "seedance_nano_spatial_proxy",
+    "method": "joint_part_gated",
+    "tau": 0.5,
+    "unit": "clip",
+    "matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "n": 40,
+    "accuracy": 0.5,
+    "macro_f1": 0.3333333333333333,
+    "camera_recall": 0.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      },
+      "camera_glasses": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "seedance_nano_spatial_proxy",
+    "method": "joint_yolo",
+    "tau": 0.2,
+    "unit": "clip",
+    "matrix": [
+      [
+        14,
+        6
+      ],
+      [
+        12,
+        8
+      ]
+    ],
+    "n": 40,
+    "accuracy": 0.55,
+    "macro_f1": 0.5396419437340154,
+    "camera_recall": 0.4,
+    "false_positive_rate": 0.3,
+    "confusion_matrix": [
+      [
+        14,
+        6
+      ],
+      [
+        12,
+        8
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5384615384615384,
+        "recall": 0.7,
+        "f1": 0.6086956521739131
+      },
+      "camera_glasses": {
+        "precision": 0.5714285714285714,
+        "recall": 0.4,
+        "f1": 0.47058823529411764
+      }
+    }
+  },
+  {
+    "dataset": "seedance_nano_spatial_proxy",
+    "method": "joint_yolo",
+    "tau": 0.5,
+    "unit": "clip",
+    "matrix": [
+      [
+        16,
+        4
+      ],
+      [
+        15,
+        5
+      ]
+    ],
+    "n": 40,
+    "accuracy": 0.525,
+    "macro_f1": 0.4861392832995267,
+    "camera_recall": 0.25,
+    "false_positive_rate": 0.2,
+    "confusion_matrix": [
+      [
+        16,
+        4
+      ],
+      [
+        15,
+        5
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5161290322580645,
+        "recall": 0.8,
+        "f1": 0.6274509803921569
+      },
+      "camera_glasses": {
+        "precision": 0.5555555555555556,
+        "recall": 0.25,
+        "f1": 0.3448275862068966
+      }
+    }
+  },
+  {
+    "dataset": "seedance_original",
+    "method": "baseline_yolo",
+    "tau": 0.2,
+    "unit": "clip",
+    "matrix": [
+      [
+        19,
+        1
+      ],
+      [
+        12,
+        8
+      ]
+    ],
+    "n": 40,
+    "accuracy": 0.675,
+    "macro_f1": 0.6484110885733604,
+    "camera_recall": 0.4,
+    "false_positive_rate": 0.05,
+    "confusion_matrix": [
+      [
+        19,
+        1
+      ],
+      [
+        12,
+        8
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.6129032258064516,
+        "recall": 0.95,
+        "f1": 0.7450980392156863
+      },
+      "camera_glasses": {
+        "precision": 0.8888888888888888,
+        "recall": 0.4,
+        "f1": 0.5517241379310345
+      }
+    }
+  },
+  {
+    "dataset": "seedance_original",
+    "method": "baseline_yolo",
+    "tau": 0.5,
+    "unit": "clip",
+    "matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        14,
+        6
+      ]
+    ],
+    "n": 40,
+    "accuracy": 0.65,
+    "macro_f1": 0.6011396011396011,
+    "camera_recall": 0.3,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        14,
+        6
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5882352941176471,
+        "recall": 1.0,
+        "f1": 0.7407407407407407
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.46153846153846156
+      }
+    }
+  },
+  {
+    "dataset": "seedance_original",
+    "method": "joint_part_gated",
+    "tau": 0.2,
+    "unit": "clip",
+    "matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "n": 40,
+    "accuracy": 0.5,
+    "macro_f1": 0.3333333333333333,
+    "camera_recall": 0.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      },
+      "camera_glasses": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "seedance_original",
+    "method": "joint_part_gated",
+    "tau": 0.5,
+    "unit": "clip",
+    "matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "n": 40,
+    "accuracy": 0.5,
+    "macro_f1": 0.3333333333333333,
+    "camera_recall": 0.0,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      },
+      "camera_glasses": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "seedance_original",
+    "method": "joint_yolo",
+    "tau": 0.2,
+    "unit": "clip",
+    "matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        14,
+        6
+      ]
+    ],
+    "n": 40,
+    "accuracy": 0.65,
+    "macro_f1": 0.6011396011396011,
+    "camera_recall": 0.3,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        14,
+        6
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5882352941176471,
+        "recall": 1.0,
+        "f1": 0.7407407407407407
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.46153846153846156
+      }
+    }
+  },
+  {
+    "dataset": "seedance_original",
+    "method": "joint_yolo",
+    "tau": 0.5,
+    "unit": "clip",
+    "matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        14,
+        6
+      ]
+    ],
+    "n": 40,
+    "accuracy": 0.65,
+    "macro_f1": 0.6011396011396011,
+    "camera_recall": 0.3,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        14,
+        6
+      ]
+    ],
+    "per_class": {
+      "ordinary_glasses": {
+        "precision": 0.5882352941176471,
+        "recall": 1.0,
+        "f1": 0.7407407407407407
+      },
+      "camera_glasses": {
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.46153846153846156
+      }
+    }
+  }
+]
