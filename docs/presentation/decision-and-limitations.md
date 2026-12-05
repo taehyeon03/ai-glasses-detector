@@ -46,17 +46,17 @@ N0와 N1 및 P1은 τ 후보를 고르는 데 사용하지 않았다.
 
 | 모델 | τ_NV | N1 오탐 0.5 → τ_NV | P1 재현율 0.5 → τ_NV |
 | --- | ---: | ---: | ---: |
-| M0 | 0.00283 | 0.0% → 12.6% | 55.0% → 85.0% |
-| M1 | 0.00828 | 0.1% → 90.4% | 45.0% → 78.3% |
-| M2 | 0.47148 | 16.0% → 22.8% | 80.0% → 83.3% |
-| M3 | 0.90421 | 62.2% → 28.6% | 71.7% → 55.0% |
-| M4 | 0.01066 | 0.3% → 27.6% | 80.0% → 95.0% |
-| M5 | 0.00781 | 0.0% → 97.6% | 18.3% → 71.7% |
-| M6 | 0.89091 | 1.5% → 0.0% | 90.0% → 75.0% |
+| 대필의 YOLOE + MobileCLIP | 0.00283 | 0.0% → 12.6% | 55.0% → 85.0% |
+| 안경 영역 MobileNet | 0.00828 | 0.1% → 90.4% | 45.0% → 78.3% |
+| 넓은 안경 영역 DETR | 0.47148 | 16.0% → 22.8% | 80.0% → 83.3% |
+| 세 부위 DINOv2 (최댓값) | 0.90421 | 62.2% → 28.6% | 71.7% → 55.0% |
+| 전체 화면 YOLO11n | 0.01066 | 0.3% → 27.6% | 80.0% → 95.0% |
+| 전체 화면 MobileCLIP | 0.00781 | 0.0% → 97.6% | 18.3% → 71.7% |
+| YOLOE + CLIP ViT-B/32 | 0.89091 | 1.5% → 0.0% | 90.0% → 75.0% |
 
 한 세션에서 맞춘 5%가 다른 세션의 5%를 보장하지 않는다.
-M1은 τ_NV에서 N1 오탐이 90.4%까지 증가했다.
-M6은 τ_NV에서 N1 오탐이 0%였지만 P1 재현율은 90%에서 75%로 떨어졌다.
+안경 영역 MobileNet은 τ_NV에서 N1 오탐이 90.4%까지 증가했다.
+YOLOE + CLIP ViT-B/32는 τ_NV에서 N1 오탐이 0%였지만 P1 재현율은 90%에서 75%로 떨어졌다.
 NV는 한 사람의 일반 안경 한 세션이다.
 
 [규칙과 평가 세트](../../experiments/model_comparison_plan/evaluation_standard.md) · [τ 계산 코드](../../tools/reporting/nv_threshold.py) · [합성·실제 교차 적용](../../experiments/model_comparison_plan/results/nv-threshold-20261204/threshold-domains.md)
@@ -65,6 +65,6 @@ NV는 한 사람의 일반 안경 한 세션이다.
 
 - **거리와 해상도.** Nano NV의 실제 캡처는 640×480이다. 검수한 100장에서 눈 사이 거리의 중앙값은 45.7 px였다. 합성 원본은 영상별 중앙값을 모으면 134.6 px였다. 재현본에서 다시 잰 중앙값은 46.8 px였다. 회색 여백은 중앙값 65.4%로 전체 입력 모델에 영향을 줄 수 있다. [보정 수치](../../experiments/video_quality_evaluation/results/profile.json)
 - **색과 노이즈.** 공간 재현에서는 추가 블러와 센서 노이즈 및 색편차를 반영하지 않았다. 웹의 색 보정은 미리보기 경로에 적용된다. 카메라 화이트밸런스는 캡처 설정에서 관리한다. 모델 입력 보정의 효과는 동일한 실제 영상에서 추가로 비교해야 한다. [웹 경로](../../hw/live_view.py), [캡처 설정](../../hw/csi_capture.py), [색 실험 도구](../../tools/evaluation/color_sensitivity.py)
-- **속도.** CPU 벤치마크의 M1 p95는 76.8 ms였다. M3 p95는 약 1,329 ms였다. 5 fps에는 프레임당 약 200 ms가 필요하다. 이 수치는 캡처와 웹 전송을 제외한다. [보드 원본](../../experiments/model_comparison_plan/results/common-standard-20261204.json), [경량화 결과](../../experiments/jetson_model_compression/README.md)
+- **속도.** CPU 벤치마크에서 안경 영역 MobileNet의 p95는 76.8 ms였다. 세 부위 DINOv2의 p95는 약 1,329 ms였다. 5 fps에는 프레임당 약 200 ms가 필요하다. 이 수치는 캡처와 웹 전송을 제외한다. [보드 원본](../../experiments/model_comparison_plan/results/common-standard-20261204.json), [경량화 결과](../../experiments/jetson_model_compression/README.md)
 - **표본.** 실제 카메라 안경 제품군은 하나다. 합성 영상에서는 반사와 테 모양이 생성 과정의 영향을 받는다. 새 제품과 다른 착용자 및 거리에서 추론을 더 확인해야 한다. [영상 보고서](../../experiments/video_quality_evaluation/README.md)
 - **분류 근거.** 촬영용 렌즈를 독립적으로 식별한 위치 정답이 부족하다. 렌즈와 표시등을 따로 가릴 수 있는 실물 대조가 필요하다. [가림 결과](../../experiments/camera_lens_evidence/README.md)
