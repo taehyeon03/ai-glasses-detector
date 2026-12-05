@@ -1,0 +1,49 @@
+{
+  "method": "seedance_part_rules_replay",
+  "part_tau": 0.014170020818710329,
+  "tuned": {
+    "M4-yolo11n": {
+      "fixed_tau": 0.2,
+      "theta_low": 0.2,
+      "theta_high": 0.2
+    },
+    "M6-yoloe-clip": {
+      "fixed_tau": 0.9,
+      "theta_low": 0.25,
+      "theta_high": 0.95
+    },
+    "M1-mobilenet": {
+      "fixed_tau": 0.35,
+      "theta_low": 0.05,
+      "theta_high": 0.95
+    },
+    "M0r-mobileclip": {
+      "fixed_tau": 0.2,
+      "theta_low": 0.05,
+      "theta_high": 0.2
+    },
+    "A1-mobilenet-aug": {
+      "fixed_tau": 0.4,
+      "theta_low": 0.05,
+      "theta_high": 0.95
+    }
+  },
+  "threshold_source": "camera-part-fusion-l1-20261205 and approved-real-replay (synthetic validation subject to NV frame FPR <= 5%)",
+  "frames_per_clip": 10,
+  "fps": 5,
+  "clip_vote_required": 7,
+  "missing_scores": "No positive evidence from the missing branch. Every scheduled frame gives one binary vote after fusion.",
+  "seed": null,
+  "dataset_id": "team-generated-glasses-videos-20261205",
+  "base_models": [
+    "M0-daepil",
+    "M0r-mobileclip",
+    "M1-mobilenet",
+    "M2-detr",
+    "M3-dino",
+    "M4-yolo11n",
+    "M5-mobileclip",
+    "M6-yoloe-clip",
+    "A1-mobilenet-aug"
+  ]
+}
