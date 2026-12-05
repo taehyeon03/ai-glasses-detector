@@ -1,0 +1,318 @@
+{
+  "model": "m4-yolo11n",
+  "backend": "ONNX Runtime CPU",
+  "model_sha256": "db57d8e33c9dc8b6410b896109a8cc6ed27829837dc3b5e452495015bad1f1e1",
+  "device": "Jetson Nano 4GB",
+  "started_at": "2026-12-05T13:18:47.702242+00:00",
+  "completed_at": "2026-12-05T13:48:52.455005+00:00",
+  "m4_30_min_completed": true,
+  "seconds": 1800.0,
+  "results": 2801,
+  "scored": 2801,
+  "decisions_per_s": 1.556111111111111,
+  "largest_gap_between_polled_results_s": 1.413879542000359,
+  "service_restarts_during_run": 0,
+  "same_service_pid": true,
+  "power_mode": "MAXN",
+  "power_mode_id": 0,
+  "board_input_power_w": {
+    "min": 4.64,
+    "median": 5.201,
+    "max": 5.64,
+    "samples": 1797
+  },
+  "temperature_c_max": {
+    "PLL": 29.0,
+    "CPU": 32.5,
+    "PMIC": 50.0,
+    "GPU": 31.0,
+    "AO": 37.5,
+    "thermal": 31.5
+  },
+  "main_process_rss_mb_max": 1224.3515625,
+  "board_ram_mb_max": 2323,
+  "capture_buffer_to_result_ms": {
+    "count": 2801,
+    "p50": 663.64,
+    "p95": 728.68,
+    "mean": 675.8510032131383,
+    "max": 1446.26
+  },
+  "capture_buffer_to_scored_result_ms": {
+    "count": 2801,
+    "p50": 663.64,
+    "p95": 728.68,
+    "mean": 675.8510032131383,
+    "max": 1446.26
+  },
+  "pipeline_scored_ms": {
+    "count": 2801,
+    "p50": 626.2423730076989,
+    "p95": 681.1575479950989,
+    "mean": 640.63193679437,
+    "max": 1409.8198959982255
+  },
+  "decision_rule": {
+    "required": null,
+    "window": null
+  },
+  "reasons": {
+    "low_confidence_box": 2801
+  },
+  "five_minute_windows": [
+    {
+      "decisions": 471,
+      "scored": 471,
+      "decisions_per_s": 1.57,
+      "capture_to_decision_ms": {
+        "count": 471,
+        "p50": 662.69,
+        "p95": 718.0350000000001,
+        "mean": 669.3126963906583,
+        "max": 1035.39
+      },
+      "capture_to_decision_scored_ms": {
+        "count": 471,
+        "p50": 662.69,
+        "p95": 718.0350000000001,
+        "mean": 669.3126963906583,
+        "max": 1035.39
+      },
+      "pipeline_scored_ms": {
+        "count": 471,
+        "p50": 625.622466992354,
+        "p95": 670.5743109996547,
+        "mean": 635.0244636390782,
+        "max": 1018.0599630111828
+      },
+      "reasons": {
+        "low_confidence_box": 471
+      },
+      "board_ram_mb_max": 2289,
+      "swap_mb_max": 977,
+      "service_rss_mb_max": 1223.9140625,
+      "gpu_load_mean": 0.0,
+      "cpu_load_mean": 99.90384615384616,
+      "temperature_c_max": {
+        "PLL": 27.5,
+        "CPU": 30.5,
+        "PMIC": 50.0,
+        "GPU": 29.5,
+        "AO": 36.0,
+        "thermal": 30.0
+      }
+    },
+    {
+      "decisions": 457,
+      "scored": 457,
+      "decisions_per_s": 1.5233333333333334,
+      "capture_to_decision_ms": {
+        "count": 457,
+        "p50": 664.96,
+        "p95": 970.804,
+        "mean": 688.9639168490154,
+        "max": 1446.26
+      },
+      "capture_to_decision_scored_ms": {
+        "count": 457,
+        "p50": 664.96,
+        "p95": 970.804,
+        "mean": 688.9639168490154,
+        "max": 1446.26
+      },
+      "pipeline_scored_ms": {
+        "count": 457,
+        "p50": 626.8677470070543,
+        "p95": 934.9152242066339,
+        "mean": 654.9048854903401,
+        "max": 1409.8198959982255
+      },
+      "reasons": {
+        "low_confidence_box": 457
+      },
+      "board_ram_mb_max": 2312,
+      "swap_mb_max": 973,
+      "service_rss_mb_max": 1224.171875,
+      "gpu_load_mean": 0.32666666666666666,
+      "cpu_load_mean": 99.9025,
+      "temperature_c_max": {
+        "PLL": 28.5,
+        "CPU": 32.0,
+        "PMIC": 50.0,
+        "GPU": 30.5,
+        "AO": 37.0,
+        "thermal": 31.25
+      }
+    },
+    {
+      "decisions": 453,
+      "scored": 453,
+      "decisions_per_s": 1.51,
+      "capture_to_decision_ms": {
+        "count": 453,
+        "p50": 667.99,
+        "p95": 1023.7080000000001,
+        "mean": 696.0192052980132,
+        "max": 1373.18
+      },
+      "capture_to_decision_scored_ms": {
+        "count": 453,
+        "p50": 667.99,
+        "p95": 1023.7080000000001,
+        "mean": 696.0192052980132,
+        "max": 1373.18
+      },
+      "pipeline_scored_ms": {
+        "count": 453,
+        "p50": 629.6203940000851,
+        "p95": 983.6704393936088,
+        "mean": 659.6919007530738,
+        "max": 1323.6225160071626
+      },
+      "reasons": {
+        "low_confidence_box": 453
+      },
+      "board_ram_mb_max": 2323,
+      "swap_mb_max": 969,
+      "service_rss_mb_max": 1224.34375,
+      "gpu_load_mean": 0.0,
+      "cpu_load_mean": 99.8925,
+      "temperature_c_max": {
+        "PLL": 28.5,
+        "CPU": 32.0,
+        "PMIC": 50.0,
+        "GPU": 30.5,
+        "AO": 37.0,
+        "thermal": 31.25
+      }
+    },
+    {
+      "decisions": 473,
+      "scored": 473,
+      "decisions_per_s": 1.5766666666666667,
+      "capture_to_decision_ms": {
+        "count": 473,
+        "p50": 662.79,
+        "p95": 709.336,
+        "mean": 667.9790063424946,
+        "max": 1128.02
+      },
+      "capture_to_decision_scored_ms": {
+        "count": 473,
+        "p50": 662.79,
+        "p95": 709.336,
+        "mean": 667.9790063424946,
+        "max": 1128.02
+      },
+      "pipeline_scored_ms": {
+        "count": 473,
+        "p50": 626.0622659901856,
+        "p95": 664.7871269989992,
+        "mean": 632.1569286400908,
+        "max": 1074.877666993416
+      },
+      "reasons": {
+        "low_confidence_box": 473
+      },
+      "board_ram_mb_max": 2312,
+      "swap_mb_max": 951,
+      "service_rss_mb_max": 1224.34375,
+      "gpu_load_mean": 0.0,
+      "cpu_load_mean": 99.91471571906355,
+      "temperature_c_max": {
+        "PLL": 28.5,
+        "CPU": 32.0,
+        "PMIC": 50.0,
+        "GPU": 30.5,
+        "AO": 37.5,
+        "thermal": 31.25
+      }
+    },
+    {
+      "decisions": 476,
+      "scored": 476,
+      "decisions_per_s": 1.5866666666666667,
+      "capture_to_decision_ms": {
+        "count": 476,
+        "p50": 660.42,
+        "p95": 709.595,
+        "mean": 663.3355252100839,
+        "max": 1151.79
+      },
+      "capture_to_decision_scored_ms": {
+        "count": 476,
+        "p50": 660.42,
+        "p95": 709.595,
+        "mean": 663.3355252100839,
+        "max": 1151.79
+      },
+      "pipeline_scored_ms": {
+        "count": 476,
+        "p50": 622.0696000018506,
+        "p95": 660.6408622574236,
+        "mean": 628.6466463889691,
+        "max": 1104.721828000038
+      },
+      "reasons": {
+        "low_confidence_box": 476
+      },
+      "board_ram_mb_max": 2311,
+      "swap_mb_max": 950,
+      "service_rss_mb_max": 1224.34375,
+      "gpu_load_mean": 0.0,
+      "cpu_load_mean": 99.90333333333334,
+      "temperature_c_max": {
+        "PLL": 29.0,
+        "CPU": 32.5,
+        "PMIC": 50.0,
+        "GPU": 31.0,
+        "AO": 37.5,
+        "thermal": 31.5
+      }
+    },
+    {
+      "decisions": 471,
+      "scored": 471,
+      "decisions_per_s": 1.57,
+      "capture_to_decision_ms": {
+        "count": 471,
+        "p50": 664.22,
+        "p95": 714.585,
+        "mean": 670.8224840764332,
+        "max": 1310.72
+      },
+      "capture_to_decision_scored_ms": {
+        "count": 471,
+        "p50": 664.22,
+        "p95": 714.585,
+        "mean": 670.8224840764332,
+        "max": 1310.72
+      },
+      "pipeline_scored_ms": {
+        "count": 471,
+        "p50": 627.262285008328,
+        "p95": 665.4135534990928,
+        "mean": 634.6826708044252,
+        "max": 1263.379038995481
+      },
+      "reasons": {
+        "low_confidence_box": 471
+      },
+      "board_ram_mb_max": 2314,
+      "swap_mb_max": 950,
+      "service_rss_mb_max": 1224.3515625,
+      "gpu_load_mean": 0.0,
+      "cpu_load_mean": 99.88127090301003,
+      "temperature_c_max": {
+        "PLL": 29.0,
+        "CPU": 32.5,
+        "PMIC": 50.0,
+        "GPU": 31.0,
+        "AO": 37.5,
+        "thermal": 31.25
+      }
+    }
+  ],
+  "latency_definition": "Time from the received CSI appsink frame to the per-frame decision update.",
+  "capture_assessment": "Continuous live input. No ground-truth wearer labels."
+}
