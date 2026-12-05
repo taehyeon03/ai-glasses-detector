@@ -89,7 +89,9 @@ Seedance의 Nano 공간 재현에서는 두 방식의 오탐이 0/20편이었다
 이때 OR는 11/20편을 찾았고 문턱 조정은 8/20편을 찾았다.
 한 방식이 모든 자료에서 유리하다고 해석하지 않는다.
 흔들림을 증강한 MobileNet 단독은 Nano에서 13.09 FPS였다.
-L1을 붙인 전체 처리 속도와 실제 Nano의 착용 양성 재현율은 확인이 남아 있다.
+12월 5일에 저장된 프레임을 Nano에서 재생한 결과 증강 MobileNet과 L1의 합산 처리량은 3.20 FPS였다.
+이 구현은 초당 5장 목표에 미달했다.
+실제 Nano의 착용 양성 재현율은 확인이 남아 있다.
 [결합의 직접 촬영 결과](camera-part-evaluation.md#2-카메라로-직접-촬영한-안경-영상) · [Seedance 영상 결과](../../experiments/seedance_part_evaluation/results/results.md) · [Nano 보드 실측](../../experiments/model_comparison_plan/results/common-standard-20261204.json)
 
 재학습한 YOLOE와 MobileCLIP에 같은 방법을 적용한 조건은 직접 촬영에서 43/45프레임을 찾았다.
