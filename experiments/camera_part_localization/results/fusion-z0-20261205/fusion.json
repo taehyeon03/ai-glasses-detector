@@ -1,0 +1,1112 @@
+{
+ "part": "Z0",
+ "t_part": 0.009432151788967372,
+ "t_part_rule": "synthetic validation FPR 5% of the part detector alone",
+ "models": {
+  "M4": {
+   "shift_choice": {
+    "theta_low": 0.05,
+    "theta_high": 0.2,
+    "validation_macro_f1": 0.9993333330370369
+   },
+   "part_coverage": {
+    "validation": 0.94,
+    "N0": 0.819047619047619,
+    "P1": 0.8166666666666667,
+    "N1": 0.998997995991984,
+    "NV": 1.0,
+    "generated": 1.0,
+    "test": 0.9986666666666667
+   },
+   "base": {
+    "validation_macro_f1": 0.9993333330370369,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.003006012024048096,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.8,
+     "clips_alarmed": 4,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.728
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.7522123893805309
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.0013333333333333333,
+     "recall": 0.9973333333333333,
+     "macro_f1": 0.9979999991111107
+    }
+   },
+   "part": {
+    "validation_macro_f1": 0.8848417868983876,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.10476190476190476,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.03406813627254509,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.113,
+     "alarm_events": 2,
+     "alarm_time_share": 0.033
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.6166666666666667,
+     "clips_alarmed": 3,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.984
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.9203539823008849
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.044,
+     "recall": 0.88,
+     "macro_f1": 0.9178814207715942
+    }
+   },
+   "or": {
+    "validation_macro_f1": 0.9746503978553347,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.10476190476190476,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.03707414829659319,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.113,
+     "alarm_events": 2,
+     "alarm_time_share": 0.033
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.85,
+     "clips_alarmed": 4,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 1.0
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.9778761061946902
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.04533333333333334,
+     "recall": 0.9973333333333333,
+     "macro_f1": 0.975989072360043
+    }
+   },
+   "and": {
+    "validation_macro_f1": 0.9092650468797259,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.5666666666666667,
+     "clips_alarmed": 2,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.712
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.6946902654867256
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.0,
+     "recall": 0.88,
+     "macro_f1": 0.9397832195905259
+    }
+   },
+   "shift": {
+    "validation_macro_f1": 0.9993333330370369,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.009523809523809525,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.021042084168336674,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.9,
+     "clips_alarmed": 4,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.936
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.8584070796460177
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.0013333333333333333,
+     "recall": 0.9986666666666667,
+     "macro_f1": 0.9986666666666667
+    }
+   }
+  },
+  "M6": {
+   "shift_choice": {
+    "theta_low": 0.55,
+    "theta_high": 0.95,
+    "validation_macro_f1": 0.961945048650251
+   },
+   "part_coverage": {
+    "validation": 0.94,
+    "N0": 0.819047619047619,
+    "P1": 0.8166666666666667,
+    "N1": 0.998997995991984,
+    "NV": 1.0,
+    "generated": 1.0,
+    "test": 0.9986666666666667
+   },
+   "base": {
+    "validation_macro_f1": 0.94793743236316,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0380952380952381,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.01503006012024048,
+     "alarm_events": 1,
+     "alarm_time_share": 0.003006012024048096
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.422,
+     "alarm_events": 23,
+     "alarm_time_share": 0.273
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.9,
+     "clips_alarmed": 4,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 1.0
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.9070796460176991
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.050666666666666665,
+     "recall": 0.98,
+     "macro_f1": 0.9646583574538192
+    }
+   },
+   "part": {
+    "validation_macro_f1": 0.8848417868983876,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.10476190476190476,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.03406813627254509,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.113,
+     "alarm_events": 2,
+     "alarm_time_share": 0.033
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.6166666666666667,
+     "clips_alarmed": 3,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.984
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.9203539823008849
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.044,
+     "recall": 0.88,
+     "macro_f1": 0.9178814207715942
+    }
+   },
+   "or": {
+    "validation_macro_f1": 0.92637754309814,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.14285714285714285,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.04909819639278557,
+     "alarm_events": 1,
+     "alarm_time_share": 0.004008016032064128
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.487,
+     "alarm_events": 27,
+     "alarm_time_share": 0.336
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.9,
+     "clips_alarmed": 4,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 1.0
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 1.0
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.08933333333333333,
+     "recall": 0.9946666666666667,
+     "macro_f1": 0.9525830231194494
+    }
+   },
+   "and": {
+    "validation_macro_f1": 0.9058464849354376,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.048,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.6166666666666667,
+     "clips_alarmed": 3,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.984
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.827433628318584
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.005333333333333333,
+     "recall": 0.8653333333333333,
+     "macro_f1": 0.9297060463065325
+    }
+   },
+   "shift": {
+    "validation_macro_f1": 0.961945048650251,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.048,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.7166666666666667,
+     "clips_alarmed": 4,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 1.0
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.8407079646017699
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.010666666666666666,
+     "recall": 0.9506666666666667,
+     "macro_f1": 0.9699887824738047
+    }
+   }
+  },
+  "M1": {
+   "shift_choice": {
+    "theta_low": 0.05,
+    "theta_high": 0.75,
+    "validation_macro_f1": 0.9679698774491923
+   },
+   "part_coverage": {
+    "validation": 0.94,
+    "N0": 0.819047619047619,
+    "P1": 0.8166666666666667,
+    "N1": 0.998997995991984,
+    "NV": 1.0,
+    "generated": 1.0,
+    "test": 0.9986666666666667
+   },
+   "base": {
+    "validation_macro_f1": 0.9653007005699583,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.001002004008016032,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.45,
+     "clips_alarmed": 2,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.336
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.4247787610619469
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.005333333333333333,
+     "recall": 0.968,
+     "macro_f1": 0.9813300142247511
+    }
+   },
+   "part": {
+    "validation_macro_f1": 0.8848417868983876,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.10476190476190476,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.03406813627254509,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.113,
+     "alarm_events": 2,
+     "alarm_time_share": 0.033
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.6166666666666667,
+     "clips_alarmed": 3,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.984
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.9203539823008849
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.044,
+     "recall": 0.88,
+     "macro_f1": 0.9178814207715942
+    }
+   },
+   "or": {
+    "validation_macro_f1": 0.9426657493186558,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.10476190476190476,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.03406813627254509,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.113,
+     "alarm_events": 2,
+     "alarm_time_share": 0.033
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.7,
+     "clips_alarmed": 4,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.984
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.9867256637168141
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.04933333333333333,
+     "recall": 0.9893333333333333,
+     "macro_f1": 0.9699887824738047
+    }
+   },
+   "and": {
+    "validation_macro_f1": 0.907214664923916,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.001002004008016032,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.36666666666666664,
+     "clips_alarmed": 2,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.336
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.3584070796460177
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.0,
+     "recall": 0.8586666666666667,
+     "macro_f1": 0.9289786685867738
+    }
+   },
+   "shift": {
+    "validation_macro_f1": 0.9679698774491923,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.01002004008016032,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.6,
+     "clips_alarmed": 2,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.696
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.6371681415929203
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.005333333333333333,
+     "recall": 0.9693333333333334,
+     "macro_f1": 0.981997111536562
+    }
+   }
+  },
+  "M0r": {
+   "shift_choice": {
+    "theta_low": 0.2,
+    "theta_high": 0.2,
+    "validation_macro_f1": 0.9986666666666667
+   },
+   "part_coverage": {
+    "validation": 0.94,
+    "N0": 0.819047619047619,
+    "P1": 0.8166666666666667,
+    "N1": 0.998997995991984,
+    "NV": 1.0,
+    "generated": 1.0,
+    "test": 0.9986666666666667
+   },
+   "base": {
+    "validation_macro_f1": 0.995999935998976,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.45,
+     "clips_alarmed": 2,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.792
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.827433628318584
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.0,
+     "recall": 0.9933333333333333,
+     "macro_f1": 0.9966666296292181
+    }
+   },
+   "part": {
+    "validation_macro_f1": 0.8848417868983876,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.10476190476190476,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.03406813627254509,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.113,
+     "alarm_events": 2,
+     "alarm_time_share": 0.033
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.6166666666666667,
+     "clips_alarmed": 3,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.984
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.9203539823008849
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.044,
+     "recall": 0.88,
+     "macro_f1": 0.9178814207715942
+    }
+   },
+   "or": {
+    "validation_macro_f1": 0.9719872510867168,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.10476190476190476,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.03406813627254509,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.113,
+     "alarm_events": 2,
+     "alarm_time_share": 0.033
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.6833333333333333,
+     "clips_alarmed": 3,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 1.0
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.9380530973451328
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.044,
+     "recall": 0.9986666666666667,
+     "macro_f1": 0.977323012784485
+    }
+   },
+   "and": {
+    "validation_macro_f1": 0.9085818353899433,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.38333333333333336,
+     "clips_alarmed": 2,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.776
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.8097345132743363
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.0,
+     "recall": 0.8746666666666667,
+     "macro_f1": 0.937086264102047
+    }
+   },
+   "shift": {
+    "validation_macro_f1": 0.9986666666666667,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.7833333333333333,
+     "clips_alarmed": 4,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.952
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.8628318584070797
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.0026666666666666666,
+     "recall": 0.996,
+     "macro_f1": 0.9966666651851845
+    }
+   }
+  },
+  "A1": {
+   "shift_choice": {
+    "theta_low": 0.05,
+    "theta_high": 0.4,
+    "validation_macro_f1": 0.9699753263904426
+   },
+   "part_coverage": {
+    "validation": 0.94,
+    "N0": 0.819047619047619,
+    "P1": 0.8166666666666667,
+    "N1": 0.998997995991984,
+    "NV": 1.0,
+    "generated": 1.0,
+    "test": 0.9986666666666667
+   },
+   "base": {
+    "validation_macro_f1": 0.9693069236463019,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.5833333333333334,
+     "clips_alarmed": 2,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.544
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.6106194690265486
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.005333333333333333,
+     "recall": 0.9786666666666667,
+     "macro_f1": 0.9866658132787165
+    }
+   },
+   "part": {
+    "validation_macro_f1": 0.8848417868983876,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.10476190476190476,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.03406813627254509,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.113,
+     "alarm_events": 2,
+     "alarm_time_share": 0.033
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.6166666666666667,
+     "clips_alarmed": 3,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.984
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.9203539823008849
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.044,
+     "recall": 0.88,
+     "macro_f1": 0.9178814207715942
+    }
+   },
+   "or": {
+    "validation_macro_f1": 0.9453324586526718,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.10476190476190476,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.03406813627254509,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.113,
+     "alarm_events": 2,
+     "alarm_time_share": 0.033
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.7166666666666667,
+     "clips_alarmed": 4,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 1.0
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.9424778761061947
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.04933333333333333,
+     "recall": 0.996,
+     "macro_f1": 0.9733196255498381
+    }
+   },
+   "and": {
+    "validation_macro_f1": 0.9085818353899433,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.48333333333333334,
+     "clips_alarmed": 2,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.528
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.588495575221239
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.0,
+     "recall": 0.8626666666666667,
+     "macro_f1": 0.9310080285220401
+    }
+   },
+   "shift": {
+    "validation_macro_f1": 0.9699753263904426,
+    "N0": {
+     "frames": 105,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "N1": {
+     "frames": 998,
+     "fpr": 0.002004008016032064,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "NV": {
+     "frames": 1000,
+     "fpr": 0.0,
+     "alarm_events": 0,
+     "alarm_time_share": 0.0
+    },
+    "P1": {
+     "frames": 60,
+     "recall": 0.6833333333333333,
+     "clips_alarmed": 3,
+     "clips": 4
+    },
+    "generated_validation_seen_person": {
+     "frames": 125,
+     "recall": 0.608
+    },
+    "generated_test_unseen_person": {
+     "frames": 226,
+     "recall": 0.7433628318584071
+    },
+    "synthetic_test": {
+     "frames": 1500,
+     "fpr": 0.006666666666666667,
+     "recall": 0.9813333333333333,
+     "macro_f1": 0.9873328773169168
+    }
+   }
+  }
+ }
+}

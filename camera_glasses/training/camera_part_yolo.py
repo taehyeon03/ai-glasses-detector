@@ -5,6 +5,8 @@ Question: the zero-shot camera-part pipeline (OWLv2 + Grounding DINO + CLIP + zo
 from its labels and run on a small glasses crop?
 
 Labels (automatic estimates, never human-confirmed): tools.annotation.zone_camera_parts output (zoned.jsonl).
+  - parts weaker than the noise floor (the part score reached by 5% of training ordinary-glasses images)
+    are dropped; only the training split sets the floor
   - camera-glasses rows: their zone-prior parts, class 0 camera_part
   - camera-glasses rows without any part are left out of train and validation (an unlabelled camera is not
     a negative), and are counted in data-audit.json
@@ -96,12 +98,17 @@ def main():
         if metadata['source_manifest_sha256'] != config['dataset_manifest_sha256']:
             raise ValueError('Dataset changed')
         rows, scale = metadata['rows'], 1024 / metadata['size']
-        parts = {}
-        for line in Path(config['part_labels']).read_text().splitlines():
-            r = json.loads(line)
-            parts[r['sample_id']] = r['parts']
+        from tools.annotation.zone_camera_parts import score as part_score
+        zoned = [json.loads(line) for line in Path(config['part_labels']).read_text().splitlines()]
+        # Label noise floor: ordinary-glasses training images also receive weak parts. The floor is the part
+        # score that 5% of the training ordinary-glasses images reach; weaker parts are dropped everywhere.
+        ordinary = sorted((max((part_score(p, True) for p in r['parts']), default=0.) for r in zoned
+                           if r['split'] == 'train' and r['label'] == 0), reverse=True)
+        floor = ordinary[int(config.get('floor_fpr', .05) * len(ordinary))]
+        parts = {r['sample_id']: [p for p in r['parts'] if part_score(p, True) >= floor] for r in zoned}
         record = provenance(config)
-        record.update(torch=torch.__version__, device=torch.cuda.get_device_name(), part_labels_sha256=sha256(config['part_labels']))
+        record.update(torch=torch.__version__, device=torch.cuda.get_device_name(), part_labels_sha256=sha256(config['part_labels']),
+                      part_score_floor=floor, part_score_floor_rule='train ordinary-glasses images at FPR 5%')
         write_json(run / 'provenance.json', record)
         (run / 'pip-freeze.txt').write_text(subprocess.check_output([sys.executable, '-m', 'pip', 'freeze'], text=True))
         counts = write_dataset(config, rows, parts, run / 'dataset', scale)
