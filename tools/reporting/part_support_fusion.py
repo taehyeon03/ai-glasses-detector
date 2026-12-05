@@ -49,8 +49,9 @@ def joined(base, part):
 def decide(rule, row, t_part, low=None, high=None):
     b = row['base'] if row['base'] is not None else -1.
     p = row['part'] is not None and row['part'] >= t_part
-    return {'base': b >= .5, 'part': p, 'or': b >= .5 or p, 'and': b >= .5 and p,
-            'shift': b >= (low if p else high)}[rule]
+    if rule == 'shift':
+        return b >= (low if p else high)
+    return {'base': b >= .5, 'part': p, 'or': b >= .5 or p, 'and': b >= .5 and p}[rule]
 
 
 def with_decision(rows, rule, *args):

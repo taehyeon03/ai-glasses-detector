@@ -4,7 +4,7 @@
 set -x
 A=/mnt/data/ai-glasses-research; R=$A/repo-camera-part-20261205
 P=$A/../ai-glasses-research-venv-qwen/bin/python
-OUT=$A/runs/camera-part-fusion-z0-20261205
+OUT=$A/runs/camera-part-fusion-z0-20261205-retry1  # the first run failed in the shift rule (None threshold); kept
 if [ -e "$OUT" ]; then echo "$OUT exists; choose a new run id" >&2; exit 1; fi
 mkdir -p $OUT/inputs/Z0
 export PYTHONPATH=$R
