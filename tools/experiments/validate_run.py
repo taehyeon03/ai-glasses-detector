@@ -19,6 +19,36 @@ def validate(root):
         if key not in provenance["config"]:
             raise ValueError(f"Missing data/config identity: {key}")
     config = provenance["config"]
+    if config.get("method") == "seedance_part_rules_replay":
+        rows = summary["metrics"]
+        conditions = ("original", "nano_spatial_proxy")
+        domains = {"all": 20, "seen": 16, "ood": 4}
+        model_rules = {"L1": ["part_only"]}
+        for model in config["base_models"]:
+            model_rules[model] = ["base", "or", "and"]
+            if model in config["tuned"]:
+                model_rules[model].extend(("fixed_tau", "shift"))
+        expected = {(model, condition, rule, domain, unit)
+                    for model, rules in model_rules.items() for rule in rules
+                    for condition in conditions for domain in domains for unit in ("clip", "frame")}
+        actual = {(r["model"], r["condition"], r["rule"], r["domain"], r["unit"]) for r in rows}
+        if actual != expected or len(rows) != len(expected):
+            raise ValueError("Missing or repeated Seedance fusion metrics")
+        if summary["class_order"] != ["ordinary_glasses", "camera_glasses"] or (
+                summary["prediction_order"] != summary["class_order"]):
+            raise ValueError("Unexpected Seedance class order")
+        for row in rows:
+            support = domains[row["domain"]] * (10 if row["unit"] == "frame" else 1)
+            matrix = row["confusion_matrix"]
+            if row["n"] != 2 * support or len(matrix) != 2 or any(
+                    len(counts) != 2 or sum(counts) != support for counts in matrix):
+                raise ValueError("Unexpected Seedance fusion confusion counts")
+            for key in ("accuracy", "macro_f1", "camera_recall", "false_positive_rate"):
+                if not 0 <= row[key] <= 1:
+                    raise ValueError(f"Invalid metric: {key}")
+        if set(summary["no_score_frames"]) != set(model_rules) or not (root / "metrics.csv").is_file():
+            raise ValueError("Missing model coverage or aggregate CSV")
+        return dict(valid=True, base_models=len(config["base_models"]), clips=40, metric_rows=len(rows))
     if config.get("method") == "paired_video_quality":
         metrics = summary["metrics"]
         models = set(config["models"])
