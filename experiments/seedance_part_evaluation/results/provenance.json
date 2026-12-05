@@ -1,0 +1,137 @@
+{
+  "run_id": "seedance-part-rules-20261205-01",
+  "git_commit": "5325a5dde218beeeb2631d976c40fb77c34aaa8a",
+  "git_dirty": true,
+  "config": {
+    "method": "seedance_part_rules_replay",
+    "part_tau": 0.014170020818710329,
+    "tuned": {
+      "M4-yolo11n": {
+        "fixed_tau": 0.2,
+        "theta_low": 0.2,
+        "theta_high": 0.2
+      },
+      "M6-yoloe-clip": {
+        "fixed_tau": 0.9,
+        "theta_low": 0.25,
+        "theta_high": 0.95
+      },
+      "M1-mobilenet": {
+        "fixed_tau": 0.35,
+        "theta_low": 0.05,
+        "theta_high": 0.95
+      },
+      "M0r-mobileclip": {
+        "fixed_tau": 0.2,
+        "theta_low": 0.05,
+        "theta_high": 0.2
+      },
+      "A1-mobilenet-aug": {
+        "fixed_tau": 0.4,
+        "theta_low": 0.05,
+        "theta_high": 0.95
+      }
+    },
+    "threshold_source": "camera-part-fusion-l1-20261205 and approved-real-replay (synthetic validation subject to NV frame FPR <= 5%)",
+    "frames_per_clip": 10,
+    "fps": 5,
+    "clip_vote_required": 7,
+    "missing_scores": "No positive evidence from the missing branch. Every scheduled frame gives one binary vote after fusion.",
+    "seed": null,
+    "dataset_id": "team-generated-glasses-videos-20261205",
+    "base_models": [
+      "M0-daepil",
+      "M0r-mobileclip",
+      "M1-mobilenet",
+      "M2-detr",
+      "M3-dino",
+      "M4-yolo11n",
+      "M5-mobileclip",
+      "M6-yoloe-clip",
+      "A1-mobilenet-aug"
+    ],
+    "dataset_revision": "a04549bff82d91b2374324283889f55c96024621de498634b8dd4526657bbc84"
+  },
+  "started_at": "2026-12-05T08:30:59+00:00",
+  "command": [
+    "PYTHONPATH=. python PRIVATE/score_seedance.py L1",
+    "PYTHONPATH=. python PRIVATE/score_seedance.py A1",
+    "PYTHONPATH=. python PRIVATE/score_seedance.py M0r [--start INDEX --stop INDEX]",
+    "python -m tools.evaluation.score_seedance_part_rules --manifest experiments/video_quality_evaluation/clip-manifest.json --config experiments/seedance_part_evaluation/config.json --part PRIVATE/L1.raw.jsonl --base MODEL=LOG ... --out experiments/seedance_part_evaluation/results"
+  ],
+  "python": "3.13.16",
+  "opencv": "5.0.0",
+  "onnxruntime": "1.30.0",
+  "raw_score_sha256": {
+    "M4-yolo11n.frames.jsonl": "b7ec9f35ab8538e30f10da0a3c232fc1ae96f4b7026444128c6537a6114c4121",
+    "M0-daepil.frames.jsonl": "9e29e595cdf9f53aab6df0214db181e565e50664bf9842f02dd07a2fcee51b5c",
+    "M2-detr.frames.jsonl": "66a129207a14018a2318e49148e440c28105adde546ea00c3d61c0a8882c017a",
+    "M5-mobileclip.frames.jsonl": "7f3f69e86acfea216faf9ad549e00c01f7439c351843e1e71a0909251995fab9",
+    "M3-dino.frames.jsonl": "970c571c0c2d0862f7624ad828ea2696c2b20643059c70e97bb9b49d88fb5f76",
+    "M6-yoloe-clip.frames.jsonl": "b4766e2661f86ebfcf32b61c557af557a93c86e001a6111e5cef703d72240c94",
+    "M1-mobilenet.frames.jsonl": "227163527bd8c5668403e7cbcb218c3860cc34bc1d755725f97036c266b3ed89",
+    "L1.raw.jsonl": "03ff516d5fe1acb6a17484b6e908f7403a9064073ed186fb5e20782a1d0f24c5",
+    "A1.raw.jsonl": "819bf2dd8b2bfbdf14d5946f558554566c76c524a4dce7e048c2ed7ef7315cf6",
+    "M0r-complete.raw.jsonl": "afd07b544ec5676196723baf6e20be2a8ae6436a4162b70b38031f1f5a4264e3"
+  },
+  "new_runtime": {
+    "L1": {
+      "model_sha256": "e35283cec7f443d5ef800496d546195f1d46f96c25dc445f8c76a1b07fd63b9f",
+      "yunet_sha256": "6fc60c7f3b00b7e8ec2be81c61bbf1d6e055c0f33b5efe44454e0abe1a92dde3",
+      "providers_used": [
+        "CPUExecutionProvider"
+      ],
+      "threads": 2,
+      "image_size": 416,
+      "onnxruntime": "1.30.0",
+      "opencv": "5.0.0",
+      "runtime_source_sha256": "8aff8ba17859d25f24c4c727f127f9751dd884dbe1263e3e9333a2af5bd7dd98"
+    },
+    "A1": {
+      "model_sha256": "f88e6aa3088dbe888d3bdcbf0f408d1fa678871cf6360d3a64c7cf0e4318b3f3",
+      "geometry_policy": "letterbox",
+      "providers_requested": [
+        "cpu"
+      ],
+      "providers_available": [
+        "AzureExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "providers_used": [
+        "CPUExecutionProvider"
+      ],
+      "detector": "opencv",
+      "target_policy": "largest_face",
+      "onnxruntime": "1.30.0",
+      "opencv": "5.0.0",
+      "session_load_seconds": 0.04,
+      "inputs": {
+        "global_image": [
+          "tensor(uint8)",
+          [
+            1,
+            3,
+            224,
+            224
+          ]
+        ]
+      }
+    },
+    "M0r": {
+      "encoder": "mobileclip_s0",
+      "view": "yoloe_crop",
+      "model_sha256": "185406a095ed33ad5ce15334ff7d87a8ab3e6bb3ee5fe30aefa4a08d1f06a38b",
+      "classifier_sha256": "185406a095ed33ad5ce15334ff7d87a8ab3e6bb3ee5fe30aefa4a08d1f06a38b",
+      "detector_sha256": "6363b9e660cfac38164f711b67f1a715c5b3e81331ff249e7aeee032ef4e5c75",
+      "providers_used": [
+        "CPUExecutionProvider"
+      ],
+      "threads": 2
+    }
+  },
+  "paired_profile_sha256": "2c4f239282234912e76d590fd27b2dbaab76c7ccb8015950312817c193357bcc",
+  "seedance_source_hashes_verified": 40,
+  "previous_baseline_confusion_matrices_reproduced": 14,
+  "timing_scope": "Offline PC CPU; no Nano timing inference",
+  "git_scope": "git_commit identifies the replay code and fixed configuration. The evaluation README was untracked at replay time. L1 frames were scored with the independently fingerprinted Nano-compatible runtime from the camera-part worktree on the PC."
+}
