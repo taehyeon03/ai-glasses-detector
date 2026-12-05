@@ -1,0 +1,85 @@
+{
+  "model": "nano-parts-gate-s44",
+  "environment": {
+    "bundle": "../nano-parts-gate-s44",
+    "model_sha256": "db5a5394da5fac3f53964ed7df8b571038fad580cf9b993dd3b04adcb3e2f288",
+    "geometry_policy": "letterbox",
+    "providers_requested": [
+      "cpu"
+    ],
+    "providers_available": [
+      "CPUExecutionProvider"
+    ],
+    "providers_used": [
+      "CPUExecutionProvider"
+    ],
+    "detector": "TensorRT8-direct",
+    "target_policy": "largest_face",
+    "onnxruntime": "1.10.0",
+    "opencv": "3.2.0",
+    "session_load_seconds": 0.23,
+    "inputs": {
+      "global_image": [
+        "tensor(float)",
+        [
+          1,
+          3,
+          224,
+          224
+        ]
+      ],
+      "parts": [
+        "tensor(uint8)",
+        [
+          1,
+          3,
+          3,
+          112,
+          112
+        ]
+      ],
+      "quality": [
+        "tensor(float)",
+        [
+          1,
+          3,
+          4
+        ]
+      ],
+      "valid": [
+        "tensor(float)",
+        [
+          1,
+          3
+        ]
+      ]
+    }
+  },
+  "pipeline_ms": {
+    "n": 20,
+    "mean": 137.65,
+    "p50": 137.78,
+    "p95": 142.01,
+    "max": 148.58
+  },
+  "throughput_fps": 7.251609509959054,
+  "reference_frame_sha256": "d22ca32ec7095d3169aed612e0a8cb5ebe51a35e67b47f435d25aa9210d7c7aa",
+  "scored": 20,
+  "scope": "Reference image replay with MobileNet live server running",
+  "system": {
+    "available": true,
+    "samples": 9,
+    "ram_used_mb_max": 3464,
+    "ram_used_mb_first": 2863,
+    "ram_used_mb_last": 3464,
+    "swap_used_mb_max": 239,
+    "temperature_c_max": {
+      "PLL": 33.5,
+      "CPU": 36.0,
+      "PMIC": 50.0,
+      "GPU": 31.0,
+      "AO": 42.0,
+      "thermal": 33.25
+    }
+  }
+}

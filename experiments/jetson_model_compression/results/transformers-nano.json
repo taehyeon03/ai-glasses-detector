@@ -1,0 +1,166 @@
+{
+  "detr-wide-roi-s42": {
+    "model_sha256": "13c99c6805244a9bb6a2296f56fab484f17ec70654b6005f6255ad78ee851454",
+    "source_checkpoint_sha256": "6ee4ad689110e686b0ff243bc35bd8b1ea4b60f1e68e51a41522dbe173e292bd",
+    "model_file_bytes": 166925912,
+    "board_system": {
+      "available": true,
+      "samples": 85,
+      "ram_used_mb_max": 3192,
+      "ram_used_mb_first": 2595,
+      "ram_used_mb_last": 3191,
+      "swap_used_mb_max": 1564,
+      "temperature_c_max": {
+        "PLL": 38.0,
+        "CPU": 41.5,
+        "PMIC": 50.0,
+        "GPU": 40.0,
+        "AO": 47.0,
+        "thermal": 40.75
+      }
+    },
+    "process_peak_rss_mb": 1296.8,
+    "reference": {
+      "pipeline_ms": {
+        "n": 20,
+        "mean": 2432.74,
+        "p50": 2440.29,
+        "p95": 2903.23,
+        "max": 3093.16
+      },
+      "classifier_ms": {
+        "n": 20,
+        "mean": 2335.39,
+        "p50": 2337.07,
+        "p95": 2813.69,
+        "max": 2994.52
+      },
+      "scored": 20,
+      "throughput_fps": 0.41102147255706706
+    },
+    "reference_camera_probability": 0.8830709695089027
+  },
+  "detr-wide-roi-s42-u8-short": {
+    "model_sha256": "d11e21d47b64a5211c4f29050b0e88efa05321cbc48ffb2a7541d476f0f416b7",
+    "source_checkpoint_sha256": "6ee4ad689110e686b0ff243bc35bd8b1ea4b60f1e68e51a41522dbe173e292bd",
+    "model_file_bytes": 114889303,
+    "board_system": {
+      "available": true,
+      "samples": 34,
+      "ram_used_mb_max": 3115,
+      "ram_used_mb_first": 2476,
+      "ram_used_mb_last": 3113,
+      "swap_used_mb_max": 1755,
+      "temperature_c_max": {
+        "PLL": 38.0,
+        "CPU": 41.5,
+        "PMIC": 50.0,
+        "GPU": 40.0,
+        "AO": 47.5,
+        "thermal": 40.75
+      }
+    },
+    "process_peak_rss_mb": 1259.7,
+    "reference": {
+      "pipeline_ms": {
+        "n": 5,
+        "mean": 2384.6,
+        "p50": 2461.49,
+        "p95": 2665.0,
+        "max": 2694.7
+      },
+      "classifier_ms": {
+        "n": 5,
+        "mean": 2286.72,
+        "p50": 2367.06,
+        "p95": 2569.45,
+        "max": 2601.85
+      },
+      "scored": 5,
+      "throughput_fps": 0.4193257978010105
+    },
+    "reference_camera_probability": 0.878953792902411
+  },
+  "dino-max-s42": {
+    "model_sha256": "c74a1fc6b2b7c4e844224ee02e45a008b1f583e852c215ed8be6f1f7b676ed86",
+    "source_checkpoint_sha256": "e3e67780b197c5049c9287342de6c4fecae54aea98571ff8c9f593cf3412b258",
+    "model_file_bytes": 88869530,
+    "board_system": {
+      "available": true,
+      "samples": 108,
+      "ram_used_mb_max": 3664,
+      "ram_used_mb_first": 2942,
+      "ram_used_mb_last": 3574,
+      "swap_used_mb_max": 836,
+      "temperature_c_max": {
+        "PLL": 38.0,
+        "CPU": 41.0,
+        "PMIC": 50.0,
+        "GPU": 40.0,
+        "AO": 47.0,
+        "thermal": 40.25
+      }
+    },
+    "process_peak_rss_mb": 1076.77,
+    "reference": {
+      "pipeline_ms": {
+        "n": 20,
+        "mean": 3078.22,
+        "p50": 3062.71,
+        "p95": 3550.59,
+        "max": 3558.44
+      },
+      "classifier_ms": {
+        "n": 20,
+        "mean": 2977.4,
+        "p50": 2964.92,
+        "p95": 3434.79,
+        "max": 3441.21
+      },
+      "scored": 20,
+      "throughput_fps": 0.3248223481130447
+    },
+    "reference_camera_probability": 0.9999685941838062
+  },
+  "dino-max-s42-u8-short": {
+    "model_sha256": "c0a9e240d93d383c8fe282d6c0df576cf8f335d3a4d59b67a9f3d48427d268a1",
+    "source_checkpoint_sha256": "e3e67780b197c5049c9287342de6c4fecae54aea98571ff8c9f593cf3412b258",
+    "model_file_bytes": 25333552,
+    "board_system": {
+      "available": true,
+      "samples": 40,
+      "ram_used_mb_max": 3074,
+      "ram_used_mb_first": 2358,
+      "ram_used_mb_last": 3073,
+      "swap_used_mb_max": 1756,
+      "temperature_c_max": {
+        "PLL": 38.0,
+        "CPU": 41.5,
+        "PMIC": 50.0,
+        "GPU": 40.0,
+        "AO": 47.5,
+        "thermal": 40.75
+      }
+    },
+    "process_peak_rss_mb": 1181.11,
+    "reference": {
+      "pipeline_ms": {
+        "n": 5,
+        "mean": 2779.39,
+        "p50": 2834.91,
+        "p95": 3064.8,
+        "max": 3067.15
+      },
+      "classifier_ms": {
+        "n": 5,
+        "mean": 2682.28,
+        "p50": 2745.3,
+        "p95": 2970.9,
+        "max": 2974.01
+      },
+      "scored": 5,
+      "throughput_fps": 0.35973093428344444
+    },
+    "reference_camera_probability": 0.9999644180118381
+  }
+}
