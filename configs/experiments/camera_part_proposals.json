@@ -1,0 +1,23 @@
+{
+  "experiment_id": "camera-part-proposals-20261205",
+  "method": "camera_part_proposals",
+  "dataset_id": "KTH03/camera-glasses-research-20261127",
+  "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+  "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+  "metadata_path": "/mnt/data/ai-glasses-research/mobile-views-v1/metadata.json",
+  "split": "train",
+  "per_product": 4,
+  "seed": 42,
+  "device": "cuda",
+  "owlv2": "google/owlv2-base-patch16-ensemble",
+  "owlv2_queries": ["a small camera lens on the frame of eyeglasses", "a tiny camera on glasses", "a camera lens"],
+  "grounding_dino": "IDEA-Research/grounding-dino-tiny",
+  "grounding_dino_prompt": "small camera lens on glasses frame. tiny camera.",
+  "crop_long_side": 960,
+  "max_box_fraction": 0.25,
+  "top_k": 5,
+  "draw_k": 3,
+  "hypothesis": "An open-vocabulary detector puts one of its top 3 boxes on the camera opening in most training images, so a person only needs to confirm or fix boxes.",
+  "changed_condition": "new: zero-shot camera-part proposals; no model is trained here",
+  "jetson_validation": "not applicable (labelling aid)"
+}
