@@ -1,0 +1,22 @@
+{
+  "dataset_id": "KTH03/camera-glasses-research-20261127",
+  "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+  "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+  "metadata": "/mnt/data/ai-glasses-research/mobile-views-v1/metadata.json",
+  "image_size": 224,
+  "encode_batch": 32,
+  "workers": 6,
+  "seeds": [42, 43, 44],
+  "epochs": 15,
+  "train_batch": 128,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "weights": {
+    "mobilenet-v3-small": "/home/kth/.cache/torch/hub/checkpoints/mobilenet_v3_small-047dcff4.pth",
+    "detr-resnet50": "/home/kth/.cache/huggingface/hub/models--facebook--detr-resnet-50/snapshots/1d5f47bd3bdd2c4bbfa585418ffe6da5028b4c0b",
+    "dinov2-small": "/home/kth/.cache/huggingface/hub/models--facebook--dinov2-small/snapshots/ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "yolo11n-cls": "/mnt/data/ai-glasses-research/checkpoints/yolo11n-cls.pt",
+    "mobileclip-s0": "/mnt/data/ai-glasses-research/checkpoints/mobileclip_s0.pt",
+    "clip-vit-b32": "/home/kth/.cache/huggingface/hub/models--openai--clip-vit-base-patch32/snapshots/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+  }
+}
