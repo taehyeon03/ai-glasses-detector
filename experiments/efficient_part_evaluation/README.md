@@ -65,10 +65,25 @@ L1이 부품을 찾으면 낮은 임계값을 사용한다. 부품을 찾지 못
 
 조건부 호출은 L1 실행을 57회에서 6회로 줄였다. 판정이 달라진 프레임은 없었다. 평균 처리 시간은 2.79배 빨라졌다. 느린 프레임에서는 L1 비용이 남았다. [조건부 호출 측정](results/nano-conditional-results.json) · [MobileNet 증류 전후 측정](results/nano-distill-results.json)
 
+### YOLO의 Nano CPU 측정
+
+| 모델과 입력 | 평균 ms | p50 ms | p95 ms |
+| --- | ---: | ---: | ---: |
+| 기존 YOLO11n · 640 | 472.2 | 416.0 | 858.2 |
+| 세 클래스 YOLO11n · 640 | 422.3 | 415.3 | 439.9 |
+| 세 클래스 YOLO11n · 416 | 208.1 | 191.3 | 342.5 |
+
+세 모델에 같은 57프레임을 사용했다. 각각 별도 실행에서 지연을 측정했다. 640 입력에서 p50은 두 모델 모두 약 416ms였다. 416 입력은 더 빨랐고 Seedance 원본에서 놓친 영상이 늘었다. [기존 모델 실측](results/nano-yolo-baseline-cpu.json) · [640 입력 실측](results/nano-yolo-joint-cpu.json) · [416 입력 실측](results/nano-yolo-joint-416-cpu.json)
+
+## TensorRT FP16 빌드
+
+Nano에 설치된 TensorRT 8.2.1과 같은 버전의 `trtexec`를 작업 폴더에서 실행했다. 빌드에 사용할 작업 공간은 128 MiB로 설정했다. 기본 YOLO와 부품을 함께 학습한 YOLO를 각각 빌드했다. 빌드 설정을 바꾸고 입력을 416으로 줄여도 모두 제한 시간을 초과했다. FP16 엔진으로 처리 시간을 재거나 CPU와 판정 일치율을 비교하는 단계는 완료하지 못했다. [시도별 설정과 종료 상태](results/nano-tensorrt-attempts.json) · [NVIDIA TensorRT 8.2 측정 안내](https://docs.nvidia.com/deeplearning/tensorrt/archives/tensorrt-825/pdf/TensorRT-Developer-Guide.pdf#page=172)
+
 ## 실행 기록
 
 - 시작점은 `590f239`다. RTX 5070 Ti에서 Python 3.11과 Ultralytics 8.4.220으로 실행했다. Nano는 Jetson Linux R32.7.6과 TensorRT 8.2.1을 사용했다.
 - 학습 seed는 YOLO와 증류에서 모두 42였다. YOLO는 검증 검출 지표로 체크포인트를 선택했다. MobileNet은 마지막 2 epoch 체크포인트를 평가했다.
 - 비공개 입력과 체크포인트는 5070 Ti의 `/mnt/data/ai-glasses-research/runs/efficient-part-pilot-20261205`에 있다. Nano의 장치 측정 로그는 `~/camera-glasses/trt-efficiency-pilot`에 있다.
 - MobileNet의 세 학습 기록은 `tools.experiments.validate_run`을 통과했다. YOLO는 물체 검출 손실과 검증 mAP를 epoch별로 기록했다. 두 클래스 분류 지표는 고정 테스트의 최종 평가에 기록했다.
+- 벤치마크를 종료한 뒤 카메라 서비스의 자동 시작 설정과 MJPEG 스트림을 확인했다. 상태 응답은 HTTP 200이었고 서로 다른 JPEG 프레임 두 장을 받았다.
 - 30분 동안의 실시간 시험과 전력 검증은 보류했다. 직접 촬영한 카메라 안경은 3편이므로 새 환경의 재현율을 추정하기에는 표본이 작다.

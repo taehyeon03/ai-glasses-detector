@@ -1,0 +1,65 @@
+{
+  "device": "Jetson Nano 4 GB",
+  "L4T": "32.7.6",
+  "CUDA": "10.2",
+  "TensorRT": "8.2.1",
+  "power_mode": "MAXN",
+  "workspace_MiB": 128,
+  "FP16_enabled": true,
+  "attempts": [
+    {
+      "model": "baseline_yolo",
+      "image_size": 640,
+      "timeout_s": 330,
+      "average_timing_iterations": 8,
+      "tactics": "default",
+      "exit_status": 124,
+      "serialized_engine": false
+    },
+    {
+      "model": "baseline_yolo",
+      "image_size": 640,
+      "timeout_s": 360,
+      "average_timing_iterations": 1,
+      "tactics": "default",
+      "exit_status": 124,
+      "serialized_engine": false
+    },
+    {
+      "model": "joint_yolo",
+      "image_size": 640,
+      "timeout_s": 360,
+      "average_timing_iterations": 1,
+      "tactics": "default",
+      "exit_status": 124,
+      "serialized_engine": false
+    },
+    {
+      "model": "joint_yolo",
+      "image_size": 416,
+      "timeout_s": 300,
+      "average_timing_iterations": 1,
+      "tactics": "exclude CUDNN and CUBLAS_LT",
+      "exit_status": 124,
+      "serialized_engine": false
+    },
+    {
+      "model": "baseline_yolo",
+      "image_size": 640,
+      "timeout_s": 300,
+      "average_timing_iterations": 1,
+      "tactics": "exclude CUDNN and CUBLAS_LT",
+      "exit_status": 124,
+      "serialized_engine": false
+    }
+  ],
+  "monitored_subset": {
+    "interval_ms": 500,
+    "rows": 1284,
+    "max_ram_mb": 2273,
+    "max_swap_mb": 560,
+    "max_cpu_c": 26.5,
+    "max_gpu_c": 25.0,
+    "scope": "CPU conditional + distillation timings and restricted builds"
+  }
+}
