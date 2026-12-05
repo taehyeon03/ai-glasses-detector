@@ -38,6 +38,28 @@ def letterbox(rgb, size=224):
     return canvas, s, left, top
 
 
+def part_crop_window(roi, size, pad_x=.3, pad_y=.6):
+    """Glasses crop of the light camera-part detector (camera_glasses.training.camera_part_yolo), in pixels."""
+    x0, y0, x1, y1 = roi
+    w, h = x1 - x0, y1 - y0
+    return [int(max(0, x0 - pad_x * w)), int(max(0, y0 - pad_y * h)), int(min(size[0], x1 + pad_x * w)), int(min(size[1], y1 + pad_y * h))]
+
+
+def face_geometry(detector, rgb):
+    """YuNet on a 224 letterbox, largest face, geometry mapped back to original pixels (None without a face)."""
+    small, s, left, top = letterbox(rgb)
+    bgr = cv2.cvtColor(small, cv2.COLOR_RGB2BGR)
+    detector.setScoreThreshold(.6)
+    _, faces = detector.detect(bgr)
+    if faces is None:
+        detector.setScoreThreshold(.3)
+        _, faces = detector.detect(bgr)
+    if faces is None or not len(faces):
+        return None
+    info = landmark_geometry(max(faces, key=lambda f: f[2] * f[3]), 224)
+    return None if info is None else to_original(info, s, left, top)
+
+
 def to_original(geometry, s, left, top):
     """Map a 224-letterbox geometry to original pixels, so that the zone rule can use scale 1."""
     def box(b):
@@ -65,18 +87,7 @@ class CameraPartRuntime:
         if geometry is not None:
             g = {k: [v * scale for v in b] for k, b in geometry['regions'].items()}
             return dict(roi=[v * scale for v in geometry['roi']], regions=g)
-        small, s, left, top = letterbox(rgb)
-        bgr = cv2.cvtColor(small, cv2.COLOR_RGB2BGR)
-        self.detector.setScoreThreshold(.6)
-        _, faces = self.detector.detect(bgr)
-        if faces is None:
-            self.detector.setScoreThreshold(.3)
-            _, faces = self.detector.detect(bgr)
-        if faces is None or not len(faces):
-            return None
-        face = max(faces, key=lambda f: f[2] * f[3])  # largest face, as target_policy='largest_face'
-        info = landmark_geometry(face, 224)
-        return None if info is None else to_original(info, s, left, top)
+        return face_geometry(self.detector, rgb)
 
     def parts(self, rgb, geo):
         o = self.o
@@ -129,6 +140,37 @@ class CameraPartRuntime:
         score = parts[0]['score'] if parts else 0.
         return dict(camera_probability=score, reason='scored', parts=parts, detector_ms=detect,
                     inference_ms=total - detect, pipeline_ms=total)
+
+    def close(self):
+        pass
+
+
+class CameraPartYoloRuntime:
+    """The light camera-part detector on a frame: YuNet geometry, glasses crop, YOLO11n ONNX, best part confidence."""
+
+    def __init__(self, run, yunet_path, providers=('CPUExecutionProvider',)):
+        import json
+        from pathlib import Path
+
+        import onnxruntime as ort
+        self.size = json.loads((Path(run) / 'config.json').read_text())['image_size']
+        self.detector = cv2.FaceDetectorYN.create(str(yunet_path), '', (224, 224), .6, .3, 5000)
+        self.session = ort.InferenceSession(str(Path(run) / 'model.onnx'), providers=list(providers))
+        self.name = self.session.get_inputs()[0].name
+
+    def predict(self, rgb):
+        from camera_glasses.training.single_stage_yolo import letterbox_blob
+        start = time.perf_counter()
+        geo = face_geometry(self.detector, rgb)
+        detect = (time.perf_counter() - start) * 1000
+        if geo is None:
+            return dict(camera_probability=None, reason='no_face', detector_ms=detect, pipeline_ms=detect)
+        x0, y0, x1, y1 = part_crop_window(geo['roi'], (rgb.shape[1], rgb.shape[0]))
+        t = time.perf_counter()
+        output = self.session.run(None, {self.name: letterbox_blob(rgb[y0:y1, x0:x1], self.size)})[0][0]
+        inference = (time.perf_counter() - t) * 1000
+        return dict(camera_probability=float(output[4].max()), reason='scored', detector_ms=detect,
+                    inference_ms=inference, pipeline_ms=(time.perf_counter() - start) * 1000)
 
     def close(self):
         pass

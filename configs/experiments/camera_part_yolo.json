@@ -1,0 +1,20 @@
+{
+  "experiment_id": "camera-part-yolo11n-20261205",
+  "method": "camera_part_detector",
+  "dataset_id": "KTH03/camera-glasses-research-20261127",
+  "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+  "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+  "view_cache": "/mnt/data/ai-glasses-research/mobile-views-v1",
+  "part_labels": "/mnt/data/ai-glasses-research/runs/camera-part-labels-all-20261205/zone-shape/zoned.jsonl",
+  "pretrained": "yolo11n.pt",
+  "epochs": 30,
+  "image_size": 416,
+  "batch_size": 32,
+  "seed": 42,
+  "workers": 8,
+  "mosaic": 1.0,
+  "augmentation": "Ultralytics defaults (mosaic, HSV, scale, translate) and fliplr 0.5",
+  "hypothesis": "A YOLO11n on the glasses crop learns the zero-shot camera-part labels well enough to keep most of their classification signal at a cost the Jetson Nano can run.",
+  "changed_condition": "new: light camera-part detector distilled from automatic part labels; the label pipeline is the teacher",
+  "jetson_validation": "pending"
+}
