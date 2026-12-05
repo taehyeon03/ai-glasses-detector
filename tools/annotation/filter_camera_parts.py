@@ -39,6 +39,7 @@ def main():
     parser.add_argument('--out', required=True)
     parser.add_argument('--clip', default='openai/clip-vit-large-patch14')
     parser.add_argument('--context', type=float, default=2.5)
+    parser.add_argument('--sheet-images', type=int, default=64)
     args = parser.parse_args()
     from transformers import CLIPModel, CLIPProcessor
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
@@ -83,7 +84,8 @@ def main():
             c = b['crop_box']
             draw.rectangle([c[0] - 4, c[1] - 4, c[2] + 4, c[3] + 4], outline='lime' if b['clip_kind'] == 'camera' else 'red', width=3)
         draw.text((6, 6), f'{n:03d}', fill='yellow')
-        tiles.append(crop)
+        if n < args.sheet_images:
+            tiles.append(crop)
     (out / 'filtered.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
     W = 600
     for s in range(0, len(tiles), 8):
