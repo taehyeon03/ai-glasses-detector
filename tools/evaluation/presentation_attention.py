@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 import onnx
 import onnxruntime as ort
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from camera_glasses.data.source_permissions import assert_source
 from hw.nano_runtime import NanoRuntime, sha256
@@ -55,14 +55,18 @@ def display(pixels, attention, valid):
     return Image.fromarray(overlay)
 
 
-def occlude(pixels, position, cells):
+def cell_box(pixels, position, cells):
     y, x = position
     h, w = pixels.shape[1:]
-    yr, xr = np.arange(y * h // cells, (y + 1) * h // cells), np.arange(x * w // cells, (x + 1) * w // cells)
+    return x * w // cells, y * h // cells, (x + 1) * w // cells, (y + 1) * h // cells
+
+
+def occlude(pixels, position, cells):
+    x0, y0, x1, y1 = cell_box(pixels, position, cells)
     masked = pixels.copy()
     rgb = pixels.transpose(1, 2, 0).astype(np.uint8)
-    blurred = cv2.GaussianBlur(rgb, (0, 0), sigmaX=(h / cells) * .65)
-    masked[:, yr[0]:yr[-1]+1, xr[0]:xr[-1]+1] = blurred[yr[0]:yr[-1]+1, xr[0]:xr[-1]+1].transpose(2, 0, 1)
+    blurred = cv2.GaussianBlur(rgb, (0, 0), sigmaX=(pixels.shape[1] / cells) * .65)
+    masked[:, y0:y1, x0:x1] = blurred[y0:y1, x0:x1].transpose(2, 0, 1)
     return masked
 
 
@@ -80,10 +84,12 @@ def assess(session, logits_name, feed, desc, attention, valid, score0, detr, rng
         altered, _ = score(session.run([logits_name], {**feed, key: edited})[0], detr)
         drops.append(confidence - (altered if score0 >= .5 else 1 - altered))
     reference = median(drops[1:])
-    return dict(high_drop=drops[0], control_median_drop=reference, excess_drop=drops[0] - reference)
+    return dict(high_drop=drops[0], control_median_drop=reference, excess_drop=drops[0] - reference,
+                grid_size=attention.shape[0], cell_yx=[int(value) for value in top],
+                mask_box_xyxy=[int(value) for value in cell_box(pixels, top, attention.shape[0])])
 
 
-def render(bundle, samples, out, name):
+def render(bundle, samples, out, name, mark_masks=False):
     runtime = CaptureRuntime(bundle, providers=("cpu",), ort_threads=3, target_policy="largest_face")
     metadata = runtime.metadata
     assert sha256(bundle / "model.onnx") == metadata["model_sha256"]
@@ -140,7 +146,17 @@ def render(bundle, samples, out, name):
                     image = image.crop((x, y, x + w, y + h))
                 image.save(target)
                 if part != "global" or len(panels) == 1:
-                    row["panels"][part] = assess(session, logits, feed, desc, attention, valid, base, detr, rng)
+                    result = assess(session, logits, feed, desc, attention, valid, base, detr, rng)
+                    row["panels"][part] = result
+                    if mark_masks:
+                        marked = Image.fromarray(pixels.transpose(1, 2, 0).astype(np.uint8))
+                        x0, y0, x1, y1 = result["mask_box_xyxy"]
+                        draw = ImageDraw.Draw(marked)
+                        draw.rectangle((x0, y0, x1 - 1, y1 - 1), outline="#ffffff", width=3)
+                        draw.rectangle((x0, y0, x1 - 1, y1 - 1), outline="#e51e42", width=1)
+                        if detr:
+                            marked = marked.crop((x, y, x + w, y + h))
+                        marked.save(target.with_stem(f"{target.stem}-mask"))
             print(name, sample["id"], flush=True)
     return dict(model_sha256=metadata["model_sha256"], provider="CPUExecutionProvider", rows=rows)
 
@@ -149,6 +165,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("samples", "dino", "detr", "out"):
         parser.add_argument(f"--{name}",type=Path,required=True)
+    parser.add_argument("--mark-masks", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(mode=0o700)
     manifest = json.loads(args.samples.read_text())
@@ -162,7 +179,8 @@ def main():
         if sha256(path) != row["frame_sha256"]:
             raise ValueError(f"Frame changed: {path.name}")
         samples.append((row, np.asarray(Image.open(path).convert("RGB"))))
-    result = {name: render(getattr(args,name), samples, args.out, name) for name in ("dino", "detr")}
+    result = {name: render(getattr(args, name), samples, args.out, name, args.mark_masks)
+              for name in ("dino", "detr")}
     (args.out / "attention-check.json").write_text(json.dumps(result,indent=2)+"\n")
 
 
