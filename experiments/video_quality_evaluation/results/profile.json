@@ -1,0 +1,40 @@
+{
+  "reference": "nano-live-ordinary-nv-20261204",
+  "reference_sha256": "9c96c05a724f7a2a03c959d78f6853b1bab3e60266aee6f41a7f06251775ffe9",
+  "reference_total_frames": 1000,
+  "sampled_frames": 100,
+  "detected_frames": 100,
+  "canvas": [
+    640,
+    480
+  ],
+  "eye_distance_px_percentiles": [
+    43.22639122009277,
+    45.713050842285156,
+    49.72428169250488
+  ],
+  "median_eye_midpoint_px": [
+    304.0296630859375,
+    203.55797576904297
+  ],
+  "blur": "unchanged",
+  "color": "unchanged",
+  "noise": "unchanged",
+  "compression": "lossless cache",
+  "yunet_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+  "verification": {
+    "pad_fraction_quantiles": [
+      0.20416666666666672,
+      0.6541194661458334,
+      0.8349609375
+    ],
+    "source_eye_distance_median_px": 134.60328674316406,
+    "proxy_measured_samples": 120,
+    "proxy_sample_n": 120,
+    "proxy_eye_distance_percentiles_px": [
+      43.803338623046876,
+      46.79652786254883,
+      50.685523986816406
+    ]
+  }
+}
