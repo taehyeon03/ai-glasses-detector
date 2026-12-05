@@ -5,7 +5,7 @@
 
 ## 학습과 평가에 쓰인 자료
 
-[학습·평가 자료 받기](docs/guides/data_access.md)에서 학습 이미지와 직접 촬영한 클립, Seedance 영상을 확인할 수 있습니다. 영상에는 Drive 접근 권한이 필요합니다.
+[학습·평가 자료 받기](docs/guides/data_access.md)에서 학습 이미지와 직접 촬영한 클립, Seedance 영상을 확인할 수 있습니다. 평가 영상은 링크가 있으면 로그인 없이 볼 수 있습니다.
 
 [가중치 ZIP](https://drive.google.com/file/d/1XkIcNKHNpzTVtjQfkEV2dsDVcjrEgtll/view?usp=drivesdk) · [모델별 가중치와 실행 안내](docs/guides/model_handoff.md)
 
