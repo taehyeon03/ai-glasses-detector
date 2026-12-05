@@ -1,0 +1,49 @@
+{
+  "audit": {
+    "sample_id": {
+      "cross_split_overlap": 0,
+      "unique_values": 10000
+    },
+    "identity_group_id": {
+      "cross_split_overlap": 0,
+      "unique_values": 22
+    },
+    "regeneration_family_id": {
+      "cross_split_overlap": 0,
+      "unique_values": 9860
+    },
+    "portrait_reference_sha256": {
+      "cross_split_overlap": 0,
+      "unique_values": 82
+    },
+    "image_sha256": {
+      "cross_split_overlap": 0,
+      "unique_values": 10000
+    }
+  },
+  "counts": {
+    "train": {
+      "images": 6075,
+      "boxes": 4221,
+      "ordinary": 3312,
+      "camera_without_part": 625,
+      "without_geometry": 300
+    },
+    "val": {
+      "images": 1314,
+      "boxes": 931,
+      "ordinary": 703,
+      "camera_without_part": 96,
+      "without_geometry": 90
+    },
+    "test": {
+      "images": 1498,
+      "boxes": 977,
+      "ordinary": 748,
+      "camera_without_part": 96,
+      "without_geometry": 2
+    }
+  },
+  "test_used_for_selection": false,
+  "box_ground_truth": "automatic camera-part estimates (zone prior); not human annotations"
+}
