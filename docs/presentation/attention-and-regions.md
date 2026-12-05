@@ -1,6 +1,6 @@
 # 어텐션 맵과 실제로 중요한 영역
 
-[발표 자료 목차](README.md)
+[발표 자료 목차](README.md) · [테스트별 시선과 가림 요약](region-evidence-table.md) · [발표 흐름](presentation-outline.md)
 
 ## 기존 그림은 어떻게 만들었나
 
