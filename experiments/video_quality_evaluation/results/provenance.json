@@ -1,0 +1,57 @@
+{
+  "run_id": "video-quality-20261205-01",
+  "git_commit": "9a19fdf0658648997b849ad9efcfa1ab359afe51",
+  "git_dirty": false,
+  "command": [
+    "python -m tools.evaluation.paired_video_quality prepare --clips /tmp/glasses-recheck/clips --manifest experiments/video_quality_evaluation/clip-manifest.json --nano-frames /tmp/glasses-recheck/nv/frames --nano-manifest data_manifests/video/nano_live_ordinary_nv_20261204.json --yunet ~/.local/share/ai-glasses-models/nano-mobilenet-crop-s44/face_detection_yunet_2023mar.onnx --out /tmp/glasses-recheck/paired-spatial-frames",
+    "python -m tools.evaluation.paired_video_quality score --frames /tmp/glasses-recheck/paired-spatial-frames --manifest experiments/video_quality_evaluation/clip-manifest.json --threads 2 --model MODEL --runtime RUNTIME --bundle BUNDLE --out runs/video-quality-20261205-01/private/MODEL.jsonl",
+    "python -m tools.evaluation.paired_video_quality summarize --out runs/video-quality-20261205-01 runs/video-quality-20261205-01/private/<model logs>"
+  ],
+  "started_at": "2026-12-05T12:48:28+09:00",
+  "python": "3.13.16",
+  "environment": {
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "opencv": "5.0.0",
+    "onnxruntime": "1.30.0",
+    "numpy": "2.3.5",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "opencv_threads": 1,
+    "ort_threads": 2
+  },
+  "config": {
+    "method": "paired_video_quality",
+    "dataset_id": "team-generated-glasses-videos-20261205",
+    "dataset_revision": "a04549bff82d91b2374324283889f55c96024621de498634b8dd4526657bbc84",
+    "evaluation_only": true,
+    "seed": null,
+    "seed_note": "Deterministic frame sampling; no random draws",
+    "models": [
+      "M0-daepil",
+      "M1-mobilenet",
+      "M2-detr",
+      "M3-dino",
+      "M4-yolo11n",
+      "M5-mobileclip",
+      "M6-yoloe-clip"
+    ],
+    "clips": 40,
+    "fps": 5,
+    "seconds": 2,
+    "frames_per_clip": 10,
+    "threshold": 0.5,
+    "vote_required": 7,
+    "ema_alpha": 0.3,
+    "nano_reference": "nano-live-ordinary-nv-20261204",
+    "bundle_runtime": {
+      "M0-daepil": "daepil",
+      "M1-mobilenet": "nano",
+      "M2-detr": "nano",
+      "M3-dino": "nano",
+      "M4-yolo11n": "yolo",
+      "M5-mobileclip": "clip",
+      "M6-yoloe-clip": "clip"
+    }
+  }
+}
