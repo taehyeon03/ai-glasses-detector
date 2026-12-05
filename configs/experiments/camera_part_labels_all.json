@@ -1,0 +1,36 @@
+{
+  "experiment_id": "camera-part-labels-all-20261205",
+  "method": "camera_part_proposals",
+  "dataset_id": "KTH03/camera-glasses-research-20261127",
+  "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+  "dataset_manifest_sha256": "0713b85a9fd72c29f896866571c2b0068f3cb21e1414d2655c110d2e5803f244",
+  "metadata_path": "/mnt/data/ai-glasses-research/mobile-views-v1/metadata.json",
+  "per_product": null,
+  "seed": 42,
+  "device": "cuda",
+  "owlv2": "google/owlv2-base-patch16-ensemble",
+  "owlv2_queries": [
+    "a small camera lens on the frame of eyeglasses",
+    "a tiny camera on glasses",
+    "a camera lens"
+  ],
+  "grounding_dino": "IDEA-Research/grounding-dino-tiny",
+  "grounding_dino_prompt": "small camera lens on glasses frame. tiny camera.",
+  "crop_long_side": 960,
+  "max_box_fraction": 0.25,
+  "top_k": 5,
+  "draw_k": 3,
+  "hypothesis": "With two-detector agreement, a CLIP part check and the left/right/centre zone prior (at most two parts), camera-glasses images get at least one camera part and ordinary-glasses images get almost none.",
+  "changed_condition": "every image of the dataset (both labels, all splits) instead of 60 training camera-glasses images; zone and shape rules fixed on the 60-image tuning sample before this run",
+  "jetson_validation": "not applicable (labelling aid)",
+  "splits": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "labels": [
+    0,
+    1
+  ],
+  "overlay_limit": 0
+}

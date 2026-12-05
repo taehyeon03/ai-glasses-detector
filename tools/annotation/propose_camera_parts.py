@@ -5,8 +5,9 @@ well enough to replace most of the manual box drawing?
 The proposals are automatic estimates. They are never written as human-confirmed boxes.
 A person (or, as a recorded fallback, Claude) reviews the overlays before any box is used for training.
 
-Images: the camera_glasses rows of the training split only (the region of interest is chosen on train).
-For each product the same number of images is drawn with a fixed seed.
+Images: config 'splits' and 'labels' (default: camera-glasses rows of the training split).
+With 'per_product' the same number of images is drawn per product with a fixed seed; without it every row is used.
+Ordinary-glasses rows can be included: any camera part found on them is a labelling error by definition.
 Each image is cropped around the automatic glasses ROI (YuNet geometry, 224-pixel coordinates in the
 metadata) and enlarged, because the camera opening is only a few pixels wide in the full portrait.
 
@@ -112,11 +113,15 @@ def main():
         scale = 1024 / meta['size']
         by_product = defaultdict(list)
         for r in meta['rows']:
-            if r['split'] == config['split'] and r['label'] == 1 and r.get('geometry'):
+            if (r['split'] in config.get('splits', [config.get('split')]) and r['label'] in config.get('labels', [1])
+                    and r.get('geometry')):
                 by_product[r['product_id']].append(r)
         rng = random.Random(config['seed'])
-        chosen = [r for p in sorted(by_product) for r in rng.sample(sorted(by_product[p], key=lambda r: r['sample_id']),
-                                                                    config['per_product'])]
+        if config.get('per_product'):
+            chosen = [r for p in sorted(by_product) for r in rng.sample(sorted(by_product[p], key=lambda r: r['sample_id']),
+                                                                        config['per_product'])]
+        else:  # every matching row; rows without a glasses geometry are counted in the summary
+            chosen = sorted((r for rows in by_product.values() for r in rows), key=lambda r: r['sample_id'])
         detectors = dict(owlv2=Owl(config['owlv2'], config['owlv2_queries'], config['device']),
                          grounding_dino=GroundingDino(config['grounding_dino'], config['grounding_dino_prompt'], config['device']))
         for n, r in enumerate(chosen):
@@ -138,9 +143,12 @@ def main():
                 append_jsonl(out / 'proposals.jsonl', dict(sample_id=r['sample_id'], product_id=r['product_id'],
                                                            split=r['split'], crop_in_original=cb, crop_scale=f,
                                                            detector=name, boxes=top, truth='automatic estimate, not reviewed'))
-            crop.save(out / 'overlays' / f'{n:03d}-{r["product_id"][:8]}-{r["sample_id"][:8]}.jpg', quality=92)
-            print(n + 1, len(chosen), flush=True)
-        summary = dict(images=len(chosen), products=len(by_product), detectors=list(detectors),
+            if n < config.get('overlay_limit', len(chosen)):
+                crop.save(out / 'overlays' / f'{n:03d}-{r["product_id"][:8]}-{r["sample_id"][:8]}.jpg', quality=92)
+            if (n + 1) % 100 == 0 or n + 1 == len(chosen):
+                print(n + 1, len(chosen), flush=True)
+        without_geometry = sum(1 for r in meta['rows'] if r['label'] in config.get('labels', [1]) and not r.get('geometry'))
+        summary = dict(images=len(chosen), products=len(by_product), rows_without_geometry=without_geometry, detectors=list(detectors),
                        elapsed_seconds=time.time() - start, review='pending')
         write_json(out / 'summary.json', summary)
         write_json(out / 'status.json', dict(state='completed', elapsed_seconds=time.time() - start))

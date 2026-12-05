@@ -26,6 +26,7 @@ def main():
     parser.add_argument('--out', required=True)
     parser.add_argument('--iou', type=float, default=.3)
     parser.add_argument('--max-width', type=float, default=.08)
+    parser.add_argument('--sheet-images', type=int, default=64)
     args = parser.parse_args()
     paths = {r['sample_id']: r['path'] for r in json.loads(Path(args.metadata).read_text())['rows']}
     by = defaultdict(dict)
@@ -48,6 +49,8 @@ def main():
                                  owlv2_score=a['score'], grounding_dino_score=best['score']))
         rows.append(dict(sample_id=sid, product_id=o['product_id'], split=o['split'], boxes=kept,
                          truth='automatic estimate (two-detector agreement), not reviewed'))
+        if n >= args.sheet_images:
+            continue
         cb, f = o['crop_in_original'], o['crop_scale']
         crop = Image.open(paths[sid]).convert('RGB').crop(cb)
         crop = crop.resize((round(crop.size[0] * f), round(crop.size[1] * f)))
