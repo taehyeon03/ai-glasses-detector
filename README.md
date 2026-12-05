@@ -5,7 +5,11 @@
 
 ## 학습과 평가에 쓰인 자료
 
-[학습·평가 자료 받기](docs/guides/data_access.md)에서 학습 이미지와 직접 촬영한 클립, Seedance 영상을 확인할 수 있습니다. 평가 영상은 링크가 있으면 로그인 없이 볼 수 있습니다.
+- [Hugging Face 학습 이미지 10,000장](https://huggingface.co/datasets/KTH03/camera-glasses-research-20261127)
+- 직접 촬영한 평가 영상 10편 (Google Drive) · 일반 안경 7편과 카메라 안경 3편
+- Seedance 평가 영상 40편 (Google Drive) · 일반 안경과 카메라 안경이 각 20편
+
+평가 영상은 로그인 없이 볼 수 있습니다. [사용한 자료와 재현 방법](docs/guides/data_access.md)에서 파일 목록과 Nano 프레임 안내를 확인할 수 있습니다.
 
 [가중치 ZIP](https://drive.google.com/file/d/1XkIcNKHNpzTVtjQfkEV2dsDVcjrEgtll/view?usp=drivesdk) · [모델별 가중치와 실행 안내](docs/guides/model_handoff.md)
 
