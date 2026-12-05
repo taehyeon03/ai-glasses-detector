@@ -1,0 +1,726 @@
+{
+  "clips": [
+    {
+      "id": "v01",
+      "source_index": 0,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Mentra Live",
+      "sha256": "8ce31a33d4ca8e59e8384e2ad9d85ae79eb0ec91f0d5c941882460ee8e7b2483",
+      "start_s": 0.0
+    },
+    {
+      "id": "v02",
+      "source_index": 1,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Xiaomi AI Glasses",
+      "sha256": "94bc38279421f1c998465d2c4226909f7df2615953ac586be5fd687d169a8b5e",
+      "start_s": 0.0
+    },
+    {
+      "id": "v03",
+      "source_index": 2,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Oakley Meta Vanguard",
+      "sha256": "d04bfbe7a6f56d47b3eff7d9b14f2d6c6655842f77e0846466343929c01863bf",
+      "start_s": 0.0
+    },
+    {
+      "id": "v04",
+      "source_index": 3,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Oakley Meta HSTN",
+      "sha256": "2734139a8d05ca0ccec9108195079ff7f82455851dcd5af447318bb9d6bdafe6",
+      "start_s": 0.0
+    },
+    {
+      "id": "v05",
+      "source_index": 4,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Mentra Live",
+      "sha256": "14f2ad17066ce3d4f326cf967078f4bef24721800f6f639fe0fdfcd48f14191a",
+      "start_s": 0.0
+    },
+    {
+      "id": "v06",
+      "source_index": 5,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Oakley Meta Vanguard",
+      "sha256": "e7fa4df851ee9da59d77a094d409fa426c7c52155bec5a3bda60246bcf586ce9",
+      "start_s": 0.0
+    },
+    {
+      "id": "v07",
+      "source_index": 6,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Mentra Live",
+      "sha256": "f7e9d525e8c391bfab71098b7a417860262cc68d0d45c775a21e92bb7dd69f31",
+      "start_s": 0.0
+    },
+    {
+      "id": "v08",
+      "source_index": 7,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Oakley Meta Vanguard",
+      "sha256": "763d968d502517c0ed742ba58cd7849bd8351b827468d3a1ec818277320ab2e6",
+      "start_s": 0.0
+    },
+    {
+      "id": "v09",
+      "source_index": 8,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Xiaomi AI Glasses",
+      "sha256": "0f9f8c6665e5bdca77ba9f089c9b20de39bc6a80761c9a8b9fa8e547a5c9c7fd",
+      "start_s": 0.0
+    },
+    {
+      "id": "v10",
+      "source_index": 9,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Oakley Meta Vanguard",
+      "sha256": "ad12c74ec8153552952b1a9e14b04762a42a49e80146b19271001ca0a2fa66bf",
+      "start_s": 0.0
+    },
+    {
+      "id": "v11",
+      "source_index": 10,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Xiaomi AI Glasses",
+      "sha256": "0606e75dfa06e262060c1b7ad617a368d5fe1b117ac50f8fc5b27e3ad591342a",
+      "start_s": 0.0
+    },
+    {
+      "id": "v12",
+      "source_index": 11,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Xiaomi AI Glasses",
+      "sha256": "610046620dcd57b72b14014dfe5da8aa2a43e46c4a5c70d9c4aa7269f127044b",
+      "start_s": 0.0
+    },
+    {
+      "id": "v13",
+      "source_index": 12,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Oakley Meta HSTN",
+      "sha256": "fff57a0228c9fe6d5b00d269bab135e1ecf9666d0b1cbceb288ad84ff18895b0",
+      "start_s": 0.0
+    },
+    {
+      "id": "v14",
+      "source_index": 13,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Mentra Live",
+      "sha256": "b89f62c3e380fc648b2dfff33dd28670a0428a61937b6cf669ed3b7eb1475f47",
+      "start_s": 0.0
+    },
+    {
+      "id": "v15",
+      "source_index": 14,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Oakley Meta HSTN",
+      "sha256": "83e32bf83bed7594dab61c8a69a95a181c1e22e476575120eabc27324f300103",
+      "start_s": 0.0
+    },
+    {
+      "id": "v16",
+      "source_index": 15,
+      "truth": "camera_glasses",
+      "domain": "seen",
+      "product": "Oakley Meta HSTN",
+      "sha256": "bfad94f88577c286f2c57058ee932f29d2665d19aedc104e0d16ac1d87138bb0",
+      "start_s": 0.0
+    },
+    {
+      "id": "v17",
+      "source_index": 16,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "MANOMOS GEORGE TITANIUM 53 C1",
+      "sha256": "1a09b4127e91cfffd84f4ceef644745cee1ff4d00ec95bd8afd0e561f8374790",
+      "start_s": 0.0
+    },
+    {
+      "id": "v18",
+      "source_index": 17,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "MANOMOS GEORGE TITANIUM 53 C1",
+      "sha256": "fc07d4ca2ece97a077c81e302ea4464e137375e5f25d16fdaaf34a4f0eb17991",
+      "start_s": 0.0
+    },
+    {
+      "id": "v19",
+      "source_index": 18,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "MANOMOS GEORGE TITANIUM 53 C1",
+      "sha256": "27e326bc909cd3625a71a4235be50ba79f45dfc60c149177568bfaf473fc26f2",
+      "start_s": 0.0
+    },
+    {
+      "id": "v20",
+      "source_index": 19,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "MANOMOS GEORGE TITANIUM 53 C1",
+      "sha256": "4e7b9f413a036831997922a6f3945af7b6a2fe2a410065be2183152d830360f9",
+      "start_s": 0.0
+    },
+    {
+      "id": "v21",
+      "source_index": 20,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "BLUE ELEPHANT IKER gold",
+      "sha256": "ffb6767e4ba3bc4c5a0c24bb0568a68ba40af688ac13ae5d0e32e1f4cd19d024",
+      "start_s": 0.0
+    },
+    {
+      "id": "v22",
+      "source_index": 21,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "BLUE ELEPHANT IKER gold",
+      "sha256": "6642e8a75b8618b451ed360e5c563aa9157287f31d85e7f16ea832c584bbe28b",
+      "start_s": 0.0
+    },
+    {
+      "id": "v23",
+      "source_index": 22,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "BLUE ELEPHANT IKER gold",
+      "sha256": "e4df8434de06844ddbbc248b0f75f85b195bf55cbe4360b90f6819178d0adbdf",
+      "start_s": 0.0
+    },
+    {
+      "id": "v24",
+      "source_index": 23,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "BLUE ELEPHANT IKER gold",
+      "sha256": "83e5c657a69b533b798745fd3323012362550d70e992de57791dd78549529f18",
+      "start_s": 0.0
+    },
+    {
+      "id": "v25",
+      "source_index": 24,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "CARIN AIR 3 R C1",
+      "sha256": "80ab236cf86752202751f466510ada2dd107e5a92e8a79fa0589bfdb9444adda",
+      "start_s": 0.0
+    },
+    {
+      "id": "v26",
+      "source_index": 25,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "CARIN AIR 3 R C1",
+      "sha256": "6aa0f577a1e214897fee3ae0314e9efa970c1407f739726e33a97a8a796d7a69",
+      "start_s": 0.0
+    },
+    {
+      "id": "v27",
+      "source_index": 26,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "CARIN AIR 3 R C1",
+      "sha256": "7587b743edf5dacade34388d35331f5603a869d327e224044de390fb13779331",
+      "start_s": 0.0
+    },
+    {
+      "id": "v28",
+      "source_index": 27,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "CARIN AIR 3 R C1",
+      "sha256": "fdd64f7c09096fa75a2ae79ef98674206b61a57c4146707b92bc67576be5eaa1",
+      "start_s": 0.0
+    },
+    {
+      "id": "v29",
+      "source_index": 28,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "Oakley HSTN SQ OX8208",
+      "sha256": "686f25df0507377c8864de4506f9820d7631d644e8ca24aff1832096d922be75",
+      "start_s": 0.0
+    },
+    {
+      "id": "v30",
+      "source_index": 29,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "Oakley HSTN SQ OX8208",
+      "sha256": "252c8d26339d911f72577516b3f9f2ca297c3bf2fe35016ca6df8f56da659266",
+      "start_s": 0.0
+    },
+    {
+      "id": "v31",
+      "source_index": 30,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "Oakley HSTN SQ OX8208",
+      "sha256": "88ff2c6f0ea363f12211aee1b3453418fd37a3db75e45996285ac47707897863",
+      "start_s": 0.0
+    },
+    {
+      "id": "v32",
+      "source_index": 31,
+      "truth": "ordinary_glasses",
+      "domain": "seen",
+      "product": "Oakley HSTN SQ OX8208",
+      "sha256": "cbea43eb8efb9ade3b9e9cc3099dbd7a43c2fd14f10abeade09b89bbb722648d",
+      "start_s": 0.0
+    },
+    {
+      "id": "v33",
+      "source_index": 32,
+      "truth": "camera_glasses",
+      "domain": "ood",
+      "product": "Meizu StarV Snap",
+      "sha256": "7c357d2392e5a23fec8bd09b1779b5c88b84466cbc5a2e3539ab65700c89542e",
+      "start_s": 0.0
+    },
+    {
+      "id": "v34",
+      "source_index": 33,
+      "truth": "camera_glasses",
+      "domain": "ood",
+      "product": "Meizu StarV Snap",
+      "sha256": "917bd54fb95e80dae9407aac12d575d7917da2b8e0ec57e66f1a83e8246e1a0a",
+      "start_s": 0.0
+    },
+    {
+      "id": "v35",
+      "source_index": 34,
+      "truth": "camera_glasses",
+      "domain": "ood",
+      "product": "Meizu StarV Snap",
+      "sha256": "51f9631b2efa3220e006f91347c6c0f337ec487de79a28b9d6b5c31d96784355",
+      "start_s": 0.0
+    },
+    {
+      "id": "v36",
+      "source_index": 35,
+      "truth": "camera_glasses",
+      "domain": "ood",
+      "product": "Meizu StarV Snap",
+      "sha256": "2130e6867def6353421bf981356ea3763cc266860af64feb32f904a2284189e2",
+      "start_s": 0.0
+    },
+    {
+      "id": "v37",
+      "source_index": 36,
+      "truth": "ordinary_glasses",
+      "domain": "ood",
+      "product": "Ray-Ban RB5228",
+      "sha256": "f41bb98392f13a35a9451a332e691e08a2ff6ca2322a101f616eb8ed9065a41a",
+      "start_s": 0.0
+    },
+    {
+      "id": "v38",
+      "source_index": 37,
+      "truth": "ordinary_glasses",
+      "domain": "ood",
+      "product": "Ray-Ban RB5228",
+      "sha256": "d0b276d56493ce40685fcaf2911b5580411a45d321015b08e3d2e6e1dbe5dd0d",
+      "start_s": 0.0
+    },
+    {
+      "id": "v39",
+      "source_index": 38,
+      "truth": "ordinary_glasses",
+      "domain": "ood",
+      "product": "Ray-Ban RB5228",
+      "sha256": "63af2fc6abed0bd680d016ad71c3dd7f975bf0ddf9a44d6985de8a075db4c6a0",
+      "start_s": 0.0
+    },
+    {
+      "id": "v40",
+      "source_index": 39,
+      "truth": "ordinary_glasses",
+      "domain": "ood",
+      "product": "Ray-Ban RB5228",
+      "sha256": "d6739c30e064cf4b52963adffed83236caedae8373c990f64a25b9b3f6ae2c7a",
+      "start_s": 0.0
+    }
+  ],
+  "permission_records": [
+    {
+      "source_sha256": "8ce31a33d4ca8e59e8384e2ad9d85ae79eb0ec91f0d5c941882460ee8e7b2483",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "94bc38279421f1c998465d2c4226909f7df2615953ac586be5fd687d169a8b5e",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "d04bfbe7a6f56d47b3eff7d9b14f2d6c6655842f77e0846466343929c01863bf",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "2734139a8d05ca0ccec9108195079ff7f82455851dcd5af447318bb9d6bdafe6",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "14f2ad17066ce3d4f326cf967078f4bef24721800f6f639fe0fdfcd48f14191a",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "e7fa4df851ee9da59d77a094d409fa426c7c52155bec5a3bda60246bcf586ce9",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "f7e9d525e8c391bfab71098b7a417860262cc68d0d45c775a21e92bb7dd69f31",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "763d968d502517c0ed742ba58cd7849bd8351b827468d3a1ec818277320ab2e6",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "0f9f8c6665e5bdca77ba9f089c9b20de39bc6a80761c9a8b9fa8e547a5c9c7fd",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "ad12c74ec8153552952b1a9e14b04762a42a49e80146b19271001ca0a2fa66bf",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "0606e75dfa06e262060c1b7ad617a368d5fe1b117ac50f8fc5b27e3ad591342a",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "610046620dcd57b72b14014dfe5da8aa2a43e46c4a5c70d9c4aa7269f127044b",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "fff57a0228c9fe6d5b00d269bab135e1ecf9666d0b1cbceb288ad84ff18895b0",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "b89f62c3e380fc648b2dfff33dd28670a0428a61937b6cf669ed3b7eb1475f47",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "83e32bf83bed7594dab61c8a69a95a181c1e22e476575120eabc27324f300103",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "bfad94f88577c286f2c57058ee932f29d2665d19aedc104e0d16ac1d87138bb0",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "1a09b4127e91cfffd84f4ceef644745cee1ff4d00ec95bd8afd0e561f8374790",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "fc07d4ca2ece97a077c81e302ea4464e137375e5f25d16fdaaf34a4f0eb17991",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "27e326bc909cd3625a71a4235be50ba79f45dfc60c149177568bfaf473fc26f2",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "4e7b9f413a036831997922a6f3945af7b6a2fe2a410065be2183152d830360f9",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "ffb6767e4ba3bc4c5a0c24bb0568a68ba40af688ac13ae5d0e32e1f4cd19d024",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "6642e8a75b8618b451ed360e5c563aa9157287f31d85e7f16ea832c584bbe28b",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "e4df8434de06844ddbbc248b0f75f85b195bf55cbe4360b90f6819178d0adbdf",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "83e5c657a69b533b798745fd3323012362550d70e992de57791dd78549529f18",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "80ab236cf86752202751f466510ada2dd107e5a92e8a79fa0589bfdb9444adda",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "6aa0f577a1e214897fee3ae0314e9efa970c1407f739726e33a97a8a796d7a69",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "7587b743edf5dacade34388d35331f5603a869d327e224044de390fb13779331",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "fdd64f7c09096fa75a2ae79ef98674206b61a57c4146707b92bc67576be5eaa1",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "686f25df0507377c8864de4506f9820d7631d644e8ca24aff1832096d922be75",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "252c8d26339d911f72577516b3f9f2ca297c3bf2fe35016ca6df8f56da659266",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "88ff2c6f0ea363f12211aee1b3453418fd37a3db75e45996285ac47707897863",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "cbea43eb8efb9ade3b9e9cc3099dbd7a43c2fd14f10abeade09b89bbb722648d",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "7c357d2392e5a23fec8bd09b1779b5c88b84466cbc5a2e3539ab65700c89542e",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "917bd54fb95e80dae9407aac12d575d7917da2b8e0ec57e66f1a83e8246e1a0a",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "51f9631b2efa3220e006f91347c6c0f337ec487de79a28b9d6b5c31d96784355",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "2130e6867def6353421bf981356ea3763cc266860af64feb32f904a2284189e2",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "f41bb98392f13a35a9451a332e691e08a2ff6ca2322a101f616eb8ed9065a41a",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "d0b276d56493ce40685fcaf2911b5580411a45d321015b08e3d2e6e1dbe5dd0d",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "63af2fc6abed0bd680d016ad71c3dd7f975bf0ddf9a44d6985de8a075db4c6a0",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    },
+    {
+      "source_sha256": "d6739c30e064cf4b52963adffed83236caedae8373c990f64a25b9b3f6ae2c7a",
+      "approved": true,
+      "allowed_uses": [
+        "research_evaluation"
+      ],
+      "usage_basis": "rights_holder_permission",
+      "evidence": "Team-generated videos in the shared folder supplied by the project owner for this 40-clip research evaluation (2026-12-05). Media stays private."
+    }
+  ]
+}
