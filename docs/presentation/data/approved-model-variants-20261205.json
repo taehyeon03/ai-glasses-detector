@@ -1,0 +1,382 @@
+{
+  "M0": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 28,
+        "no_score": 0
+      },
+      "N0": {
+        "n": 105,
+        "positive": 0,
+        "no_score": 0
+      },
+      "N1": {
+        "n": 998,
+        "positive": 0,
+        "no_score": 0
+      }
+    },
+    "log_sha256": "8aa024b853c1974bb6a4e6c946c30e810866098f64170c6704fd4b1107a9d59a"
+  },
+  "M0r": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 19,
+        "no_score": 0
+      },
+      "N0": {
+        "n": 105,
+        "positive": 0,
+        "no_score": 0
+      },
+      "N1": {
+        "n": 998,
+        "positive": 0,
+        "no_score": 0
+      }
+    },
+    "log_sha256": "7aecc257f07df4ea832d442555f0666d3221db092b1cba65122663342565ad7c"
+  },
+  "M1": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 25,
+        "no_score": 5
+      },
+      "N0": {
+        "n": 105,
+        "positive": 0,
+        "no_score": 19
+      },
+      "N1": {
+        "n": 998,
+        "positive": 1,
+        "no_score": 1
+      }
+    },
+    "log_sha256": "dcedcf8ff9920eff71e545005a939b5893a69a7ddab1ec3f24e7e3703354fc0b"
+  },
+  "M2": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 39,
+        "no_score": 5
+      },
+      "N0": {
+        "n": 105,
+        "positive": 15,
+        "no_score": 19
+      },
+      "N1": {
+        "n": 998,
+        "positive": 160,
+        "no_score": 1
+      }
+    },
+    "log_sha256": "902e68e32a41d0a345dfeacd3f2237101b9dae2776a64e5eccb1533e12e78418"
+  },
+  "M3": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 36,
+        "no_score": 5
+      },
+      "N0": {
+        "n": 105,
+        "positive": 2,
+        "no_score": 19
+      },
+      "N1": {
+        "n": 998,
+        "positive": 621,
+        "no_score": 1
+      }
+    },
+    "log_sha256": "b3ca2926143c140e64b36d2da356b607d40cca0ee3262f2fee77e647b5b0e92e"
+  },
+  "M4": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 38,
+        "no_score": 0
+      },
+      "N0": {
+        "n": 105,
+        "positive": 0,
+        "no_score": 0
+      },
+      "N1": {
+        "n": 998,
+        "positive": 3,
+        "no_score": 0
+      }
+    },
+    "log_sha256": "a6c380b97624a3d4a7516428000ebe2405b6865b9ed50b97eda83afe3b770143"
+  },
+  "M5": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 7,
+        "no_score": 0
+      },
+      "N0": {
+        "n": 105,
+        "positive": 0,
+        "no_score": 0
+      },
+      "N1": {
+        "n": 998,
+        "positive": 0,
+        "no_score": 0
+      }
+    },
+    "log_sha256": "ac208dbdc7ec78c0ef161c8720288f48bf5057530adf61e6a6c8fda206608c71"
+  },
+  "M6": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 45,
+        "no_score": 0
+      },
+      "N0": {
+        "n": 105,
+        "positive": 4,
+        "no_score": 0
+      },
+      "N1": {
+        "n": 998,
+        "positive": 15,
+        "no_score": 0
+      }
+    },
+    "log_sha256": "d333a78bbfaa342d99ca5e8ec5bca5207f0c705225b649b27a21644b6d891742"
+  },
+  "M6z": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 17,
+        "no_score": 0
+      },
+      "N0": {
+        "n": 105,
+        "positive": 0,
+        "no_score": 0
+      },
+      "N1": {
+        "n": 998,
+        "positive": 395,
+        "no_score": 0
+      }
+    },
+    "log_sha256": "513cb76d443b530de0b145926ea9f9c5d7d3c5148414e87ba39998c6de1e75aa"
+  },
+  "A1": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 30,
+        "no_score": 5
+      },
+      "N0": {
+        "n": 105,
+        "positive": 0,
+        "no_score": 19
+      },
+      "N1": {
+        "n": 998,
+        "positive": 0,
+        "no_score": 1
+      }
+    },
+    "log_sha256": "15d9fb3b186df098ab886bc1ce40b113b9f5c3a60fb8182fe82c8e9914dfd7f0"
+  },
+  "A2": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 2,
+        "no_score": 5
+      },
+      "N0": {
+        "n": 105,
+        "positive": 0,
+        "no_score": 19
+      },
+      "N1": {
+        "n": 998,
+        "positive": 3,
+        "no_score": 1
+      }
+    },
+    "log_sha256": "db33fc05a20dfb84fe31be682f95a1900471dfcd555c7e8d21d0950a3406e2e2"
+  },
+  "A3": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 38,
+        "no_score": 5
+      },
+      "N0": {
+        "n": 105,
+        "positive": 1,
+        "no_score": 19
+      },
+      "N1": {
+        "n": 998,
+        "positive": 776,
+        "no_score": 1
+      }
+    },
+    "log_sha256": "99fb8e835e606817d46642bd80abb08d74fb8909e1945e3f75d705f45f011ac8"
+  },
+  "Y1": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 10,
+        "no_score": 15
+      },
+      "N0": {
+        "n": 105,
+        "positive": 0,
+        "no_score": 1
+      },
+      "N1": {
+        "n": 998,
+        "positive": 0,
+        "no_score": 1
+      }
+    },
+    "log_sha256": "f72a54be149be5f9f05ac675abf0becdf0d47e39243a59f7811f7a37528da762"
+  },
+  "Y2": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 24,
+        "no_score": 15
+      },
+      "N0": {
+        "n": 105,
+        "positive": 0,
+        "no_score": 1
+      },
+      "N1": {
+        "n": 998,
+        "positive": 0,
+        "no_score": 1
+      }
+    },
+    "log_sha256": "95d6600622a69569fa43847c53925055585a43a043c6a21af37572c00161bce7"
+  },
+  "Y3": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 24,
+        "no_score": 15
+      },
+      "N0": {
+        "n": 105,
+        "positive": 0,
+        "no_score": 1
+      },
+      "N1": {
+        "n": 998,
+        "positive": 138,
+        "no_score": 1
+      }
+    },
+    "log_sha256": "1781d0b1b769320ea42e32c7327c87b2410ccf349b41ccc0ce63d806acb52619"
+  },
+  "C1": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 20,
+        "no_score": 15
+      },
+      "N0": {
+        "n": 105,
+        "positive": 0,
+        "no_score": 1
+      },
+      "N1": {
+        "n": 998,
+        "positive": 0,
+        "no_score": 1
+      }
+    },
+    "log_sha256": "48dd0279ad27dce2da3300fa3a53766b08a9b6a2cd0f1dbd9b5d1ea232654e40"
+  },
+  "C2": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 29,
+        "no_score": 15
+      },
+      "N0": {
+        "n": 105,
+        "positive": 3,
+        "no_score": 1
+      },
+      "N1": {
+        "n": 998,
+        "positive": 0,
+        "no_score": 1
+      }
+    },
+    "log_sha256": "8b7c5b51774ab9f213f09e6665de377df36aebd4b3a2e8c868b85d3b9f15249d"
+  },
+  "C3": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 27,
+        "no_score": 15
+      },
+      "N0": {
+        "n": 105,
+        "positive": 1,
+        "no_score": 1
+      },
+      "N1": {
+        "n": 998,
+        "positive": 440,
+        "no_score": 1
+      }
+    },
+    "log_sha256": "a394646f5cec77c8922719ba4911effef29b3ecb03ff581245470d8a63a6a8bb"
+  },
+  "L1": {
+    "frame_counts": {
+      "P1": {
+        "n": 45,
+        "positive": 23,
+        "no_score": 5
+      },
+      "N0": {
+        "n": 105,
+        "positive": 0,
+        "no_score": 19
+      },
+      "N1": {
+        "n": 998,
+        "positive": 0,
+        "no_score": 1
+      }
+    },
+    "log_sha256": "56439031cf584a00fab6bddbc2782b69e0befd0384122e9a550408cc8c6b2f5b"
+  }
+}

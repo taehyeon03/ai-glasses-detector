@@ -1,0 +1,127 @@
+{
+  "source": "nano-part-support-benchmark-20261205",
+  "protocol": "100 approved N1 frames, ONNX Runtime CPU, service stopped",
+  "models": {
+    "A1-mobilenet-motion-aug": {
+      "pipeline_ms": {
+        "count": 100,
+        "p50": 73.9502140058903,
+        "p95": 77.7116682518681,
+        "mean": 74.61063985989313,
+        "max": 98.41476099973079
+      },
+      "throughput_fps": 13.360082844898217,
+      "scored": 100
+    },
+    "A1-mobilenet-motion-aug+L1": {
+      "pipeline_ms": {
+        "count": 100,
+        "p50": 306.58380400564056,
+        "p95": 326.7049079076968,
+        "mean": 312.6938416698249,
+        "max": 492.57521200343035
+      },
+      "throughput_fps": 3.1975469783523,
+      "scored": 100
+    },
+    "L1-camera-part-yolo11n": {
+      "pipeline_ms": {
+        "count": 100,
+        "p50": 232.6480365009047,
+        "p95": 417.53404215269256,
+        "mean": 253.58060169033706,
+        "max": 504.42569400183856
+      },
+      "throughput_fps": 3.940994881563861,
+      "scored": 100
+    },
+    "M0r-yoloe-mobileclip-reproduced": {
+      "pipeline_ms": {
+        "count": 100,
+        "p50": 1115.5375234957319,
+        "p95": 1457.5805980894074,
+        "mean": 1149.780655659706,
+        "max": 1515.1889989938354
+      },
+      "throughput_fps": 0.8696162816147341,
+      "scored": 100
+    },
+    "M0r-yoloe-mobileclip-reproduced+L1": {
+      "pipeline_ms": {
+        "count": 100,
+        "p50": 1348.684795499139,
+        "p95": 1675.8754663998843,
+        "mean": 1387.0731211494422,
+        "max": 1940.3321999998298
+      },
+      "throughput_fps": 0.7209186935514525,
+      "scored": 100
+    },
+    "M1-mobilenet-crop-s44": {
+      "pipeline_ms": {
+        "count": 100,
+        "p50": 74.16245950298617,
+        "p95": 77.55327250270057,
+        "mean": 74.70391408991418,
+        "max": 79.03420198999811
+      },
+      "throughput_fps": 13.342372285329793,
+      "scored": 100
+    },
+    "M1-mobilenet-crop-s44+L1": {
+      "pipeline_ms": {
+        "count": 100,
+        "p50": 308.36363550042734,
+        "p95": 315.40447574079735,
+        "mean": 311.1679368990008,
+        "max": 523.0548710096627
+      },
+      "throughput_fps": 3.2132296795119553,
+      "scored": 100
+    },
+    "M4r4-yolo11n-single-stage-retry4": {
+      "pipeline_ms": {
+        "count": 100,
+        "p50": 418.3034130037413,
+        "p95": 538.6801944063336,
+        "mean": 434.7519865098002,
+        "max": 773.8307309919037
+      },
+      "throughput_fps": 2.2998325360610847,
+      "scored": 100
+    },
+    "M4r4-yolo11n-single-stage-retry4+L1": {
+      "pipeline_ms": {
+        "count": 100,
+        "p50": 664.4012260003365,
+        "p95": 850.2890219533583,
+        "mean": 682.8178743598983,
+        "max": 1092.206941000768
+      },
+      "throughput_fps": 1.464417982291539,
+      "scored": 100
+    },
+    "M6-yoloe-clip-b32": {
+      "pipeline_ms": {
+        "count": 100,
+        "p50": 952.5276554995799,
+        "p95": 1275.5422596543212,
+        "mean": 990.0941762897128,
+        "max": 1399.7938949905802
+      },
+      "throughput_fps": 1.0098621929117384,
+      "scored": 100
+    },
+    "M6-yoloe-clip-b32+L1": {
+      "pipeline_ms": {
+        "count": 100,
+        "p50": 1188.084566500038,
+        "p95": 1436.6458822958518,
+        "mean": 1224.4408371503232,
+        "max": 1688.832564992481
+      },
+      "throughput_fps": 0.8166685304460433,
+      "scored": 100
+    }
+  }
+}
