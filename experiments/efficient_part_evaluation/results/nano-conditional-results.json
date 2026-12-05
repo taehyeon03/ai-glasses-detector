@@ -1,0 +1,32 @@
+{
+  "frames": 57,
+  "calls": {
+    "conditional": 6,
+    "always": 57
+  },
+  "differences": 0,
+  "confusion_matrix": [
+    [
+      37,
+      1
+    ],
+    [
+      7,
+      12
+    ]
+  ],
+  "base_sha256": "f88e6aa3088dbe888d3bdcbf0f408d1fa678871cf6360d3a64c7cf0e4318b3f3",
+  "part_sha256": "e35283cec7f443d5ef800496d546195f1d46f96c25dc445f8c76a1b07fd63b9f",
+  "latency_ms": {
+    "always": {
+      "mean": 313.7457187018427,
+      "p50": 319.39250499999616,
+      "p95": 380.06278960092453
+    },
+    "conditional": {
+      "mean": 112.39066650874489,
+      "p50": 85.66957199946046,
+      "p95": 323.33089960156934
+    }
+  }
+}
