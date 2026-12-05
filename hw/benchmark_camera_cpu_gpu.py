@@ -26,7 +26,10 @@ def main():
     kind.add_argument("--daepil", action="store_true")
     parser.add_argument("--cpu-yoloe", action="store_true",
                         help="Keep YOLOE on CPU while comparing GPU and CPU classifiers")
+    parser.add_argument("--gpu-bundle", type=Path,
+                        help="Use a separate GPU bundle with the same preprocessing")
     args = parser.parse_args()
+    gpu_bundle = args.gpu_bundle or args.bundle
     if args.cpu_yoloe and not (args.clip or args.daepil):
         parser.error("--cpu-yoloe requires a CLIP pipeline")
     cv2.setNumThreads(1)
@@ -34,7 +37,7 @@ def main():
     if args.part:
         from hw.camera_part_support import CameraPartRuntime
         sessions = {"cpu": CameraPartRuntime(args.bundle), "gpu": CameraPartRuntime(args.bundle)}
-        sessions["gpu"].session = TensorRTSession(args.bundle / "model.onnx")
+        sessions["gpu"].session = TensorRTSession(gpu_bundle / "model.onnx")
         sessions["gpu"].name = sessions["gpu"].session.get_inputs()[0].name
         cpu_detector = gpu_detector = "CPU"
     elif args.clip or args.daepil:
@@ -45,16 +48,16 @@ def main():
             from hw.comparison_onnx_runtimes import ClipCropRuntime
             runtime, filename = ClipCropRuntime, "classifier.onnx"
         gpu = runtime(args.bundle, threads=4)
-        gpu.classifier = TensorRTSession(args.bundle / filename)
+        gpu.classifier = TensorRTSession(gpu_bundle / filename)
         has_detector = gpu.detector is not None
         if has_detector and not args.cpu_yoloe:
-            gpu.detector = TensorRTSession(args.bundle / "yoloe-26n-seg.onnx")
+            gpu.detector = TensorRTSession(gpu_bundle / "yoloe-26n-seg.onnx")
         sessions = {"gpu": gpu, "cpu": runtime(args.bundle, threads=4)}
         cpu_detector = "CPU" if has_detector else None
         gpu_detector = cpu_detector if args.cpu_yoloe else ("TensorRT8-direct" if has_detector else None)
     else:
         cpu_detector = gpu_detector = "TensorRT8-direct"
-        sessions = {"gpu": NanoRuntime(args.bundle, direct_trt=True, detector_trt=True, target_policy="largest_face"),
+        sessions = {"gpu": NanoRuntime(gpu_bundle, direct_trt=True, detector_trt=True, target_policy="largest_face"),
                     "cpu": NanoRuntime(args.bundle, providers=("cpu",), detector_trt=True, target_policy="largest_face")}
     print("Running matched frames", flush=True)
     paths = sorted(args.frames.glob("*.jpg"))
