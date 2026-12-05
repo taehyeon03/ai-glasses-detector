@@ -6,6 +6,7 @@
 | 폴더 | 확인하려는 질문 | 설정 |
 | --- | --- | --- |
 | [model_comparison](model_comparison/README.md) | 같은 영상과 경보 기준에서 어떤 모델이 재현율과 오경보를 함께 개선하는가? | [비교 결과와 후속 학습 기준](model_comparison/README.md) |
+| [seedance_part_evaluation](seedance_part_evaluation/README.md) | L1을 붙이면 같은 Seedance 영상에서 카메라 안경을 더 많이 찾는가? | [모델별 결과](seedance_part_evaluation/results/results.md) |
 | [video_quality_evaluation](video_quality_evaluation/README.md) | 안경이 Nano 화면에서 작게 잡히면 영상 판정이 어떻게 달라지는가? | [40편 결과](video_quality_evaluation/results/results.md), [PPT 인계](video_quality_evaluation/presentation-handoff.md) |
 | [mobilenet_inputs](mobilenet_inputs/README.md) | 사진 전체보다 안경 영역을 보는 것이 유리한가? | [입력 비교](../configs/experiments/input_comparison.json) |
 | [global_local_features](global_local_features/README.md) | 전역 특징에 부위 특징을 더하면 개선되는가? | [특징 비교](../configs/experiments/global_local_comparison.json) |

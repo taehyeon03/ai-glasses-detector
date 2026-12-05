@@ -59,9 +59,16 @@ OR는 이때 N0 오탐을 6장 발생시켰다.
 
 ## 3. Seedance로 생성한 착용 영상
 
-최신 40편에서 L1과 결합 규칙은 미평가다.
-기존 L1 기록의 생성 재현율은 앞서 모은 양성 영상의 프레임 지표다.
-현재 40편의 영상 단위 F1과 섞지 않는다.
+최신 40편에서도 L1 단독과 9개 기반 모델을 비교했다.
+원본에서 L1 단독은 카메라 안경 19편을 찾고 일반 안경 1편을 잘못 경고했다.
+Nano 공간 재현에서 L1 단독은 카메라 안경 11편을 찾았고 일반 안경 오탐은 0편이었다.
+재현본에서 YOLOE + MobileCLIP 재현 모델은 OR로 15편을 찾았다.
+L1로 문턱을 조정하면 18편을 찾았다.
+같은 변경에서 일반 안경 오탐은 1편에서 2편으로 늘었다.
+DINOv2의 OR는 재현본에서 카메라 안경 19편을 찾았고 일반 안경 3편을 잘못 경고했다.
+기존 L1 기록의 생성 재현율은 다른 양성 영상의 프레임 지표다.
+
+[40편의 L1 및 결합 결과](../../experiments/seedance_part_evaluation/results/results.md)
 
 [기존 생성 영상 집계](https://github.com/taehyeon03/ai-glasses-detector/blob/fa58924/experiments/camera_part_localization/results/fusion-l1-20261205/fusion.md) · [최신 40편 평가](../../experiments/video_quality_evaluation/results/results.md)
 
