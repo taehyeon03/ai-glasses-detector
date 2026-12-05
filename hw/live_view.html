@@ -45,6 +45,10 @@ input{accent-color:var(--teal);width:19px;height:19px}
 .result-state[data-state="error"],.result-state[data-state="offline"]{background:#342024;border-color:#754449;color:#ffb5ba}
 #label{font-size:clamp(24px,3vw,33px);line-height:1.2;margin:0 0 8px;letter-spacing:-.04em}
 #result-line{color:inherit;opacity:.92;margin:0;font-size:14px}
+.progress{display:grid;gap:8px;margin-top:17px;font-size:13px}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:#d3e3e8}
+.progress-head strong{color:var(--teal);font-size:14px}
+.progress progress{width:100%;height:6px;accent-color:var(--teal)}
 .model-row{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:4px}
 .model-row span,.hint,.muted{color:var(--muted);font-size:14px}
 .model-row strong{overflow-wrap:anywhere}
@@ -91,6 +95,10 @@ pre{font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anyw
       <div id="result-state" class="result-state" data-state="starting" role="status">
         <h3 id="label">검사 대기</h3>
         <p id="result-line">카메라가 연결되면 검사를 시작합니다.</p>
+        <div id="collection" class="progress" hidden>
+          <div class="progress-head"><strong id="time-left"></strong><span id="frame-count"></span></div>
+          <progress id="frame-progress" max="10" value="0" aria-label="수집한 유효 프레임"></progress>
+        </div>
       </div>
       <div class="model-row"><span>실행 중인 모델</span><strong id="model">확인 중</strong></div>
       <div id="scores" class="scores" hidden>
@@ -138,7 +146,7 @@ const el = id => document.getElementById(id);
 const labels = {
   camera_glasses: ['카메라 안경 의심', '화면에서 촬영용 부품이 있는지 확인해 주세요.'],
   ordinary_glasses: ['일반 안경으로 분류', '검사가 완료되었습니다.'],
-  collecting: ['검사 중', '정면을 바라본 상태를 잠시 유지해 주세요.'],
+  collecting: ['판별 중', '안경이 보이도록 카메라 정면을 유지해 주세요.'],
   abstain: ['판정 보류', '안경이 잘 보이도록 카메라 정면을 봐 주세요.'],
   starting: ['검사 대기', '카메라가 연결되면 검사를 시작합니다.'],
   loading_model: ['모델 변경 중', '설정한 모델을 불러오고 있습니다.'],
@@ -155,6 +163,28 @@ function setResult(key) {
   if (el('result-state').dataset.state === key) return;
   el('result-state').dataset.state = key;
   [el('label').textContent, el('result-line').textContent] = labels[key];
+}
+
+function updateCollection(key, state, fresh) {
+  const collecting = key === 'collecting';
+  el('collection').hidden = !collecting;
+  if (!collecting) return;
+  const progress = el('frame-progress');
+  const total = progress.max;
+  const count = fresh ? Math.min(total, state.n_frames || 0) : 0;
+  progress.value = count;
+  el('frame-count').textContent = count ? count + ' / ' + total + '장' : '';
+  const fps = Math.min(5, state.inference_fps || 0);
+  const seeFace = !['geometry_missing','multiple_faces','no_face'].includes(state.reason);
+  if (!fresh || !count || !seeFace) {
+    el('time-left').textContent = '유효한 영상이 들어오기를 기다리는 중';
+  } else if (fps <= 1 / .6) {
+    el('time-left').textContent = '영상 분석에 시간이 더 걸리고 있습니다';
+  } else {
+    const seconds = (total - count) / fps;
+    el('time-left').textContent = seconds <= 0 ? '판정을 마무리하는 중' :
+      seconds < 1 ? '1초 이내 예상' : '약 ' + Math.ceil(seconds) + '초 남음';
+  }
 }
 
 function updatePreview() {
@@ -329,6 +359,7 @@ async function poll() {
     const key = ['error','loading_model'].includes(s.state) ? s.state :
       fresh && labels[s.state] ? s.state : connected ? 'collecting' : 'starting';
     setResult(key);
+    updateCollection(key, s, fresh);
     el('model').textContent = s.display_name || s.model || '확인 중';
     currentModel = s.requested_model || s.model;
     if (currentModel && currentModel !== modelSelect.value) modelSelect.value = currentModel;
@@ -356,6 +387,7 @@ async function poll() {
     el('recording-pill').hidden = true;
     updatePreview();
     setResult('offline');
+    el('collection').hidden = true;
     updateScores();
   }
   setTimeout(poll, 500);
