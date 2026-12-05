@@ -1,0 +1,30 @@
+{
+  "model_sha256": "b5a4284bdc7202e5d6d366dd189c90d6b2141c69af6e0f7f33c3a38a8b385dbf",
+  "onnx_bytes": 10528764,
+  "onnxruntime": "1.10.0",
+  "threshold_part": 0.1,
+  "shape": 416,
+  "sources": {
+    "synthetic": 7,
+    "direct": 20,
+    "nano": 10,
+    "seedance": 20
+  },
+  "latency_ms": {
+    "cpu": {
+      "pipeline": {
+        "count": 57,
+        "p50": 191.26653601415455,
+        "p95": 342.5456348049919,
+        "mean": 208.06133719401132
+      },
+      "inference": {
+        "count": 57,
+        "p50": 183.2958909944864,
+        "p95": 332.284838403575,
+        "mean": 199.6292497188143
+      }
+    }
+  },
+  "parity": {}
+}
