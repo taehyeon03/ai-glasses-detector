@@ -1,0 +1,18 @@
+{
+  "parsed": true,
+  "sha256": "6363b9e660cfac38164f711b67f1a715c5b3e81331ff249e7aeee032ef4e5c75",
+  "tensorrt": "8.2.1.9",
+  "errors": [],
+  "inputs": [
+    {
+      "name": "images",
+      "shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "dtype": "DataType.FLOAT"
+    }
+  ]
+}

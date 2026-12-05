@@ -1,0 +1,2 @@
+Dec 05 22:59:43 jetson-nano kernel: Out of memory: Kill process 32258 (trtexec) score 470 or sacrifice child
+Dec 05 22:59:43 jetson-nano kernel: Killed process 32258 (trtexec) total-vm:12263132kB, anon-rss:1780140kB, file-rss:206888kB, shmem-rss:0kB

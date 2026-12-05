@@ -1,0 +1,39 @@
+{
+  "parsed": false,
+  "sha256": "c74a1fc6b2b7c4e844224ee02e45a008b1f583e852c215ed8be6f1f7b676ed86",
+  "tensorrt": "8.2.1.9",
+  "errors": [
+    "In node 110 (parseGraph): INVALID_NODE: Invalid Node - /encoder/embeddings/Reshape\n[constantNode.cpp::symbolicExecute::20] Error Code 2: Internal Error (Assertion weights.type() == DataType::kINT32 failed. )"
+  ],
+  "inputs": [
+    {
+      "name": "global_image",
+      "shape": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "dtype": "DataType.FLOAT"
+    },
+    {
+      "name": "parts",
+      "shape": [
+        1,
+        3,
+        3,
+        112,
+        112
+      ],
+      "dtype": "DataType.FLOAT"
+    },
+    {
+      "name": "valid",
+      "shape": [
+        1,
+        3
+      ],
+      "dtype": "DataType.FLOAT"
+    }
+  ]
+}

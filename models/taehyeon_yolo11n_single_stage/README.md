@@ -78,7 +78,7 @@ python -m camera_glasses.training.single_stage_yolo --config configs/experiments
 - 실제 N1 프레임 100장에서 PC 점수와의 차이는 0.0이었다.
 - 카메라 화면 서비스에서 "M4 · YOLO11n 단일 모델"로 고를 수 있다.
 - Nano 번들: `~/camera-glasses/nano-m4-yolo11n` (`model.onnx`, `config.json`)
-- 저장 프레임 57장으로 TensorRT FP16을 검증했다. 전체 처리 p50은 CPU 415.3ms에서 GPU 73.2ms로 줄었다. [GPU 측정 원본](https://github.com/taehyeon03/ai-glasses-detector/blob/d14bd20/experiments/efficient_part_evaluation/results/nano-gpu-matrix/m4.json)
+- 저장 프레임 57장으로 TensorRT FP16을 검증했다. 전체 처리 p50은 CPU 415.3ms에서 GPU 73.2ms로 줄었다. [GPU 측정 원본](../../experiments/efficient_part_evaluation/results/nano-gpu-matrix/m4.json)
 
 <!-- RESULTS:M4 -->
 공통 기준 결과 (M4)

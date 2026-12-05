@@ -14,7 +14,7 @@
 | 5 | 좋은 모델은 평가 조건에 따라 달랐다 | 결과는 합성 이미지 test, 직접 촬영, Seedance 순서로 제시한다. 합성 test에서는 전체 화면 YOLO11n의 Macro-F1이 0.998이었다. 직접 촬영에서 같은 모델은 카메라 안경 38/45프레임을 찾았다. 실제 Nano 일반 안경의 오탐은 3/998프레임이었다. Seedance에서는 DINOv2가 원본에서 Macro-F1 1.000을 기록했다. Nano 공간 재현에서는 0.774였다. [모델별 결과와 분모](evaluation.md) |
 | 6 | DINOv2와 DETR은 안경의 어디를 봤을까 | 두 모델의 입력에서 테나 눈 주변이 어떻게 강조됐는지 보여준다. 같은 면적을 가린 대조를 함께 제시한다. 정면 실촬영 개발 표본에서 DINOv2는 눈 사이를 넓게 가릴 때 평균 점수 하락이 가장 컸다. DETR은 화면 왼쪽 외측에서 가장 컸다. Nano 일반 안경을 두 모델이 모두 오탐한 그림으로 해석의 한계를 보여준다. [테스트별 어텐션과 가림](region-evidence-table.md) |
 | 7 | 흔들림과 오탐을 줄이는 방법을 비교했다 | 한두 프레임의 점수 변화를 거르기 위해 10장 중 7장으로 결정한다. 안경 부품 요건을 추가한 실험에서는 OR와 문턱 조정을 비교했다. 흔들림을 증강한 MobileNet의 실촬영에서 문턱을 조정하니 일반 안경 오탐이 6/105에서 0/105로 줄었다. 카메라 정탐은 40/45에서 39/45가 됐다. Seedance 공간 재현에서는 두 방법 모두 오탐이 0/20편이었다. 그 조건에서는 문턱 조정의 정탐이 11/20편에서 8/20편으로 줄었다. [투표 규칙](decision-and-limitations.md#왜-710-투표를-골랐나) · [부품 결합 결과](camera-part-evaluation.md) · [Seedance 결합 결과](../../experiments/seedance_part_evaluation/results/results.md) |
-| 8 | 시연은 MobileNet으로 하고 한계는 수치로 보여준다 | 안경 영역 MobileNet은 Nano 벤치마크에서 13.40 FPS였다. 실제 Nano에서 찍은 일반 안경은 1/998프레임을 잘못 분류했다. 직접 촬영한 카메라 안경 정탐은 25/45프레임이었다. 실제 Nano에서 카메라 안경을 쓴 양성 자료와 새 제품의 대표성이 부족하다. 공간 재현에서 실제 센서의 노이즈와 색 편차는 추가하지 않았다. 흐림도 추가하지 않았다. [Nano 측정과 한계](decision-and-limitations.md#배포-전에-남은-문제) |
+| 8 | 시연은 MobileNet으로 하고 한계는 수치로 보여준다 | 기존 CPU 벤치마크에서 안경 영역 MobileNet은 13.40 FPS였다. 최신 Nano GPU 벤치마크의 대표 모델과 p95는 [GPU 비교표](nano-gpu-results.md)에서 확인한다. 실제 Nano에서 찍은 일반 안경은 1/998프레임을 잘못 분류했다. 직접 촬영한 카메라 안경 정탐은 25/45프레임이었다. 실제 Nano에서 카메라 안경을 쓴 양성 자료와 새 제품의 대표성이 부족하다. 공간 재현에서 실제 센서의 노이즈와 색 편차는 추가하지 않았다. 흐림도 추가하지 않았다. [Nano 측정과 한계](decision-and-limitations.md#배포-전에-남은-문제) |
 | 9 | 지원이 생기면 실물 검증부터 넓히고 무선 신호의 가치를 확인한다 | 카메라 안경 여러 모델과 그와 비슷한 일반 안경을 확보한다. 동일한 Nano에서 거리와 각도 및 조명을 바꿔 촬영한다. 촬영용 렌즈가 보이지 않는 상황에서 영상에 무선 신호를 더하면 도움이 되는지 비교한다. [지원 이후 검증 계획](#지원이-생기면-무엇을-먼저-할까) |
 
 합성 영상 40편은 생성 과정에서 생긴 모양 오류를 찾아내는 검수를 거쳤다.
@@ -92,7 +92,7 @@ Seedance의 Nano 공간 재현에서는 두 방식의 오탐이 0/20편이었다
 12월 5일에 저장된 프레임을 Nano에서 재생한 결과 증강 MobileNet과 L1의 합산 처리량은 3.20 FPS였다.
 이 구현은 초당 5장 목표에 미달했다.
 실제 Nano의 착용 양성 재현율은 확인이 남아 있다.
-[결합의 직접 촬영 결과](camera-part-evaluation.md#2-카메라로-직접-촬영한-안경-영상) · [Seedance 영상 결과](../../experiments/seedance_part_evaluation/results/results.md) · [Nano 보드 실측](../../experiments/model_comparison_plan/results/common-standard-20261204.json)
+[결합의 직접 촬영 결과](camera-part-evaluation.md#2-카메라로-직접-촬영한-안경-영상) · [Seedance 영상 결과](../../experiments/seedance_part_evaluation/results/results.md) · [기존 Nano CPU 실측](../../experiments/model_comparison_plan/results/common-standard-20261204.json) · [최신 Nano GPU 비교](nano-gpu-results.md)
 
 재학습한 YOLOE와 MobileCLIP에 같은 방법을 적용한 조건은 직접 촬영에서 43/45프레임을 찾았다.
 일반 안경 오탐은 0/105프레임이었다.

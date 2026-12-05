@@ -1,0 +1,10 @@
+{
+  "mode": "float-pixels",
+  "changed": [
+    "parts"
+  ],
+  "original_sha256": "db5a5394da5fac3f53964ed7df8b571038fad580cf9b993dd3b04adcb3e2f288",
+  "adapted_sha256": "8848911b298c7597a83d72062c84bd1a9d141daa38d174525d9bd7a3df170f1a",
+  "parity_inputs": 6,
+  "max_output_abs_error": 0.0
+}

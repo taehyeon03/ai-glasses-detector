@@ -87,4 +87,4 @@ Nano 보드의 FPS와 RAM 및 지연은 영상 정확도와 따로 읽는다.
 기존 CPU 실측에서 MobileNet은 13.40 FPS였다.
 L1 결합의 실측 값은 아래 기존 표에 없다.
 
-[Nano 벤치마크 수치](../../experiments/model_comparison_plan/results/common-standard-20261204.json)
+[최신 Nano CPU·GPU 비교](nano-gpu-results.md) · [기존 Nano CPU 벤치마크](../../experiments/model_comparison_plan/results/common-standard-20261204.json)

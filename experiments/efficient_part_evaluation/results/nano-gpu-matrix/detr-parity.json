@@ -1,0 +1,12 @@
+{
+  "mode": "bool-gather",
+  "changed": [
+    "/model/model/backbone/Gather",
+    "/model/model/encoder/Gather_2",
+    "/model/model/decoder/Gather_3"
+  ],
+  "original_sha256": "13c99c6805244a9bb6a2296f56fab484f17ec70654b6005f6255ad78ee851454",
+  "adapted_sha256": "b204763aa179c2a3a65b059fb75028dbe850011e6014556117b849333b964f96",
+  "parity_inputs": 6,
+  "max_output_abs_error": 3.337860107421875e-06
+}
