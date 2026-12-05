@@ -15,6 +15,8 @@ Runtimes:
   daepil      YOLOE + MobileCLIP-S0 (hw/daepil_runtime.py)
   clip        a run of camera_glasses.training.clip_view_comparison (M0r, M5, M6); --bundle is the run folder
   yolo        a run of camera_glasses.training.single_stage_yolo (M4); --bundle is the run folder
+  camera-parts  zero-shot camera-part pipeline (camera_glasses.inference.camera_parts); --bundle holds
+              face_detection_yunet_2023mar.onnx; the score is the best part score, not a probability
 
 Timings measured on a PC are labelled with --device and are not Jetson Nano timings.
 """
@@ -79,6 +81,9 @@ def make_runtime(args):
     if args.runtime == 'yolo':
         from tools.evaluation.comparison_runtimes import YoloRuntime
         return YoloRuntime(args.bundle)
+    if args.runtime == 'camera-parts':
+        from camera_glasses.inference.camera_parts import CameraPartRuntime
+        return CameraPartRuntime(Path(args.bundle) / 'face_detection_yunet_2023mar.onnx')
     if args.runtime == 'yoloe-crop':
         from hw.yoloe_glasses_crop import YoloeCropRuntime
         return YoloeCropRuntime(args.bundle, args.yoloe, args.calibration, providers=('cpu',), target_policy='largest_face')
@@ -100,7 +105,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--repo', required=True)
     parser.add_argument('--model', required=True, help='plan ID and name, e.g. M3-dino-max-s42')
-    parser.add_argument('--runtime', choices=['nano', 'yoloe-crop', 'daepil', 'clip', 'yolo'], required=True)
+    parser.add_argument('--runtime', choices=['nano', 'yoloe-crop', 'daepil', 'clip', 'yolo', 'camera-parts'], required=True)
     parser.add_argument('--bundle', required=True)
     parser.add_argument('--yoloe')
     parser.add_argument('--calibration')
