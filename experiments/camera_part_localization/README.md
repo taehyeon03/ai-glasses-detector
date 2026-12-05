@@ -54,6 +54,53 @@
 - 비공개 산출물: 5070ti `/mnt/data/ai-glasses-research/runs/camera-part-proposals-20261205` (얼굴 이미지가 있으므로 공개하지 않는다)
 - Jetson Nano 검증: pending
 
+## 진행 기록 (2026-12-05)
+
+### 1. zero-shot 후보 (train 카메라 안경 60장, 제품마다 4장)
+
+- 실행: `runs/camera-part-proposals-20261205`는 transformers 5의 함수 이름 때문에 실패했다. 실패 기록은 지우지 않았다.
+- 재실행: `runs/camera-part-proposals-20261205-retry1`
+- OWLv2와 Grounding DINO가 함께 가리킨 작은 박스만 남겼다(IoU ≥ 0.3, 폭 ≤ crop의 8%).
+- Claude가 review sheet를 보고 판단했다. 사람이 확인한 정답이 아니다.
+  - 60장 중 58장에 카메라나 표시등을 덮는 박스가 하나 이상 있었다.
+  - 박스 135개 중 88개(65%)가 카메라나 표시등이었다.
+  - 틀린 박스는 주로 코받침, 다리 블록, 로고, 렌즈 영역이었다.
+  - 기록: [claude-audit-agreement-20261205.json](results/claude-audit-agreement-20261205.json)
+- CLIP으로 부위를 다시 분류해서 걸렀다. 틀린 박스는 줄었지만 가운데 카메라도 일부 버려졌다.
+
+### 2. 안경 구조 조건 (사용자 제안)
+
+- 사용자의 제안: 카메라 안경의 렌즈형 부품은 최대 2개다. 그 부품은 왼쪽 끝, 오른쪽 끝, 가운데 브리지에 있다.
+- 구현: YuNet 안경 기하에서 세 구역을 만들었다. 구역마다 1개, 이미지마다 최대 2개를 남긴다.
+- 모양 조건: 세로로 긴 박스(높이/폭 > 1.3)는 버린다. 가로로 넓은 박스(폭/높이 > 1.6)는 가운데 구역에서만 허용한다.
+- 박스 점수는 OWLv2 점수 × Grounding DINO 점수 × CLIP 카메라 확률이다.
+- 같은 60장의 Claude 판단:
+  - 54장에 맞은 부품이 있었다.
+  - 부품 86개 중 76개(88%)가 맞았다.
+  - 기록: [claude-audit-zone-shape-20261205.json](results/claude-audit-zone-shape-20261205.json)
+- 이 조건은 같은 60장을 보고 정했다. 그래서 88%는 낙관적인 값이다. 새 표본으로 다시 확인해야 한다.
+- 구역 조건은 제품에 대한 가정이다. 다른 위치에 있는 카메라는 놓친다.
+- 카메라와 표시등은 아직 구별하지 않는다. 두 부품을 모두 `camera_part`로 본다.
+
+### 3. 전체 1만 장 라벨링
+
+- 설정: [camera_part_labels_all.json](../../configs/experiments/camera_part_labels_all.json)
+- 실행 스크립트: [run_label_all_20261205.sh](run_label_all_20261205.sh)
+- 일반 안경 이미지에도 같은 과정을 적용한다. 일반 안경에서 찾은 부품은 정의상 라벨링 오류다. 그래서 사람의 정답 없이도 오류율을 추정할 수 있다.
+- 결과: pending
+
+## 다음 단계
+
+1. 1만 장의 자동 라벨에서 일반 안경의 오검출률과 카메라 안경의 부품 검출률을 split별로 본다.
+2. 새 표본(validation)을 Claude가 검토하고, 일부는 사용자가 직접 확인한다.
+3. 카메라 부품 탐지기를 학습한다. 학습 라벨에서 일반 안경은 부품 0개로 둔다.
+4. 기존 모델과 합친다. 비교 조건은 모두 validation에서 정하고 test는 한 번만 본다.
+   - OR: M4가 카메라 안경이라고 하거나 부품이 보이면 경보한다. 재현율을 올리려는 조건이다.
+   - AND: 두 판단이 모두 카메라 안경일 때만 경보한다. 오탐을 줄이려는 조건이다.
+   - 하나의 모델: YOLO11n에 `camera_part` 클래스를 더해서 한 번에 학습한다. Nano 비용이 M4와 비슷하다.
+   - 분류기 head에 부품 점수를 넣는 방식은 validation의 작은 logistic head로 비교한다.
+5. 공통 기준(N0, N1, P1, NV, 생성 영상)과 Nano 지연을 잰다.
+
 ## 결과와 해석
 
 pending
