@@ -73,6 +73,8 @@ Meizu StarV Snap과 Ray-Ban RB5228은 공개 학습 목록에 같은 이름이 �
 Nano 재현은 해상도와 얼굴 크기를 맞춘 조건이다.
 색과 센서 노이즈 및 블러의 영향은 남아 있다.
 
+[L1을 모델별로 붙인 40편 비교](../../experiments/seedance_part_evaluation/results/results.md)에는 기본 모델과 OR 및 다른 결합 방식의 영상 단위 점수가 있다.
+
 [40편의 전체 결과와 혼동행렬](../../experiments/video_quality_evaluation/results/results.md) · [공개 학습 제품 목록](../../data_manifests/video/training_products_20261127.json) · [클립 목록](../../experiments/video_quality_evaluation/clip-manifest.json)
 
 ## 별도 하드웨어 측정
