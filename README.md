@@ -38,6 +38,7 @@ tests/             단위 테스트
 
 ## 먼저 볼 문서
 
+- [평가 결과 세 가지](docs/presentation/evaluation.md) · 합성 이미지 test, 직접 촬영 영상, Seedance 영상
 - [PPT 발표 근거와 그림](docs/presentation/README.md) · 모델 입력부터 학습 및 테스트와 Nano 실측까지
 - [합성 영상 40편으로 비교한 결과](experiments/video_quality_evaluation/results/results.md) · 합성 원본과 Nano 공간 재현
 - [기존 영상 비교](experiments/model_comparison/README.md) · 합성 영상 15개와 실촬영 영상 평가
