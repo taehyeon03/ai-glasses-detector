@@ -1,0 +1,103 @@
+[
+  {
+    "id": "test-ordinary",
+    "domain": "held-out-test",
+    "truth": 0,
+    "frame_sha256": "dc56dd42554095bd64ff8841c730a08524bfed12a3176b1b99d106d56399db38",
+    "synthetic_test_sample_id": "006f10c12c6214eda7335f38"
+  },
+  {
+    "id": "test-camera",
+    "domain": "held-out-test",
+    "truth": 1,
+    "frame_sha256": "bad66dcdd7dd3a562f8a2f110a0a6967012b70a034cc0cc913f3f343b405d205",
+    "synthetic_test_sample_id": "000a53955f0660968da40ba9"
+  },
+  {
+    "id": "direct-camera",
+    "domain": "direct",
+    "truth": 1,
+    "frame_sha256": "e1a50dbf252251954fadb2c48608fe77950559f30ab403317cec2670f85a3205",
+    "source_sha256": "81b9ba941c88449f680e733d9eb2c2d3d37d04b65004a8aca1dd65b7da8b940d",
+    "clip": "clip-04.mp4",
+    "time_s": 1.0
+  },
+  {
+    "id": "direct-ordinary",
+    "domain": "direct",
+    "truth": 0,
+    "frame_sha256": "41b43ea1df6b05eb73f0d6ddd870d65af1b00ff1954d70054107cc91f2229d08",
+    "source_sha256": "c97935fa24e36e97bb055ee7fc09906f02090ce68ee61d3657fc27f535081a29",
+    "clip": "clip-05.mp4",
+    "time_s": 1.0
+  },
+  {
+    "id": "seedance-v07",
+    "domain": "seedance",
+    "truth": 1,
+    "frame_sha256": "a57b1c9bca463f6bf2152241368ff601413a4d2c8456c902a711647db09f5e0e",
+    "source_sha256": "f7e9d525e8c391bfab71098b7a417860262cc68d0d45c775a21e92bb7dd69f31",
+    "clip": "v07",
+    "time_s": 1.0,
+    "product": "Mentra Live"
+  },
+  {
+    "id": "seedance-proxy-v07",
+    "domain": "seedance-proxy",
+    "truth": 1,
+    "frame_sha256": "8ff5acb3dca1fab138660e29722d888cd90624c78b544c18b254de744382f65e",
+    "source_sha256": "f7e9d525e8c391bfab71098b7a417860262cc68d0d45c775a21e92bb7dd69f31",
+    "clip": "v07",
+    "time_s": 1.0,
+    "product": "Mentra Live"
+  },
+  {
+    "id": "seedance-v08",
+    "domain": "seedance",
+    "truth": 1,
+    "frame_sha256": "25906d7c0a06b57377f746e006d7d850b8a83bc740c63a05ea68133a21f228f6",
+    "source_sha256": "763d968d502517c0ed742ba58cd7849bd8351b827468d3a1ec818277320ab2e6",
+    "clip": "v08",
+    "time_s": 1.0,
+    "product": "Oakley Meta Vanguard"
+  },
+  {
+    "id": "seedance-proxy-v08",
+    "domain": "seedance-proxy",
+    "truth": 1,
+    "frame_sha256": "b627d6a8f33c96bb25ea40f0cc03de2ef839d6ac6844f14569fc72a870661224",
+    "source_sha256": "763d968d502517c0ed742ba58cd7849bd8351b827468d3a1ec818277320ab2e6",
+    "clip": "v08",
+    "time_s": 1.0,
+    "product": "Oakley Meta Vanguard"
+  },
+  {
+    "id": "seedance-v17",
+    "domain": "seedance",
+    "truth": 0,
+    "frame_sha256": "f2972717ad6b4752fcb268ddda7b16eacaf04023dbdbf702e9bba6804ce19030",
+    "source_sha256": "1a09b4127e91cfffd84f4ceef644745cee1ff4d00ec95bd8afd0e561f8374790",
+    "clip": "v17",
+    "time_s": 1.0,
+    "product": "MANOMOS GEORGE TITANIUM 53 C1"
+  },
+  {
+    "id": "seedance-proxy-v17",
+    "domain": "seedance-proxy",
+    "truth": 0,
+    "frame_sha256": "68c88afb82252b0b517f83e5faaf237d353b71e8ba0813be04135eb77f0f4f2a",
+    "source_sha256": "1a09b4127e91cfffd84f4ceef644745cee1ff4d00ec95bd8afd0e561f8374790",
+    "clip": "v17",
+    "time_s": 1.0,
+    "product": "MANOMOS GEORGE TITANIUM 53 C1"
+  },
+  {
+    "id": "nano-ordinary",
+    "domain": "nano-real",
+    "truth": 0,
+    "source_sha256": "fb98f58d03db54d9d7655748f36715a653f7afaf779dc4249eedce1d5663bcf1",
+    "frame_sha256": "61e703a3209f76de282f5647608ca1a48d0b5e91a6d8e693ebf6a29cb2a211d0",
+    "clip": "N1",
+    "time_s": 0.0
+  }
+]
