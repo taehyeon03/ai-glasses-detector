@@ -12,6 +12,7 @@ import csv
 import json
 from pathlib import Path
 
+from tools.annotation.zone_camera_parts import score as part_score
 from tools.evaluation.score_comparison_frames import COLUMNS
 
 
@@ -33,7 +34,7 @@ def main():
         for split in ('validation', 'test'):
             for index, r in enumerate(x for x in rows if x['split'] == split):
                 parts = zoned.get(r['sample_id'])
-                score = '' if parts is None else (parts[0]['score'] if parts else 0.)
+                score = '' if parts is None else (max(part_score(p, True) for p in parts) if parts else 0.)
                 writer.writerow(dict(model=args.model, set=split, clip_id=r['sample_id'], frame_idx=index, t=0., label=r['label'],
                                      score=score, glasses_found=int(parts is not None),
                                      reason='scored' if parts is not None else 'no_face', device='pc-5070ti-gpu'))
