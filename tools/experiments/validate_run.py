@@ -46,6 +46,9 @@ def validate(root):
         if set(json.loads((root / "models.json").read_text())) != models:
             raise ValueError("Missing model fingerprint metadata")
         return dict(valid=True, models=len(models), clips=40, metric_rows=len(metrics))
+    if config.get("method") == "temporal_policy_replay":
+        from tools.evaluation.compare_temporal_policies import validate_run
+        return validate_run(root, summary, provenance)
     if config.get("method") == "product_disjoint_appearance":
         from tools.evaluation.product_disjoint_appearance import validate_feature_run
         return validate_feature_run(root, summary, provenance)
