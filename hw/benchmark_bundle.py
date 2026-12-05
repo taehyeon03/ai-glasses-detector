@@ -26,7 +26,10 @@ def main():
     parser.add_argument('--warmup', type=int, default=10)
     parser.add_argument('--out', required=True)
     parser.add_argument('--reference', help='Private, permitted frame reference JSON; matching PNG must be alongside it')
+    parser.add_argument('--reference-runs', type=int, default=20)
     args = parser.parse_args()
+    if args.reference_runs < 1:
+        parser.error('--reference-runs must be positive')
     root = Path(args.out)
     root.mkdir(parents=True, exist_ok=False)
     def write(name, data):
@@ -60,16 +63,16 @@ def main():
             for _ in range(3):
                 runtime.predict(rgb)
             reference_started = time.monotonic()
-            rows = [runtime.predict(rgb) for _ in range(20)]
+            rows = [runtime.predict(rgb) for _ in range(args.reference_runs)]
             reference_finished = time.monotonic()
             write('reference-predictions.json',rows)
             reference_result = dict(frame_id=record['frame_id'],rgb_sha256=record['rgb_sha256'],
                 source_sha256=record['source_sha256'],pipeline_ms=summarize([r['pipeline_ms'] for r in rows]),
                 classifier_ms=summarize([r['inference_ms'] for r in rows if 'inference_ms' in r]),
-                scored=sum(r['camera_probability'] is not None for r in rows),repeats=20,
+                scored=sum(r['camera_probability'] is not None for r in rows),repeats=args.reference_runs,
                 reference_start_monotonic_s=reference_started,
                 reference_end_monotonic_s=reference_finished,
-                throughput_fps=20/(reference_finished-reference_started),
+                throughput_fps=args.reference_runs/(reference_finished-reference_started),
                 scope='Repeated predecoded frame; includes detector and preprocessing; excludes camera and network; not accuracy')
         system = monitor.stop()
         result = dict(state='completed', bundle=str(Path(args.bundle).resolve()), backend=args.backend,

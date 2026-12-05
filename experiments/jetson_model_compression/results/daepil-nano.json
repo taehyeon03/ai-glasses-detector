@@ -1,0 +1,63 @@
+{
+  "reference_rgb_sha256": "d22ca32ec7095d3169aed612e0a8cb5ebe51a35e67b47f435d25aa9210d7c7aa",
+  "measurements": [
+    {
+      "bundle": "nano-daepil-test",
+      "info": {
+        "model_sha256": "f785cecfa77c0ae5a634110adc3a9d5698bbf3860151b77b28df65950dc56810",
+        "detector_sha256": "6363b9e660cfac38164f711b67f1a715c5b3e81331ff249e7aeee032ef4e5c75",
+        "checkpoint_sha256": "950a6d5a55987f89bdf66484e12a71dbe7e97e1feced985304be50c35564d0e4",
+        "providers_used": [
+          "CPUExecutionProvider"
+        ],
+        "detector": "YOLOE-26n-seg"
+      },
+      "runs": 12,
+      "pipeline_ms": {
+        "n": 12,
+        "mean": 1943.27,
+        "p50": 1944.77,
+        "p95": 2051.99,
+        "max": 2060.23
+      },
+      "detector_ms": {
+        "n": 12,
+        "mean": 1116.1,
+        "p50": 1102.81,
+        "p95": 1174.75,
+        "max": 1196.16
+      },
+      "throughput_fps": 0.5145638925834709,
+      "reference_camera_probability": 0.9979047775268555
+    },
+    {
+      "bundle": "nano-daepil-box-only",
+      "info": {
+        "model_sha256": "f785cecfa77c0ae5a634110adc3a9d5698bbf3860151b77b28df65950dc56810",
+        "detector_sha256": "0fc1ff12592282a729f223334d28acdbefb382602fe6197f7c0ecb34f9784ab7",
+        "checkpoint_sha256": "950a6d5a55987f89bdf66484e12a71dbe7e97e1feced985304be50c35564d0e4",
+        "providers_used": [
+          "CPUExecutionProvider"
+        ],
+        "detector": "YOLOE-26n-seg"
+      },
+      "runs": 12,
+      "pipeline_ms": {
+        "n": 12,
+        "mean": 1496.65,
+        "p50": 1482.78,
+        "p95": 1585.21,
+        "max": 1619.47
+      },
+      "detector_ms": {
+        "n": 12,
+        "mean": 711.51,
+        "p50": 699.42,
+        "p95": 770.49,
+        "max": 808.58
+      },
+      "throughput_fps": 0.6681040506266105,
+      "reference_camera_probability": 0.9979047775268555
+    }
+  ]
+}
