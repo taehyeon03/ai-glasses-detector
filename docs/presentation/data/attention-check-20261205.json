@@ -1,0 +1,443 @@
+{
+  "dino": {
+    "model_sha256": "c74a1fc6b2b7c4e844224ee02e45a008b1f583e852c215ed8be6f1f7b676ed86",
+    "provider": "CPUExecutionProvider",
+    "rows": [
+      {
+        "id": "test-ordinary",
+        "domain": "held-out-test",
+        "truth": 0,
+        "probability": 1.8835575044297334e-05,
+        "panels": {
+          "left": {
+            "high_drop": 1.4178327922165224e-05,
+            "control_median_drop": 4.331531059331706e-06,
+            "excess_drop": 9.846796862833518e-06
+          },
+          "bridge": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          },
+          "right": {
+            "high_drop": 5.869517359702314e-06,
+            "control_median_drop": 3.468852207089146e-06,
+            "excess_drop": 2.4006651526131684e-06
+          }
+        },
+        "parity_abs_error": 0.0
+      },
+      {
+        "id": "test-camera",
+        "domain": "held-out-test",
+        "truth": 1,
+        "probability": 0.9999330304759677,
+        "panels": {
+          "left": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          },
+          "bridge": {
+            "high_drop": 4.6212627475838985e-06,
+            "control_median_drop": -3.521178352727805e-06,
+            "excess_drop": 8.142441100311704e-06
+          },
+          "right": {
+            "high_drop": 2.0478763122833143e-05,
+            "control_median_drop": 6.190323263433051e-07,
+            "excess_drop": 1.985973079648984e-05
+          }
+        },
+        "parity_abs_error": 0.0
+      },
+      {
+        "id": "direct-camera",
+        "domain": "direct",
+        "truth": 1,
+        "probability": 0.9939108832540711,
+        "panels": {
+          "left": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          },
+          "bridge": {
+            "high_drop": 0.0010800736325081717,
+            "control_median_drop": -0.0006677892358485926,
+            "excess_drop": 0.0017478628683567643
+          },
+          "right": {
+            "high_drop": 0.0028733083340350962,
+            "control_median_drop": -0.00010347783707442826,
+            "excess_drop": 0.0029767861711095245
+          }
+        },
+        "parity_abs_error": 0.0
+      },
+      {
+        "id": "direct-ordinary",
+        "domain": "direct",
+        "truth": 0,
+        "probability": 0.476527195369624,
+        "panels": {
+          "left": {
+            "high_drop": 0.07281099999476737,
+            "control_median_drop": 0.014533163153553796,
+            "excess_drop": 0.05827783684121357
+          },
+          "bridge": {
+            "high_drop": -0.02654124523807644,
+            "control_median_drop": 0.017743768246796354,
+            "excess_drop": -0.04428501348487279
+          },
+          "right": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          }
+        },
+        "parity_abs_error": 0.0
+      },
+      {
+        "id": "seedance-v07",
+        "domain": "seedance",
+        "truth": 1,
+        "probability": 0.9975201000937128,
+        "panels": {
+          "left": {
+            "high_drop": 0.011435814292660385,
+            "control_median_drop": -0.0010451750977637508,
+            "excess_drop": 0.012480989390424135
+          },
+          "bridge": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          },
+          "right": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          }
+        },
+        "parity_abs_error": 0.0
+      },
+      {
+        "id": "seedance-proxy-v07",
+        "domain": "seedance-proxy",
+        "truth": 1,
+        "probability": 0.528914817159727,
+        "panels": {
+          "left": {
+            "high_drop": 0.03563400187727922,
+            "control_median_drop": 0.11319499350046525,
+            "excess_drop": -0.07756099162318603
+          },
+          "bridge": {
+            "high_drop": -0.03666460070732236,
+            "control_median_drop": 0.04096663389008193,
+            "excess_drop": -0.07763123459740429
+          },
+          "right": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          }
+        },
+        "parity_abs_error": 0.0
+      },
+      {
+        "id": "seedance-v08",
+        "domain": "seedance",
+        "truth": 1,
+        "probability": 0.9998919002328562,
+        "panels": {
+          "left": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          },
+          "bridge": {
+            "high_drop": 4.219200521604627e-05,
+            "control_median_drop": 1.708616851836542e-05,
+            "excess_drop": 2.510583669768085e-05
+          },
+          "right": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          }
+        },
+        "parity_abs_error": 0.0
+      },
+      {
+        "id": "seedance-proxy-v08",
+        "domain": "seedance-proxy",
+        "truth": 1,
+        "probability": 0.9910035948423934,
+        "panels": {
+          "left": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          },
+          "bridge": {
+            "high_drop": -2.5768310838114594e-05,
+            "control_median_drop": 0.0006948107365948308,
+            "excess_drop": -0.0007205790474329454
+          },
+          "right": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          }
+        },
+        "parity_abs_error": 0.0
+      },
+      {
+        "id": "seedance-v17",
+        "domain": "seedance",
+        "truth": 0,
+        "probability": 0.00044248095499876576,
+        "panels": {
+          "left": {
+            "high_drop": 0.00016917173744801506,
+            "control_median_drop": 1.1988432770393409e-05,
+            "excess_drop": 0.00015718330467762165
+          },
+          "bridge": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          },
+          "right": {
+            "high_drop": 0.0006452947488910787,
+            "control_median_drop": -9.31076729046576e-05,
+            "excess_drop": 0.0007384024217957363
+          }
+        },
+        "parity_abs_error": 0.0
+      },
+      {
+        "id": "seedance-proxy-v17",
+        "domain": "seedance-proxy",
+        "truth": 0,
+        "probability": 0.0004969243111636542,
+        "panels": {
+          "left": {
+            "high_drop": 0.00015479007356777874,
+            "control_median_drop": 7.415655350562211e-06,
+            "excess_drop": 0.00014737441821721653
+          },
+          "bridge": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          },
+          "right": {
+            "high_drop": 9.394810788687646e-05,
+            "control_median_drop": 2.5865306654271336e-05,
+            "excess_drop": 6.808280123260513e-05
+          }
+        },
+        "parity_abs_error": 0.0
+      },
+      {
+        "id": "nano-ordinary",
+        "domain": "nano-real",
+        "truth": 0,
+        "probability": 0.9785418027677948,
+        "panels": {
+          "left": {
+            "high_drop": 0.00784990929300411,
+            "control_median_drop": -0.0005738627509080385,
+            "excess_drop": 0.008423772043912148
+          },
+          "bridge": {
+            "high_drop": -0.0010747859458707376,
+            "control_median_drop": -0.0010747859458707376,
+            "excess_drop": 0.0
+          },
+          "right": {
+            "high_drop": 0.0,
+            "control_median_drop": 0.0,
+            "excess_drop": 0.0
+          }
+        },
+        "parity_abs_error": 0.0
+      }
+    ]
+  },
+  "detr": {
+    "model_sha256": "13c99c6805244a9bb6a2296f56fab484f17ec70654b6005f6255ad78ee851454",
+    "provider": "CPUExecutionProvider",
+    "rows": [
+      {
+        "id": "test-ordinary",
+        "domain": "held-out-test",
+        "truth": 0,
+        "probability": 0.12556887080494789,
+        "panels": {
+          "wide": {
+            "high_drop": 0.054564050287146504,
+            "control_median_drop": 0.01907495324202446,
+            "excess_drop": 0.03548909704512204
+          }
+        },
+        "parity_abs_error": 0.0,
+        "query": 5
+      },
+      {
+        "id": "test-camera",
+        "domain": "held-out-test",
+        "truth": 1,
+        "probability": 0.6350768858130619,
+        "panels": {
+          "wide": {
+            "high_drop": 0.05034168299665631,
+            "control_median_drop": -0.014257091609558237,
+            "excess_drop": 0.06459877460621455
+          }
+        },
+        "parity_abs_error": 0.0,
+        "query": 5
+      },
+      {
+        "id": "direct-camera",
+        "domain": "direct",
+        "truth": 1,
+        "probability": 0.7123070895089003,
+        "panels": {
+          "wide": {
+            "high_drop": -0.10472434765527905,
+            "control_median_drop": -0.0018478562227476347,
+            "excess_drop": -0.10287649143253141
+          }
+        },
+        "parity_abs_error": 0.0,
+        "query": 5
+      },
+      {
+        "id": "direct-ordinary",
+        "domain": "direct",
+        "truth": 0,
+        "probability": 0.3721602205661295,
+        "panels": {
+          "wide": {
+            "high_drop": 0.2260419242083861,
+            "control_median_drop": 0.015010682302167733,
+            "excess_drop": 0.21103124190621836
+          }
+        },
+        "parity_abs_error": 0.0,
+        "query": 5
+      },
+      {
+        "id": "seedance-v07",
+        "domain": "seedance",
+        "truth": 1,
+        "probability": 0.5632218064729239,
+        "panels": {
+          "wide": {
+            "high_drop": -0.012823752700207969,
+            "control_median_drop": 0.003956572756780352,
+            "excess_drop": -0.01678032545698832
+          }
+        },
+        "parity_abs_error": 0.0,
+        "query": 5
+      },
+      {
+        "id": "seedance-proxy-v07",
+        "domain": "seedance-proxy",
+        "truth": 1,
+        "probability": 0.5898098119445213,
+        "panels": {
+          "wide": {
+            "high_drop": 0.05171371943436376,
+            "control_median_drop": 0.005226261963912959,
+            "excess_drop": 0.0464874574704508
+          }
+        },
+        "parity_abs_error": 0.0,
+        "query": 5
+      },
+      {
+        "id": "seedance-v08",
+        "domain": "seedance",
+        "truth": 1,
+        "probability": 0.7439617979958039,
+        "panels": {
+          "wide": {
+            "high_drop": -0.011425781375360433,
+            "control_median_drop": -0.01012718264393797,
+            "excess_drop": -0.0012985987314224623
+          }
+        },
+        "parity_abs_error": 0.0,
+        "query": 5
+      },
+      {
+        "id": "seedance-proxy-v08",
+        "domain": "seedance-proxy",
+        "truth": 1,
+        "probability": 0.7595292458784995,
+        "panels": {
+          "wide": {
+            "high_drop": 0.04676794126537942,
+            "control_median_drop": 0.006240717770904791,
+            "excess_drop": 0.04052722349447463
+          }
+        },
+        "parity_abs_error": 0.0,
+        "query": 5
+      },
+      {
+        "id": "seedance-v17",
+        "domain": "seedance",
+        "truth": 0,
+        "probability": 0.43800762538824045,
+        "panels": {
+          "wide": {
+            "high_drop": -0.029366863318282532,
+            "control_median_drop": 0.0009578782213807147,
+            "excess_drop": -0.030324741539663247
+          }
+        },
+        "parity_abs_error": 0.0,
+        "query": 5
+      },
+      {
+        "id": "seedance-proxy-v17",
+        "domain": "seedance-proxy",
+        "truth": 0,
+        "probability": 0.41300627241577786,
+        "panels": {
+          "wide": {
+            "high_drop": 0.05806964320595398,
+            "control_median_drop": -0.006754600197430571,
+            "excess_drop": 0.06482424340338455
+          }
+        },
+        "parity_abs_error": 0.0,
+        "query": 5
+      },
+      {
+        "id": "nano-ordinary",
+        "domain": "nano-real",
+        "truth": 0,
+        "probability": 0.5522601966355299,
+        "panels": {
+          "wide": {
+            "high_drop": 0.11964191198079993,
+            "control_median_drop": -0.01757768194453818,
+            "excess_drop": 0.1372195939253381
+          }
+        },
+        "parity_abs_error": 0.0,
+        "query": 5
+      }
+    ]
+  }
+}
