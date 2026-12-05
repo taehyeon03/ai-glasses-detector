@@ -3,11 +3,11 @@
 일반 안경과 카메라가 달린 안경을 구분하고, 카메라가 있다고 판단하면 **카메라 안경 의심**을 알립니다.
 최종 실행 장치는 Jetson Nano 4GB입니다. 판정은 감독관 보조용입니다.
 
-## 팀 공유 파일
+## 학습과 평가에 쓰인 자료
 
-[Google Drive에서 가중치와 테스트 클립 열기](https://drive.google.com/drive/folders/1c_cDM195-sRvp_saK3hEcW9QgygUcoVI) · [가중치 ZIP](https://drive.google.com/file/d/1XkIcNKHNpzTVtjQfkEV2dsDVcjrEgtll/view?usp=drivesdk) · [3초 테스트 영상 11개](https://drive.google.com/drive/folders/1zuAj-Idos7CGhfl4NWtQXV_pLGu1vj-G)
+[학습·평가 자료 받기](docs/guides/data_access.md)에서 학습 이미지와 직접 촬영한 클립, Seedance 영상을 확인할 수 있습니다. 영상에는 Drive 접근 권한이 필요합니다.
 
-링크가 있는 사람은 보기와 다운로드가 가능합니다. 설치와 파일 구성은 [모델별 가중치와 실행 안내](docs/guides/model_handoff.md#대필--yoloe와-mobileclip)에 있습니다.
+[가중치 ZIP](https://drive.google.com/file/d/1XkIcNKHNpzTVtjQfkEV2dsDVcjrEgtll/view?usp=drivesdk) · [모델별 가중치와 실행 안내](docs/guides/model_handoff.md)
 
 ## 대표 모델
 
