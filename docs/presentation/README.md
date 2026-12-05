@@ -4,7 +4,7 @@
 중간발표 12쪽은 작은 촬영용 부품을 구별하는 문제를 제시했다.
 41쪽은 데이터와 제품 분할을 다뤘다.
 47쪽은 모델 비교를 제안했다.
-48쪽 A1은 얼굴 전체와 안경 crop을 비교하도록 했다.
+48쪽은 얼굴 전체와 안경 crop을 비교하도록 했다.
 
 | 슬라이드 | 넣을 메시지 | 근거와 그림 |
 | --- | --- | --- |
@@ -15,9 +15,11 @@
 | 5. 모델이 보는 곳 | DINOv2와 DETR이 어떻게 어텐션을 배분하는지 예시를 보여준다. | [어텐션 생성 방법과 사진의 위치](attention-and-regions.md) |
 | 6. 중요한 부분 | 정면의 눈 사이 영역과 외측 모두에서 조건부 민감도가 관찰됐다. 카메라 렌즈 자체의 사용은 확정되지 않았다. | [같은 면적의 가림 실험](attention-and-regions.md#부위-가림-결과) |
 | 7. 영상 판정 | 10장 중 7장으로 일시적인 점수 튐을 걸렀다. | [선택 과정과 대안 비교](decision-and-limitations.md) |
-| 8. 최종 비교 | DINOv2는 합성 원본에서 높았다. 안경이 작아진 재현본에서 YOLOE + CLIP과 정확도가 같았다. | [모델별 결과](evaluation.md#모델별-성과), [PPT용 비교 그림](../../experiments/video_quality_evaluation/results/f1-comparison.png) |
+| 8. 최종 비교 | DINOv2는 합성 원본에서 높았다. 안경이 작아진 재현본에서 YOLOE + CLIP과 정확도가 같았다. | [모델별 결과](evaluation.md#3-seedance로-생성한-착용-영상-40편), [PPT용 비교 그림](../../experiments/video_quality_evaluation/results/f1-comparison.png) |
 | 9. 실측과 한계 | 2초 판정을 하려면 프레임당 200 ms 예산이 필요하다. 실제 입력의 색과 크기 차이가 남아 있다. | [Nano 실측과 τ](decision-and-limitations.md) |
 | 부록 | 각 실험이 무엇을 고정했고 어떤 지표로 판단했는지 찾을 수 있다. | [실험별 판단 기준](experiment-index.md) |
+
+[모델 이름과 기존 실험 ID](model-names.md)
 
 ## PPT 담당자가 바로 쓸 파일
 
