@@ -89,3 +89,5 @@ Nano에 설치된 TensorRT 8.2.1과 같은 버전의 `trtexec`를 작업 폴더�
 - 30분 동안의 실시간 시험과 전력 검증은 보류했다. 직접 촬영한 카메라 안경은 3편이므로 새 환경의 재현율을 추정하기에는 표본이 작다.
 
 후속 GPU 확인에서 A1과 증류 모델은 원본 uint8 입력을 읽는 단계에서 중단됐다. float32 입력으로 바꾼 버전은 CPU 출력이 원본과 일치했다. [Nano 파서 결과와 후속 시도](results/nano-gpu-parser/README.md)
+
+A1의 후속 빌드에서는 제한을 900초로 늘렸다. Nano가 237초에 FP16 엔진을 생성했다. 같은 57프레임으로 측정한 전체 경로 p50은 CPU 66.4ms와 GPU 52.5ms였다. [A1 GPU 실측과 CPU 판정 대조](results/nano-a1-fp16/README.md)
