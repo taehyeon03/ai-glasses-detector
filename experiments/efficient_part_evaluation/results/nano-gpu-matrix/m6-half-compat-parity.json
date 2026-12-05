@@ -1,0 +1,9 @@
+{
+  "cases": 6,
+  "decision_differences": 0,
+  "max_logit_abs_error": 0.008024215698242188,
+  "original_bytes": 351570465,
+  "adapted_bytes": 176025340,
+  "original_sha256": "bcc8322c5513c0cb550937575c781698f1fc1cb45d834f0d1407ee05dbc0e5a5",
+  "adapted_sha256": "426fbf3bcd6cf2f673862c3a8843849e0b26e1349a1b8a033bc64912e0f0457a"
+}

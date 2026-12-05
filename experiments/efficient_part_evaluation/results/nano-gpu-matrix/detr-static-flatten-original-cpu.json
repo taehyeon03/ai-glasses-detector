@@ -1,0 +1,47 @@
+{
+  "frames": 57,
+  "coverage_differences": 0,
+  "decision_differences": {
+    "0.4": 1,
+    "0.5": 0
+  },
+  "score_diff": {
+    "n": 52,
+    "max": 0.007220811866556431,
+    "mean": 0.001326245994175444
+  },
+  "latency_ms": {
+    "gpu": {
+      "pipeline": {
+        "mean": 209.45936115739434,
+        "p50": 198.41046098736115,
+        "p95": 442.41973980097094,
+        "n": 57
+      },
+      "inference": {
+        "mean": 171.92126861678284,
+        "p50": 158.85916399565758,
+        "p95": 374.60882210507395,
+        "n": 52
+      }
+    },
+    "cpu": {
+      "pipeline": {
+        "mean": 835.0992327369137,
+        "p50": 892.424890989787,
+        "p95": 983.8534704031184,
+        "n": 57
+      },
+      "inference": {
+        "mean": 854.9727391551781,
+        "p50": 831.1898710089736,
+        "p95": 952.1921316991206,
+        "n": 52
+      }
+    }
+  },
+  "model_inputs": "same saved benchmark frames",
+  "cpu_detector": "TensorRT8-direct",
+  "gpu_detector": "TensorRT8-direct",
+  "gpu_backend": "TensorRT8-direct"
+}
