@@ -1,0 +1,45 @@
+{
+  "frames": 57,
+  "calls": {
+    "gpu": 6,
+    "cpu": 6
+  },
+  "decisions_changed": 0,
+  "calls_changed": 0,
+  "confusion_matrices": {
+    "cpu": [
+      [
+        37,
+        1
+      ],
+      [
+        7,
+        12
+      ]
+    ],
+    "gpu": [
+      [
+        37,
+        1
+      ],
+      [
+        7,
+        12
+      ]
+    ]
+  },
+  "latency_ms": {
+    "cpu": {
+      "p50": 62.81930299883243,
+      "p95": 301.34532279626,
+      "mean": 90.92603757821244
+    },
+    "gpu": {
+      "p50": 47.18432200024836,
+      "p95": 158.26746619713958,
+      "mean": 65.58274206952518
+    }
+  },
+  "base_face_detector": "TensorRT8-direct for both",
+  "l1_face_detector": "CPU for both"
+}

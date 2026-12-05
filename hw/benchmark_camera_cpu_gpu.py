@@ -20,8 +20,15 @@ def main():
     parser.add_argument("bundle", type=Path)
     parser.add_argument("frames", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--part", action="store_true")
+    kind = parser.add_mutually_exclusive_group()
+    kind.add_argument("--part", action="store_true")
+    kind.add_argument("--clip", action="store_true")
+    kind.add_argument("--daepil", action="store_true")
+    parser.add_argument("--cpu-yoloe", action="store_true",
+                        help="Keep YOLOE on CPU while comparing GPU and CPU classifiers")
     args = parser.parse_args()
+    if args.cpu_yoloe and not (args.clip or args.daepil):
+        parser.error("--cpu-yoloe requires a CLIP pipeline")
     cv2.setNumThreads(1)
     print("Building or loading device engine", flush=True)
     if args.part:
@@ -29,7 +36,24 @@ def main():
         sessions = {"cpu": CameraPartRuntime(args.bundle), "gpu": CameraPartRuntime(args.bundle)}
         sessions["gpu"].session = TensorRTSession(args.bundle / "model.onnx")
         sessions["gpu"].name = sessions["gpu"].session.get_inputs()[0].name
+        cpu_detector = gpu_detector = "CPU"
+    elif args.clip or args.daepil:
+        if args.daepil:
+            from hw.daepil_runtime import DaepilRuntime
+            runtime, filename = DaepilRuntime, "mobileclip-trained.onnx"
+        else:
+            from hw.comparison_onnx_runtimes import ClipCropRuntime
+            runtime, filename = ClipCropRuntime, "classifier.onnx"
+        gpu = runtime(args.bundle, threads=4)
+        gpu.classifier = TensorRTSession(args.bundle / filename)
+        has_detector = gpu.detector is not None
+        if has_detector and not args.cpu_yoloe:
+            gpu.detector = TensorRTSession(args.bundle / "yoloe-26n-seg.onnx")
+        sessions = {"gpu": gpu, "cpu": runtime(args.bundle, threads=4)}
+        cpu_detector = "CPU" if has_detector else None
+        gpu_detector = cpu_detector if args.cpu_yoloe else ("TensorRT8-direct" if has_detector else None)
     else:
+        cpu_detector = gpu_detector = "TensorRT8-direct"
         sessions = {"gpu": NanoRuntime(args.bundle, direct_trt=True, detector_trt=True, target_policy="largest_face"),
                     "cpu": NanoRuntime(args.bundle, providers=("cpu",), detector_trt=True, target_policy="largest_face")}
     print("Running matched frames", flush=True)
@@ -47,6 +71,8 @@ def main():
             result = sessions[name].predict(image)
             total = (perf_counter() - start) * 1000
             scores[name] = result["camera_probability"]
+            if scores[name] is not None and not np.isfinite(scores[name]):
+                raise ValueError("Non-finite {} score on {}".format(name, path.name))
             if i >= 5:
                 metrics[name]["pipeline"].append(total)
                 if result.get("inference_ms") is not None:
@@ -64,8 +90,7 @@ def main():
                 latency_ms={name: {key: latency(v) for key, v in group.items() if v}
                             for name, group in metrics.items()},
                 model_inputs="same saved benchmark frames",
-                cpu_detector="CPU" if args.part else "TensorRT8-direct",
-                gpu_detector="CPU" if args.part else "TensorRT8-direct",
+                cpu_detector=cpu_detector, gpu_detector=gpu_detector,
                 gpu_backend="TensorRT8-direct")
     args.out.write_text(json.dumps(data, indent=2) + "\n")
 
