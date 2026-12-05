@@ -52,7 +52,7 @@
 
 - 실행 명령: `python -m tools.annotation.propose_camera_parts --config configs/experiments/camera_part_proposals.json --out runs/camera-part-proposals-20261205`
 - 비공개 산출물: 5070ti `/mnt/data/ai-glasses-research/runs/camera-part-proposals-20261205` (얼굴 이미지가 있으므로 공개하지 않는다)
-- Jetson Nano 검증: pending
+- Jetson Nano 검증: L1 단독과 다섯 결합의 지연, 메모리와 전력을 쟀다(8절). 30분 안정성, 카메라부터 결과까지의 지연과 실제 착용 측정은 pending이다.
 
 ## 진행 기록 (2026-12-05)
 
@@ -145,7 +145,7 @@
   - 일반 안경은 박스 없이 넣었다. 부품이 없는 카메라 안경 625장은 train에서 뺐다.
   - 학습 기록: [light-detector-20261205](results/light-detector-20261205/)
 - 모델: 매개변수 2,597,051개, ONNX 10.5 MB. M4와 같은 YOLO11n이지만 입력이 416 crop이다.
-- 5070ti CPU 시간(YuNet 포함): 프레임당 p50 11–21 ms. Nano 지연은 pending이다.
+- 5070ti CPU 시간(YuNet 포함): 프레임당 p50 11–21 ms. Nano 지연은 8절에 있다(p50 233 ms).
 - 프레임 기록에서 모델 이름은 `P1-camera-part-yolo11n`이다. 실제 카메라 안경 집합 P1과 헷갈리지 않도록 보고서에서는 L1이라고 부른다.
 - 합성 결과(0.5, 학습 파이프라인 기준): test FPR 0.13%, 재현율 98.0%, macro-F1 0.989
 - 실제 프레임(합성 validation FPR 5%로 정한 t_part = 0.0142):
@@ -180,16 +180,45 @@
 - M6의 NV 오탐이 42.2%에서 0.4%로 줄었다. 그러나 이 값은 NV로 shift를 고른 결과다.
 - N0/N1/NV의 사람은 김찬영과 기록되지 않은 한 사람이다. 다른 사람에게서도 유지되는지는 모른다.
 
+### 8. Jetson Nano 측정 (L1 단독과 보조 결합)
+
+- 질문: L1을 붙이면 대상 보드에서 지연과 메모리가 얼마나 늘어나는가?
+- 실행: Nano `~/camera-glasses/bench-20261204/results/nano-part-support-benchmark-20261205` (2026-12-05 19:29–19:49, 11개 모두 종료 코드 0)
+  - 스크립트: [run_nano_support_benchmark_20261205.sh](run_nano_support_benchmark_20261205.sh)
+  - 코드: [hw/camera_part_support.py](../../hw/camera_part_support.py), `hw/benchmark_pipeline_frames.py --part-bundle`
+  - 조건: `nano-pipeline-benchmark-20261204-retry1`과 같다. 서비스를 멈췄고 DVFS를 유지했다. ONNX Runtime CPU 4 스레드로 N1 허가 프레임 100장을 썼다.
+  - 기반 모델도 같은 실행에서 다시 쟀다. 기반 수치는 12-04 측정과 1% 안에서 같았다.
+  - 결합은 기반 모델 뒤에 L1을 순서대로 돌린다. M1과 A1도 YuNet을 따로 한 번 더 돌리므로 그 두 값은 상한이다.
+- 요약 도구: `python -m tools.reporting.nano_part_support_summary`
+- 표: [nano-part-support.md](results/nano-part-support-20261205/nano-part-support.md)
+
+| 파이프라인 | p50 ms | 추가 p50 ms | FPS | 추가 RSS MB | 보드 RAM 최대 MB |
+|---|---:|---:|---:|---:|---:|
+| L1 단독 | 233 | — | 3.9 | — | 1903 |
+| M4 → M4+L1 | 418 → 664 | 246 | 2.3 → 1.5 | 30 | 1980 |
+| M1 → M1+L1 | 74 → 308 | 234 | 13.3 → 3.2 | 31 | 1916 |
+| A1 → A1+L1 | 74 → 307 | 233 | 13.4 → 3.2 | 35 | 1915 |
+| M0r → M0r+L1 | 1116 → 1349 | 233 | 0.9 → 0.7 | 31 | 2103 |
+| M6 → M6+L1 | 953 → 1188 | 236 | 1.0 → 0.8 | 3 | 2093 |
+
+- L1 단독의 단계별 p50은 YuNet 41 ms와 L1 추론 186 ms다.
+- Nano의 L1 점수는 PC 점수와 100장 모두에서 최대 1.4e-5 안에 같았다.
+- 메모리는 문제가 아니다. 프로세스는 약 30 MB 늘었고 보드 RAM 최대는 2.1 GB 이하였다.
+- 시간은 문제다. L1은 모든 모델에 약 235 ms를 더한다. M1과 A1은 13 FPS에서 3 FPS로 떨어진다.
+- 평균 전력은 4.4–5.5 W였다. L1을 붙여도 0.5 W 안에서 변했다.
+- 이 측정은 CPU ONNX Runtime이다. L1을 TensorRT FP16으로 돌리는 측정은 하지 않았다(pending).
+
 ## 지금의 판단
 
 - 카메라 부품을 찾는 보조 모델은 기존 모델의 실제 재현율을 올렸다. 일반 안경 오탐은 거의 늘지 않았다.
 - 가장 균형이 좋은 조합 후보는 M0r + L1 shift와 M4 + L1 shift다.
-- Nano에서는 M4(422 ms)에 L1을 더한 비용이 필요하다. 실제 Nano 측정은 pending이다.
+- Nano에서 L1은 프레임당 약 235 ms를 더한다. M4+L1은 664 ms, M0r+L1은 1349 ms다.
+- 속도까지 보면 M4+L1이 낫다. 재현율 개선까지 보면 M0r+L1이 낫다.
 - 이 결론은 자동 라벨, 작은 P1, 두 사람의 일반 안경 세션에 기대고 있다.
 
 ## 다음 단계
 
-1. L1과 결합 파이프라인을 Nano에서 잰다(카메라 서비스를 멈춰야 하므로 사용자 확인 후).
+1. L1의 Nano 시간을 줄인다. 후보는 TensorRT FP16, 더 작은 입력(320), 기반 모델과 YuNet 결과 공유, 매 N 프레임 실행이다.
 2. 새 validation 표본의 자동 라벨을 Claude가 검토하고, 일부는 사용자가 직접 확인한다.
 3. 하나의 모델: YOLO11n에 `camera_part` 클래스를 더해서 M4와 한 번에 학습한다. 비용을 M4 수준으로 줄이려는 비교다.
 4. 분류기 head에 부품 점수를 넣는 방식을 validation의 작은 logistic head로 비교한다.
