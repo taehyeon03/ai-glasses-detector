@@ -38,7 +38,9 @@ tests/             단위 테스트
 
 ## 먼저 볼 문서
 
-- [같은 영상으로 비교한 최신 모델 결과](experiments/model_comparison/README.md) · 합성 영상 15개와 실촬영 영상 평가
+- [PPT 발표 근거와 그림](docs/presentation/README.md) · 모델 입력부터 학습 및 테스트와 Nano 실측까지
+- [합성 영상 40편으로 비교한 결과](experiments/video_quality_evaluation/results/results.md) · 합성 원본과 Nano 공간 재현
+- [기존 영상 비교](experiments/model_comparison/README.md) · 합성 영상 15개와 실촬영 영상 평가
 - [두 접근 방식 비교](docs/approach-comparison.md): 대필이 MobileCLIP 방식과 태현 DINOv2 방식
 - [모델별 가중치와 실행 안내](docs/guides/model_handoff.md): 가중치 받는 곳, 설치, 같은 입력으로 비교하는 기준
 - [Jetson Nano 실행 순서](hw/JETSON.md) · [하드웨어 코드 설명](hw/README.md)

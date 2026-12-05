@@ -39,8 +39,8 @@ class DaepilRuntime:
         blob = np.ascontiguousarray(canvas.transpose(2, 0, 1)[None], dtype=np.float32) / 255.
         output = self.detector.get_outputs()[0].name
         proposals = self.detector.run([output], {self.detector.get_inputs()[0].name: blob})[0][0]
-        if proposals.shape != (37, 8400):
-            raise ValueError('Expected the exported single-class YOLOE segmentation output')
+        if proposals.shape not in ((37, 8400), (5, 8400)):
+            raise ValueError('Expected single-class YOLOE box or segmentation proposals')
         # The highest-confidence box is the first retained box after sorted NMS.
         best = int(proposals[4].argmax())
         confidence = float(proposals[4, best])

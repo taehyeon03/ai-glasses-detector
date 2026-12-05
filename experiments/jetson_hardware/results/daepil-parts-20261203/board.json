@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-03T09:48:33.156938+00:00",
+  "python": "3.6.9",
+  "platform": "Linux-4.9.337-tegra-aarch64-with-Ubuntu-18.04-bionic",
+  "machine": "aarch64",
+  "tegra_release": "# R32 (release), REVISION: 7.6, GCID: 38171779, BOARD: t210ref, EABI: aarch64, DATE: Tue Nov  5 07:46:14 UTC 2024",
+  "model": "NVIDIA Jetson Nano Developer Kit\u0000",
+  "nvpmodel": "NVPM WARN: fan mode is not set!\nNV Power Mode: MAXN\n0\nNVPM ERROR: Error opening /sys/kernel/nvpmodel_emc_cap/emc_iso_cap: 13\nNVPM ERROR: failed to read PARAM EMC: ARG MAX_FREQ: PATH /sys/kernel/nvpmodel_emc_cap/emc_iso_cap",
+  "jetson_clocks": null,
+  "tensorrt": "8.2.1.9",
+  "opencv": "3.2.0",
+  "command": [
+    "/home/jetson-nano/camera-glasses/live/hw/benchmark_camera_models.py",
+    "--reference",
+    "../nano-reference-20261203/reference.json",
+    "--out",
+    "../logs/reference-daepil-parts-20261203"
+  ]
+}

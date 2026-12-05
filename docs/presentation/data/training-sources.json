@@ -1,0 +1,38 @@
+{
+  "M1-mobile-net": {
+    "training_run": "mobile-evidence-20261127/mobilenet-roi_crop-s44",
+    "training_git_commit": "2037bc9a52679c41c4989e0ac5047e08101c22fc",
+    "training_git_dirty": false,
+    "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+    "original_metrics_sha256": "c6cccd57ea5041b9321adc5a0bfc1181f464505d3b73a8193d521635cf82fc6d",
+    "selected_epoch": 7,
+    "checkpoint_sha256": "a8f9c28f230c9b49c06c58574718635e3338e939c4211de344e65078d3375fae"
+  },
+  "M3-dinov2": {
+    "training_run": "region-proof-controls-20261130/anatomical-s42",
+    "training_git_commit": "e46b579169da7a319e91688bfc809a66af58aadd",
+    "training_git_dirty": false,
+    "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+    "original_metrics_sha256": "63b7aeb6ce3941dd4935c791a49131c339453892679e163526915c1141ef449d",
+    "selected_epoch": 7,
+    "checkpoint_sha256": "e3e67780b197c5049c9287342de6c4fecae54aea98571ff8c9f593cf3412b258"
+  },
+  "M4-yolo11n": {
+    "training_run": "model-comparison-M4-20261203-retry4",
+    "training_git_commit": "45d9971756d708f3d32fa34f1873ee62443765f5",
+    "training_git_dirty": true,
+    "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+    "original_metrics_sha256": "d37445e254ede0ea0adce6b392a1afac0bd34c1cc26f1fe589e6a97cf68d86d7",
+    "selected_epoch": 18,
+    "checkpoint_sha256": "f82e416c18595a22546d3aae7eb94ffae2fdc2f357c378e7067f19de1ffcf5a6"
+  },
+  "M6-yoloe-clip": {
+    "training_run": "model-comparison-M6-20261203",
+    "training_git_commit": "45d9971756d708f3d32fa34f1873ee62443765f5",
+    "training_git_dirty": true,
+    "dataset_revision": "0d8cef1decdbd80bcce5aacd6f36a093c71af3cc",
+    "original_metrics_sha256": "301798a922dbcf8e1d5780f6eda3b69ca090c8e36da4691ec8c7b387cd5fe273",
+    "selected_epoch": 3,
+    "checkpoint_sha256": "7ac1f69303af0de7245796f7e891a003b02d13734c6ecf051d676b279591eace"
+  }
+}

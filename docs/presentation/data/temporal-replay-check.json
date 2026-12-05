@@ -1,0 +1,13 @@
+{
+  "check": "Historical temporal replay under expanded main approval registry",
+  "registry_old": "57bc7a7cfc9c01caa5ca766cc6ad44ca9b1ce5fc03c453045808053549afda98",
+  "registry_at_replay": "95f91a67ac570740501729859ece34d715f44ae7a9363938fde7c1fffeea8e6c",
+  "matching_outputs": {
+    "comparison.json": "6a07d4d5c64665760df81d19a9100a3bb9bed3e0ba2f8c693a283d994b79b1ee",
+    "outcomes.json": "9805e2888d2e8d2f452361a5efb35a20fceb900e176898b893b06a6fe578dad8",
+    "paired-bootstrap.json": "2e55e98d54cd8117724350a50f07dc74153893dddd4e40f46e9430437dde5121"
+  },
+  "summary_equal_except_completion_time": true,
+  "validated_comparisons": 168,
+  "completed_at": "2026-12-05T04:43:37.499279+00:00"
+}

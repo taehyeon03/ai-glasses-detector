@@ -1,0 +1,8 @@
+{
+  "valid": true,
+  "model_policy_scenario_comparisons": 168,
+  "replayed_without_media": true,
+  "training_metrics": "not_applicable",
+  "frames_per_model": 70,
+  "independent_source_videos": 6
+}
