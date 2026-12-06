@@ -91,15 +91,25 @@ class ClipCropRuntime:
 class SingleStageYoloRuntime:
     """M4: one YOLO11n ONNX model; the score comes from its most confident anchor, as in single_stage_yolo.image_score."""
 
-    def __init__(self, bundle, threads=4):
+    def __init__(self, bundle, threads=4, engine_sha256=None):
         root = Path(bundle)
-        self.session = session(root / 'model.onnx', threads)
+        model = root / 'model.onnx'
         self.size = json.loads((root / 'config.json').read_text())['image_size']
         import hashlib
-        self.info = dict(bundle=str(root), model_sha256=hashlib.sha256((root / 'model.onnx').read_bytes()).hexdigest(),
-                         providers_used=['CPUExecutionProvider'], threads=threads)
+        if engine_sha256 is not None:
+            from hw.tensorrt_session import TensorRTSession
+            self.session = TensorRTSession(model, engine_sha256=engine_sha256)
+        else:
+            self.session = session(model, threads)
+        self.info = dict(bundle=str(root), model_sha256=hashlib.sha256(model.read_bytes()).hexdigest(),
+                         providers_used=self.session.get_providers(), threads=threads)
+        if engine_sha256 is not None:
+            self.info['engine_sha256'] = engine_sha256
 
     def close(self):
+        close_session = getattr(self.session, 'close', None)
+        if close_session is not None:
+            close_session()
         self.session = None
 
     def predict(self, rgb):

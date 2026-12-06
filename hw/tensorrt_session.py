@@ -8,8 +8,17 @@ import numpy as np
 
 
 class TensorRTSession:
-    def __init__(self, path, workspace=128 << 20):
+    def __init__(self, path, workspace=128 << 20, engine_sha256=None):
         import tensorrt as trt
+        path = Path(path)
+        model = path.read_bytes()
+        key = hashlib.sha256(model).hexdigest()[:16]
+        engine_path = path.with_name(path.stem+'.'+key+'.trt8-fp16.engine')
+        engine_bytes = None
+        if engine_sha256 is not None:
+            engine_bytes = engine_path.read_bytes()
+            if hashlib.sha256(engine_bytes).hexdigest() != engine_sha256:
+                raise RuntimeError('TensorRT engine checksum does not match device validation')
         self.trt = trt
         self.logger = trt.Logger(trt.Logger.WARNING)
         self.driver = ct.CDLL('libcuda.so.1')
@@ -17,10 +26,7 @@ class TensorRTSession:
         self._call('cuInit', ct.c_uint(0))
         self._call('cuDevicePrimaryCtxRetain', ct.byref(self.device_context), ct.c_int(0))
         self._call('cuCtxSetCurrent', self.device_context)
-        model = Path(path).read_bytes()
-        key = hashlib.sha256(model).hexdigest()[:16]
-        engine_path = Path(path).with_name(Path(path).stem+'.'+key+'.trt8-fp16.engine')
-        if not engine_path.exists():
+        if engine_bytes is None and not engine_path.exists():
             builder = trt.Builder(self.logger)
             network = builder.create_network(1 << int(trt.NetworkDefinitionCreationFlag.EXPLICIT_BATCH))
             parser = trt.OnnxParser(network, self.logger)
@@ -36,7 +42,8 @@ class TensorRTSession:
                 raise RuntimeError('TensorRT engine build failed')
             engine_path.write_bytes(bytes(serialized))
         self.runtime = trt.Runtime(self.logger)
-        self.engine = self.runtime.deserialize_cuda_engine(engine_path.read_bytes())
+        self.engine = self.runtime.deserialize_cuda_engine(
+            engine_bytes if engine_bytes is not None else engine_path.read_bytes())
         if self.engine is None:
             raise RuntimeError('TensorRT engine deserialization failed')
         self.context = self.engine.create_execution_context()

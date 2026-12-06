@@ -79,6 +79,8 @@ python -m camera_glasses.training.single_stage_yolo --config configs/experiments
 - 카메라 화면 서비스에서 "M4 · YOLO11n 단일 모델"로 고를 수 있다.
 - Nano 번들: `~/camera-glasses/nano-m4-yolo11n` (`model.onnx`, `config.json`)
 - 저장 프레임 57장으로 TensorRT FP16을 검증했다. 전체 처리 p50은 CPU 415.3ms에서 GPU 73.2ms로 줄었다. [GPU 측정 원본](../../experiments/efficient_part_evaluation/results/nano-gpu-matrix/m4.json)
+- 웹 서비스에서 M4를 GPU로 실행할 때는 `--direct-trt`를 사용한다. 번들의 `device-validation.json`에 GPU 측정 원본의 `engine_sha256` 값을 `tensorrt_engine_sha256`으로 기록한다. 서비스는 해시가 일치하는 기존 엔진을 읽는다.
+- 12월 6일 웹 카메라에서 GPU 적용 후 약 10초 동안 관측한 50개 결과에서 판정에 필요한 10장이 계속 유지됐다. 처리 지연 중앙값은 69.2ms였다. 이 확인에서는 안경 착용 정답을 수집하지 않았다.
 
 <!-- RESULTS:M4 -->
 공통 기준 결과 (M4)

@@ -97,8 +97,11 @@ def main():
         bundle = Path(args.bundle).resolve().parent/folder
         proof = bundle/'device-validation.json'
         if proof.is_file():
+            validated = json.loads(proof.read_text())
+            engine_sha256 = (validated.get('tensorrt_engine_sha256')
+                             if args.direct_trt and kind == 'single_stage' else None)
             models[key] = dict(bundle=str(bundle),display_name=title,direct_trt=False,detector_trt=False,kind=kind,
-                               expected_sha256=json.loads(proof.read_text()).get('model_sha256'))
+                               expected_sha256=validated.get('model_sha256'), engine_sha256=engine_sha256)
         else:
             pending.append(dict(key=key,display_name=title,available=False,reason='Nano 측정 중'))
     settings['requested_model'] = 'mobilenet-crop-s44'
@@ -134,7 +137,7 @@ def main():
                             if model.get('daepil'):
                                 runtime = DaepilRuntime(model['bundle'])
                             elif model.get('kind') == 'single_stage':
-                                runtime = SingleStageYoloRuntime(model['bundle'])
+                                runtime = SingleStageYoloRuntime(model['bundle'], engine_sha256=model['engine_sha256'])
                             elif model.get('kind') == 'clip_crop':
                                 runtime = ClipCropRuntime(model['bundle'])
                             else:
@@ -169,7 +172,9 @@ def main():
                         if model.get('daepil') or model.get('kind') == 'clip_crop':
                             engine = 'ONNX Runtime CPU · YOLOE 안경 검출'
                         if model.get('kind') == 'single_stage':
-                            engine = 'ONNX Runtime CPU · YOLO11n 단일 모델'
+                            engine = ('TensorRT 8 FP16 (GPU) · YOLO11n 단일 모델'
+                                      if 'TensorRT8-direct' in runtime.info['providers_used'] else
+                                      'ONNX Runtime CPU · YOLO11n 단일 모델')
                         with lock:
                             for key in ('frame', 'reason', 'pipeline_ms', 'capture_to_decision_ms',
                                         'selected_face_box', 'estimated_glasses_box', 'detected_faces'):
