@@ -1,0 +1,83 @@
+[
+  {
+    "group": "direct",
+    "truth": "ordinary_glasses",
+    "roi": 1.0,
+    "total": 35,
+    "scored": 30,
+    "predicted_camera": 8,
+    "camera_with_foreground_below_half": 1
+  },
+  {
+    "group": "direct",
+    "truth": "ordinary_glasses",
+    "roi": 2.0,
+    "total": 35,
+    "scored": 30,
+    "predicted_camera": 4,
+    "camera_with_foreground_below_half": 0
+  },
+  {
+    "group": "direct",
+    "truth": "ordinary_glasses",
+    "roi": 3.0,
+    "total": 35,
+    "scored": 30,
+    "predicted_camera": 4,
+    "camera_with_foreground_below_half": 0
+  },
+  {
+    "group": "direct",
+    "truth": "camera_glasses",
+    "roi": 1.0,
+    "total": 15,
+    "scored": 12,
+    "predicted_camera": 12,
+    "camera_with_foreground_below_half": 2
+  },
+  {
+    "group": "direct",
+    "truth": "camera_glasses",
+    "roi": 2.0,
+    "total": 15,
+    "scored": 12,
+    "predicted_camera": 12,
+    "camera_with_foreground_below_half": 0
+  },
+  {
+    "group": "direct",
+    "truth": "camera_glasses",
+    "roi": 3.0,
+    "total": 15,
+    "scored": 12,
+    "predicted_camera": 12,
+    "camera_with_foreground_below_half": 0
+  },
+  {
+    "group": "nano_n1",
+    "truth": "ordinary_glasses",
+    "roi": 1.0,
+    "total": 32,
+    "scored": 32,
+    "predicted_camera": 31,
+    "camera_with_foreground_below_half": 3
+  },
+  {
+    "group": "nano_n1",
+    "truth": "ordinary_glasses",
+    "roi": 2.0,
+    "total": 32,
+    "scored": 32,
+    "predicted_camera": 9,
+    "camera_with_foreground_below_half": 0
+  },
+  {
+    "group": "nano_n1",
+    "truth": "ordinary_glasses",
+    "roi": 3.0,
+    "total": 32,
+    "scored": 32,
+    "predicted_camera": 12,
+    "camera_with_foreground_below_half": 0
+  }
+]

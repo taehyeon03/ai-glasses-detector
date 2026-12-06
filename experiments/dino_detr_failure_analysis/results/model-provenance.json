@@ -1,0 +1,134 @@
+{
+  "dino_max": {
+    "model_sha256": "c74a1fc6b2b7c4e844224ee02e45a008b1f583e852c215ed8be6f1f7b676ed86",
+    "geometry_policy": "letterbox",
+    "providers_requested": [
+      "cpu"
+    ],
+    "providers_available": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "providers_used": [
+      "CPUExecutionProvider"
+    ],
+    "detector": "opencv",
+    "target_policy": "largest_face",
+    "onnxruntime": "1.32.0",
+    "opencv": "5.1.0",
+    "session_load_seconds": 0.27,
+    "inputs": {
+      "global_image": [
+        "tensor(float)",
+        [
+          1,
+          3,
+          224,
+          224
+        ]
+      ],
+      "parts": [
+        "tensor(float)",
+        [
+          1,
+          3,
+          3,
+          112,
+          112
+        ]
+      ],
+      "valid": [
+        "tensor(float)",
+        [
+          1,
+          3
+        ]
+      ]
+    }
+  },
+  "detr_wide": {
+    "model_sha256": "13c99c6805244a9bb6a2296f56fab484f17ec70654b6005f6255ad78ee851454",
+    "geometry_policy": "letterbox",
+    "providers_requested": [
+      "cpu"
+    ],
+    "providers_available": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "providers_used": [
+      "CPUExecutionProvider"
+    ],
+    "detector": "opencv",
+    "target_policy": "largest_face",
+    "onnxruntime": "1.32.0",
+    "opencv": "5.1.0",
+    "session_load_seconds": 0.35,
+    "inputs": {
+      "global_image": [
+        "tensor(float)",
+        [
+          1,
+          3,
+          320,
+          320
+        ]
+      ],
+      "pixel_mask": [
+        "tensor(int64)",
+        [
+          1,
+          320,
+          320
+        ]
+      ]
+    }
+  },
+  "dino_mean": {
+    "model_sha256": "7f6bedeac07233f5f52f6a686e8c4e3cbb7ef19a8dbb2c36a6f1407ebc2d2bea",
+    "geometry_policy": "letterbox",
+    "providers_requested": [
+      "cpu"
+    ],
+    "providers_available": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "providers_used": [
+      "CPUExecutionProvider"
+    ],
+    "detector": "opencv",
+    "target_policy": "largest_face",
+    "onnxruntime": "1.32.0",
+    "opencv": "5.1.0",
+    "session_load_seconds": 0.16,
+    "inputs": {
+      "global_image": [
+        "tensor(float)",
+        [
+          1,
+          3,
+          224,
+          224
+        ]
+      ],
+      "parts": [
+        "tensor(float)",
+        [
+          1,
+          3,
+          3,
+          112,
+          112
+        ]
+      ],
+      "valid": [
+        "tensor(float)",
+        [
+          1,
+          3
+        ]
+      ]
+    }
+  }
+}
