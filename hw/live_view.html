@@ -116,8 +116,8 @@ pre{font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anyw
   <div class="dialog-head"><h2 id="settings-heading">검사 설정</h2><form method="dialog"><button type="submit">닫기</button></form></div>
   <section class="setting">
     <h3>알림과 표시</h3>
-    <label class="field" for="sound">브라우저 경보음 <input type="checkbox" id="sound"></label>
-    <p id="sound-state" class="muted" role="status">경보음은 이 페이지를 연 기기에서 재생됩니다.</p>
+    <label class="field" for="sound">경보음과 음성 안내 <input type="checkbox" id="sound"></label>
+    <p id="sound-state" class="muted" role="status">소리는 이 페이지를 연 기기에서 재생됩니다.</p>
     <label class="field" for="show-scores">모델 점수 표시 <input type="checkbox" id="show-scores"></label>
   </section>
   <section class="setting">
@@ -155,7 +155,8 @@ const labels = {
 };
 const preview = el('preview'), stream = el('stream');
 let connected = false, reconnect = false, loaded = false;
-let audio, lastState = null, nvCountdown = null, currentModel = null, latest = null;
+let audio, ordinaryVoice, ordinaryAnnounced = false;
+let lastState = null, nvCountdown = null, currentModel = null, latest = null;
 const settings = el('settings');
 el('settings-open').addEventListener('click', () => settings.showModal());
 
@@ -214,7 +215,7 @@ function beep() {
 el('sound').addEventListener('change', async event => {
   const toggle = event.currentTarget;
   if (!toggle.checked) {
-    el('sound-state').textContent = '경보음이 꺼졌습니다.';
+    el('sound-state').textContent = '경보음과 음성 안내가 꺼졌습니다.';
     return;
   }
   toggle.disabled = true;
@@ -223,7 +224,17 @@ el('sound').addEventListener('change', async event => {
     await audio.resume();
     if (audio.state !== 'running') throw Error();
     beep();
-    el('sound-state').textContent = '카메라 안경 의심으로 바뀔 때 한 번 울립니다.';
+    el('sound-state').textContent = '카메라 안경 의심 판정에서 경보음이 울립니다.';
+    try {
+      if (!ordinaryVoice) {
+        const voiceResponse = await fetch('/sounds/ordinary-glasses-ko.mp3');
+        if (!voiceResponse.ok) throw Error();
+        ordinaryVoice = await audio.decodeAudioData(await voiceResponse.arrayBuffer());
+      }
+      el('sound-state').textContent = '일반 안경은 음성으로 안내합니다. 카메라 안경 의심 판정에서는 경보음이 울립니다.';
+    } catch (error) {
+      el('sound-state').textContent = '경보음을 켰습니다. 일반 안경 안내 음성을 불러오지 못했습니다.';
+    }
   } catch (error) {
     toggle.checked = false;
     el('sound-state').textContent = '경보음을 켤 수 없습니다. 이 기기의 오디오를 확인해 주세요.';
@@ -355,6 +366,15 @@ async function poll() {
     updatePreview();
     const fresh = connected && s.prediction_age_s != null && s.prediction_age_s < 1;
     if (fresh && el('sound').checked && s.state === 'camera_glasses' && lastState !== 'camera_glasses') beep();
+    if (s.state === 'loading_model' || (fresh && s.n_frames === 0)) ordinaryAnnounced = false;
+    if (fresh && el('sound').checked && s.state === 'ordinary_glasses' &&
+        !ordinaryAnnounced && ordinaryVoice && audio.state === 'running') {
+      const voice = audio.createBufferSource();
+      voice.buffer = ordinaryVoice;
+      voice.connect(audio.destination);
+      voice.start();
+      ordinaryAnnounced = true;
+    }
     if (fresh) lastState = s.state;
     const key = ['error','loading_model'].includes(s.state) ? s.state :
       fresh && labels[s.state] ? s.state : connected ? 'collecting' : 'starting';

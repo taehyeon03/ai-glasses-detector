@@ -409,6 +409,13 @@ def main():
                 payload, kind = json.dumps(value).encode(), 'application/json'
             elif path == '/':
                 payload, kind = PAGE.encode(), 'text/html; charset=utf-8'
+            elif path == '/sounds/ordinary-glasses-ko.mp3':
+                voice = Path(__file__).with_name('sounds') / 'ordinary-glasses-ko.mp3'
+                try:
+                    payload, kind = voice.read_bytes(), 'audio/mpeg'
+                except OSError:
+                    self.send_error(404)
+                    return
             else:
                 self.send_error(404)
                 return
