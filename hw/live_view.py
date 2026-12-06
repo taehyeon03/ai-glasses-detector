@@ -137,7 +137,8 @@ def main():
                             if model.get('daepil'):
                                 runtime = DaepilRuntime(model['bundle'])
                             elif model.get('kind') == 'single_stage':
-                                runtime = SingleStageYoloRuntime(model['bundle'], engine_sha256=model['engine_sha256'])
+                                runtime = SingleStageYoloRuntime(model['bundle'], engine_sha256=model['engine_sha256'],
+                                                               require_box=True)
                             elif model.get('kind') == 'clip_crop':
                                 runtime = ClipCropRuntime(model['bundle'])
                             else:

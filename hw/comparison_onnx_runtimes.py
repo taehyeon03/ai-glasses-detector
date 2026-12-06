@@ -91,10 +91,11 @@ class ClipCropRuntime:
 class SingleStageYoloRuntime:
     """M4: one YOLO11n ONNX model; the score comes from its most confident anchor, as in single_stage_yolo.image_score."""
 
-    def __init__(self, bundle, threads=4, engine_sha256=None):
+    def __init__(self, bundle, threads=4, engine_sha256=None, require_box=False):
         root = Path(bundle)
         model = root / 'model.onnx'
         self.size = json.loads((root / 'config.json').read_text())['image_size']
+        self.require_box = require_box
         import hashlib
         if engine_sha256 is not None:
             from hw.tensorrt_session import TensorRTSession
@@ -127,8 +128,28 @@ class SingleStageYoloRuntime:
         classes = output[4:6]
         best = int(classes.max(0).argmax())
         ordinary, camera = float(classes[0, best]), float(classes[1, best])
-        done = perf_counter()
         confidence = max(camera, ordinary)
-        return dict(camera_probability=camera / max(camera + ordinary, 1e-9),
-                    reason='scored' if confidence >= .25 else 'low_confidence_box',
-                    detector_ms=None, inference_ms=(done - ready) * 1000, pipeline_ms=(done - start) * 1000)
+        score = camera / max(camera + ordinary, 1e-9)
+        reason = 'scored' if confidence >= .25 else 'low_confidence_box'
+        result = dict(camera_probability=score, reason=reason, detector_confidence=confidence)
+        if self.require_box:
+            # Undo the letterbox on the same anchor that supplied the class score.
+            box = None
+            if confidence >= .25:
+                cx, cy, bw, bh = map(float, output[:4, best])
+                if all(math.isfinite(v) for v in (cx, cy, bw, bh)):
+                    x0 = max(0., (cx - bw / 2 - left) / scale)
+                    y0 = max(0., (cy - bh / 2 - top) / scale)
+                    x1 = min(width, (cx + bw / 2 - left) / scale)
+                    y1 = min(height, (cy + bh / 2 - top) / scale)
+                    if x1 > x0 and y1 > y0:
+                        box = [x0, y0, x1, y1]
+                if box is None:
+                    result['reason'] = 'invalid_glasses_box'
+            result['estimated_glasses_box'] = box
+            if box is None:
+                result['camera_probability'] = None
+        done = perf_counter()
+        result.update(detector_ms=None, inference_ms=(done - ready) * 1000,
+                      pipeline_ms=(done - start) * 1000)
+        return result
