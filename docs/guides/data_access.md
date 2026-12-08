@@ -1,12 +1,10 @@
 # 학습과 평가에 쓰인 자료 받기
 
-| 순서 | 자료 | 받는 곳 |
+| 순서 | 자료 | 관련 링크 |
 | --- | --- | --- |
 | 1 | 합성 이미지 10,000장 | [Hugging Face 데이터셋](https://huggingface.co/datasets/KTH03/camera-glasses-research-20261127) |
-| 2 | 팀이 직접 촬영한 평가 클립 10편 | Drive에서 클립 받기 |
-| 3 | Seedance 평가 영상 40편 | Drive에서 영상 받기 |
-
-평가 영상은 표의 Drive 링크를 가진 사람이 로그인 없이 볼 수 있다. 영상은 프로젝트의 연구 평가에 사용한다. 아래 Nano 프레임은 Drive 권한을 받은 계정으로 열 수 있다.
+| 2 | 팀이 직접 촬영한 평가 클립 10편 | [클립 목록](../../data_manifests/video/direct_recording_clips_20261203.csv) |
+| 3 | Seedance 평가 영상 40편 | [클립 목록](../../experiments/video_quality_evaluation/clip-manifest.json) |
 
 ## 1. 합성 이미지
 
@@ -27,15 +25,15 @@ hf download KTH03/camera-glasses-research-20261127 --repo-type dataset \
 
 카메라 안경 20편과 일반 안경 20편이다. 팀이 학습 제품으로 지정한 영상은 32편이며 OOD로 지정한 영상은 8편이다. 모델별 학습 목록에서 OOD 제품이 빠졌는지에 대한 검증 상태는 실험 문서에 적었다. [실험 설정과 재현 방법](../../experiments/video_quality_evaluation/README.md)
 
-Drive에는 영상이 `v01.mp4`부터 `v40.mp4`까지 있다. 파일명과 SHA-256을 [체크섬 목록](../../experiments/video_quality_evaluation/seedance-40.sha256)과 대조할 수 있다. 기존 평가 코드의 `--clips`에는 [클립 목록](../../experiments/video_quality_evaluation/clip-manifest.json)의 `source_index`에 맞춰 이름을 붙인 복사본을 넘긴다. 예를 들어 `v01.mp4`의 복사본 이름은 `0.mp4`다.
+평가에 사용한 영상의 파일명은 `v01.mp4`부터 `v40.mp4`까지다. 파일명과 SHA-256을 [체크섬 목록](../../experiments/video_quality_evaluation/seedance-40.sha256)과 대조할 수 있다. 기존 평가 코드의 `--clips`에는 [클립 목록](../../experiments/video_quality_evaluation/clip-manifest.json)의 `source_index`에 맞춰 이름을 붙인 복사본을 넘긴다. 예를 들어 `v01.mp4`의 복사본 이름은 `0.mp4`다.
 
 ## Nano에서 수집한 참고 프레임
 
-12월 3일 N1은 일반 안경에서 발생하는 오탐을 별도로 확인한 998장이다. Drive에서 N1 받기 · [N1 프레임 목록](../../data_manifests/video/nano_live_ordinary_20261203.json)
+12월 3일 N1은 일반 안경에서 발생하는 오탐을 별도로 확인한 998장이다. [N1 프레임 목록](../../data_manifests/video/nano_live_ordinary_20261203.json)
 
-12월 4일 NV는 임계값을 정하는 데 쓴 검증용 1,000장이다. Seedance 실험은 NV의 일부를 뽑아 안경이 화면에서 차지하는 크기를 맞췄다. Drive에서 NV 받기 · [NV 프레임 목록](../../data_manifests/video/nano_live_ordinary_nv_20261204.json)
+12월 4일 NV는 임계값을 정하는 데 쓴 검증용 1,000장이다. Seedance 실험은 NV의 일부를 뽑아 안경이 화면에서 차지하는 크기를 맞췄다. [NV 프레임 목록](../../data_manifests/video/nano_live_ordinary_nv_20261204.json)
 
-각 Drive 폴더에서 `part-00`부터 `part-04`까지 모두 받는다. 두 묶음은 각기 다른 폴더에 푼다. [압축 파일 체크섬](../../data_manifests/video/nano-frame-archives.sha256)
+Nano 프레임 압축 파일을 확보한 경우 `part-00`부터 `part-04`까지 모두 사용한다. 두 묶음은 각각 다른 폴더에 푼다. [압축 파일 체크섬](../../data_manifests/video/nano-frame-archives.sha256)
 
 ```bash
 cat nano-test-998.tar.part-{00,01,02,03,04} > nano-test-998.tar
